@@ -1,0 +1,48 @@
+<ion-header>
+
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+
+    <ion-title>Endereços ({{listEnderecos.length}})</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-card *ngFor="let endereco of listEnderecos">
+    <ion-item>
+      <ion-icon name="pin" slot="start"></ion-icon>
+      <ion-label>{{endereco.idEndereco}}</ion-label>
+      <ion-toggle color="success" [(ngModel)]="!!endereco.isMain" slot="end" disabled="true"></ion-toggle>
+    </ion-item>
+    <ion-card-content>
+      {{endereco.txEndereco}}
+      <br/>
+      <b>N. {{endereco.txNumero}}</b>
+      <br/>Compl. {{endereco.txComplemento}}
+      <br/>Bairro: {{endereco.txBairro}}
+      <br/>Cidade-UF: {{endereco.txCidade}}-{{endereco.txUf}}
+      <br/>Cep: {{endereco.nuCep}}
+      <br/>{{endereco.txPais}}
+    </ion-card-content>
+    <ion-item>
+      <ion-label>{{endereco.txEnderecoResumido}}</ion-label>
+      <ion-toggle color="success" [(ngModel)]="!!endereco.isEnvioCorreios" slot="end" disabled="true"></ion-toggle>
+    </ion-item>
+    <ion-card-content>
+      {{endereco.txLocalizacaoMapa}}
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

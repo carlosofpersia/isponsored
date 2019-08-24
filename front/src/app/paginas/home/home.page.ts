@@ -1,0 +1,29 @@
+import { Component } from '@angular/core';
+import { NavController } from '@ionic/angular';
+import { PassIdService } from '../../provider/pass-id.service';
+
+@Component({
+  selector: 'app-home',
+  templateUrl: 'home.page.html',
+  styleUrls: ['home.page.scss'],
+})
+export class HomePage {
+
+  public noNome:string;
+
+  constructor(
+    public navController: NavController,
+    private passIdService: PassIdService 
+  ) {
+    this.noNome = '';
+  }
+
+  ngOnInit() {
+    if( this.passIdService.isLogin() == false ) {
+      this.navController.navigateRoot('login');
+    } else {
+      this.noNome = this.passIdService.getPassId().noNome;
+    }
+  }
+
+}

@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Usuário</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list lines="full" class="ion-no-margin ion-no-padding">
+    <!--ion-list-header>Novo cadastro</ion-list-header-->
+    <ion-item>
+      <ion-label position="floating">Nome</ion-label>
+      <ion-input required [(ngModel)]="usuario.nome" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input required [(ngModel)]="usuario.email" type="email" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">CPF/CNPJ</ion-label>
+      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" [ngModelOptions]="{standalone: true}"
+        type="text" [brmasker]="{person: true}"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="floating">Telefone</ion-label>
+      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" [ngModelOptions]="{standalone: true}"
+        type="text" [brmasker]="{phone: true}"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Senha: </ion-label>
+      <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" [ngModelOptions]="{standalone: true}"
+        clearInput></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Re-senha: </ion-label>
+      <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" [ngModelOptions]="{standalone: true}"
+        type="password" clearInput></ion-input>
+    </ion-item>
+
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="onSave(event)" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="save"></ion-icon> Criar conta
+    </ion-button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>
+      Ver Pedidos
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-card *ngFor="let pedido of listPedidos">
+    <ion-item>
+      <ion-icon name="appstore" slot="start"></ion-icon>
+      <ion-label>Pedido: {{pedido.idPedido}} </ion-label>
+      <ion-button fill="light" slot="end" (click)="onListProdutos(pedido);">
+        <ion-icon name="list"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <ion-card-content>
+      Empresa: {{pedido.noFantasia}}
+      <br/> Vendedor: {{pedido.noVendedor}}
+      <br/> Cliente: {{pedido.noCliente}}
+      <br/> Valor Total:
+      <b>R$ {{pedido.vlTotalPedido}}</b>
+      <br/>Parcelamento: <b>{{pedido.noOpcao}}</b>
+      <br/> Data Pedido: {{pedido.dtDatetime}}
+    </ion-card-content>
+
+    <ion-item>
+      <ion-label>Recebido</ion-label>
+      <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}" (click)="onRecebido(pedido)"></ion-toggle>
+    </ion-item>
+
+    <ion-item *ngIf="pedido.isRecebido == false">
+      <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.idPedido)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-card-content *ngIf="pedido.isRecebido">
+      Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+      <div *ngIf="pedido.nuDiasAtraso > 1">
+        <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
+      </div>
+    </ion-card-content>
+
+  </ion-card>
+  <br/>
+  <br/>
+  <br/>
+  <br/>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onLancarPedido()">
+      <ion-icon name="add-circle"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-label>Total de Pedidos</ion-label>
+      <ion-badge slot="end" color="secondary"> {{pedidosLength}}</ion-badge>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

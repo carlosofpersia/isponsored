@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Lançar Pedidos</ion-title>
+  </ion-toolbar>
+
+  <ion-item>
+    <ion-label>Empresa</ion-label>
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" placeholder="Empresas" multiple="false" (click)="onClickEmpresa()"
+      (ionChange)="onChangeEmpresa($event)">
+      <ion-select-option *ngFor="let empresa of listEmpresas" [value]="empresa">
+        {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noFantasia}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+</ion-header>
+
+<ion-content>
+
+  <!--ion-list>
+    <ion-item>
+      <ion-label>Categoria</ion-label>
+      <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" placeholder="Select One">
+        <ion-select-option value="red">Red
+          <ion-badge color="primary" slot="end">11</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="purple">
+          <ion-label>Purple
+            <ion-badge color="secondary" slot="end">22</ion-badge>
+          </ion-label>
+        </ion-select-option>
+        <ion-select-option value="yellow">Yellow
+          <ion-badge color="tertiary" slot="end">33</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="orange">Orange
+          <ion-badge color="success" slot="end">44</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="green">Green
+          <ion-badge color="warning" slot="end">55</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="purple">Purple
+          <ion-badge color="danger" slot="end">22</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="yellow">Yellow
+          <ion-badge color="light" slot="end">33</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="orange">Orange
+          <ion-badge color="medium" slot="end">44</ion-badge>
+        </ion-select-option>
+        <ion-select-option value="green">Green </ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list-->
+
+  <ion-card *ngFor="let produto of listProdutos">
+    <ion-card-header>
+      <ion-card-subtitle>{{produto.nome}}</ion-card-subtitle>
+      <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
+      <ion-card-title>{{produto.codigo}}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-label>
+        <p>NCM: {{produto.ncm}}</p>
+        <p>CB: {{produto.codigo_barras}}</p>
+        <p>R$: {{produto.valor}}</p>
+        <hr/>
+      </ion-label>
+      <ion-input type="number" slot="end" placeholder="0" [ngModelOptions]="{standalone: true}" [(ngModel)]="produto.nuQuantidade">
+      </ion-input>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+
+    <ion-item>
+      <ion-label>Cliente</ion-label>
+      <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCliente($event)" multiple="false"
+        placeholder="Clientes">
+        <ion-select-option *ngFor="let cliente of listClientes" [value]="cliente">
+          {{cliente.noUsuario}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Forma Parcelamento</ion-label>
+      <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeParcela($event)" multiple="false"
+        placeholder="Parcelamento">
+        <ion-select-option *ngFor="let parcela of listParcelas" [value]="parcela">
+          {{parcela.noOpcao}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-title class="titleCenter">
+      <ion-label>
+        <p>
+          Valor Minimo R$ {{params.empresa.vlMinimoReais}}
+        </p>
+      </ion-label>
+    </ion-title>
+    <ion-button expand="block" (click)="onClickSalvar()" type="submit">SALVAR PEDIDO!</ion-button>
+  </ion-toolbar>
+</ion-footer>

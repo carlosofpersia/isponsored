@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Empresas
+    </ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-card *ngFor="let empresa of empresasList">
+    <ion-item>
+      <ion-label>{{empresa.noFantasia}}</ion-label>
+      <ion-button style="margin: 0px;padding: 0px;" (click)="onDetalhes(empresa.idEmpresa)" fill="outline">
+        <ion-icon name="create"></ion-icon>
+      </ion-button>
+      <ion-button (click)="onDetalhes(empresa.idEmpresa)" fill="outline">
+        <ion-icon name="list-box"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>
+          <b>{{empresa.nuCnpjCpf}}</b>
+        </ion-label>
+        <ion-badge slot="end" color="secondary"> Prazo {{empresa.nuPrazoMaximo}} dias </ion-badge>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <br/>
+  <br/>
+  <br/>
+  <br/>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button>
+      <ion-icon name="add-circle"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
+
+
+
+
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-label>Total de Empresas</ion-label>
+      <ion-badge slot="end" color="secondary"> {{empresasLength}}</ion-badge>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

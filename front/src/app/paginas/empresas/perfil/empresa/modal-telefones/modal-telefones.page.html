@@ -1,0 +1,33 @@
+<ion-header>
+
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+
+    <ion-title>Telefones ({{listTelefones.length}})</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <!-- List of Text Items -->
+  <ion-list *ngFor="let telefone of listTelefones">
+    <ion-item>
+      <ion-label>
+        <b>({{telefone.txDdd}}) {{telefone.txTelefone}}</b>
+      </ion-label>
+      <ion-toggle color="success" [(ngModel)]="!!telefone.isMain" disabled="true"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

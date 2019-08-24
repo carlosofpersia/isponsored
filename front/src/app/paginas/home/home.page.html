@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Sponsored Sk8
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card class="welcome-card">
+    <ion-img src="/assets/shapes.svg"></ion-img>
+    <ion-card-header>
+      <ion-card-subtitle>Sponsored Sk8</ion-card-subtitle>
+      <ion-card-title>
+        <b>{{noNome}}</b>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>APP relacionada a patrocinadas de Sk8.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-item>
+      <ion-icon slot="start" name="cash"></ion-icon>
+      <ion-label>Carteira</ion-label>
+      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <ion-card-content>
+      <ion-item>
+        <div style="font-weight: bold; color: red;" slot="end">R$ 120,00</div>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-item>
+      <ion-icon slot="start" name="contacts"></ion-icon>
+      <ion-label>Salva Nóix</ion-label>
+      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
+        <ion-icon name="eye"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Pendentes</ion-label>
+        <ion-badge class="ion-text-end" color="warning"> 8 </ion-badge>
+      </ion-item>
+      <ion-item>
+        <ion-label>Efetivos</ion-label>
+        <ion-badge slot="end" color="success"> 3 </ion-badge>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-item>
+      <ion-icon slot="start" name="contact"></ion-icon>
+      <ion-label>
+        Me Salva
+        <ion-icon name="thumbs-down"></ion-icon>
+        <ion-icon name="thumbs-up"></ion-icon>
+      </ion-label>
+      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
+        <ion-icon name="eye"></ion-icon>
+      </ion-button>
+    </ion-item>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Pendentes</ion-label>
+        <ion-badge class="ion-text-end" color="warning"> 2 </ion-badge>
+      </ion-item>
+      <ion-item>
+        <ion-label>Efetivos</ion-label>
+        <ion-badge slot="end" color="success"> 0 </ion-badge>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

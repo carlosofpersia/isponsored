@@ -1,0 +1,27 @@
+<ion-card *ngFor="let vendedor of vendedoresList">
+    <ion-item>
+        <ion-label>{{vendedor.idVendedor}}</ion-label>
+        <ion-button style="margin: 0px;padding: 0px;" (click)="onDetalhes(vendedor)" fill="outline">
+            <ion-icon name="create"></ion-icon>
+        </ion-button>
+        <ion-button (click)="onExcluir(vendedor)" fill="outline">
+            <ion-icon name="list-box"></ion-icon>
+        </ion-button>
+    </ion-item>
+    <ion-card-content>
+        <ion-label>
+            <b>{{vendedor.noNome}}</b>
+        </ion-label>
+    </ion-card-content>
+</ion-card>
+<ion-content>
+    <ion-toolbar color="danger">
+        <ion-title>Vendedores - Em Construção
+            <ion-icon name="construct"></ion-icon>
+        </ion-title>
+    </ion-toolbar>
+    <ion-img src="../../assets/icon/construcao.png"></ion-img>
+    <!--ion-toolbar color="warning">
+        <ion-title>Warning - </ion-title>
+    </ion-toolbar-->
+</ion-content>
