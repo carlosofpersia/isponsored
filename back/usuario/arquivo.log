@@ -1,0 +1,10 @@
+81 *  INSERT INTO `usuario` (     id
+                                              , no_nome
+                                              , nu_cpf
+                                              , st_ativo
+                                 ) VALUES (
+                                                null
+                                             , 'Joao'
+                                             , '23424234234234'
+                                             , 1
+                                          ) - 7253453456
