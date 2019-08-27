@@ -1,0 +1,21 @@
+{
+    "name": "essencials/php-classes",
+    "minimum-stability": "dev",
+    "type": "library",
+    "description": "Classes PHP",
+    "homepage": "https://github.com/carlosofpersia/isponsored",
+    "authors": [
+        {
+            "name": "Carlos Eduardo",
+            "email": "carloseduardophp@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "": "src"
+        }
+    }
+}

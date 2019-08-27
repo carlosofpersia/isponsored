@@ -1,0 +1,42 @@
+<?php
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+namespace Essencials\PagSeguro;
+
+class Config {
+
+    const SANDBOX = true;
+    
+    const SANDBOX_EMAIL = "carloseduardophp@gmail.com";
+    const SANDBOX_TOKEN = "33F14C8920584CB89114D64FD73F1344";
+    const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
+    
+    const PRODUCTION_EMAIL = "carlsoeduardophp@gmail.com";
+    const PRODUCTION_TOKEN = "7C2E7B508A2E43849A17F4B2870AF5AC";
+    const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
+
+    public static function getAuthentication(): array {
+
+        if (Config::SANDBOX === true) {
+            return [
+                "email" => Config::SANDBOX_EMAIL,
+                "token" => Config::SANDBOX_TOKEN
+            ];
+        } else {
+            return [
+                "email" => Config::PRODUCTION_EMAIL,
+                "token" => Config::PRODUCTION_TOKEN
+            ];
+        }
+    }
+
+    public static function getUrlSessions(): string {
+        return (Config::SANDBOX === true) ? Config::SANDBOX_SESSIONS : Config::PRODUCTION_SESSIONS;
+    }
+
+}
