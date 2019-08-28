@@ -73,8 +73,8 @@ export class PagamentoPage implements OnInit {
     header.set('Authorization', ('Token ' + auth));
     header.append('Access-Control-Allow-Origin', '*');
 
-    
-    
+
+
 
     let reqOpts = {
       headers: header,
@@ -96,23 +96,36 @@ export class PagamentoPage implements OnInit {
           console.log(listDados.id);
 
           PagSeguroDirectPayment.setSessionId(listDados.id);
-          
+
+          function showError(error: string): void {
+
+          }
 
           PagSeguroDirectPayment.getPaymentMethods({
-            amount: parseFloat("0.23"),
-            success: function(response) {
-              
+            amount: parseFloat("5.23"),
+            success: function (response) {
+
               console.log('success');
               console.log(response);
+
+              //definir cada meio de pagamento aqui!
+
             },
-            error: function(response) {
+            error: function (response) {
               console.log('error');
-              console.log(response);
+              console.log(response.errors);
+              var errors = [];
+              for (let code in response.errors) {
+                errors.push(response.errors[code]);
+              }
+              console.log('showError');
+              console.log(errors);
+              console.log(errors.toString());
             },
-            complete: function(response) {
-              
-              console.log('complete');
-              console.log(response);
+            complete: function (response) {
+
+              //console.log('complete');
+              //console.log(response);
             }
           });
 
@@ -120,12 +133,13 @@ export class PagamentoPage implements OnInit {
         });
 
 
-        //botao confirmar
-        //console.log(PagSeguroDirectPayment.getSenderHash());
+
+
+    //botao confirmar
+    //console.log(PagSeguroDirectPayment.getSenderHash());
   }
 
-
-
+  
 
 
 
