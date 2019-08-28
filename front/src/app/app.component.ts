@@ -17,7 +17,7 @@ export class AppComponent {
     },
     {
       title: 'Carteira',
-      url: '/pedidos-cadastrar',
+      url: '/pagamento',
       icon: 'cash'
     },
     {

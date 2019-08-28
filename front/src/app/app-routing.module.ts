@@ -24,7 +24,11 @@ const routes: Routes = [
   { path: 'esqueci-senha', loadChildren: './paginas/usuarios/esqueci-senha/esqueci-senha.module#EsqueciSenhaPageModule' },
 
   { path: 'empresas-listar', loadChildren: './paginas/empresas/listar/listar.module#ListarPageModule' },
-  { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' }
+  { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' },
+  
+  { path: 'pagamento', loadChildren: './paginas/carteira/pagamento/pagamento.module#PagamentoPageModule' },
+  { path: 'saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' }
+
 ];
 
 @NgModule({

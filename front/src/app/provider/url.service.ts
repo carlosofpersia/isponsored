@@ -7,7 +7,9 @@ import { AlertController, LoadingController } from '@ionic/angular';
 
 export class UrlService {
 
-  url: string = 'https://www.luzicity.com.br/public/i-sponsored/';
+  urlPagSeguro: string = 'https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js';
+
+  url: string = 'http://i-sponsored.luzicity.com.br/';
   loading = false;
 
   constructor(
@@ -17,6 +19,10 @@ export class UrlService {
 
   getUrl() {
     return this.url;
+  }
+
+  getUrlPagSeguro() {
+    return this.urlPagSeguro;
   }
 
   async presentAlert(tipo: string, msg: string) {
