@@ -23,8 +23,9 @@ export class CadastrarPage implements OnInit {
 
   ngOnInit() { }
 
-  public onSave() {
+  public onSave($event) {
     console.log('onSave');
+    console.log($event);
 
     let data = this.usuario;
 

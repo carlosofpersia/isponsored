@@ -17,8 +17,7 @@ declare var PagSeguroDirectPayment: any;
 
 export class PagamentoPage implements OnInit {
 
-  SessionId: any;
-  hashCode: any;
+  public urlImagemProduto = this.carteiraService.urlService.getUrl();
 
   creditCard = {
     num: '',
@@ -34,29 +33,29 @@ export class PagamentoPage implements OnInit {
     private carteiraService: CarteiraService,
     private passIdService: PassIdService
   ) {
-
-
-
-
-
-
-
+    this.carteiraService.pagSeguro = {
+      sessionId: '',
+      hashCode: '',
+      urlJs: ''
+    };
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  async ngAfterViewInit() {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
-      //this.loadScript(this.carteiraService.urlService.getUrlPagSeguro());
-      this.initSession();
+      const initPagSeguro = await this.initPagSeguro();
+      await this.loadScript(initPagSeguro['urlJs']).then(() => {
+        this.loadSessionId(initPagSeguro['id']);
+        this.carteiraService.urlService.fecharLoding();
+      });
     }
   }
 
-  async ngAfterViewInit() {
-    await this.loadScript(this.carteiraService.urlService.getUrlPagSeguro());
-  }
-
   private loadScript(scriptUrl: string) {
+    this.carteiraService.pagSeguro.urlJs = scriptUrl;
     return new Promise((resolve, reject) => {
       const scriptElement = document.createElement('script');
       scriptElement.src = scriptUrl;
@@ -65,83 +64,68 @@ export class PagamentoPage implements OnInit {
     })
   }
 
-  initSession() {
+  private loadSessionId(sessionId) {
+    this.carteiraService.pagSeguro.sessionId = sessionId;
+    PagSeguroDirectPayment.setSessionId(sessionId);
+    //botao confirmar
+    //console.log(PagSeguroDirectPayment.getSenderHash());
+  }
 
-
+  initPagSeguro() {
     let header: Headers = new Headers();
     let auth = 'carloss';
     header.set('Authorization', ('Token ' + auth));
     header.append('Access-Control-Allow-Origin', '*');
-
-
-
-
     let reqOpts = {
       headers: header,
       params: new HttpParams()
     };
     let requestOptions = new RequestOptions(reqOpts);
-    //this.http.put(url, JSON.stringify(data), requestOptions).subscribe((result: any) => {
-
-
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
-    const url: string = this.carteiraService.urlService.getUrl() + '/wallet/pagseguro';
-
-    this.carteiraService.http.get(url, requestOptions)
-      .pipe(map(res => res.json()))
-      .subscribe(
-        listDados => {
-          this.carteiraService.urlService.fecharLoding();
-          console.log(listDados.id);
-
-          PagSeguroDirectPayment.setSessionId(listDados.id);
-
-          function showError(error: string): void {
-
-          }
-
-          PagSeguroDirectPayment.getPaymentMethods({
-            amount: parseFloat("5.23"),
-            success: function (response) {
-
-              console.log('success');
-              console.log(response);
-
-              //definir cada meio de pagamento aqui!
-
-            },
-            error: function (response) {
-              console.log('error');
-              console.log(response.errors);
-              var errors = [];
-              for (let code in response.errors) {
-                errors.push(response.errors[code]);
-              }
-              console.log('showError');
-              console.log(errors);
-              console.log(errors.toString());
-            },
-            complete: function (response) {
-
-              //console.log('complete');
-              //console.log(response);
-            }
+    const url: string = this.carteiraService.urlService.getUrl() + 'pagseguro';
+    return new Promise((resolve, reject) => {
+      this.carteiraService.http.get(url, requestOptions)
+        .pipe(map(res => res.json()))
+        .subscribe(
+          res => {
+            resolve(res);
+          }, (err) => {
+            reject(err);
           });
+    });
+  };
 
+  onPaymentMethods($event) {
+    console.log($event);
+    PagSeguroDirectPayment.getPaymentMethods({
+      amount: parseFloat("5.66"),
+      success: function (response) {
 
-        });
+        console.log('success');
+        console.log(response);
 
+        //definir cada meio de pagamento aqui!
 
+      },
+      error: function (response) {
+        console.log('error');
+        console.log(response.errors);
+        var errors = [];
+        for (let code in response.errors) {
+          errors.push(response.errors[code]);
+        }
+        console.log('showError');
+        console.log(errors);
+        console.log(errors.toString());
+      },
+      complete: function (response) {
 
-
-    //botao confirmar
-    //console.log(PagSeguroDirectPayment.getSenderHash());
+        //console.log('complete');
+        //console.log(response);
+      }
+    });
   }
-
-  
-
-
 
 
 

@@ -13,6 +13,12 @@ export class CarteiraService {
   public params: any;
   public isReturnSuccess: boolean;
 
+  public pagSeguro: {
+    sessionId: string,
+    hashCode: string,
+    urlJs: string
+  };
+
   constructor(
     public urlService: UrlService,
     public http: Http

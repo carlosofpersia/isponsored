@@ -4,7 +4,7 @@ use \Essencials\Model\Produtos;
 use \GuzzleHttp\Client;
 use \Essencials\PagSeguro\Config;
 
-$app->get('/wallet/pagseguro', function() {
+$app->get('/pagseguro', function() {
     $client = new Client();
     $response = $client->request('POST', Config::getUrlSessions() . "?" . 
             http_build_query(Config::getAuthentication()), ["verify" => false]);
@@ -16,6 +16,9 @@ $app->get('/wallet/pagseguro', function() {
 
     $xmlString = $response->getBody()->getContents();
     $xml = simplexml_load_string($xmlString);
+    
+    $xml->urlJs = Config::getUrlJs();
+    
     echo $json = json_encode($xml);
     //$array = json_decode($json,TRUE);
 });
