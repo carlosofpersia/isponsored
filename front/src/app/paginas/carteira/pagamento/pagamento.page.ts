@@ -6,6 +6,7 @@ import { map } from 'rxjs/operators';
 
 import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+import { UtilsService } from '../../../provider/utils.service';
 
 declare var PagSeguroDirectPayment: any;
 
@@ -19,24 +20,49 @@ export class PagamentoPage implements OnInit {
 
   public urlImagemProduto = this.carteiraService.urlService.getUrl();
 
-  creditCard = {
-    num: '',
-    cvv: '',
-    monthExp: '',
-    yearExp: '',
-    brand: '',
-    token: ''
+  public expirationMonths = [
+    { 1: 'Janeiro', 2: 'Fevereiro' }
+  ];
+
+  public expirationYears = [
+    2019, 2020, 2021, 2022, 2023, 2024
+  ];
+
+  public loadings: any = {
+    isBtnPagar: false
   };
+
+  public pagSeguro: any = {
+    vlTotal: 0,
+    debito: {
+
+    },
+    boleto: {
+
+    },
+    creditCard: {
+      num: '',
+      cvv: '',
+      monthExp: '',
+      yearExp: '',
+      brand: '',
+      token: ''
+    }
+  }
+
 
   constructor(
     private navController: NavController,
     private carteiraService: CarteiraService,
-    private passIdService: PassIdService
+    private passIdService: PassIdService,
+    private utilsService: UtilsService,
   ) {
+    this.loadings.isBtnPagar = false;
     this.carteiraService.pagSeguro = {
       sessionId: '',
       hashCode: '',
-      urlJs: ''
+      urlJs: '',
+      paymentsMethods: []
     };
   }
 
@@ -96,38 +122,39 @@ export class PagamentoPage implements OnInit {
     });
   };
 
-  onPaymentMethods($event) {
-    console.log($event);
-    PagSeguroDirectPayment.getPaymentMethods({
-      amount: parseFloat("5.66"),
-      success: function (response) {
+  async onPaymentMethods(vlTotal) {
+    this.loadings.isBtnPagar = true;
+    const valor: number = this.utilsService.getBrToEn(vlTotal);
+    return await new Promise((resolve, reject) => {
+      PagSeguroDirectPayment.getPaymentMethods({
+        amount: (valor),
+        success: function (response) {
+          resolve(response);
+          console.log('valorEN: ' + valor);
+        },
+        error: function (response) {
+          var errors = [];
+          for (let code in response.errors) {
+            errors.push(response.errors[code]);
+          }
+          reject(errors);
+        },
+        complete: function (response) {}
+      });
+    }).then((objSuccess) => {
+      console.log('then: ' + this.pagSeguro.vlTotal);
 
-        console.log('success');
-        console.log(response);
+      //console.log(objSuccess['paymentMethods']['ONLINE_DEBIT'].options);
+      //console.log(objSuccess['paymentMethods']['CREDIT_CARD'].options);
+      //console.log(objSuccess['paymentMethods']['BOLETO'].options);
 
-        //definir cada meio de pagamento aqui!
-
-      },
-      error: function (response) {
-        console.log('error');
-        console.log(response.errors);
-        var errors = [];
-        for (let code in response.errors) {
-          errors.push(response.errors[code]);
-        }
-        console.log('showError');
-        console.log(errors);
-        console.log(errors.toString());
-      },
-      complete: function (response) {
-
-        //console.log('complete');
-        //console.log(response);
-      }
+      console.log(objSuccess);
+      this.pagSeguro.paymentsMethods = objSuccess;
+    }).catch((objError) => {
+      console.log('output - error - showError');
+      console.log(objError.toString());
+    }).finally(() => {
+      this.loadings.isBtnPagar = false;
     });
   }
-
-
-
-
 }

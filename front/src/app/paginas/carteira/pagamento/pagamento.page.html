@@ -1,30 +1,30 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>pagamento</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Adicionar Fundos
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
 
-
-  
   <ion-card>
     <ion-card-header>
-      <ion-card-subtitle>XXXXXX</ion-card-subtitle>
-      <!--ion-img [src]="urlImagemProduto+fusquinha-carrinho-plastico_1.jpg" style="width: 35%; float: right;"></ion-img-->
-      <ion-card-title>XXXXXX</ion-card-title>
+      <ion-card-title>Adicionar Fundos</ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-label>
-        <p>R$: XXXXXX</p>
-        <hr/>
-      </ion-label>
-      <ion-input type="number" slot="end" placeholder="0">
-      </ion-input>
-
-      
-
+      <ion-item>
+        <ion-label position="fixed">Valor:</ion-label>
+        <ion-input required clearInput placeholder="0,00" type="text" [brmasker]="{money:true}" [ngModelOptions]="{standalone: true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
+      </ion-item>
     </ion-card-content>
+    <ion-button expand="block" (click)="onPaymentMethods(pagSeguro.vlTotal)" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Pagar&nbsp;
+      <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
+    </ion-button>
   </ion-card>
 
 
@@ -32,12 +32,189 @@
 
 
 
-  
-  <div class="ion-padding">
-    <ion-button expand="block" (click)="onPaymentMethods(event)" class="ion-no-margin">
-      <ion-icon slot="icon-only" name="save"></ion-icon> Criar conta
-    </ion-button>
-  </div>
+
+
+
+
+
+
+
+
+  <!-- <ion-row class="pagseguro" align-items-center *ngIf="!sessionId"> -->
+
+  <form class="pagseguro" *ngIf="pagSeguro.paymentsMethods">
+    <!-- <form [formGroup]="paymentForm" class="pagseguro"  > -->
+
+    <h5 margin-top>Forma de pagamento</h5>
+    <ion-segment color="primary">
+      <ion-segment-button value="creditCard">
+        <ion-icon name="card"></ion-icon>
+        <label>Cartão</label>
+      </ion-segment-button>
+      <ion-segment-button value="boleto">
+        <ion-icon name="barcode"></ion-icon>
+        <label>Boleto</label>
+      </ion-segment-button>
+      <!--ion-segment-button value="debito">
+        <ion-icon ios="ios-at-outline" md="md-at"></ion-icon>
+      </ion-segment-button-->
+    </ion-segment>
+
+    <ion-list>
+
+
+      <!-- Formulario de cartao de credito -->
+      <div>
+        <div>
+          <ion-item>
+            <ion-label>Número do cartão Número de cartão inválido
+
+
+              <img padding-left>
+
+            </ion-label>
+            <ion-input type="tel" maxlength="16"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Nome impresso no cartão Campo obrigatório
+            </ion-label>
+            <ion-input type="text"></ion-input>
+          </ion-item>
+
+          <ion-row>
+            <ion-col>
+              <ion-item>
+                <ion-label>Validade Mês obrigatório
+                </ion-label>
+                <!-- <ion-input type="text" formControlName="month" placeholder="Mês"></ion-input> -->
+                <!-- <ion-datetime displayFormat="MM/YYYY" [max]="dateMax" [min]="dateMin" doneText="OK" cancelText="Cancelar" formControlName="validity"></ion-datetime> -->
+
+              </ion-item>
+            </ion-col>
+            <ion-col>
+              <ion-item>
+                <ion-label>&nbsp;Ano obrigatório
+                </ion-label>
+              </ion-item>
+            </ion-col>
+            <ion-col no->
+              <ion-item>
+                <ion-label>Código de segurança Campo obrigatório
+                </ion-label>
+                <ion-input type="tel" maxlength="6"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+
+
+
+          <ion-item>
+            <ion-label>Parcelas Campo obrigatório
+            </ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>CPF do titular Campo obrigatório
+            </ion-label>
+            <ion-input type="tel" maxlength="11"></ion-input>
+          </ion-item>
+
+        </div>
+
+        <ion-item>
+          <ion-label>Data de nascimento
+            <!-- <ion-note  *ngIf="!paymentForm.get('birthDate').valid && paymentForm.get('birthDate').touched">Campo obrigatório -->
+          </ion-label>
+          <ion-datetime></ion-datetime>
+
+        </ion-item>
+        <ion-item class="small-datepicker overflow">
+          datapicker
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Telefone do titular Número inválido
+          </ion-label>
+          <ion-input type="tel" maxlength="11"></ion-input>
+        </ion-item>
+
+        <h6>Endereço do titular do cartão</h6>
+
+        <div>
+          <ion-item>
+            <ion-label>CEP Campo inválido
+            </ion-label>
+            <ion-input type="tel" maxlength="8"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Endereço Campo obrigatório
+            </ion-label>
+            <ion-input type="text"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Número Campo obrigatório
+            </ion-label>
+            <ion-input type="text" maxlength="6"></ion-input>
+          </ion-item>
+        </div>
+
+      </div>
+
+      <!-- Formulario de cartao de boleto -->
+      <div>
+        <ion-item>
+          <ion-label>CPF do titular Campo obrigatório
+          </ion-label>
+          <ion-input type="tel" maxlength="11"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Digite seu telefone Número inválido
+          </ion-label>
+          <ion-input type="tel" maxlength="11"></ion-input>
+        </ion-item>
+
+        <ion-item class="pagseguro-boleto">
+          <h2>Ao clicar em "Efetuar pagamento", você receberá o boleto por e-mail.</h2>
+          <!-- <h2 >Você também receberá o boleto por e-mail.</h2> -->
+          <br/>
+          <p>Seu serviço só ficará visível publicamente, após a confirmação de pagamento do boleto.</p>
+        </ion-item>
+      </div>
+
+
+    </ion-list>
+
+    <ion-row justify-content-center>
+      <ion-col col-12 col-lg-6>
+        <div class="pagseguro-area">
+          <p>Pagamento processado pelo
+            <span class="pagseguro-logo"></span>
+          </p>
+        </div>
+      </ion-col>
+      <ion-col right text-right>
+        <button ion-button color="primary" icon-right (click)="doCheckout()">
+          Efetuar pagamento
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+
+    </ion-row>
+  </form>
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -52,12 +229,12 @@
     <ion-item>Item 4</ion-item>
     <ion-item>Item 5</ion-item>
   </ion-list>
-  
+
   <ion-item-group>
     <ion-item-divider>
       <ion-label>A</ion-label>
     </ion-item-divider>
-  
+
     <ion-item>
       <ion-label>Angola</ion-label>
     </ion-item>
@@ -68,12 +245,12 @@
       <ion-label>Armenia</ion-label>
     </ion-item>
   </ion-item-group>
-  
+
   <ion-item-group>
     <ion-item-divider>
       <ion-label>B</ion-label>
     </ion-item-divider>
-  
+
     <ion-item>
       <ion-label>Bangladesh</ion-label>
     </ion-item>
@@ -84,8 +261,8 @@
       <ion-label>Belgium</ion-label>
     </ion-item>
   </ion-item-group>
-  
-  
+
+
   <!-- They can also be used to group sliding items -->
   <ion-item-group>
     <ion-item-divider>
@@ -93,7 +270,7 @@
         Fruits
       </ion-label>
     </ion-item-divider>
-  
+
     <ion-item-sliding>
       <ion-item>
         <ion-label>
@@ -106,7 +283,7 @@
         </ion-item-option>
       </ion-item-options>
     </ion-item-sliding>
-  
+
     <ion-item-sliding>
       <ion-item>
         <ion-label>
@@ -120,14 +297,14 @@
       </ion-item-options>
     </ion-item-sliding>
   </ion-item-group>
-  
+
   <ion-item-group>
     <ion-item-divider>
       <ion-label>
         Vegetables
       </ion-label>
     </ion-item-divider>
-  
+
     <ion-item-sliding>
       <ion-item>
         <ion-label>
@@ -140,7 +317,7 @@
         </ion-item-option>
       </ion-item-options>
     </ion-item-sliding>
-  
+
     <ion-item-sliding>
       <ion-item>
         <ion-label>
@@ -164,14 +341,14 @@
     <ion-item (click)="ExpandItem(p.Id)" *ngFor="let p of ProductTypes" margin-bottom>
 
       <ion-thumbnail start>
-          <img [src]="this.auth.APIUrl + '' + p.LogoUrl" />
+        <img [src]="this.auth.APIUrl + '' + p.LogoUrl" />
       </ion-thumbnail>
 
       <h2>My Neighbor Totoro</h2>
       <p>Hayao Miyazaki • 1988</p>
 
       <div id="expandWrapper" class="expand-wrapper" [class.collapsed]="!p.Expanded">
-          Hello people
+        Hello people
       </div>
 
       <ion-button clear end>View</ion-button>
@@ -187,6 +364,6 @@
 
 
 
-  
+
 
 </ion-content>

@@ -16,7 +16,8 @@ export class CarteiraService {
   public pagSeguro: {
     sessionId: string,
     hashCode: string,
-    urlJs: string
+    urlJs: string,
+    paymentsMethods: any[]
   };
 
   constructor(
