@@ -1,7 +1,42 @@
 {
-  "name": "front",
+  "name": "Sponsored SK8",
+
   "integrations": {
     "cordova": {}
   },
-  "type": "angular"
+
+  "type": "angular",
+
+  "id": "sponsored",
+
+ "proxies":[
+   {
+      "path": "/pagSeguro",
+      "proxyUrl": "http://i-sponsored.luzicity.com.br"
+  },
+   {
+      "path": "/pagSeguro",
+      "proxyUrl": "https://stc.sandbox.pagseguro.uol.com.br"
+  }
+  ]
 }
+
+
+/*MultiApp
+  "defaultProject": "myApp",
+  "projects": {
+    "myApp": {
+      "name": "My App",
+      "integrations": {},
+      "type": "angular",
+      "root": "apps/myApp"
+    },
+    "myOtherApp": {
+      "name": "My Other App",
+      "integrations": {},
+      "type": "angular",
+      "root": "apps/myOtherApp"
+    }
+  }
+
+*/

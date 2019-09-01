@@ -17,6 +17,7 @@ export class CarteiraService {
     sessionId: string,
     hashCode: string,
     urlJs: string,
+    url: string,
     paymentsMethods: any[]
   };
 

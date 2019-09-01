@@ -22,8 +22,6 @@ export class PagamentoPage implements OnInit {
 
   @ViewChild('slider') slider: IonSlides;
 
-  public urlImagemProduto = this.carteiraService.urlService.getUrl();
-
   public loadings: any = {
     isBtnPagar: false,
     isBtnContinuar: false,
@@ -38,15 +36,21 @@ export class PagamentoPage implements OnInit {
 
     },
     boleto: {
-
+      isActive: false,
+      code: '',
+      cpf: '',
+      dtNascimento: new Date(),
+      telefone: ''
     },
     creditCard: {
+      isActive: true,
       num: '',
       nome: '',
       mesAno: '',
       cvv: '',
       brand: '',
-      token: ''
+      token: '',
+      bandeiras: []
     },
     usuario: {
       cpf: ''
@@ -61,6 +65,7 @@ export class PagamentoPage implements OnInit {
 
     const date: Date = new Date(Date.now());
     this.pagSeguro.creditCard.mesAno = date.toISOString();
+    this.pagSeguro.boleto.dtNascimento = date.toISOString();
     this.loadings.dateMin = (date.getFullYear() + '-' + ("00" + (date.getMonth() + 1)).slice(-2) + '-01');
     this.loadings.dateMax = (date.getFullYear() + 14) + '-12' + '-31';
     this.loadings.paymentMethod = 0;
@@ -70,6 +75,7 @@ export class PagamentoPage implements OnInit {
       sessionId: '',
       hashCode: '',
       urlJs: '',
+      url:'',
       paymentsMethods: []
     };
   }
@@ -81,7 +87,9 @@ export class PagamentoPage implements OnInit {
       this.navController.navigateRoot('login');
     } else {
       const initPagSeguro = await this.initPagSeguro();
+      
       await this.loadScript(initPagSeguro['urlJs']).then(() => {
+        this.carteiraService.pagSeguro.url = initPagSeguro['url'];
         this.loadSessionId(initPagSeguro['id']);
         this.carteiraService.urlService.fecharLoding();
       });
@@ -104,20 +112,28 @@ export class PagamentoPage implements OnInit {
   }
 
   initPagSeguro() {
+
     let header: Headers = new Headers();
     let auth = 'carloss';
     header.set('Authorization', ('Token ' + auth));
+    header.append('Content-Type', 'application/json');
     header.append('Access-Control-Allow-Origin', '*');
+    //header.append("Access-Control-Request-Headers", "*");
+    header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+    //header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
+    header.append("Access-Control-Allow-Credentials", "true");
     let reqOpts = {
       headers: header,
-      params: new HttpParams()
+      params: new HttpParams(),
+      withCredentials: true,
+      /*mode: 'no-cors'*/
     };
     let requestOptions = new RequestOptions(reqOpts);
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'pagseguro';
     return new Promise((resolve, reject) => {
-      this.carteiraService.http.get(url, requestOptions)
+      this.carteiraService.http.get(url, requestOptions, requestOptions)
         .pipe(map(res => res.json()))
         .subscribe(
           res => {
@@ -157,9 +173,25 @@ export class PagamentoPage implements OnInit {
       console.log('then: ' + this.pagSeguro.vlTotal);
 
       //console.log(objSuccess['paymentMethods']['ONLINE_DEBIT'].options);
-      //console.log(objSuccess['paymentMethods']['CREDIT_CARD'].options);
-      //console.log(objSuccess['paymentMethods']['BOLETO'].options);
 
+      const boletoOtions = objSuccess['paymentMethods']['BOLETO'].options;
+      this.pagSeguro.boleto.code = boletoOtions['BOLETO']['code'];
+      //this.pagSeguro.boleto.image = this.carteiraService.pagSeguro.url + boletoOtions['BOLETO']['images']['SMALL']['path'];
+      
+      console.log(objSuccess['paymentMethods']['CREDIT_CARD'].options);
+      const creditCardOtions = objSuccess['paymentMethods']['CREDIT_CARD'].options;
+      this.pagSeguro.creditCard.bandeiras = [];
+      for(var i in creditCardOtions) {
+        if( creditCardOtions[i]['status'] === 'AVAILABLE' ) {
+          this.pagSeguro.creditCard.bandeiras.push( {
+            code: creditCardOtions[i]['code'],
+            name: creditCardOtions[i]['displayName'],
+            //path: this.carteiraService.pagSeguro.url + creditCardOtions[i]['images']['SMALL']['path']
+          } );
+        }
+      }
+
+      console.log(this.pagSeguro);
       console.log(objSuccess);
       this.pagSeguro.paymentsMethods = objSuccess;
     }).catch((objError) => {
@@ -170,11 +202,18 @@ export class PagamentoPage implements OnInit {
   }
 
   async segmentChanged(ev: any) {
+    this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 0) ? true : false; 
+    this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 1) ? true : false; 
     await this.slider.slideTo(this.loadings.paymentMethod);
   }
 
   async slideChanged() {
     this.loadings.paymentMethod = await this.slider.getActiveIndex();
+  }
+
+
+  onChangeParcela(ev: any) {
+    console.log(ev.target.value);
   }
 
   doCheckout(pagSeguro) {

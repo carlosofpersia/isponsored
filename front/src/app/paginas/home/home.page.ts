@@ -26,4 +26,8 @@ export class HomePage {
     }
   }
 
+  onAddFundos() {
+    this.navController.navigateRoot('pagamento');
+  }
+
 }

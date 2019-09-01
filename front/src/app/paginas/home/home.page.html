@@ -24,21 +24,24 @@
   </ion-card>
 
   <ion-card>
-    <ion-item>
-      <ion-icon slot="start" name="cash"></ion-icon>
-      <ion-label>Carteira</ion-label>
-      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
-        <ion-icon name="add-circle"></ion-icon>
-      </ion-button>
-    </ion-item>
+    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+      <ion-item>
+        <ion-icon slot="start" name="cash"></ion-icon>
+        <ion-label>Carteira</ion-label>
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
+          <ion-icon name="add-circle"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card-header>
     <ion-card-content>
       <ion-item>
-        <div style="font-weight: bold; color: red;" slot="end">R$ 120,00</div>
+        <ion-badge color="tertiary" slot="end">Saldo: R$ 7,00</ion-badge>
       </ion-item>
     </ion-card-content>
   </ion-card>
 
   <ion-card>
+    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
     <ion-item>
       <ion-icon slot="start" name="contacts"></ion-icon>
       <ion-label>Salva Nóix</ion-label>
@@ -46,6 +49,7 @@
         <ion-icon name="eye"></ion-icon>
       </ion-button>
     </ion-item>
+  </ion-card-header>
     <ion-card-content>
       <ion-item>
         <ion-label>Pendentes</ion-label>
@@ -59,6 +63,7 @@
   </ion-card>
 
   <ion-card>
+    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
     <ion-item>
       <ion-icon slot="start" name="contact"></ion-icon>
       <ion-label>
@@ -70,6 +75,7 @@
         <ion-icon name="eye"></ion-icon>
       </ion-button>
     </ion-item>
+  </ion-card-header>
     <ion-card-content>
       <!-- Default Progressbar with 50 percent -->
       <ion-progress-bar value="0.5"></ion-progress-bar>

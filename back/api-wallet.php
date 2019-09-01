@@ -18,7 +18,8 @@ $app->get('/pagseguro', function() {
     $xml = simplexml_load_string($xmlString);
     
     $xml->urlJs = Config::getUrlJs();
-    
+    $xml->url = Config::getUrl();
+
     echo $json = json_encode($xml);
     //$array = json_decode($json,TRUE);
 });
