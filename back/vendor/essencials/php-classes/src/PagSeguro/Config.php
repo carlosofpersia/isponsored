@@ -11,17 +11,20 @@ namespace Essencials\PagSeguro;
 class Config {
 
     const SANDBOX = true;
+
     const SANDBOX_EMAIL = "carloseduardophp@gmail.com";
     const SANDBOX_TOKEN = "33F14C8920584CB89114D64FD73F1344";
     const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
     const SANDBOX_URL_JS = "https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
-    const SANDBOX_URL = "https://stc.sandbox.pagseguro.uol.com.br";
+    const SANDBOX_URL_IMG = "https://stc.pagseguro.uol.com.br";
     
     const PRODUCTION_EMAIL = "carlsoeduardophp@gmail.com";
     const PRODUCTION_TOKEN = "7C2E7B508A2E43849A17F4B2870AF5AC";
     const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
     const PRODUCTION_URL_JS = "https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
-    const PRODUCTION_URL = "https://stc.pagseguro.uol.com.br";
+    const PRODUCTION_URL_IMG = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
+    
+    const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
 
     public static function getAuthentication(): array {
 
@@ -46,8 +49,12 @@ class Config {
         return (Config::SANDBOX === true) ? Config::SANDBOX_URL_JS : Config::PRODUCTION_URL_JS;
     }
 
-    public static function getUrl(): string {
-        return (Config::SANDBOX === true) ? Config::SANDBOX_URL : Config::PRODUCTION_URL;
+    public static function getUrlImg(): string {
+        return (Config::SANDBOX === true) ? Config::SANDBOX_URL_IMG : Config::PRODUCTION_URL_IMG;
+    }
+
+    public static function getUrlImgSmall(): string {
+        return Config::PRODUCTION_URL_IMG_SMALL;
     }
 
 }
