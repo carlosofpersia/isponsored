@@ -1,5 +1,18 @@
 {
-  "name": "New Ionic App",
-  "integrations": {},
-  "type": "angular"
+  "name": "Sponsored SK8",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular",
+  "id": "sponsored",
+  "proxies": [
+    {
+      "path": "/pagSeguro",
+      "proxyUrl": "http://i-sponsored.luzicity.com.br"
+    },
+    {
+      "path": "/pagSeguro",
+      "proxyUrl": "https://stc.sandbox.pagseguro.uol.com.br"
+    }
+  ]
 }
