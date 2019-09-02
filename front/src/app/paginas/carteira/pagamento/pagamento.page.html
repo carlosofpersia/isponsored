@@ -27,15 +27,15 @@
           [ngModelOptions]="{standalone: true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
       </ion-item>
     </ion-card-content>
-    <ion-button expand="block" *ngIf="!pagSeguro.paymentsMethods" fill="outline" color="secondary" (click)="onPaymentMethods(pagSeguro.vlTotal)"
+    <ion-button expand="block" *ngIf="!pagSeguro.isActive" fill="outline" color="secondary" (click)="onPaymentMethods(pagSeguro.vlTotal)"
       class="ion-no-margin">
       <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Continuar&nbsp;
       <ion-spinner name="dots" *ngIf="loadings.isBtnContinuar"></ion-spinner>
     </ion-button>
   </ion-card>
 
-  <div class="pagseguro" *ngIf="pagSeguro.paymentsMethods">
-    <ion-segment (ionChange)="segmentChanged($event)" color="primary" [(ngModel)]="loadings.paymentMethod" [ngModelOptions]="{standalone: true}">
+  <div class="pagseguro" *ngIf="pagSeguro.isActive">
+    <ion-segment (ionChange)="onSegmentChanged($event)" color="primary" [(ngModel)]="loadings.paymentMethod" [ngModelOptions]="{standalone: true}">
       <ion-segment-button value="0">
 
         <img style="margin:15px;" *ngIf="pagSeguro.creditCard.configs.brand.isActive" src="{{pagSeguro.creditCard.configs.brand.image}}"
@@ -53,7 +53,7 @@
       </ion-segment-button-->
     </ion-segment>
 
-    <ion-slides #slider (ionSlideDidChange)="slideChanged()">
+    <ion-slides #slider (ionSlideDidChange)="onSlideChanged()">
 
 
       <ion-slide style="padding: 0px; margin: 0 auto;">
@@ -67,7 +67,7 @@
 
             <ion-item>
               <ion-label position="floating">Número do cartão:</ion-label>
-              <ion-input required [(ngModel)]="pagSeguro.creditCard.num" (keypress)="onBandeiraCartaoCredito($event)" type="text" placeholder="5127 0701 0212 7123"
+              <ion-input required [(ngModel)]="pagSeguro.creditCard.num" (keypress)="onBandeiraCartaoCredito($event, false)" type="text" placeholder="5127 0701 0212 7123"
                 [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'num'}" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
             </ion-item>
 
@@ -91,11 +91,10 @@
 
             <ion-item>
   
-              <ion-label>Parcelamento {{pagSeguro.creditCard.installments.length}}x</ion-label>
+              <ion-label>Parcelamento {{pagSeguro.creditCard.configs.installments.length}}x</ion-label>
               <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeInstallments($event)" multiple="false"
                 placeholder="Parcelamento">
-
-                <ion-select-option class="optionCarloss" *ngFor="let parcela of pagSeguro.creditCard.installments" [value]="parcela">
+                <ion-select-option class="optionCarloss" *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela">
                   {{parcela.quantity}}x{{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
                 </ion-select-option>
               </ion-select>
@@ -103,7 +102,7 @@
 
             <ion-item>
               <ion-label position="stacked">CPF do titular:</ion-label>
-              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.usuario.cpf" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.creditCard.cpf" [ngModelOptions]="{standalone: true}"
                 type="text" [brmasker]="{person: true}"></ion-input>
             </ion-item>
 
@@ -238,7 +237,7 @@
 <ion-footer>
   <ion-toolbar>
     <p style="padding-left:1em;padding-right:1em;">
-      <ion-button *ngIf="pagSeguro.paymentsMethods" expand="block" (click)="doCheckout(pagSeguro)" class="ion-no-margin">
+      <ion-button *ngIf="pagSeguro.isActive" expand="block" (click)="doCheckout(pagSeguro)" class="ion-no-margin">
         <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
       </ion-button>
