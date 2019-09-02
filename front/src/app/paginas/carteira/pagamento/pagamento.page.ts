@@ -82,6 +82,8 @@ export class PagamentoPage implements OnInit {
     this.loadings.isBtnContinuar = false;
     this.carteiraService.pagSeguro = {
       sessionId: '',
+      maxInstallmentNoInterest: '',
+      maxInstallment: '',
       urlJs: '',
       urlImg: '',
       urlImgSmall: ''
@@ -97,6 +99,8 @@ export class PagamentoPage implements OnInit {
       const initPagSeguro = await this.initPagSeguro();
 
       await this.loadScript(initPagSeguro['urlJs']).then(() => {
+        this.carteiraService.pagSeguro.maxInstallmentNoInterest = initPagSeguro['maxInstallmentNoInterest'];
+        this.carteiraService.pagSeguro.maxInstallment = initPagSeguro['maxInstallment'];
         this.carteiraService.pagSeguro.urlImg = initPagSeguro['urlImg'];
         this.carteiraService.pagSeguro.urlImgSmall = initPagSeguro['urlImgSmall'];
         this.loadSessionId(initPagSeguro['id']);
@@ -120,6 +124,33 @@ export class PagamentoPage implements OnInit {
     PagSeguroDirectPayment.setSessionId(sessionId);
   }
 
+  async onSegmentChanged(ev: any) {
+    this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 0) ? true : false;
+    this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 1) ? true : false;
+    await this.slider.slideTo(this.loadings.paymentMethod);
+  }
+
+  async onSlideChanged() {
+    this.loadings.paymentMethod = await this.slider.getActiveIndex();
+  }
+
+  onChangeInstallments(ev: any) {
+    console.log('onChangeInstallments');
+    console.log(ev.target.value);
+    this.pagSeguro.creditCard.qtdParcelas = ev.target.value;
+  }
+
+  onDoCheckout(pagSeguro) {
+    //botao confirmar
+    this.pagSeguro.creditCard.token = PagSeguroDirectPayment.getSenderHash();
+    this.loadings.isBtnPagar = true;
+    console.log(this.pagSeguro);
+  } 
+
+  /**
+   * 1. iniciar a sessao com o pagSeguro.
+   *    trazendo as constantes de configuracoes iniciais.
+   */
   initPagSeguro() {
     let header: Headers = new Headers();
     let auth = 'carloss';
@@ -152,6 +183,9 @@ export class PagamentoPage implements OnInit {
     });
   };
 
+  /**
+   * 2. Trazer quais as bandeiras sao aceitas de acordo com o valor total da compra.
+   */
   async onPaymentMethods(vlTotal) {
     this.pagSeguro.isActive = false;
     this.pagSeguro.creditCard.configs.installments = [];
@@ -212,16 +246,9 @@ export class PagamentoPage implements OnInit {
     });
   }
 
-  async onSegmentChanged(ev: any) {
-    this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 0) ? true : false;
-    this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 1) ? true : false;
-    await this.slider.slideTo(this.loadings.paymentMethod);
-  }
-
-  async onSlideChanged() {
-    this.loadings.paymentMethod = await this.slider.getActiveIndex();
-  }
-
+  /**
+   * 3. Encontrar a bandeira do cartao de credito de acordo com o numero do cartao.
+   */
   onBandeiraCartaoCredito(ev: any, isCheck) {
 
     console.log('onBandeiraCartaoCredito');
@@ -274,13 +301,17 @@ export class PagamentoPage implements OnInit {
     }
   }
 
-  async getSplitInstallments() {
+  /**
+   * 4. Verificar a forma de parcelamento de acordo com o valor Total a ser pago e a bandeira do cartao de credito.
+   */
+  private getSplitInstallments() {
     console.log('getSplitInstallments');
-    return await new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       PagSeguroDirectPayment.getInstallments({
         amount: UtilsService.getBrToEn(this.pagSeguro.vlTotal),
         brand: this.pagSeguro.creditCard.configs.brand.name,
-        maxInstallmentNoInterest: 2,
+        maxInstallmentNoInterest: this.carteiraService.pagSeguro.maxInstallmentNoInterest,
+        maxInstallment: this.carteiraService.pagSeguro.maxInstallment,
         success: function (response) {
           resolve(response);
         },
@@ -307,16 +338,6 @@ export class PagamentoPage implements OnInit {
 
   }
 
-  onChangeInstallments(ev: any) {
-    console.log('onChangeInstallments');
-    console.log(ev.target.value);
-    this.pagSeguro.creditCard.qtdParcelas = ev.target.value;
-  }
 
-  doCheckout(pagSeguro) {
-    //botao confirmar
-    this.pagSeguro.creditCard.token = PagSeguroDirectPayment.getSenderHash();
-    this.loadings.isBtnPagar = true;
-    console.log(this.pagSeguro);
-  } 
+
 }

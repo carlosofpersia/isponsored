@@ -26,6 +26,9 @@ class Config {
     
     const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
 
+    const MAX_INSTALLMENT_NO_INTEREST = 2;
+    const MAX_INSTALLMENT = 24;
+
     public static function getAuthentication(): array {
 
         if (Config::SANDBOX === true) {
@@ -45,6 +48,14 @@ class Config {
         return (Config::SANDBOX === true) ? Config::SANDBOX_SESSIONS : Config::PRODUCTION_SESSIONS;
     }
 
+    public static function getMaxInstallmentNoInterest() {
+        return Config::MAX_INSTALLMENT_NO_INTEREST;
+    }
+
+    public static function getMaxInstallment() {
+        return Config::MAX_INSTALLMENT;
+    }
+    
     public static function getUrlJs(): string {
         return (Config::SANDBOX === true) ? Config::SANDBOX_URL_JS : Config::PRODUCTION_URL_JS;
     }

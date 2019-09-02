@@ -95,7 +95,7 @@
               <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeInstallments($event)" multiple="false"
                 placeholder="Parcelamento">
                 <ion-select-option class="optionCarloss" *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela">
-                  {{parcela.quantity}}x{{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
+                  {{parcela.quantity}}x {{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
                 </ion-select-option>
               </ion-select>
             </ion-item>
@@ -237,7 +237,7 @@
 <ion-footer>
   <ion-toolbar>
     <p style="padding-left:1em;padding-right:1em;">
-      <ion-button *ngIf="pagSeguro.isActive" expand="block" (click)="doCheckout(pagSeguro)" class="ion-no-margin">
+      <ion-button *ngIf="pagSeguro.isActive" expand="block" (click)="onDoCheckout(pagSeguro)" class="ion-no-margin">
         <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
       </ion-button>

@@ -15,6 +15,8 @@ export class CarteiraService {
 
   public pagSeguro: {
     sessionId: string,
+    maxInstallmentNoInterest: string,
+    maxInstallment: string,
     urlJs: string,
     urlImg: string,
     urlImgSmall: string
