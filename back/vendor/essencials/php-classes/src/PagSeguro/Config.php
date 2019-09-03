@@ -27,7 +27,7 @@ class Config {
     const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
 
     const MAX_INSTALLMENT_NO_INTEREST = 2;
-    const MAX_INSTALLMENT = 24;
+    const MAX_INSTALLMENT = 18;
 
     public static function getAuthentication(): array {
 

@@ -7,8 +7,6 @@ use \Essencials\PagSeguro\Config;
 
 $app->get('/pagseguro', function() {
 
-    //Referencia: https://dev.pagseguro.uol.com.br/v3.1/reference#getinstallments
-
     $client = new Client();
     $response = $client->request('POST', Config::getUrlSessions() . "?" . 
             http_build_query(Config::getAuthentication()), ["verify" => false]);
