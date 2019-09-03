@@ -5,8 +5,9 @@ use \GuzzleHttp\Client;
 use \Essencials\PagSeguro\Config;
 
 
-$app->get('/pagseguro', function() {
-
+$app->get('/pagSeguro', function() {
+ try {
+     
     $client = new Client();
     $response = $client->request('POST', Config::getUrlSessions() . "?" . 
             http_build_query(Config::getAuthentication()), ["verify" => false]);
@@ -28,7 +29,13 @@ $app->get('/pagseguro', function() {
 
     echo $json = json_encode($xml);
     //$array = json_decode($json,TRUE);
-});
+
+    
+ } catch (Exception $ex) {
+     echo json_encode("Exception: " . $ex->getMessage());
+ }
+    
+ });
 
 $app->get('/wallet/produtos', function() {
     $produtos = Produtos::listAll();

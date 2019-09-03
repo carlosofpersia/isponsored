@@ -7,6 +7,7 @@ import { map } from 'rxjs/operators';
 import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../../provider/utils.service';
+import { createInjectionToken } from '@angular/compiler/src/core';
 
 //import { FormGroup, FormControl, Validators } from '@angular/forms';
 
@@ -37,9 +38,6 @@ export class PagamentoPage implements OnInit {
     boleto: {
       isActive: false,
       code: '',
-      cpf: '',
-      dtNascimento: new Date(),
-      telefone: ''
     },
     creditCard: {
       isActive: true,
@@ -47,7 +45,6 @@ export class PagamentoPage implements OnInit {
       nome: '',
       mesAno: '',
       cvv: '',
-      cpf: '',
       token: '',
       qtdParcelas: 0,
       configs: {
@@ -55,7 +52,7 @@ export class PagamentoPage implements OnInit {
         installments: [],
         brand: {
           isActive: false,
-          name: '',
+          name: 'Cartão',
           image: '',
           bin: '',
           cvvSize: 0,
@@ -63,6 +60,11 @@ export class PagamentoPage implements OnInit {
           validationAlgorithm: ''
         }
       }
+    },
+    usuario: {
+      cpf: '',
+      dtNascimento: new Date(),
+      telefone: ''
     }
   }
 
@@ -71,10 +73,7 @@ export class PagamentoPage implements OnInit {
     private carteiraService: CarteiraService,
     private passIdService: PassIdService
   ) {
-
     const date: Date = new Date(Date.now());
-    this.pagSeguro.creditCard.mesAno = date.toISOString();
-    this.pagSeguro.boleto.dtNascimento = date.toISOString();
     this.loadings.dateMin = (date.getFullYear() + '-' + ("00" + (date.getMonth() + 1)).slice(-2) + '-01');
     this.loadings.dateMax = (date.getFullYear() + 14) + '-12' + '-31';
     this.loadings.paymentMethod = 0;
@@ -96,42 +95,44 @@ export class PagamentoPage implements OnInit {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
-      const initPagSeguro = await this.initPagSeguro();
-
-      await this.loadScript(initPagSeguro['urlJs']).then(() => {
-        this.carteiraService.pagSeguro.maxInstallmentNoInterest = initPagSeguro['maxInstallmentNoInterest'];
-        this.carteiraService.pagSeguro.maxInstallment = initPagSeguro['maxInstallment'];
-        this.carteiraService.pagSeguro.urlImg = initPagSeguro['urlImg'];
-        this.carteiraService.pagSeguro.urlImgSmall = initPagSeguro['urlImgSmall'];
-        this.loadSessionId(initPagSeguro['id']);
+      await this.initPagSeguro().then((initPagSeguro) => {
+        this.loadScript(initPagSeguro);
+      }).catch((error) => {
+        this.carteiraService.urlService.presentAlert('Problema', error.toString());
         this.carteiraService.urlService.fecharLoding();
-      });
+      });;
     }
   }
 
-  private loadScript(scriptUrl: string) {
-    this.carteiraService.pagSeguro.urlJs = scriptUrl;
+  private loadScript(initPagSeguro) {
     return new Promise((resolve, reject) => {
       const scriptElement = document.createElement('script');
-      scriptElement.src = scriptUrl;
+      scriptElement.src = initPagSeguro['urlJs'];
       scriptElement.onload = resolve;
       document.body.appendChild(scriptElement);
-    })
+    }).then(() => {
+      this.loadSessionId(initPagSeguro);
+      this.carteiraService.urlService.fecharLoding();
+    }).catch((error) => {
+      this.carteiraService.urlService.presentAlert('Problema', error.toString());
+      this.carteiraService.urlService.fecharLoding();
+    });
   }
 
-  private loadSessionId(sessionId) {
-    this.carteiraService.pagSeguro.sessionId = sessionId;
-    PagSeguroDirectPayment.setSessionId(sessionId);
+  onChangeValueAfter() {
+    if (this.pagSeguro.isActive) {
+      this.cleanAndInit(false);
+    }
   }
 
-  async onSegmentChanged(ev: any) {
-    this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 0) ? true : false;
-    this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 1) ? true : false;
+  async onSegment() {
+    this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 0) ? true : false;
+    this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 1) ? true : false;
     await this.slider.slideTo(this.loadings.paymentMethod);
   }
 
-  async onSlideChanged() {
-    this.loadings.paymentMethod = await this.slider.getActiveIndex();
+  async onSegmentChanged() {
+    return this.loadings.paymentMethod = await this.slider.getActiveIndex();
   }
 
   onChangeInstallments(ev: any) {
@@ -144,8 +145,11 @@ export class PagamentoPage implements OnInit {
     //botao confirmar
     this.pagSeguro.creditCard.token = PagSeguroDirectPayment.getSenderHash();
     this.loadings.isBtnPagar = true;
+    setTimeout(() => {
+      this.loadings.isBtnPagar = false;
+    }, 3000);
     console.log(this.pagSeguro);
-  } 
+  }
 
   /**
    * 1. iniciar a sessao com o pagSeguro.
@@ -170,7 +174,7 @@ export class PagamentoPage implements OnInit {
     let requestOptions = new RequestOptions(reqOpts);
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
-    const url: string = this.carteiraService.urlService.getUrl() + 'pagseguro';
+    const url: string = this.carteiraService.urlService.getUrl() + 'pagSeguro';
     return new Promise((resolve, reject) => {
       this.carteiraService.http.get(url, requestOptions)
         .pipe(map(res => res.json()))
@@ -184,12 +188,28 @@ export class PagamentoPage implements OnInit {
   };
 
   /**
-   * 2. Trazer quais as bandeiras sao aceitas de acordo com o valor total da compra.
+    * 2. Apos chamada do rest para obter o sessionId, avisar ao front que esta com a sessao ativa.
+    *    Aprovaitando para definir algumas variaveis necessarias para trafegar imagens entre outros objetos da configuracao
+    */
+  private loadSessionId(initPagSeguro) {
+    const sessionId = initPagSeguro['id'];
+    PagSeguroDirectPayment.setSessionId(sessionId);
+    this.carteiraService.pagSeguro = {
+      sessionId: sessionId,
+      urlJs: initPagSeguro['urlJs'],
+      urlImg: initPagSeguro['urlImg'],
+      urlImgSmall: initPagSeguro['urlImgSmall'],
+      maxInstallment: initPagSeguro['maxInstallment'],
+      maxInstallmentNoInterest: initPagSeguro['maxInstallmentNoInterest'],
+    }
+    this.cleanAndInit(false);
+  }
+
+  /**
+   * 3. Trazer quais as bandeiras sao aceitas de acordo com o valor total da compra.
    */
   async onPaymentMethods(vlTotal) {
     this.pagSeguro.isActive = false;
-    this.pagSeguro.creditCard.configs.installments = [];
-    this.pagSeguro.creditCard.configs.brand.name = "Cartão";
     this.loadings.isBtnContinuar = true;
     const valor: number = UtilsService.getBrToEn(vlTotal);
     if (valor < 10.0) {
@@ -214,6 +234,10 @@ export class PagamentoPage implements OnInit {
     }).then((objSuccess) => {
       //console.log(objSuccess['paymentMethods']['ONLINE_DEBIT'].options);
 
+console.log(objSuccess);
+      const debitoOtions = objSuccess['paymentMethods']['DEPOSIT'].options;
+      console.log(debitoOtions);
+
       const boletoOtions = objSuccess['paymentMethods']['BOLETO'].options;
       this.pagSeguro.boleto.code = boletoOtions['BOLETO']['code'];
       //this.pagSeguro.boleto.image = this.carteiraService.pagSeguro.urlImg + boletoOtions['BOLETO']['images']['SMALL']['path'];
@@ -230,14 +254,6 @@ export class PagamentoPage implements OnInit {
       }
       this.pagSeguro.isActive = true;
       this.pagSeguro.creditCard.configs.installments = [];
-      if ((this.pagSeguro.creditCard.num).length > 5) {
-        this.onBandeiraCartaoCredito({ target: { value: this.pagSeguro.creditCard.num } }, true);
-      } else {
-        //zera tudo.
-      }
-
-      console.log(this.carteiraService);
-
     }).catch((objError) => {
       this.pagSeguro.isActive = false;
       return this.carteiraService.urlService.presentAlert('Problema', objError.toString());
@@ -247,21 +263,12 @@ export class PagamentoPage implements OnInit {
   }
 
   /**
-   * 3. Encontrar a bandeira do cartao de credito de acordo com o numero do cartao.
+   * 4. Encontrar a bandeira do cartao de credito de acordo com o numero do cartao.
    */
-  onBandeiraCartaoCredito(ev: any, isCheck) {
-
-    console.log('onBandeiraCartaoCredito');
-    console.log(ev.target.value);
-    //Num: 4111 1111 1111 1111
-    //Bandeira: VISA
-    //Validade: 12/2030
-    //CVV: 123
+  onBandeiraCartaoCredito(ev: any) {
     let numCartao = ev.target.value;
     numCartao = numCartao.replace(/\s+/g, '');
-    if (numCartao.length > 5
-      || isCheck
-    ) {
+    if (numCartao.length > 5) {
       return new Promise((resolve, reject) => {
         PagSeguroDirectPayment.getBrand({
           cardBin: (numCartao),
@@ -283,28 +290,23 @@ export class PagamentoPage implements OnInit {
         this.pagSeguro.creditCard.configs.brand.image = this.carteiraService.pagSeguro.urlImgSmall + this.pagSeguro.creditCard.configs.brand.name + '.png';
         this.getSplitInstallments();
       }).catch((objError) => {
-
-        this.pagSeguro.creditCard.configs.installments = [];
-        this.pagSeguro.creditCard.configs.brand.isActive = false;
-        this.pagSeguro.creditCard.configs.brand.name = 'Cartão';
+        this.cleanAndInit(true);
         this.pagSeguro.creditCard.num = '';
         return this.carteiraService.urlService.presentAlert('Problema', 'Cartão Inválido!');
       }).finally(() => {
         this.loadings.isBtnContinuar = false;
       });
     } else if (numCartao.length <= 5) {
-      this.pagSeguro.creditCard.configs.installments = [];
-      this.pagSeguro.creditCard.configs.brand.isActive = false;
-      this.pagSeguro.creditCard.configs.brand.name = 'Cartão';
+      this.cleanAndInit(true);
     } else {
 
     }
   }
 
   /**
-   * 4. Verificar a forma de parcelamento de acordo com o valor Total a ser pago e a bandeira do cartao de credito.
+   * 5. Verificar a forma de parcelamento de acordo com o valor Total a ser pago e a bandeira do cartao de credito.
    */
-  private getSplitInstallments() {
+  getSplitInstallments() {
     console.log('getSplitInstallments');
     return new Promise((resolve, reject) => {
       PagSeguroDirectPayment.getInstallments({
@@ -326,7 +328,7 @@ export class PagamentoPage implements OnInit {
       })
     }).then((objSuccess) => {
       let installments = objSuccess['installments'][this.pagSeguro.creditCard.configs.brand.name];
-      this.pagSeguro.creditCard.configs.installments = (installments?installments:[]).map((obj) => {
+      this.pagSeguro.creditCard.configs.installments = (installments ? installments : []).map((obj) => {
         obj.installmentAmount = UtilsService.getEnToBr(obj.installmentAmount);
         obj.totalAmount = UtilsService.getEnToBr(obj.totalAmount);
         return obj;
@@ -336,6 +338,55 @@ export class PagamentoPage implements OnInit {
       return this.carteiraService.urlService.presentAlert('Problema', objError.toString());
     }).finally(() => { });
 
+  }
+
+  
+  public cleanAndInit(isResume: boolean) {
+    if (isResume) {
+      this.pagSeguro.creditCard.configs.installments = [];
+      this.pagSeguro.creditCard.configs.brand.isActive = false;
+      this.pagSeguro.creditCard.configs.brand.name = 'Cartão';
+      return;
+    }
+    this.loadings.paymentMethod = 0;
+    const vlTotal = this.pagSeguro.vlTotal;
+    const date: Date = new Date(Date.now());
+    this.pagSeguro = {
+      isActive: false,
+      vlTotal: vlTotal,
+      debito: {},
+      boleto: {
+        isActive: false,
+        code: ''
+      },
+      creditCard: {
+        isActive: true,
+        num: '',
+        nome: '',
+        mesAno: date.toISOString(),
+        cvv: '',
+        token: '',
+        qtdParcelas: 0,
+        configs: {
+          bandeirasAceitas: [],
+          installments: [],
+          brand: {
+            isActive: false,
+            name: 'Cartão',
+            image: '',
+            bin: '',
+            cvvSize: 0,
+            expirable: false,
+            validationAlgorithm: ''
+          }
+        }
+      },
+      usuario: {
+        cpf: '',
+        dtNascimento: date.toISOString(),
+        telefone: ''
+      }
+    }
   }
 
 
