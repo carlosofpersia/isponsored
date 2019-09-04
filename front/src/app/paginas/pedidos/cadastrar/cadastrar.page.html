@@ -17,6 +17,16 @@
     </ion-select>
   </ion-item>
 
+  <ion-item>
+    <ion-label>Categorias</ion-label>
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCliente($event)" multiple="false"
+      placeholder="Clientes">
+      <ion-select-option *ngFor="let cliente of listClientes" [value]="cliente">
+        {{cliente.noUsuario}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
 </ion-header>
 
 <ion-content>
@@ -77,34 +87,6 @@
 
 <ion-footer>
   <ion-toolbar>
-
-    <ion-item>
-      <ion-label>Cliente</ion-label>
-      <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCliente($event)" multiple="false"
-        placeholder="Clientes">
-        <ion-select-option *ngFor="let cliente of listClientes" [value]="cliente">
-          {{cliente.noUsuario}}
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Forma Parcelamento</ion-label>
-      <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeParcela($event)" multiple="false"
-        placeholder="Parcelamento">
-        <ion-select-option *ngFor="let parcela of listParcelas" [value]="parcela">
-          {{parcela.noOpcao}}
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-title class="titleCenter">
-      <ion-label>
-        <p>
-          Valor Minimo R$ {{params.empresa.vlMinimoReais}}
-        </p>
-      </ion-label>
-    </ion-title>
     <ion-button expand="block" (click)="onClickSalvar()" type="submit">SALVAR PEDIDO!</ion-button>
   </ion-toolbar>
 </ion-footer>

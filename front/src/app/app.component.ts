@@ -17,32 +17,32 @@ export class AppComponent {
     },
     {
       title: 'Carteira',
-      url: '/pagamento',
+      url: '/carteira',
       icon: 'cash'
     },
     {
       title: 'Vitrine',
-      url: '/pedidos-cadastrar',
+      url: '/vitrine-loja',
       icon: 'appstore'
     },
     {
       title: 'Salva Nóix',
-      url: '/pedidos-listar',
+      url: '/vitrine-sponsored',
       icon: 'contacts'
     },
     {
       title: 'Me Salva',
-      url: '/empresas-listar',
+      url: '/vitrine-sponsorme',
       icon: 'contact'
     },
     {
       title: 'Picos',
-      url: '/empresas-listar',
+      url: '/lugares',
       icon: 'pin'
     },
     {
       title: 'Perfil',
-      url: '/empresas-listar',
+      url: '/usuario-perfil',
       icon: 'person'
     },
     {
@@ -52,26 +52,9 @@ export class AppComponent {
     },
     {
       title: 'Contato',
-      url: '/empresas-listar',
+      url: '/contato',
       icon: 'people'
     },
-    /*
-    {
-      title: 'Vendedores',
-      url: '/empresa-tabs/vendedores',
-      icon: 'paper-plane'
-    },
-    {
-      title: 'Clientes',
-      url: '/empresa-tabs/clientes',
-      icon: 'person'
-    },
-    {
-      title: 'Perfil',
-      url: '/usuario-cadastrar',
-      icon: 'contact'
-    },
-    */
     {
       title: 'Sair',
       url: '/logout',

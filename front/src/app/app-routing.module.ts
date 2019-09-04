@@ -7,27 +7,29 @@ const routes: Routes = [
     redirectTo: 'login',
     pathMatch: 'full'
   },
-  {
-    path: 'home',
-    loadChildren: './paginas/home/home.module#HomePageModule'
-  },
-  {
-    path: 'list',
-    loadChildren: './paginas/list/list.module#ListPageModule'
-  },
-  { path: 'pedidos-cadastrar', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
+
+  { path: 'home', loadChildren: './paginas/home/home.module#HomePageModule'},
   { path: 'login', loadChildren: './paginas/login/login.module#LoginPageModule' },
   { path: 'logout', loadChildren: './paginas/login/login.module#LoginPageModule' },
-  { path: 'pedidos', loadChildren: './paginas/pedidos/pedidos.module#PedidosPageModule' },
-  { path: 'pedidos-listar', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
+
+  { path: 'carteira', loadChildren: './paginas/carteira/pagamento/pagamento.module#PagamentoPageModule' },
+  { path: 'saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' },
+  
+  { path: 'vitrine-loja', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
+  { path: 'vitrine-sponsored', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
+  { path: 'vitrine-sponsorme', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
+  
   { path: 'usuario-cadastrar', loadChildren: './paginas/usuarios/cadastrar/cadastrar.module#CadastrarPageModule' },
+  { path: 'usuario-perfil', loadChildren: './paginas/usuarios/perfil/perfil.module#PerfilPageModule' },
   { path: 'esqueci-senha', loadChildren: './paginas/usuarios/esqueci-senha/esqueci-senha.module#EsqueciSenhaPageModule' },
+
+  { path: 'lugares', loadChildren: './paginas/lugares/lugares.module#LugaresPageModule' },
 
   { path: 'empresas-listar', loadChildren: './paginas/empresas/listar/listar.module#ListarPageModule' },
   { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' },
-  
-  { path: 'pagamento', loadChildren: './paginas/carteira/pagamento/pagamento.module#PagamentoPageModule' },
-  { path: 'saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' }
+    
+  { path: 'contato', loadChildren: './paginas/contato/contato.module#ContatoPageModule' },
+
 
 ];
 

@@ -135,7 +135,7 @@ export class CadastrarPage implements OnInit {
     console.log(data);
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
     console.log(cdUsuario);
-    const url: string = this.pedidosService.urlService.getUrl() + 'pedido/save-novo.php?cdUsuario='+cdUsuario;
+    const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario='+cdUsuario;
 
     console.log(url);
     console.log(JSON.stringify(data));
@@ -153,7 +153,7 @@ export class CadastrarPage implements OnInit {
       this.pedidosService.params.listPedidos = success.list;
 
       this.pedidosService.urlService.presentAlert('Sucesso!', success.message);
-      return this.navController.navigateRoot('pedidos-listar');
+      return this.navController.navigateRoot('home');
 
       //resolve(result.json());
     },
@@ -172,7 +172,7 @@ export class CadastrarPage implements OnInit {
     this.produtosLength = 0;
     this.pedidosService.urlService.exibirLoading("Buscando empresas...");
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = this.pedidosService.urlService.getUrl() + 'pedido/combo-empresas.php?cdUsuario=' + cdUsuario;
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas.php?cdUsuario=' + cdUsuario;
     this.pedidosService.http.get(url)
       .pipe(map(res => res.json()))
       .subscribe(
@@ -184,7 +184,7 @@ export class CadastrarPage implements OnInit {
 
   private getClientes() {
     let cdEmpresa = this.params.empresa.idEmpresa;
-    let url: string = this.pedidosService.urlService.getUrl() + 'pedido/combo-clientes.php?cdEmpresa=' + cdEmpresa;
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-clientes.php?cdEmpresa=' + cdEmpresa;
     this.pedidosService.http.get(url)
       .pipe(map(res => res.json()))
       .subscribe(
@@ -196,7 +196,7 @@ export class CadastrarPage implements OnInit {
   
   private getPedidos() {
     this.pedidosService.urlService.exibirLoading("Buscando Produtos...");
-    let url: string = this.pedidosService.urlService.getUrl() + 'pedido/list-produtos.php';
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/list-produtos.php';
     if (this.params
       && this.params.empresa
       && this.params.empresa.idEmpresa) {
