@@ -135,6 +135,7 @@ export class PagamentoPage implements OnInit {
   }
 
   async onSegmentChanged() {
+    console.log('onSegmentChanged' + this.loadings.paymentMethod);
     return this.loadings.paymentMethod = await this.slider.getActiveIndex();
   }
 
