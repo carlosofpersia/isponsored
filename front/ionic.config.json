@@ -7,11 +7,11 @@
   "id": "sponsored",
   "proxies": [
     {
-      "path": "/pagSeguro",
-      "proxyUrl": "http://i-sponsored.luzicity.com.br"
+      "path": "/carteira",
+      "proxyUrl": "https://luzicity.com.br"
     },
     {
-      "path": "/pagSeguro",
+      "path": "/carteira",
       "proxyUrl": "https://stc.sandbox.pagseguro.uol.com.br"
     }
   ]

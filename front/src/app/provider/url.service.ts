@@ -7,7 +7,7 @@ import { AlertController, LoadingController } from '@ionic/angular';
 
 export class UrlService {
 
-  url: string = 'http://i-sponsored.luzicity.com.br/';
+  url: string = 'https://luzicity.com.br/app-sponsored/';
   loading = false;
 
   constructor(

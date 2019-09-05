@@ -159,12 +159,11 @@ export class PagamentoPage implements OnInit {
     let header: Headers = new Headers();
     let auth = 'carloss';
     header.set('Authorization', ('Token ' + auth));
-    header.append('Content-Type', 'application/json');
     header.append('Access-Control-Allow-Origin', '*');
-    //header.append("Access-Control-Request-Headers", "*");
     header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-    //header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
+    header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
     header.append("Access-Control-Allow-Credentials", "true");
+    header.append('Content-Type', 'application/text');
     let reqOpts = {
       headers: header,
       params: new HttpParams(),
@@ -174,9 +173,12 @@ export class PagamentoPage implements OnInit {
     let requestOptions = new RequestOptions(reqOpts);
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
-    const url: string = this.carteiraService.urlService.getUrl() + 'pagSeguro';
+    const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
     return new Promise((resolve, reject) => {
-      this.carteiraService.http.get(url, requestOptions)
+
+console.log(requestOptions);
+
+      this.carteiraService.http.get(url, {})
         .pipe(map(res => res.json()))
         .subscribe(
           res => {

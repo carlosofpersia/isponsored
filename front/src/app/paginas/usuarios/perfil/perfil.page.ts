@@ -19,7 +19,7 @@ export class PerfilPage implements OnInit {
 
   onVoltar() {
     console.log('onVoltar');
-    this.navController.navigateRoot('login');
+    this.navController.navigateRoot('home');
   }
 
 

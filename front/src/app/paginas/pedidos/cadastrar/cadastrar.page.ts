@@ -90,9 +90,6 @@ export class CadastrarPage implements OnInit {
     if (this.params.cliente.idUsuario == null) {
       return this.pedidosService.urlService.presentAlert('Atenção', 'O pedido deve ser feito para um cliente ativo.');
     }
-    if (this.params.parcela.idParcela == null) {
-      return this.pedidosService.urlService.presentAlert('Atenção', 'O pedido deve ter a forma do prazo de pagamento.');
-    }
     let sumVlFinalProdutos: number = 0;
     for (let produto of this.listProdutos) {
       const vlProdutoUnitario:any = ((produto.valor).replace('.', '')).replace(',', '.');
