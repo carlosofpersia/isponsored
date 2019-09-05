@@ -5,9 +5,9 @@ namespace Essencials\DB;
 class Sql {
 
 	const HOSTNAME = "localhost";
-	const USERNAME = "u573575673_mspon";
+	const USERNAME = "u573575673_mcomp";
 	const PASSWORD = "Sk8456Mudar";
-	const DBNAME = "u573575673_ispon";
+	const DBNAME = "u573575673_icomp";
 
 	private $conn;
 

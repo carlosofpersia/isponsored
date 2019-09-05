@@ -1,7 +1,7 @@
 <?php
 /**
  * @author carloss
- * https://www.luzicity.com.br/public/i-pedidos/empresa/list.php?cdUsuario=14	
+ * https://www.luzicity.com.br/app-sponsored/empresa/list.php?cdUsuario=14
  */
 date_default_timezone_set('America/Sao_Paulo');
 header("Content-Type: application/json; charset=UTF-8");

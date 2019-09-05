@@ -1,15 +1,29 @@
 <?php
 
+/**
+ * @author carloss
+ * @file app-sponsored/index.php
+ */
+
+date_default_timezone_set('America/Sao_Paulo');
+header("Content-Type: application/json; charset=UTF-8");
+
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: X-Requested-With');
+header('Access-Control-Allow-Methods: POST, GET, PUT, DELETE, OPTIONS');
+
+
 session_start();
 require_once("vendor/autoload.php");
 
-use \Slim\Slim;
+$app = new \Slim\App();
 
-$app = new Slim();
+ $app->options("/:name+");
 
-$app->config('debug', true);
+//$app->config('debug', true);
 require_once("functions.php");
 require_once("api-wallet.php");
+require_once("api-companies.php");
 
 //require_once("admin.php");
 //require_once("site.php");
@@ -18,4 +32,8 @@ require_once("api-wallet.php");
 //require_once("admin-products.php");
 //require_once("admin-orders.php");
 
+
+
+
 $app->run();
+
