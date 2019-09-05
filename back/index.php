@@ -12,7 +12,6 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: X-Requested-With');
 header('Access-Control-Allow-Methods: POST, GET, PUT, DELETE, OPTIONS');
 
-
 session_start();
 require_once("vendor/autoload.php");
 

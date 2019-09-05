@@ -28,7 +28,8 @@ export class PagamentoPage implements OnInit {
     isBtnContinuar: false,
     paymentMethod: 0,
     dateMin: new Date(),
-    dateMax: new Date()
+    dateMax: new Date(),
+    disabledBtnCheckout: false,
   };
 
   public pagSeguro: any = {
@@ -41,11 +42,12 @@ export class PagamentoPage implements OnInit {
     },
     creditCard: {
       isActive: true,
-      num: '',
+      cardNumber: '',
       nome: '',
-      mesAno: '',
+      dtMesAnoExp: '',
       cvv: '',
       token: '',
+      hash: '',
       qtdParcelas: 0,
       configs: {
         bandeirasAceitas: [],
@@ -79,6 +81,7 @@ export class PagamentoPage implements OnInit {
     this.loadings.paymentMethod = 0;
     this.loadings.isBtnPagar = false;
     this.loadings.isBtnContinuar = false;
+    this.loadings.disabledBtnCheckout = false;
     this.carteiraService.pagSeguro = {
       sessionId: '',
       maxInstallmentNoInterest: '',
@@ -139,15 +142,32 @@ export class PagamentoPage implements OnInit {
     console.log('onChangeInstallments');
     console.log(ev.target.value);
     this.pagSeguro.creditCard.qtdParcelas = ev.target.value;
+
   }
 
+  /**
+   * botao confirmar
+   */
   onDoCheckout(pagSeguro) {
-    //botao confirmar
-    this.pagSeguro.creditCard.token = PagSeguroDirectPayment.getSenderHash();
+
+    this.loadings.disabledBtnCheckout = true;
+    const documentoCpf = (this.pagSeguro.usuario.cpf).replace(/[^0-9]/g, '');
+    if (!UtilsService.isValidCPF(documentoCpf)) {
+      this.pagSeguro.usuario.cpf = '';
+      return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
+    }
+    if (this.pagSeguro.creditCard.isActive) {
+      if (!this.pagSeguro.creditCard.configs.brand.isActive) {
+        this.cleanAndInit(false);
+        return this.carteiraService.urlService.presentAlert('Atenção', 'Cartão Inválido!');
+      }
+      this.getCreateCardToken();
+    }
     this.loadings.isBtnPagar = true;
     setTimeout(() => {
       this.loadings.isBtnPagar = false;
     }, 3000);
+
     console.log(this.pagSeguro);
   }
 
@@ -156,28 +176,26 @@ export class PagamentoPage implements OnInit {
    *    trazendo as constantes de configuracoes iniciais.
    */
   initPagSeguro() {
-    let header: Headers = new Headers();
-    let auth = 'carloss';
-    header.set('Authorization', ('Token ' + auth));
-    header.append('Access-Control-Allow-Origin', '*');
-    header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-    header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
-    header.append("Access-Control-Allow-Credentials", "true");
-    header.append('Content-Type', 'application/text');
-    let reqOpts = {
-      headers: header,
-      params: new HttpParams(),
-      withCredentials: true,
-      /*mode: 'no-cors'*/
-    };
-    let requestOptions = new RequestOptions(reqOpts);
+
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
     return new Promise((resolve, reject) => {
-
-console.log(requestOptions);
-
+      let header: Headers = new Headers();
+      let auth = 'carloss';
+      header.set('Authorization', ('Token ' + auth));
+      header.append('Access-Control-Allow-Origin', '*');
+      header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+      header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
+      header.append("Access-Control-Allow-Credentials", "true");
+      header.append('Content-Type', 'application/text');
+      let reqOpts = {
+        headers: header,
+        params: new HttpParams(),
+        withCredentials: true,
+        /*mode: 'no-cors'*/
+      };
+      let requestOptions = new RequestOptions(reqOpts);
       this.carteiraService.http.get(url, {})
         .pipe(map(res => res.json()))
         .subscribe(
@@ -236,7 +254,7 @@ console.log(requestOptions);
     }).then((objSuccess) => {
       //console.log(objSuccess['paymentMethods']['ONLINE_DEBIT'].options);
 
-console.log(objSuccess);
+      console.log(objSuccess);
       const debitoOtions = objSuccess['paymentMethods']['DEPOSIT'].options;
       console.log(debitoOtions);
 
@@ -293,7 +311,7 @@ console.log(objSuccess);
         this.getSplitInstallments();
       }).catch((objError) => {
         this.cleanAndInit(true);
-        this.pagSeguro.creditCard.num = '';
+        this.pagSeguro.creditCard.cardNumber = '';
         return this.carteiraService.urlService.presentAlert('Problema', 'Cartão Inválido!');
       }).finally(() => {
         this.loadings.isBtnContinuar = false;
@@ -309,7 +327,6 @@ console.log(objSuccess);
    * 5. Verificar a forma de parcelamento de acordo com o valor Total a ser pago e a bandeira do cartao de credito.
    */
   getSplitInstallments() {
-    console.log('getSplitInstallments');
     return new Promise((resolve, reject) => {
       PagSeguroDirectPayment.getInstallments({
         amount: UtilsService.getBrToEn(this.pagSeguro.vlTotal),
@@ -342,7 +359,37 @@ console.log(objSuccess);
 
   }
 
-  
+
+  /**
+   * 6. Verificar a forma de parcelamento de acordo com o valor Total a ser pago e a bandeira do cartao de credito.
+   */
+  getCreateCardToken() {
+    return new Promise((resolve, reject) => {
+      const dtMesAnoExp = new Date(this.pagSeguro.creditCard.dtMesAnoExp);
+      PagSeguroDirectPayment.createCardToken({
+        cardNumber: this.pagSeguro.creditCard.cardNumber, // Número do cartão de crédito
+        brand: this.pagSeguro.creditCard.configs.brand.name, // Bandeira do cartão
+        cvv: this.pagSeguro.creditCard.cvv, // CVV do cartão
+        expirationMonth: (dtMesAnoExp.getMonth() + 1), // Mês da expiração do cartão
+        expirationYear: dtMesAnoExp.getFullYear(), // Ano da expiração do cartão, é necessário os 4 dígitos.
+        success: function (response) {
+          resolve(response);
+        },
+        error: function (response) {
+          reject(response);
+        },
+        complete: function (response) { }
+      });
+    }).then((objSuccess) => {
+      this.pagSeguro.creditCard.token = objSuccess["card"].token;
+      this.pagSeguro.creditCard.hash = PagSeguroDirectPayment.getSenderHash();
+    }).catch((objError) => {
+      return this.carteiraService.urlService.presentAlert('Problema', objError.toString());
+    }).finally(() => {
+      this.loadings.disabledBtnCheckout = false;
+    });
+  }
+
   public cleanAndInit(isResume: boolean) {
     if (isResume) {
       this.pagSeguro.creditCard.configs.installments = [];
@@ -363,11 +410,12 @@ console.log(objSuccess);
       },
       creditCard: {
         isActive: true,
-        num: '',
+        cardNumber: '',
         nome: '',
-        mesAno: date.toISOString(),
+        dtMesAnoExp: date.toISOString(),
         cvv: '',
         token: '',
+        hash: '',
         qtdParcelas: 0,
         configs: {
           bandeirasAceitas: [],

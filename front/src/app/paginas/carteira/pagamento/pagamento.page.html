@@ -117,8 +117,8 @@
 
             <ion-item>
               <ion-label position="floating">Número do cartão:</ion-label>
-              <ion-input required [(ngModel)]="pagSeguro.creditCard.num" (keypress)="onBandeiraCartaoCredito($event)" type="text"
-                placeholder="5127 0701 0212 7123" [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'num'}" [ngModelOptions]="{standalone: true}"
+              <ion-input required [(ngModel)]="pagSeguro.creditCard.cardNumber" (keydown)="onBandeiraCartaoCredito($event)" type="text"
+                placeholder="5127 0701 0212 7123" [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" [ngModelOptions]="{standalone: true}"
                 clearInput></ion-input>
             </ion-item>
 
@@ -130,7 +130,7 @@
 
             <ion-item>
               <ion-label position="fixed">Val. Mês Ano:</ion-label>
-              <ion-datetime displayFormat="MM/YYYY" [min]="loadings.dateMin" slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.mesAno"
+              <ion-datetime displayFormat="MM/YYYY" [min]="loadings.dateMin" slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.dtMesAnoExp"
                 [ngModelOptions]="{standalone: true}"></ion-datetime>
             </ion-item>
 
@@ -244,7 +244,7 @@
 <ion-footer>
   <ion-toolbar>
     <p style="padding-left:1em;padding-right:1em;">
-      <ion-button *ngIf="pagSeguro.isActive" expand="block" (click)="onDoCheckout(pagSeguro)" class="ion-no-margin">
+      <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block" (click)="onDoCheckout(pagSeguro)" class="ion-no-margin">
         <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
       </ion-button>
