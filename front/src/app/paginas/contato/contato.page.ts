@@ -16,10 +16,10 @@ export class ContatoPage implements OnInit {
   ngOnInit() {
   }
 
-
+/*
   onVoltar() {
     console.log('onVoltar');
     this.navController.navigateRoot('home');
   }
-
+*/
 }

@@ -5,12 +5,13 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { IonicModule } from '@ionic/angular';
 
-import { PerfilPage } from './perfil.page';
+import { FotosPage } from './fotos.page';
+import { TabsPageRoutingModule } from '../tabs-routing.module';
 
 const routes: Routes = [
   {
     path: '',
-    component: PerfilPage
+    component: FotosPage
   }
 ];
 
@@ -19,8 +20,9 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes)
+    /*RouterModule.forChild(routes),*/
+    TabsPageRoutingModule
   ],
-  declarations: [PerfilPage]
+  declarations: [FotosPage]
 })
-export class PerfilPageModule {}
+export class FotosPageModule {}

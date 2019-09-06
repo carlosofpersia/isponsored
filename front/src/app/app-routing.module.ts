@@ -19,8 +19,9 @@ const routes: Routes = [
   { path: 'vitrine-sponsored', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
   { path: 'vitrine-sponsorme', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
   
+  { path: 'usuario-tabs', loadChildren: './paginas/usuarios/perfil/tabs/tabs.module#TabsPageModule' },
   { path: 'usuario-cadastrar', loadChildren: './paginas/usuarios/cadastrar/cadastrar.module#CadastrarPageModule' },
-  { path: 'usuario-perfil', loadChildren: './paginas/usuarios/perfil/perfil.module#PerfilPageModule' },
+  { path: 'usuario-editar', loadChildren: './paginas/usuarios/editar/editar.module#EditarPageModule' },
   { path: 'esqueci-senha', loadChildren: './paginas/usuarios/esqueci-senha/esqueci-senha.module#EsqueciSenhaPageModule' },
 
   { path: 'lugares', loadChildren: './paginas/lugares/lugares.module#LugaresPageModule' },
@@ -29,7 +30,6 @@ const routes: Routes = [
   { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' },
     
   { path: 'contato', loadChildren: './paginas/contato/contato.module#ContatoPageModule' },
-
 
 ];
 

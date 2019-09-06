@@ -42,7 +42,7 @@ export class AppComponent {
     },
     {
       title: 'Perfil',
-      url: '/usuario-perfil',
+      url: '/usuario-tabs',
       icon: 'person'
     },
     {

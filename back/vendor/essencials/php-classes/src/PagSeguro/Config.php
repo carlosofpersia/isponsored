@@ -15,17 +15,18 @@ class Config {
     const SANDBOX_EMAIL = "carloseduardophp@gmail.com";
     const SANDBOX_TOKEN = "33F14C8920584CB89114D64FD73F1344";
     const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
+    const SANDBOX_TRANSACTIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/transactions";
     const SANDBOX_URL_JS = "https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
     const SANDBOX_URL_IMG = "https://stc.pagseguro.uol.com.br";
     
     const PRODUCTION_EMAIL = "carloseduardophp@gmail.com";
     const PRODUCTION_TOKEN = "8b25aa34-7b31-4546-9f97-3456b5c7cb196a6a445e4914a58f509762a8a729f9fa199a-b994-4d38-8b05-4c356670c07a";
     const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
+    const PRODUCTION_TRANSACTIONS = "https://ws.pagseguro.uol.com.br/v2/transactions";
     const PRODUCTION_URL_JS = "https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
     const PRODUCTION_URL_IMG = "https://stc.pagseguro.uol.com.br";
-
     const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
-
+    
     const MAX_INSTALLMENT_NO_INTEREST = 2;
     const MAX_INSTALLMENT = 18;
 
@@ -48,6 +49,10 @@ class Config {
         return (Config::SANDBOX === true) ? Config::SANDBOX_SESSIONS : Config::PRODUCTION_SESSIONS;
     }
 
+    public static function getUrlTransactions(): string {
+        return (Config::SANDBOX === true) ? Config::SANDBOX_TRANSACTIONS : Config::PRODUCTION_TRANSACTIONS;
+    }
+
     public static function getMaxInstallmentNoInterest() {
         return Config::MAX_INSTALLMENT_NO_INTEREST;
     }
@@ -55,7 +60,7 @@ class Config {
     public static function getMaxInstallment() {
         return Config::MAX_INSTALLMENT;
     }
-    
+
     public static function getUrlJs(): string {
         return (Config::SANDBOX === true) ? Config::SANDBOX_URL_JS : Config::PRODUCTION_URL_JS;
     }
