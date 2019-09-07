@@ -367,8 +367,11 @@ export class PagamentoPage implements OnInit {
   getCreateCardToken() {
     return new Promise((resolve, reject) => {
       const dtMesAnoExp = new Date(this.pagSeguro.creditCard.dtMesAnoExp);
+
+console.log(this.pagSeguro.creditCard.cardNumber);
+
       PagSeguroDirectPayment.createCardToken({
-        cardNumber: this.pagSeguro.creditCard.cardNumber, // Número do cartão de crédito
+        cardNumber: (this.pagSeguro.creditCard.cardNumber).replace(/[^0-9]/g, ''), // Número do cartão de crédito
         brand: this.pagSeguro.creditCard.configs.brand.name, // Bandeira do cartão
         cvv: this.pagSeguro.creditCard.cvv, // CVV do cartão
         expirationMonth: (dtMesAnoExp.getMonth() + 1), // Mês da expiração do cartão
@@ -377,13 +380,18 @@ export class PagamentoPage implements OnInit {
           resolve(response);
         },
         error: function (response) {
-          reject(response);
+          var errors = [];
+          for (let code in response.errors) {
+            errors.push(response.errors[code]);
+          }
+          reject(errors);
         },
         complete: function (response) { }
       });
     }).then((objSuccess) => {
       this.pagSeguro.creditCard.token = objSuccess["card"].token;
       this.pagSeguro.creditCard.hash = PagSeguroDirectPayment.getSenderHash();
+      return this.pagSeguro;
     }).catch((objError) => {
       return this.carteiraService.urlService.presentAlert('Problema', objError.toString());
     }).finally(() => {

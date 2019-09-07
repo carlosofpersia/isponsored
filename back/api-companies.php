@@ -3,20 +3,77 @@
 /**
  * /pages/api-companies.php
  * 
+ * 
  */
 use \Essencials\Model\Empresa;
 
-$app->get('/companies/list/id-usuario/{idUsuario}', function($request, $response, $params) use ($app) {
+/**
+ * Lista as empresas que o usuário pode visualizar.
+ * @link https://luzicity.com.br/app-sponsored/companies/list/cd-usuario/14
+ */
+$app->get('/companies/list/cd-usuario/{cdUsuario}', function($request, $response, $params) use ($app) {
     try {
-        
-        $idUsuario = (int) $params['idUsuario'];
-        $empresas = Empresa::listByPerfilUsuario($idUsuario);
-        echo json_encode($empresas);
+    	$cdUsuario = 0;
+    	if( isset($params['cdUsuario']) ) {
+        	$cdUsuario = (int) $params['cdUsuario'];
+    	} else {
+    	    throw new Exception ("Usuario Obrigatório!");
+    	}
+        $empresas = Empresa::listPerfilByUsuario($cdUsuario);
+        $arrEmpresas = array_map(function($arr) use ($cdUsuario) {
+            $vlMinimo = ($arr["vl_minimo"]) ? number_format($arr["vl_minimo"], 2, ',', '.') : 0;
+            return [
+                'idEmpresa'     => (int) $arr["id_empresa"],
+                'isDiretor'     => $arr["is_diretor"],
+                'noFantasia'    => $arr["no_fantasia"],
+                'nuCnpjCpf'     => $arr["nu_cnpj_cpf"],
+                'nuPrazoMaximo' => $arr["nu_prazo_maximo"],
+                'vlMinimo'      => $vlMinimo,
+                'dsEmailXml'    => $arr["ds_email_xml"],
+                'idPerfil'      => (int) $arr["id_perfil"],
+                'noPerfil'      => $arr["no_perfil"]
+            ];
+            return $arr;
+        }, $empresas);
+        echo json_encode($arrEmpresas);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
     }
 });
 
+
+/**
+ * Lista as empresas que o usuário pode visualizar.
+ * @link https://luzicity.com.br/app-sponsored/companies/combo-perfis/cd-empresa/1
+ */
+$app->get('/companies/combo-perfis/cd-empresa/{$cdEmpresa}', function($request, $response, $params) use ($app) {
+    try {
+        
+        var_dump("Empresa Obrigatório");
+
+    	$cdEmpresa = 0;
+    	if( isset($params['cdEmpresa']) ) {
+        	$cdEmpresa = (int) $params['cdEmpresa'];
+    	} else {
+    	    throw new Exception ("Empresa Obrigatório!");
+    	}
+        $empresas = Empresa::listPerfilByEmpresa($cdEmpresa);
+        $arrEmpresas = array_map(function($arr) use ($cdEmpresa) {
+            return [
+                'idUsuario' => (int) $arr["id_usuario"],
+                'noNome'    => $arr["no_nome"],
+                'nuCpf'     => $arr["nu_cpf"],
+                'idEmpresa' => (int) $arr["id_empresa"],
+                'idPerfil'  => $arr["id_perfil"],
+                'noPerfil'  => $arr["no_perfil"]
+            ];
+            return $arr;
+        }, $empresas);
+        echo json_encode($arrEmpresas);
+    } catch (Exception $ex) {
+        echo json_encode("Exception: " . $ex->getMessage());
+    }
+});
 
 
 /*

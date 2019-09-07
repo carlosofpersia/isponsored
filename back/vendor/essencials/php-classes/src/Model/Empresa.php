@@ -11,7 +11,7 @@ use \Essencials\Model;
 
 class Empresa extends Model {
 
-	public static function listByPerfilUsuario( int $cdUsuario )
+	public static function listPerfilByUsuario( int $cdUsuario )
 	{
 		$sql = new Sql();
 		$results = $sql->select("
@@ -35,6 +35,31 @@ class Empresa extends Model {
 		]);
 		return $results;
 	}
+
+	public static function listPerfilByEmpresa( int $cdEmpresa )
+	{
+		$sql = new Sql();
+		$results = $sql->select("
+    			SELECT DISTINCT usu.id as id_usuario 
+                                  , usu.no_nome 
+                                  , usu.nu_cpf 
+                                  , perempusu.id_empresa 
+                                  , perempusu.id_perfil 
+                                  , per.no_perfil
+                               FROM usuario usu 
+                         INNER JOIN perfil_empresa_usuario perempusu ON perempusu.id_usuario = usu.id 
+                         INNER JOIN perfil per ON per.id = perempusu.id_perfil
+                              WHERE usu.st_ativo = 1 
+                                AND perempusu.id_perfil IN ( 1, 3 )
+                                AND perempusu.id_empresa = :cdEmpresa
+		", [
+			':cdEmpresa'=>$cdEmpresa
+		]);
+		return $results;
+	}
+	
+
+
 /*
 	public function get($id)
 	{
