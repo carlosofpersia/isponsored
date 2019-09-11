@@ -30,4 +30,12 @@ export class HomePage {
     this.navController.navigateRoot('carteira');
   }
 
+  onSalvaNoix() {
+    this.navController.navigateRoot('vitrine-sponsored');
+  }
+
+  onMeSalva() {
+    this.navController.navigateRoot('vitrine-sponsorme');
+  }
+
 }

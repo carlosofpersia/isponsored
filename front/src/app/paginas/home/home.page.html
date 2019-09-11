@@ -45,7 +45,7 @@
     <ion-item>
       <ion-icon slot="start" name="contacts"></ion-icon>
       <ion-label>Salva Nóix</ion-label>
-      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
+      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
         <ion-icon name="eye"></ion-icon>
       </ion-button>
     </ion-item>
@@ -71,7 +71,7 @@
         <ion-icon name="thumbs-down"></ion-icon>
         <ion-icon name="thumbs-up"></ion-icon>
       </ion-label>
-      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
+      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
         <ion-icon name="eye"></ion-icon>
       </ion-button>
     </ion-item>

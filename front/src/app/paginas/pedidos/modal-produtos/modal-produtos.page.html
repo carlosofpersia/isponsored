@@ -4,13 +4,27 @@
     <ion-button fill="light" slot="end" (click)="closeModal()">
       <ion-icon name="arrow-round-back"></ion-icon> Voltar
     </ion-button>
-
-    <ion-title>Produtos ({{listProdutos.length}})</ion-title>
+    <ion-title>Sponsors ({{listProdutos.length}})</ion-title>
   </ion-toolbar>
 
 </ion-header>
 
 <ion-content>
+
+  <ion-card>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="fixed">
+          * Add Valor:</ion-label>
+        <ion-input required clearInput placeholder="0,00" type="text"></ion-input>
+      </ion-item>
+    </ion-card-content>
+    <ion-button expand="block" fill="outline" color="secondary" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Continuar&nbsp;
+      <ion-spinner name="dots"></ion-spinner>
+    </ion-button>
+  </ion-card>
+
 
   <!-- List of Text Items -->
   <ion-list *ngFor="let produto of listProdutos">
@@ -18,10 +32,6 @@
       <ion-badge slot="end" color="secondary">QTD: {{produto.nuQuantidade}}</ion-badge>
       <ion-label>
         ({{produto.codigo}}) {{produto.nome}}
-        <br/>
-        <b>R$: {{produto.valor}}</b>
-        <br/> NCM: {{produto.ncm}}
-        <br/> CB: {{produto.codigo_barras}}
       </ion-label>
     </ion-item>
   </ion-list>

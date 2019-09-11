@@ -8,24 +8,17 @@ import { NavParams, ModalController } from '@ionic/angular';
 })
 export class ModalProdutosPage implements OnInit {
 
-
-
   // Data passed in by componentProps -> parametros
   @Input() listProdutos: string;
 
-  constructor(private navParams:NavParams, private modalCtrl:ModalController) {
+  constructor(private navParams: NavParams, private modalCtrl: ModalController) {
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('listProdutos'));
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
-public closeModal()
-  {
+  public closeModal() {
     this.modalCtrl.dismiss();
   }
-
-
-
 }
