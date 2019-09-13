@@ -26,12 +26,32 @@
         <ion-input required clearInput placeholder="0,00" (change)="onChangeValueAfter(pagSeguro.vlTotal)" type="text" [brmasker]="{money:true}"
           [ngModelOptions]="{standalone: true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
       </ion-item>
+
+      <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
+        <ion-button expand="block" fill="solid" style="height: auto;margin: 0 auto;" (click)="onAddRemoverFundos(true)" color="secondary">
+          <img src="../../assets/templates/madison.jpg" style="padding: 1em;" />
+        </ion-button>
+      </ion-item>
+
+      <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
+        <ion-button expand="block" fill="solid" style="height: auto;width: 75%;margin: 0 auto;" (click)="onAddRemoverFundos(false)" color="danger">
+          <img src="../../assets/templates/madison.jpg" style="padding: 1em;" />
+        </ion-button>
+      </ion-item>
+
+      <ion-item *ngIf="!pagSeguro.isActive">
+        <ion-button fill="light" (click)="onClearVlTotal()">
+          <ion-icon name="close"></ion-icon> Limpar
+        </ion-button>
+     
+        <ion-button expand="block" slot="end" fill="outline" color="secondary" (click)="onPaymentMethods(pagSeguro.vlTotal)"
+          class="ion-no-margin">
+          <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Continuar&nbsp;
+          <ion-spinner name="dots" *ngIf="loadings.isBtnContinuar"></ion-spinner>
+        </ion-button>
+
+      </ion-item>
     </ion-card-content>
-    <ion-button expand="block" *ngIf="!pagSeguro.isActive" fill="outline" color="secondary" (click)="onPaymentMethods(pagSeguro.vlTotal)"
-      class="ion-no-margin">
-      <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Continuar&nbsp;
-      <ion-spinner name="dots" *ngIf="loadings.isBtnContinuar"></ion-spinner>
-    </ion-button>
   </ion-card>
 
   <div class="pagseguro" *ngIf="pagSeguro.isActive">
@@ -244,7 +264,8 @@
 <ion-footer>
   <ion-toolbar>
     <p style="padding-left:1em;padding-right:1em;">
-      <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block" (click)="onDoCheckout(pagSeguro)" class="ion-no-margin">
+      <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block" (click)="onDoCheckout(pagSeguro)"
+        class="ion-no-margin">
         <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
       </ion-button>

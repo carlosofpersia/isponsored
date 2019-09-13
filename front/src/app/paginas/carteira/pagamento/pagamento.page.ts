@@ -75,6 +75,7 @@ export class PagamentoPage implements OnInit {
     private carteiraService: CarteiraService,
     private passIdService: PassIdService
   ) {
+    this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
     const date: Date = new Date(Date.now());
     this.loadings.dateMin = (date.getFullYear() + '-' + ("00" + (date.getMonth() + 1)).slice(-2) + '-01');
     this.loadings.dateMax = (date.getFullYear() + 14) + '-12' + '-31';
@@ -128,6 +129,18 @@ export class PagamentoPage implements OnInit {
     }
   }
 
+  onAddRemoverFundos(isAddFundos) {
+    console.log('onAddRemoverFundos');
+    this.pagSeguro.vlTotal = this.carteiraService.onAddRemoverFundos(isAddFundos, this.pagSeguro.vlTotal);
+  }
+
+  onClearVlTotal() {
+    console.log('onClearVlTotal');
+    this.pagSeguro.isActive = false;
+    this.carteiraService.pagSeguroVlTotalAux = 0;
+    this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
+  }
+
   async onSegment() {
     this.pagSeguro.boleto.isActive = (this.loadings.paymentMethod == 0) ? true : false;
     this.pagSeguro.creditCard.isActive = (this.loadings.paymentMethod == 1) ? true : false;
@@ -176,12 +189,12 @@ export class PagamentoPage implements OnInit {
    * 1. iniciar a sessao com o pagSeguro.
    *    trazendo as constantes de configuracoes iniciais.
    */
-  initPagSeguro() {
+  async initPagSeguro() {
 
     this.carteiraService.urlService.exibirLoading("Aguarde...");
     let cdUsuario = this.passIdService.getPassId().idUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
-    return new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       let header: Headers = new Headers();
       let auth = 'carloss';
       header.set('Authorization', ('Token ' + auth));
@@ -368,7 +381,7 @@ export class PagamentoPage implements OnInit {
     return new Promise((resolve, reject) => {
       const dtMesAnoExp = new Date(this.pagSeguro.creditCard.dtMesAnoExp);
 
-console.log(this.pagSeguro.creditCard.cardNumber);
+      console.log(this.pagSeguro.creditCard.cardNumber);
 
       PagSeguroDirectPayment.createCardToken({
         cardNumber: (this.pagSeguro.creditCard.cardNumber).replace(/[^0-9]/g, ''), // Número do cartão de crédito

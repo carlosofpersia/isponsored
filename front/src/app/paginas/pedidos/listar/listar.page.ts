@@ -3,6 +3,7 @@ import { PedidosService } from '../pedidos.service';
 import { map } from 'rxjs/operators';
 
 import { ModalController, NavController } from '@ionic/angular';
+import { ModalAddFundosPage } from '../modal-add-fundos/modal-add-fundos.page';
 import { ModalProdutosPage } from '../modal-produtos/modal-produtos.page';
 import { OverlayEventDetail } from '@ionic/core';
 import { PassIdService } from '../../../provider/pass-id.service';
@@ -19,12 +20,21 @@ export class ListarPage implements OnInit {
   listProdutos: any[];
   produtosLength: number;
 
+  addFundos: {
+    vlCaixa:any,
+    vlPatrocinar:any
+  }
+
   constructor(
     private navController: NavController,
     private pedidosService: PedidosService,
     private modalController: ModalController,
     private passIdService: PassIdService
   ) {
+    this.addFundos = {
+      vlCaixa: '12,00',
+      vlPatrocinar: '0,00'
+    }
   }
 
   ngOnInit() {
@@ -139,6 +149,31 @@ export class ListarPage implements OnInit {
     return this.navController.navigateRoot('vitrine-loja');
   }
 
+  public onAddFundos() {
+    this.presentModalAddFundos();
+  }
+
+  public onViewPerfil() {
+    return this.navController.navigateRoot('usuario-tabs');
+  }
+
+  async presentModalAddFundos() {
+    const valores = 0;
+    const modal: HTMLIonModalElement = await this.modalController.create({
+      component: ModalAddFundosPage,
+      componentProps: {
+        'addFundos': this.addFundos
+      }
+    });
+    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
+      if (detail !== null) {
+        console.log('The result:', detail.data);
+      }
+    });
+    return await modal.present();
+  }
+
+
   async presentModalProdutos(listProdutos) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalProdutosPage,
@@ -146,7 +181,6 @@ export class ListarPage implements OnInit {
         'listProdutos': listProdutos
       }
     });
-
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
         console.log('The result:', detail.data);

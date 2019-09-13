@@ -4,7 +4,7 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>
-      Sponsored
+      Salva Nóix - SPONSOR ME!
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -16,8 +16,8 @@
       <ion-item>
         <ion-icon name="appstore" slot="start"></ion-icon>
         <ion-label>Sponsorship: {{pedido.idPedido}} </ion-label>
-        <ion-button fill="light" slot="end" (click)="onListProdutos(pedido);">
-          <ion-icon name="list"></ion-icon>
+        <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
+          <ion-icon name="contacts"></ion-icon>
         </ion-button>
       </ion-item>
 
@@ -28,16 +28,18 @@
         <ion-avatar slot="start">
           <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
         </ion-avatar>
-        <ion-label>Carlos Eduardo dos Santos</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" fill="outline">
-          <ion-icon name="gift"></ion-icon>
-        </ion-button>
+        <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
       </ion-item>
 
       <ion-item>
         <!-- Default Progressbar with 50 percent -->
         <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
         <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+        &nbsp;
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
+          <ion-icon name="gift"></ion-icon>
+        </ion-button>
+
       </ion-item>
 
       <ion-item>
@@ -62,8 +64,10 @@
       </ion-item>
 
       <ion-item *ngIf="pedido.isRecebido">
-        Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
-        <div *ngIf="pedido.nuDiasAtraso > 1">
+        <div>
+          Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+        </div>
+        <div *ngIf="pedido.isRecebido && pedido.nuDiasAtraso > 1">
           <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
         </div>
       </ion-item>
@@ -87,8 +91,8 @@
 <ion-footer>
   <ion-toolbar>
     <ion-item>
-      <ion-label>Meu saldo:</ion-label>
-      <ion-badge slot="end" color="secondary">R$ 12,00</ion-badge>
+      <ion-label></ion-label>
+      <ion-badge color="tertiary" slot="end">Saldo: R$ {{addFundos.vlCaixa}}</ion-badge>
     </ion-item>
   </ion-toolbar>
 </ion-footer>
