@@ -5,7 +5,7 @@ namespace Essencials\Model;
 use \Essencials\DB\Sql;
 use \Essencials\Model;
 
-class Empresa extends Model {
+class Pedidos extends Model {
 
 	public static function listAll()
 	{
