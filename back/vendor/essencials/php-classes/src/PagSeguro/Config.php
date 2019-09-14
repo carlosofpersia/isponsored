@@ -10,7 +10,7 @@ namespace Essencials\PagSeguro;
 
 class Config {
 
-    const SANDBOX = false;
+    const SANDBOX = true;
     
     const SANDBOX_EMAIL = "carloseduardophp@gmail.com";
     const SANDBOX_TOKEN = "33F14C8920584CB89114D64FD73F1344";

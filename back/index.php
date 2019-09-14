@@ -23,6 +23,7 @@ $app = new \Slim\App();
 require_once("functions.php");
 require_once("api-wallet.php");
 require_once("api-companies.php");
+require_once("api-vitrine.php");
 
 //require_once("admin.php");
 //require_once("site.php");
@@ -31,8 +32,4 @@ require_once("api-companies.php");
 //require_once("admin-products.php");
 //require_once("admin-orders.php");
 
-
-
-
 $app->run();
-

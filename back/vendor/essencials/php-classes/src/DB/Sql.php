@@ -1,67 +1,53 @@
-<?php 
+<?php
 
 namespace Essencials\DB;
 
 class Sql {
 
-	const HOSTNAME = "localhost";
-	const USERNAME = "u573575673_mcomp";
-	const PASSWORD = "Sk8456Mudar";
-	const DBNAME = "u573575673_icomp";
+    const HOSTNAME = "localhost";
+    const USERNAME = "u573575673_mspon";
+    const PASSWORD = "Sk8456Mudar";
+    const DBNAME = "u573575673_ispon";
 
-	private $conn;
+    private $conn;
 
-	public function __construct()
-	{
+    public function __construct() {
+        $this->conn = new \PDO(
+                "mysql:dbname=" . Sql::DBNAME . ";host=" . Sql::HOSTNAME, Sql::USERNAME, Sql::PASSWORD
+        );
+    }
 
-		$this->conn = new \PDO(
-			"mysql:dbname=".Sql::DBNAME.";host=".Sql::HOSTNAME, 
-			Sql::USERNAME,
-			Sql::PASSWORD
-		);
+    private function setParams($statement, $parameters = array()) {
 
-	}
+        foreach ($parameters as $key => $value) {
 
-	private function setParams($statement, $parameters = array())
-	{
+            $this->bindParam($statement, $key, $value);
+        }
+    }
 
-		foreach ($parameters as $key => $value) {
-			
-			$this->bindParam($statement, $key, $value);
+    private function bindParam($statement, $key, $value) {
 
-		}
+        $statement->bindParam($key, $value);
+    }
 
-	}
+    public function query($rawQuery, $params = array()) {
 
-	private function bindParam($statement, $key, $value)
-	{
+        $stmt = $this->conn->prepare($rawQuery);
 
-		$statement->bindParam($key, $value);
+        $this->setParams($stmt, $params);
 
-	}
+        $stmt->execute();
+    }
 
-	public function query($rawQuery, $params = array())
-	{
+    public function select($rawQuery, $params = array()): array {
 
-		$stmt = $this->conn->prepare($rawQuery);
+        $stmt = $this->conn->prepare($rawQuery);
 
-		$this->setParams($stmt, $params);
+        $this->setParams($stmt, $params);
 
-		$stmt->execute();
+        $stmt->execute();
 
-	}
-
-	public function select($rawQuery, $params = array()):array
-	{
-
-		$stmt = $this->conn->prepare($rawQuery);
-
-		$this->setParams($stmt, $params);
-
-		$stmt->execute();
-
-		return $stmt->fetchAll(\PDO::FETCH_ASSOC);
-
-	}
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 
 }
