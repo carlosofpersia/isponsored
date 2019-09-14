@@ -23,7 +23,7 @@
                                       usu.id as id_usuario, 
                                       usu.no_nome, 
                                       usu.nu_cpf, 
-                                      usu.st_ativo, 
+                                      usu.is_ativo, 
                                       usuLog.is_main as is_login_main
                                  FROM acesso_emails log 
                            INNER JOIN usuario_logins usuLog ON usuLog.id_login = log.id 
@@ -37,7 +37,7 @@
     $outp = "";
     if( $rs = $sql->fetch() ) {
         
-        $isAtivo = ($rs["st_ativo"]==1)?true:false;
+        $isAtivo = ($rs["is_ativo"]==1)?true:false;
         $isLoginMain = ($rs["is_login_main"]==1)?true:false;
         if ($outp != "") {
             $outp .= ",";

@@ -19,10 +19,10 @@
 
   <ion-item>
     <ion-label>Categorias</ion-label>
-    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCliente($event)" multiple="false"
-      placeholder="Clientes">
-      <ion-select-option *ngFor="let cliente of listClientes" [value]="cliente">
-        {{cliente.noUsuario}}
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCategoria($event)" multiple="false"
+      placeholder="Categorias">
+      <ion-select-option *ngFor="let categoria of listCategorias" [value]="categoria">
+        {{categoria.noCategoria}}
       </ion-select-option>
     </ion-select>
   </ion-item>
@@ -30,53 +30,18 @@
 </ion-header>
 
 <ion-content>
-
-  <!--ion-list>
-    <ion-item>
-      <ion-label>Categoria</ion-label>
-      <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" placeholder="Select One">
-        <ion-select-option value="red">Red
-          <ion-badge color="primary" slot="end">11</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="purple">
-          <ion-label>Purple
-            <ion-badge color="secondary" slot="end">22</ion-badge>
-          </ion-label>
-        </ion-select-option>
-        <ion-select-option value="yellow">Yellow
-          <ion-badge color="tertiary" slot="end">33</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="orange">Orange
-          <ion-badge color="success" slot="end">44</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="green">Green
-          <ion-badge color="warning" slot="end">55</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="purple">Purple
-          <ion-badge color="danger" slot="end">22</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="yellow">Yellow
-          <ion-badge color="light" slot="end">33</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="orange">Orange
-          <ion-badge color="medium" slot="end">44</ion-badge>
-        </ion-select-option>
-        <ion-select-option value="green">Green </ion-select-option>
-      </ion-select>
-    </ion-item>
-  </ion-list-->
-
   <ion-card *ngFor="let produto of listProdutos">
     <ion-card-header>
-      <ion-card-subtitle>{{produto.nome}}</ion-card-subtitle>
+      <ion-card-subtitle>{{produto.idProduto}}-{{produto.noProduto}}</ion-card-subtitle>
       <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
-      <ion-card-title>{{produto.codigo}}</ion-card-title>
+      <ion-card-title>{{produto.nuCodigo}}</ion-card-title>
     </ion-card-header>
     <ion-card-content>
       <ion-label>
-        <p>NCM: {{produto.ncm}}</p>
-        <p>CB: {{produto.codigo_barras}}</p>
-        <p>R$: {{produto.valor}}</p>
+        <p>hasPedido: {{produto.hasPedido}}</p>
+        <p>txResumo: {{produto.txResumo}}</p>
+        <p>descricao: {{produto.descricao}}</p>
+        <p>valor: {{produto.valor}}</p>
         <hr/>
       </ion-label>
       <ion-input type="number" slot="end" placeholder="0" [ngModelOptions]="{standalone: true}" [(ngModel)]="produto.nuQuantidade">

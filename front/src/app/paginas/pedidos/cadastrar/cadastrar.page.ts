@@ -16,8 +16,7 @@ export class CadastrarPage implements OnInit {
 
   public listEmpresas: any[];
   public listProdutos: any[];
-  public listClientes: any[];
-  public listParcelas: any[];
+  public listCategorias: any[];
   public produtosLength: number;
 
   public urlImagemProduto = this.pedidosService.urlService.getUrl();
@@ -25,10 +24,6 @@ export class CadastrarPage implements OnInit {
   public params: {
     empresa: {
       idEmpresa: number;
-      vlMinimo: number;
-      vlMinimoReais: number;
-      nuPrazoMaximo: number,
-      dsEmailXml: string
     },
     cliente: {
       idUsuario: number;
@@ -50,68 +45,30 @@ export class CadastrarPage implements OnInit {
   }
 
   ngOnInit() {
-    if( this.passIdService.isLogin() == false ) {
+    if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
       this.getEmpresas();
     }
   }
 
-  public onChangeEmpresa($event: any): void {
-    this.produtosLength = 0;
-    const objEmpresa = $event.target.value;
-    this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
-    this.params.empresa.vlMinimo = objEmpresa.vlMinimo;
-    this.params.empresa.vlMinimoReais = objEmpresa.vlMinimoReais;
-    this.params.empresa.nuPrazoMaximo = objEmpresa.nuPrazoMaximo;
-    this.params.empresa.dsEmailXml = objEmpresa.dsEmailXml;
-    this.getClientes();
-    this.getPedidos();
-  }
-
   public onClickEmpresa() {
     this.produtosLength = 0;
   }
 
-  public onChangeCliente($event: any) {
-    const objClientes = $event.target.value;
-    this.params.cliente.idUsuario = objClientes.idUsuario;
-  }
-
-  public onChangeParcela($event: any) {
-    const objParcelas = $event.target.value;
-    this.params.parcela.idParcela = objParcelas.idParcela;
-  }
-
   async onClickSalvar() {
+    console.log('onClickSalvar');
     if (this.params.empresa.idEmpresa == null) {
       return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa.');
     }
-    if (this.params.cliente.idUsuario == null) {
-      return this.pedidosService.urlService.presentAlert('Atenção', 'O pedido deve ser feito para um cliente ativo.');
-    }
-    let sumVlFinalProdutos: number = 0;
-    for (let produto of this.listProdutos) {
-      const vlProdutoUnitario:any = ((produto.valor).replace('.', '')).replace(',', '.');
-      const qtdProdutoUnitario = (produto.nuQuantidade ? parseInt(produto.nuQuantidade) : 0);
-      sumVlFinalProdutos += qtdProdutoUnitario * vlProdutoUnitario;
-    }
-    const vlMinimo = new Number(this.params.empresa.vlMinimo);
-    const sumVlFinalProdutosReais = sumVlFinalProdutos.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    if (sumVlFinalProdutos >= vlMinimo) {
-      let alertResult = await this.pedidosService.urlService.presentAlertConfirm('Valor total em produtos: <br/>R$ ' + sumVlFinalProdutosReais);
-      alertResult.present();
-      alertResult.onDidDismiss().then((data) => {
-        if (data.data === true) {
-          this.onSave();
-        }
-      });
-    } else {
-      return this.pedidosService.urlService.presentAlert('Atenção', 'O valor da compra ( R$ ' + sumVlFinalProdutosReais + ' ) deve ser superior ao estipulado pela empresa ( R$ ' + this.params.empresa.vlMinimoReais + ' ).');
-    }
+    this.onSave();
   }
 
   public onSave() {
+
+
+
+
     console.log('onSave');
     let data: any;
     data = (JSON.parse(JSON.stringify(this.params)));
@@ -132,8 +89,7 @@ export class CadastrarPage implements OnInit {
     console.log(data);
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
     console.log(cdUsuario);
-    const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario='+cdUsuario;
-
+    const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
     console.log(url);
     console.log(JSON.stringify(data));
     //new Promise((resolve, reject) => {
@@ -168,84 +124,104 @@ export class CadastrarPage implements OnInit {
   private getEmpresas() {
     this.produtosLength = 0;
     this.pedidosService.urlService.exibirLoading("Buscando empresas...");
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas.php?cdUsuario=' + cdUsuario;
+    //let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas';
     this.pedidosService.http.get(url)
       .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
           this.pedidosService.urlService.fecharLoding();
           this.listEmpresas = listDados;
+          this.listCategorias = [
+            {
+              idCategoria: 0,
+              noCategoria: 'Nenhuma categoria'
+            }
+          ];
         });
   }
 
-  private getClientes() {
-    let cdEmpresa = this.params.empresa.idEmpresa;
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-clientes.php?cdEmpresa=' + cdEmpresa;
-    this.pedidosService.http.get(url)
+  public onChangeEmpresa($event: any) {
+
+    this.listCategorias = [
+      {
+        idCategoria: 0,
+        noCategoria: 'Nenhuma categoria'
+      }
+    ];
+    this.params.categoria.idCategoria = null;
+    this.pedidosService.urlService.exibirLoading("Buscando categorias...");
+    this.produtosLength = 0;
+    const objEmpresa = $event.target.value;
+    this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
+    this.pedidosService.http.get(url, {})
       .pipe(map(res => res.json()))
       .subscribe(
-        listDados => {
-          this.listClientes = listDados.clientes;
-          this.listParcelas = listDados.parcelas;
-        });
-  }
-  
-  private getPedidos() {
-    this.pedidosService.urlService.exibirLoading("Buscando Produtos...");
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/list-produtos.php';
-    if (this.params
-      && this.params.empresa
-      && this.params.empresa.idEmpresa) {
-      url = url + '?cdEmpresa=' + this.params.empresa.idEmpresa;
-    }
-    if (this.params
-      && this.params.categoria
-      && this.params.categoria.idCategoria) {
-      url = url + '&cdCategoria=' + this.params.categoria.idCategoria;
-    }
-    this.pedidosService.http.get(url)
-      .pipe(map(res => res.json()))
-      .subscribe(
-        listDados => {
+        res => {
+          console.log(this.listCategorias);
+          this.listCategorias = res;
+          this.getProdutos(true);
+        }, (err) => {
+          var errors = [];
+          for (let code in err.errors) {
+            errors.push(err.errors[code]);
+          }
+        }, () => {
           this.pedidosService.urlService.fecharLoding();
+        });
+
+  }
+
+  public onChangeCategoria($event: any) {
+    const objCategoria = $event.target.value;
+    this.params.categoria.idCategoria = objCategoria.idCategoria;
+    this.getProdutos(false);
+  }
+
+  private getProdutos(isEmpresa) {
+    console.log(this.params);
+    this.pedidosService.urlService.exibirLoading("Buscando Produtos...");
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine';
+    if (isEmpresa) {
+      if (this.params
+        && this.params.empresa
+        && this.params.empresa.idEmpresa) {
+        url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
+      } else {
+        this.pedidosService.urlService.fecharLoding();
+        return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa.');
+      }
+    } else {
+      if (this.params
+        && this.params.categoria) {
+        if (this.params.categoria.idCategoria > 0) {
+          url = url + '/list-produtos/cd-categoria/' + this.params.categoria.idCategoria;
+        } else {
+          this.pedidosService.urlService.fecharLoding();
+          return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma categoria válida!');
+        }
+      } else {
+        return this.getProdutos(true);
+      }
+    }
+    console.log(url);
+    this.pedidosService.http.get(url)
+      .pipe(map(res => res.json()))
+      .subscribe(
+        listDados => {
+          console.log(listDados);
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
+          this.pedidosService.urlService.fecharLoding();
         });
   }
 
-  /*
-  private getCategorias(): any[] {
-    return [
-      {
-        idCategoria: 1,
-        nome: 'Categoria 1',
-      },
-      {
-        idCategoria: 2,
-        nome: 'Categoria 2',
-      },
-      {
-        idCategoria: 3,
-        nome: 'Categoria 3',
-      },
-      {
-        idCategoria: 4,
-        nome: 'Categoria 4',
-      },
-    ];
-  }
-    */
-
   private loadInit() {
-    
+
     this.params = {
       empresa: {
-        idEmpresa: null,
-        vlMinimo: 0.00,
-        vlMinimoReais: 0.00,
-        nuPrazoMaximo: 0,
-        dsEmailXml: null
+        idEmpresa: null
       },
       cliente: {
         idUsuario: null,
@@ -257,9 +233,12 @@ export class CadastrarPage implements OnInit {
         idCategoria: null,
       },
     };
-
-    this.listClientes = [];
-    this.listParcelas = [];
+    this.listCategorias = [
+      {
+        idCategoria: 0,
+        noCategoria: 'Nenhuma categoria'
+      }
+    ];
     this.listProdutos = [];
     this.produtosLength = 0;
   }

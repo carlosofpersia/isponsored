@@ -48,7 +48,7 @@ class Empresa extends Model {
         return $results;
     }
 
-    public static function listProdutos(int $cdEmpresa) {
+    public static function listProdutos(int $cdEmpresa, int $cdUsuario = 0) {
         $sql = new Sql();
         $results = $sql->select("SELECT  produto.id as id_produto, 
                                          produto.nu_codigo,
@@ -60,11 +60,12 @@ class Empresa extends Model {
                                          produto.vl_produto,
                                          produto.is_ativo,
                                          imagem.tx_path, 
-                                         imagem.tx_extensao
+                                         imagem.tx_extensao,
+                                        (select count(id) from pedidos where id_usuario_solicitante = :cdUsuario) as has_pedido
                                     FROM produto
                          LEFT OUTER JOIN imagem ON produto.id_imagem = imagem.id
                                    WHERE produto.id_empresa = :cdEmpresa
-		", [':cdEmpresa' => $cdEmpresa]);
+		", [':cdEmpresa' => $cdEmpresa, ':cdUsuario'=>$cdUsuario]);
         return $results;
     }
 
