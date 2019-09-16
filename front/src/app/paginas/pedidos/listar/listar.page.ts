@@ -55,7 +55,7 @@ export class ListarPage implements OnInit {
     } else {
       this.pedidosService.urlService.exibirLoading("Buscando Pedidos...");
       let cdUsuario = this.passIdService.getPassId().idUsuario;
-      const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/list-pedidos.php?cdUsuario=' + cdUsuario;
+      const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
       this.pedidosService.http.get(url)
         .pipe(map(res => res.json()))
         .subscribe(
@@ -72,7 +72,7 @@ export class ListarPage implements OnInit {
     this.pedidosService.urlService.exibirLoading("Buscando Pedidos...");
     const cdPedido = pedido.idPedido;
     const cdEmpresa = pedido.idEmpresa;
-    const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/list-produtos.php?cdEmpresa=' + cdEmpresa + '&cdPedido=' + cdPedido;
+    const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/list-produtos.php?cdEmpresa=' + cdEmpresa + '&cdPedido=' + cdPedido;
     this.pedidosService.http.get(url)
       .pipe(map(res => res.json()))
       .subscribe(
@@ -94,7 +94,7 @@ export class ListarPage implements OnInit {
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
         this.pedidosService.urlService.exibirLoading("Removendo Pedido...");
-        const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/delete.php?cdPedido=' + cdPedido;
+        const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/delete.php?cdPedido=' + cdPedido;
         this.pedidosService.http.delete(url).subscribe((result: any) => {
           this.pedidosService.urlService.fecharLoding();
           const success = result.json();
@@ -124,7 +124,7 @@ export class ListarPage implements OnInit {
       if (data.data === true) {
         this.pedidosService.urlService.exibirLoading("Recebendo Pedido...");
         let cdUsuario = this.passIdService.getPassId().idUsuario;
-        const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/recebido.php?cdUsuario=' + cdUsuario;
+        const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/recebido.php?cdUsuario=' + cdUsuario;
         this.pedidosService.http.put(url, JSON.stringify({ idPedido: pedido.idPedido, isRecebido: pedido.isRecebido }))
           .subscribe((result: any) => {
             this.pedidosService.urlService.fecharLoding();

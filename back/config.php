@@ -1,4 +1,5 @@
 <?php
+
 /*header("Access-Control-Allow-Origin: *");
 header('Content-Type: text/html; charset=utf-8');
 $host = "mysql:host=mysql995.umbler.com;dbname=eba";
@@ -10,12 +11,9 @@ header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, POST, DELETE, OPTIO
 header('Access-Control-Max-Age: 86400');
 header("Access-Control-Expose-Headers: Content-Length, X-JSON");
 header("Access-Control-Allow-Headers: *");
-$host = "mysql:host=localhost;dbname=u573575673_ispon; charset=utf8";
-$usuario = "u573575673_mspon";
+
+$host = "mysql:host=localhost;dbname=u573575673_ipedi; charset=utf8";
+$usuario = "u573575673_mpedi";
 $senha = "Sk8456Mudar";
 
-
 $conexao = new PDO($host, $usuario, $senha);
-
-
-?>

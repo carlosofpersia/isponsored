@@ -40,8 +40,25 @@ class Pedidos extends Model {
                                         FROM pedidos
                                   INNER JOIN usuario ON usuario.id = id_usuario_solicitante
                                   INNER JOIN imagem ON imagem.id = usuario.id_imagem
-                                  INNER JOIN pedido_guiados guiados ON guiados.id_usuario = :cdUsuario
                                        WHERE pedidos.is_ativo = true
+                                       AND pedidos.id_usuario_solicitante = :cdUsuario
+                                  ", [':cdUsuario'=>$cdUsuario]);
+            return $results;
+	}
+
+	public static function hasPedido(int $cdUsuario)
+	{
+            $sql = new Sql();
+            $results = $sql->select("
+                                      SELECT CASE WHEN COUNT(pedidos.id) > 0 
+                                                  THEN COUNT(pedidos.id) 
+                                                  ELSE 0 
+                                                   END AS has_pedido 
+                                        FROM pedidos
+                                  INNER JOIN status on id_status = status.id
+                                       WHERE pedidos.is_ativo = true
+                                         AND status.cd_status != 3
+                                         AND pedidos.id_usuario_solicitante = :cdUsuario
                                   ", [':cdUsuario'=>$cdUsuario]);
             return $results;
 	}

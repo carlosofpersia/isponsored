@@ -16,10 +16,10 @@ session_start();
 require_once("vendor/autoload.php");
 
 $app = new \Slim\App();
+$app->options("/:name+");
 
- $app->options("/:name+");
+$app->options('debug', true);
 
-//$app->config('debug', true);
 require_once("functions.php");
 require_once("api-wallet.php");
 require_once("api-companies.php");

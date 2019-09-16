@@ -15,11 +15,14 @@ import { PassIdService } from '../../../provider/pass-id.service';
 export class CadastrarPage implements OnInit {
 
   public listEmpresas: any[];
+  public pedido: any;
   public listProdutos: any[];
   public listCategorias: any[];
   public produtosLength: number;
 
   public urlImagemProduto = this.pedidosService.urlService.getUrl();
+
+
 
   public params: {
     empresa: {
@@ -56,6 +59,35 @@ export class CadastrarPage implements OnInit {
     this.produtosLength = 0;
   }
 
+  public onChangeTipoPedido(ev: any) {
+
+    console.log('onChangeTipoPedido');
+
+    console.log(ev.target.value);
+
+    this.pedido.formComprar = [];
+    this.pedido.formSponsorme = {};
+
+    this.pedido.idTipoPedido = (ev.target.value).idTipoPedido;
+
+
+
+    console.log(this.pedido);
+  }
+
+  public onChangeComprar(ev: any, produto) {
+
+    console.log(ev.target.value);
+    this.pedido.formComprar.push(produto);
+  }
+
+  public onChangeSponsorme(ev: any, produto) {
+
+    console.log(ev.target.value);
+    this.pedido.formSponsorme = produto;
+
+  }
+
   async onClickSalvar() {
     console.log('onClickSalvar');
     if (this.params.empresa.idEmpresa == null) {
@@ -65,80 +97,113 @@ export class CadastrarPage implements OnInit {
   }
 
   public onSave() {
-
-
-
-
     console.log('onSave');
-    let data: any;
-    data = (JSON.parse(JSON.stringify(this.params)));
-    data.produtos = (JSON.parse(JSON.stringify(this.listProdutos)));
-    data.produtos.map(
-      obj => {
-        delete obj.codigo
-        delete obj.codigo_barras,
-          delete obj.descricao,
-          delete obj.imagem,
-          delete obj.ncm,
-          delete obj.nome,
-          delete obj.resumo,
-          delete obj.situacao,
-          delete obj.valor
-      }
-    );
-    console.log(data);
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    console.log(cdUsuario);
-    const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
-    console.log(url);
-    console.log(JSON.stringify(data));
-    //new Promise((resolve, reject) => {
-    this.pedidosService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
-      console.log('sucesso!');
-      console.log(result.json());
 
-      const success = result.json();
 
-      console.log(success.list[0].idPedido);
+    console.log(this.pedido);
 
-      this.pedidosService.params = this.params;
-      this.pedidosService.isReturnSuccess = true;
-      this.pedidosService.params.listPedidos = success.list;
+    console.log(this.pedido.formComprar);
+    console.log(this.pedido.formSponsorme);
 
-      this.pedidosService.urlService.presentAlert('Sucesso!', success.message);
-      return this.navController.navigateRoot('home');
-
-      //resolve(result.json());
-    },
-      (error) => {
-        console.log('error!');
-        console.log(error.json());
-        const success = error.json();
-        this.pedidosService.urlService.presentAlert('Error!', success.message);
-        //reject(error.json());
-      });
-    //});
-    //return this.navController.navigateForward('home');
+    /*
+        let data: any;
+        data = (JSON.parse(JSON.stringify(this.params)));
+        data.produtos = (JSON.parse(JSON.stringify(this.listProdutos)));
+        data.produtos.map(
+          obj => {
+            delete obj.codigo
+            delete obj.codigo_barras,
+              delete obj.descricao,
+              delete obj.imagem,
+              delete obj.ncm,
+              delete obj.nome,
+              delete obj.resumo,
+              delete obj.situacao,
+              delete obj.valor
+          }
+        );
+        console.log(data);
+        let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+        console.log(cdUsuario);
+        const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
+        console.log(url);
+        console.log(JSON.stringify(data));
+        //new Promise((resolve, reject) => {
+        this.pedidosService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
+          console.log('sucesso!');
+          console.log(result.json());
+    
+          const success = result.json();
+    
+          console.log(success.list[0].idPedido);
+    
+          this.pedidosService.params = this.params;
+          this.pedidosService.isReturnSuccess = true;
+          this.pedidosService.params.listPedidos = success.list;
+    
+          this.pedidosService.urlService.presentAlert('Sucesso!', success.message);
+          return this.navController.navigateRoot('home');
+    
+          //resolve(result.json());
+        },
+          (error) => {
+            console.log('error!');
+            console.log(error.json());
+            const success = error.json();
+            this.pedidosService.urlService.presentAlert('Error!', success.message);
+            //reject(error.json());
+          });
+        //});
+        //return this.navController.navigateForward('home');
+    
+    
+        */
   }
 
   private getEmpresas() {
     this.produtosLength = 0;
     this.pedidosService.urlService.exibirLoading("Buscando empresas...");
-    //let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas';
+    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario;
     this.pedidosService.http.get(url)
       .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
           this.pedidosService.urlService.fecharLoding();
-          this.listEmpresas = listDados;
+          console.log(listDados.empresas);
+          this.listEmpresas = listDados.empresas;
+          this.pedidosService.params.pedido = listDados.pedido;
+          console.log(this.pedidosService.params);
+
+          this.pedido = listDados.pedido;
+          console.log(this.pedido);
+
+          this.getListTipoPedido();
+
           this.listCategorias = [
             {
               idCategoria: 0,
               noCategoria: 'Nenhuma categoria'
             }
           ];
+        }, (err) => {
+          const success = err.json();
+          this.pedidosService.urlService.presentAlert('Error!', success.message);
+          this.pedidosService.urlService.fecharLoding();
         });
+  }
+
+  getListTipoPedido() {
+    this.pedido.listTipoPedido = [
+      {
+        idTipoPedido: 1,
+        noTipoPedido: 'Comprar'
+      },
+      {
+        idTipoPedido: 2,
+        noTipoPedido: 'Sponsor-ME!'
+      }
+    ];
   }
 
   public onChangeEmpresa($event: any) {
@@ -149,6 +214,11 @@ export class CadastrarPage implements OnInit {
         noCategoria: 'Nenhuma categoria'
       }
     ];
+
+    this.pedido.idTipoPedido = 1;
+    this.pedido.formComprar = [];
+    this.pedido.formSponsorme = {};
+
     this.params.categoria.idCategoria = null;
     this.pedidosService.urlService.exibirLoading("Buscando categorias...");
     this.produtosLength = 0;
@@ -190,7 +260,7 @@ export class CadastrarPage implements OnInit {
         url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
       } else {
         this.pedidosService.urlService.fecharLoding();
-        return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa.');
+        return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa válida!');
       }
     } else {
       if (this.params
@@ -214,11 +284,25 @@ export class CadastrarPage implements OnInit {
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
           this.pedidosService.urlService.fecharLoding();
+        }, (err) => {
+          const success = err.json();
+          this.pedidosService.urlService.presentAlert('Error!', success.message);
+          this.pedidosService.urlService.fecharLoding();
         });
   }
 
   private loadInit() {
 
+
+    this.pedido = {};
+    this.pedido.idTipoPedido = 1;
+    this.pedido.formComprar = [];
+    this.pedido.formSponsorme = {};
+    this.pedidosService.params = {};
+    this.pedidosService.params.pedido = {
+      hasPedido: false,
+      qtde: 0
+    }
     this.params = {
       empresa: {
         idEmpresa: null

@@ -36,6 +36,11 @@ export class AppComponent {
       icon: 'contact'
     },
     {
+      title: 'Minhas Compras',
+      url: '/vitrine-sponsorme',
+      icon: 'contact'
+    },
+    {
       title: 'Picos',
       url: '/lugares',
       icon: 'pin'

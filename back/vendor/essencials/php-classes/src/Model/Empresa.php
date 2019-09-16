@@ -14,24 +14,24 @@ class Empresa extends Model {
     public static function listAll() {
         $sql = new Sql();
         $results = $sql->select("SELECT id as id_empresa
-                                              , no_razao_social
-                                              , no_fantasia
-                                              , nu_cnpj_cpf
-                                           FROM empresa 
-                                          WHERE is_ativo = true
-                                          ", []);
+                                      , no_razao_social
+                                      , no_fantasia
+                                      , nu_cnpj_cpf
+                                   FROM empresa 
+                                  WHERE is_ativo = true
+                                    ", []);
         return $results;
     }
 
     public static function comboAll() {
         $sql = new Sql();
         $results = $sql->select("SELECT id as id_empresa
-                                              , no_razao_social
-                                              , no_fantasia
-                                              , nu_cnpj_cpf
-                                           FROM empresa 
-                                          WHERE is_ativo = true
-                                          ", []);
+                                      , no_razao_social
+                                      , no_fantasia
+                                      , nu_cnpj_cpf
+                                   FROM empresa 
+                                  WHERE is_ativo = true
+                                    ", []);
         return $results;
     }
 
@@ -48,26 +48,6 @@ class Empresa extends Model {
         return $results;
     }
 
-    public static function listProdutos(int $cdEmpresa, int $cdUsuario = 0) {
-        $sql = new Sql();
-        $results = $sql->select("SELECT  produto.id as id_produto, 
-                                         produto.nu_codigo,
-                                         produto.no_produto,
-                                         produto.nu_ncm,
-                                         produto.nu_codigo_barras,
-                                         produto.tx_resumo,
-                                         produto.ds_produto,
-                                         produto.vl_produto,
-                                         produto.is_ativo,
-                                         imagem.tx_path, 
-                                         imagem.tx_extensao,
-                                        (select count(id) from pedidos where id_usuario_solicitante = :cdUsuario) as has_pedido
-                                    FROM produto
-                         LEFT OUTER JOIN imagem ON produto.id_imagem = imagem.id
-                                   WHERE produto.id_empresa = :cdEmpresa
-		", [':cdEmpresa' => $cdEmpresa, ':cdUsuario'=>$cdUsuario]);
-        return $results;
-    }
 
     /*
       public function get($id)

@@ -1,10 +1,9 @@
 <ion-header>
   <ion-toolbar>
-
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Lançar Pedidos</ion-title>
+    <ion-title>Loja - Vitrine</ion-title>
   </ion-toolbar>
 
   <ion-item>
@@ -12,12 +11,12 @@
     <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" placeholder="Empresas" multiple="false" (click)="onClickEmpresa()"
       (ionChange)="onChangeEmpresa($event)">
       <ion-select-option *ngFor="let empresa of listEmpresas" [value]="empresa">
-        {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noFantasia}}
+        {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noEmpresa}}
       </ion-select-option>
     </ion-select>
   </ion-item>
 
-  <ion-item>
+  <ion-item *ngIf="listCategorias.length > 1">
     <ion-label>Categorias</ion-label>
     <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCategoria($event)" multiple="false"
       placeholder="Categorias">
@@ -27,31 +26,103 @@
     </ion-select>
   </ion-item>
 
+  <ion-item>
+    <ion-label>Vitrine</ion-label>
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeTipoPedido($event)" multiple="false"
+      placeholder="Comprar|Sponsor-ME!">
+      <ion-select-option *ngFor="let tipoPedido of pedido.listTipoPedido" [value]="tipoPedido">
+        {{tipoPedido.noTipoPedido}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
 </ion-header>
 
 <ion-content>
-  <ion-card *ngFor="let produto of listProdutos">
-    <ion-card-header>
-      <ion-card-subtitle>{{produto.idProduto}}-{{produto.noProduto}}</ion-card-subtitle>
-      <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
-      <ion-card-title>{{produto.nuCodigo}}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-label>
-        <p>hasPedido: {{produto.hasPedido}}</p>
-        <p>txResumo: {{produto.txResumo}}</p>
-        <p>descricao: {{produto.descricao}}</p>
-        <p>valor: {{produto.valor}}</p>
-        <hr/>
-      </ion-label>
-      <ion-input type="number" slot="end" placeholder="0" [ngModelOptions]="{standalone: true}" [(ngModel)]="produto.nuQuantidade">
-      </ion-input>
-    </ion-card-content>
-  </ion-card>
+
+  <ion-list>
+    <ion-radio-group>
+
+      <ion-card *ngFor="let produto of listProdutos">
+        <ion-card-header>
+          <ion-card-subtitle>{{produto.noProduto}}</ion-card-subtitle>
+          <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
+          <ion-card-title>{{produto.nuCodigo}}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-label>
+            <p>
+              <ion-text color="primary">
+                Valor: R$ {{produto.vlProduto}}
+              </ion-text>
+            </p>
+            <p>
+              <ion-text color="secondary">
+                Frete: R$ {{produto.vlFrete}}
+              </ion-text>
+            </p>
+            <hr/>
+          </ion-label>
+
+          <ion-item *ngIf="produto.vlPromocional > 0">
+            <ion-label>Valor Promocinal</ion-label>
+            <ion-text color="success">{{produto.vlPromocional}}</ion-text>
+          </ion-item>
+
+          <ion-item *ngIf="pedido.idTipoPedido === 1">
+            <ion-label>Comprar</ion-label>
+            <ion-checkbox slot="end" (click)="onChangeComprar($event, produto)"></ion-checkbox>
+          </ion-item>
+
+          <ion-item *ngIf="pedido.idTipoPedido === 2">
+            <p *ngIf="!pedido.hasPedido">
+              <ion-label>Sponsor-ME!</ion-label>
+              <ion-radio slot="start" (click)="onChangeSponsorme($event, produto)"></ion-radio>
+            </p>
+
+            <p *ngIf="pedido.hasPedido">
+              <ion-text center color="danger">Sponsor-ME!
+                <br/>
+              </ion-text>Existe uma
+              <ion-text color="warning">
+                <i>campanha</i>
+              </ion-text> em andamento.
+            </p>
+
+          </ion-item>
+
+          <ion-item>
+            <p>
+              <ion-text color="tertiary">
+                <sub>{{produto.txResumo}}</sub>
+              </ion-text>
+            </p>
+          </ion-item>
+
+        </ion-card-content>
+      </ion-card>
+
+    </ion-radio-group>
+  </ion-list>
+
+
 </ion-content>
 
 <ion-footer>
+  <ion-item>
+    <ion-label></ion-label>
+    <p>
+      <ion-text color="success">
+        <i>Valor total da compra: R$ 0,00</i>
+      </ion-text>
+    </p>
+    <ion-label></ion-label>
+    <ion-badge color="tertiary" slot="end">Saldo: R$ 12,00</ion-badge>
+  </ion-item>
   <ion-toolbar>
-    <ion-button expand="block" (click)="onClickSalvar()" type="submit">SALVAR PEDIDO!</ion-button>
+    <ion-button expand="block" 
+                (click)="onClickSalvar()" 
+                type="submit">Efetuar {{pedido.idTipoPedido == 2 ? 'Sponsor-ME' : 'Compra'}}!
+    </ion-button>
   </ion-toolbar>
 </ion-footer>
