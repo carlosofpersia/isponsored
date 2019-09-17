@@ -5,6 +5,8 @@ import { UrlService } from '../../../provider/url.service';
 import { NavController } from '@ionic/angular';
 import { PedidosService } from '../pedidos.service';
 import { PassIdService } from '../../../provider/pass-id.service';
+import { PagSeguroService } from '../../../provider/pag-seguro.service';
+import { UtilsService } from '../../../provider/utils.service';
 
 @Component({
   selector: 'app-pedidos-cadastrar',
@@ -14,28 +16,34 @@ import { PassIdService } from '../../../provider/pass-id.service';
 
 export class CadastrarPage implements OnInit {
 
+  public listTipoPedidos: any[]
   public listEmpresas: any[];
-  public pedido: any;
   public listProdutos: any[];
   public listCategorias: any[];
   public produtosLength: number;
 
   public urlImagemProduto = this.pedidosService.urlService.getUrl();
-
-
-
   public params: {
     empresa: {
-      idEmpresa: number;
+      idEmpresa: number
     },
     cliente: {
-      idUsuario: number;
+      idUsuario: number
     },
-    parcela: {
-      idParcela: number;
+    carteira: {
+      vlSaldo: number
+    }
+    pedido: {
+      idTipoPedido: number,
+      vlTotalProduto: number,
+      vlTotalFrete: number,
+      qtde: number,
+      hasPedido: boolean,
+      formComprar: any[],
+      formSponsorme: any
     },
     categoria: {
-      idCategoria: number,
+      idCategoria: number
     },
   };
 
@@ -51,47 +59,210 @@ export class CadastrarPage implements OnInit {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
-      this.getEmpresas();
+      this.getListTipoPedidos();
     }
   }
 
-  public onClickEmpresa() {
-    this.produtosLength = 0;
-  }
-
   public onChangeTipoPedido(ev: any) {
-
     console.log('onChangeTipoPedido');
-
-    console.log(ev.target.value);
-
-    this.pedido.formComprar = [];
-    this.pedido.formSponsorme = {};
-
-    this.pedido.idTipoPedido = (ev.target.value).idTipoPedido;
-
-
-
-    console.log(this.pedido);
+    const objPedido = ev.target.value;
+    this.params.pedido.formComprar = [];
+    this.params.pedido.formSponsorme = {};
+    if (this.params.pedido.idTipoPedido == 0) {
+      this.getEmpresas();
+    }
+    this.params.pedido.idTipoPedido = (objPedido).idTipoPedido;
   }
 
   public onChangeComprar(ev: any, produto) {
+    const vlPromo = produto.vlPromocional;
+    const vlFrete = parseFloat(produto.vlFrete);
+    let vlProd = produto.vlProduto;
+    vlProd = parseFloat((vlPromo > 0) ? vlPromo : vlProd);
 
-    console.log(ev.target.value);
-    this.pedido.formComprar.push(produto);
+    let vlTotalProduto = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalProduto)).toString());
+    let vlTotalFrete = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalFrete)).toString());
+    if (!ev.target.checked) {
+      this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto + vlProd);
+      this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete + vlFrete);
+      produto.isChecked = false;
+
+    } else {
+      this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto - vlProd);
+      this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete - vlFrete);
+      produto.isChecked = true;
+    }
+
+    let index = (this.params.pedido.formComprar).findIndex((obj) => {
+      return obj.idProduto == produto.idProduto;
+    }, produto);
+    console.log('onChangeComprar.index:' + index);
+    if (index > -1) {
+      this.params.pedido.formComprar[index] = produto;
+    } else {
+      this.params.pedido.formComprar.push(produto);
+    }
+
+    //this.listProdutos[index].isChecked = produto.isChecked;
+    console.log(this.params);
+    console.log(produto);
   }
 
   public onChangeSponsorme(ev: any, produto) {
+    this.params.pedido.formSponsorme = produto;
+  }
 
-    console.log(ev.target.value);
-    this.pedido.formSponsorme = produto;
+  private getEmpresas() {
+    console.log('getEmpresas');
+    this.produtosLength = 0;
+    const urlService = this.pedidosService.urlService;
+    urlService.exibirLoading("Buscando empresas...");
+    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario;
+    this.pedidosService.http.get(url, {})
+      .pipe(map(res => res.json()))
+      .subscribe(
+        listDados => {
+          this.listEmpresas = listDados.empresas;
+          this.params.pedido.hasPedido = listDados.pedido.hasPedido;
+          this.params.pedido.qtde = listDados.pedido.qtde;
+          this.listCategorias = [
+            {
+              idCategoria: 0,
+              noCategoria: 'Nenhuma categoria'
+            }
+          ];
+        }, err => {
+          const success = err.json();
+          urlService.presentAlert('Error!', success.message);
+        }, () => {
+          urlService.fecharLoding();
+        });
+  }
 
+  private getListTipoPedidos() {
+    this.params.pedido.idTipoPedido = 0;
+    this.listTipoPedidos = PagSeguroService.tipoPedido;
+  }
+
+  public onClickComboEmpresa() {
+    this.produtosLength = 0;
+  }
+
+  public onChangeEmpresa(ev: any) {
+
+    const objEmpresa = ev.target.value;
+    const urlService = this.pedidosService.urlService;
+
+    this.params.pedido.formComprar = [];
+    this.params.pedido.formSponsorme = {};
+    this.listCategorias = [
+      {
+        idCategoria: 0,
+        noCategoria: 'Nenhuma categoria'
+      }
+    ];
+
+    if (this.params.pedido.idTipoPedido == 0) {
+      this.pedidosService.urlService.presentAlert('Atenção!', "Informe a forma que deseja adquirir o produto.");
+      return false;
+    }
+
+    this.params.categoria.idCategoria = null;
+    this.produtosLength = 0;
+    this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
+    let url: string = urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
+
+    urlService.exibirLoading("Buscando categorias...");
+    this.pedidosService.http.get(url, {})
+      .pipe(map(res => res.json()))
+      .subscribe(
+        res => {
+          this.listCategorias = res;
+          this.getProdutos(true);
+        }, err => {
+          var errors = [];
+          for (let code in err.errors) {
+            errors.push(err.errors[code]);
+          }
+        }, () => {
+          urlService.fecharLoding();
+        });
+  }
+
+  public onChangeCategoria($event: any) {
+    const objCategoria = $event.target.value;
+    this.params.categoria.idCategoria = objCategoria.idCategoria;
+    this.getProdutos(false);
+  }
+
+  private getProdutos(isEmpresa) {
+
+    const urlService = this.pedidosService.urlService;
+    urlService.exibirLoading("Buscando Produtos...");
+    let url: string = urlService.getUrl() + 'vitrine';
+    if (isEmpresa) {
+      if (this.params
+        && this.params.empresa
+        && this.params.empresa.idEmpresa) {
+        url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
+      } else {
+        urlService.fecharLoding();
+        return urlService.presentAlert('Atenção!', 'Selecione uma empresa válida.');
+      }
+    } else {
+      if (this.params
+        && this.params.categoria) {
+        if (this.params.categoria.idCategoria > 0) {
+          url = url + '/list-produtos/cd-categoria/' + this.params.categoria.idCategoria;
+        } else {
+          urlService.fecharLoding();
+          return urlService.presentAlert('Atenção!', 'Selecione uma categoria válida.');
+        }
+      } else {
+        return this.getProdutos(true);
+      }
+    }
+
+    this.pedidosService.http.get(url, {})
+      .pipe(map(res => res.json()))
+      .subscribe(
+        listDados => {
+          this.listProdutos = listDados.map((obj) => {
+            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
+
+            let index = this.params.pedido.formComprar.findIndex((ativo) => {
+              return ativo.idProduto == obj.idProduto;
+            }, obj);
+
+            console.log('getProdutos.index: ' + index);
+            if (index > -1) {
+              obj.isChecked = this.params.pedido.formComprar[index].isChecked;
+            } else {
+              obj.isChecked = false;
+            }
+
+
+
+
+
+            return obj;
+          }, this.params.pedido.formComprar);
+          this.produtosLength = listDados.length;
+        }, err => {
+          const success = err.json();
+          urlService.presentAlert('Error!', success.message);
+        }, () => {
+          urlService.fecharLoding();
+        });
   }
 
   async onClickSalvar() {
     console.log('onClickSalvar');
     if (this.params.empresa.idEmpresa == null) {
-      return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa.');
+      return this.pedidosService.urlService.presentAlert('Atenção!', 'Selecione uma empresa.');
     }
     this.onSave();
   }
@@ -100,10 +271,9 @@ export class CadastrarPage implements OnInit {
     console.log('onSave');
 
 
-    console.log(this.pedido);
-
-    console.log(this.pedido.formComprar);
-    console.log(this.pedido.formSponsorme);
+    console.log(this.params.pedido);
+    console.log(this.params.pedido.formComprar);
+    console.log(this.params.pedido.formSponsorme);
 
     /*
         let data: any;
@@ -160,161 +330,29 @@ export class CadastrarPage implements OnInit {
         */
   }
 
-  private getEmpresas() {
-    this.produtosLength = 0;
-    this.pedidosService.urlService.exibirLoading("Buscando empresas...");
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario;
-    this.pedidosService.http.get(url)
-      .pipe(map(res => res.json()))
-      .subscribe(
-        listDados => {
-          this.pedidosService.urlService.fecharLoding();
-          console.log(listDados.empresas);
-          this.listEmpresas = listDados.empresas;
-          this.pedidosService.params.pedido = listDados.pedido;
-          console.log(this.pedidosService.params);
-
-          this.pedido = listDados.pedido;
-          console.log(this.pedido);
-
-          this.getListTipoPedido();
-
-          this.listCategorias = [
-            {
-              idCategoria: 0,
-              noCategoria: 'Nenhuma categoria'
-            }
-          ];
-        }, (err) => {
-          const success = err.json();
-          this.pedidosService.urlService.presentAlert('Error!', success.message);
-          this.pedidosService.urlService.fecharLoding();
-        });
-  }
-
-  getListTipoPedido() {
-    this.pedido.listTipoPedido = [
-      {
-        idTipoPedido: 1,
-        noTipoPedido: 'Comprar'
-      },
-      {
-        idTipoPedido: 2,
-        noTipoPedido: 'Sponsor-ME!'
-      }
-    ];
-  }
-
-  public onChangeEmpresa($event: any) {
-
-    this.listCategorias = [
-      {
-        idCategoria: 0,
-        noCategoria: 'Nenhuma categoria'
-      }
-    ];
-
-    this.pedido.idTipoPedido = 1;
-    this.pedido.formComprar = [];
-    this.pedido.formSponsorme = {};
-
-    this.params.categoria.idCategoria = null;
-    this.pedidosService.urlService.exibirLoading("Buscando categorias...");
-    this.produtosLength = 0;
-    const objEmpresa = $event.target.value;
-    this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
-    this.pedidosService.http.get(url, {})
-      .pipe(map(res => res.json()))
-      .subscribe(
-        res => {
-          console.log(this.listCategorias);
-          this.listCategorias = res;
-          this.getProdutos(true);
-        }, (err) => {
-          var errors = [];
-          for (let code in err.errors) {
-            errors.push(err.errors[code]);
-          }
-        }, () => {
-          this.pedidosService.urlService.fecharLoding();
-        });
-
-  }
-
-  public onChangeCategoria($event: any) {
-    const objCategoria = $event.target.value;
-    this.params.categoria.idCategoria = objCategoria.idCategoria;
-    this.getProdutos(false);
-  }
-
-  private getProdutos(isEmpresa) {
-    console.log(this.params);
-    this.pedidosService.urlService.exibirLoading("Buscando Produtos...");
-    let url: string = this.pedidosService.urlService.getUrl() + 'vitrine';
-    if (isEmpresa) {
-      if (this.params
-        && this.params.empresa
-        && this.params.empresa.idEmpresa) {
-        url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
-      } else {
-        this.pedidosService.urlService.fecharLoding();
-        return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma empresa válida!');
-      }
-    } else {
-      if (this.params
-        && this.params.categoria) {
-        if (this.params.categoria.idCategoria > 0) {
-          url = url + '/list-produtos/cd-categoria/' + this.params.categoria.idCategoria;
-        } else {
-          this.pedidosService.urlService.fecharLoding();
-          return this.pedidosService.urlService.presentAlert('Atenção', 'Selecione uma categoria válida!');
-        }
-      } else {
-        return this.getProdutos(true);
-      }
-    }
-    console.log(url);
-    this.pedidosService.http.get(url)
-      .pipe(map(res => res.json()))
-      .subscribe(
-        listDados => {
-          console.log(listDados);
-          this.listProdutos = listDados;
-          this.produtosLength = listDados.length;
-          this.pedidosService.urlService.fecharLoding();
-        }, (err) => {
-          const success = err.json();
-          this.pedidosService.urlService.presentAlert('Error!', success.message);
-          this.pedidosService.urlService.fecharLoding();
-        });
-  }
-
   private loadInit() {
 
-
-    this.pedido = {};
-    this.pedido.idTipoPedido = 1;
-    this.pedido.formComprar = [];
-    this.pedido.formSponsorme = {};
-    this.pedidosService.params = {};
-    this.pedidosService.params.pedido = {
-      hasPedido: false,
-      qtde: 0
-    }
     this.params = {
       empresa: {
-        idEmpresa: null
+        idEmpresa: 0
       },
       cliente: {
-        idUsuario: null,
+        idUsuario: 0,
       },
-      parcela: {
-        idParcela: null,
+      carteira: {
+        vlSaldo: 0
+      },
+      pedido: {
+        idTipoPedido: 0,
+        vlTotalProduto: 0,
+        vlTotalFrete: 0,
+        qtde: 0,
+        hasPedido: false,
+        formComprar: [],
+        formSponsorme: {}
       },
       categoria: {
-        idCategoria: null,
+        idCategoria: 0,
       },
     };
     this.listCategorias = [
@@ -323,6 +361,7 @@ export class CadastrarPage implements OnInit {
         noCategoria: 'Nenhuma categoria'
       }
     ];
+    this.listTipoPedidos = [];
     this.listProdutos = [];
     this.produtosLength = 0;
   }

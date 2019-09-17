@@ -81,18 +81,18 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
         $cdEmpresa = (int) $params['cdEmpresa'];
         $produtos = Produtos::listByEmpresa($cdEmpresa);
         $arrProdutos = array_map(function($arr) use ($cdEmpresa) {
-            $vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
-            $vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
-            $vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
+            //$vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
+            //$vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
+            //$vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
             return [
                 'idProduto' => (int) $arr["id_produto"],
                 'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
                 'noProduto' => $arr["no_produto"],
                 'txResumo' => $arr["tx_resumo"],
                 'descricao' => $arr["ds_produto"],
-                'vlProduto' => $vlProduto,
-                'vlPromocional' => $vlPromocional,
-                'vlFrete' => $vlFrete,
+                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
+                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
+                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
                 'isEstoque' => $isEstoque,
                 'imagem' => $arr["tx_path"]
             ];
@@ -114,18 +114,18 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
         $cdCategoria = (int) $params['cdCategoria'];
         $produtos = Produtos::listByCategoria($cdCategoria);
         $arrProdutos = array_map(function($arr) use ($cdCategoria) {
-            $vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
-            $vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
-            $vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
+            //$vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
+            //$vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
+            //$vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
             return [
                 'idProduto' => (int) $arr["id_produto"],
                 'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
                 'noProduto' => $arr["no_produto"],
                 'txResumo' => $arr["tx_resumo"],
                 'descricao' => $arr["ds_produto"],
-                'vlProduto' => $vlProduto,
-                'vlPromocional' => $vlPromocional,
-                'vlFrete' => $vlFrete,
+                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
+                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
+                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
                 'isEstoque' => $isEstoque,
                 'imagem' => $arr["tx_path"]
             ];

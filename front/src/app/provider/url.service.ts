@@ -59,6 +59,9 @@ export class UrlService {
 
 
   async exibirLoading(message) {
+    if (this.loading == true) {
+      return false;
+    }
     this.loading = true
     return await this.loadingController.create({
       message: message
@@ -73,7 +76,10 @@ export class UrlService {
 
   async fecharLoding() {
     this.loading = false;
-    return await this.loadingController.dismiss().then(() => { });
+    return await this.loadingController.dismiss().then(() => {
+      console.log('fecharLoding.then');
+    }).catch(() => {
+      console.log('fecharLoding.catch');
+    });
   }
-
 }

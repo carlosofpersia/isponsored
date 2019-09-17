@@ -7,9 +7,19 @@
   </ion-toolbar>
 
   <ion-item>
+    <ion-label>Sponsor-ME!</ion-label>
+    <ion-select [interfaceOptions]="customActionSheetOptions" okText="OK" cancelText="Cancelar" interface="alert" (ionChange)="onChangeTipoPedido($event)"
+      multiple="false" placeholder="Comprar|Sponsor-ME!">
+      <ion-select-option *ngFor="let tipoPedido of listTipoPedidos; let idx = index" [value]="tipoPedido">
+        {{tipoPedido.noTipoPedido}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
     <ion-label>Empresa</ion-label>
-    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" placeholder="Empresas" multiple="false" (click)="onClickEmpresa()"
-      (ionChange)="onChangeEmpresa($event)">
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" placeholder="Empresas" multiple="false"
+      (click)="onClickComboEmpresa()" (ionChange)="onChangeEmpresa($event)">
       <ion-select-option *ngFor="let empresa of listEmpresas" [value]="empresa">
         {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noEmpresa}}
       </ion-select-option>
@@ -18,20 +28,10 @@
 
   <ion-item *ngIf="listCategorias.length > 1">
     <ion-label>Categorias</ion-label>
-    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeCategoria($event)" multiple="false"
-      placeholder="Categorias">
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" (ionChange)="onChangeCategoria($event)"
+      multiple="false" placeholder="Categorias">
       <ion-select-option *ngFor="let categoria of listCategorias" [value]="categoria">
         {{categoria.noCategoria}}
-      </ion-select-option>
-    </ion-select>
-  </ion-item>
-
-  <ion-item>
-    <ion-label>Vitrine</ion-label>
-    <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeTipoPedido($event)" multiple="false"
-      placeholder="Comprar|Sponsor-ME!">
-      <ion-select-option *ngFor="let tipoPedido of pedido.listTipoPedido" [value]="tipoPedido">
-        {{tipoPedido.noTipoPedido}}
       </ion-select-option>
     </ion-select>
   </ion-item>
@@ -53,38 +53,45 @@
           <ion-label>
             <p>
               <ion-text color="primary">
-                Valor: R$ {{produto.vlProduto}}
+                Valor: R$ {{produto.vlProdutoBr}}
               </ion-text>
             </p>
             <p>
               <ion-text color="secondary">
-                Frete: R$ {{produto.vlFrete}}
+                Frete: R$ {{produto.vlFreteBr}}
               </ion-text>
             </p>
             <hr/>
           </ion-label>
 
-          <ion-item *ngIf="produto.vlPromocional > 0">
-            <ion-label>Valor Promocinal</ion-label>
-            <ion-text color="success">{{produto.vlPromocional}}</ion-text>
+          <ion-item>
+            <p *ngIf="produto.vlPromocional > 0">
+              Valor Promocional: De:
+              <ion-text color="danger">
+                <sub>R$ {{produto.vlProdutoBr}}</sub>
+              </ion-text> por apenas
+              <ion-text color="success">R$ {{produto.vlPromocionalBr}}</ion-text>
+            </p>
           </ion-item>
 
-          <ion-item *ngIf="pedido.idTipoPedido === 1">
-            <ion-label>Comprar</ion-label>
-            <ion-checkbox slot="end" (click)="onChangeComprar($event, produto)"></ion-checkbox>
+          <ion-item *ngIf="params.pedido.idTipoPedido === 1">
+            <ion-label>Comprar {{produto.isChecked}}</ion-label>
+            <ion-checkbox [checked]="produto.isChecked" 
+                          slot="end" 
+                          (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
           </ion-item>
 
-          <ion-item *ngIf="pedido.idTipoPedido === 2">
-            <p *ngIf="!pedido.hasPedido">
+          <ion-item *ngIf="params.pedido.idTipoPedido === 2">
+            <p *ngIf="!params.pedido.hasPedido">
               <ion-label>Sponsor-ME!</ion-label>
               <ion-radio slot="start" (click)="onChangeSponsorme($event, produto)"></ion-radio>
             </p>
 
-            <p *ngIf="pedido.hasPedido">
+            <p *ngIf="params.pedido.hasPedido">
               <ion-text center color="danger">Sponsor-ME!
                 <br/>
               </ion-text>Existe uma
-              <ion-text color="warning">
+              <ion-text color="secondary">
                 <i>campanha</i>
               </ion-text> em andamento.
             </p>
@@ -105,24 +112,21 @@
     </ion-radio-group>
   </ion-list>
 
-
 </ion-content>
 
 <ion-footer>
   <ion-item>
-    <ion-label></ion-label>
-    <p>
+    <p slot="start">
       <ion-text color="success">
-        <i>Valor total da compra: R$ 0,00</i>
+        <i>Valor da compra: R$ {{params.pedido.vlTotalProduto}}</i>
       </ion-text>
+      <br/>
+      <sub>Frete: R$ {{params.pedido.vlTotalFrete}}</sub>
     </p>
-    <ion-label></ion-label>
-    <ion-badge color="tertiary" slot="end">Saldo: R$ 12,00</ion-badge>
+    <ion-badge color="tertiary" slot="end">Meu saldo: R$ {{params.carteira.vlSaldo}}</ion-badge>
   </ion-item>
   <ion-toolbar>
-    <ion-button expand="block" 
-                (click)="onClickSalvar()" 
-                type="submit">Efetuar {{pedido.idTipoPedido == 2 ? 'Sponsor-ME' : 'Compra'}}!
+    <ion-button expand="block" (click)="onClickSalvar()" type="submit">Efetuar {{params.pedido.idTipoPedido == 2 ? 'Sponsor-ME' : 'Compra'}}!
     </ion-button>
   </ion-toolbar>
 </ion-footer>
