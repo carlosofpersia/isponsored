@@ -39,11 +39,15 @@ export class PagamentoPage implements OnInit {
     boleto: {
       isActive: false,
       code: '',
+      documentoCpf: '',
+      dtNascimento: new Date(),
+      telefone: ''
     },
     creditCard: {
       isActive: true,
       cardNumber: '',
       nome: '',
+      documentoCpf: '',
       dtMesAnoExp: '',
       cvv: '',
       token: '',
@@ -62,11 +66,6 @@ export class PagamentoPage implements OnInit {
           validationAlgorithm: ''
         }
       }
-    },
-    usuario: {
-      cpf: '',
-      dtNascimento: new Date(),
-      telefone: ''
     }
   }
 
@@ -156,33 +155,128 @@ export class PagamentoPage implements OnInit {
     console.log('onChangeInstallments');
     console.log(ev.target.value);
     this.pagSeguro.creditCard.qtdParcelas = ev.target.value;
-
   }
 
   /**
    * botao confirmar
    */
-  onDoCheckout(pagSeguro) {
+  async onDoCheckout() {
 
     this.loadings.disabledBtnCheckout = true;
-    const documentoCpf = (this.pagSeguro.usuario.cpf).replace(/[^0-9]/g, '');
-    if (!UtilsService.isValidCPF(documentoCpf)) {
-      this.pagSeguro.usuario.cpf = '';
-      return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
-    }
-    if (this.pagSeguro.creditCard.isActive) {
+
+
+
+    if (this.pagSeguro.creditCard.isActive === true) {
+
+
+      const documentoCpf = (this.pagSeguro.creditCard.documentoCpf).replace(/[^0-9]/g, '');
+      if (!UtilsService.isValidCPF(documentoCpf)) {
+        this.pagSeguro.creditCard.documentoCpf = '';
+        return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
+      }
+
       if (!this.pagSeguro.creditCard.configs.brand.isActive) {
         this.cleanAndInit(false);
         return this.carteiraService.urlService.presentAlert('Atenção', 'Cartão Inválido!');
       }
-      this.getCreateCardToken();
+      const pagSeguro = await this.getCreateCardToken();
+      this.loadings.isBtnPagar = true;
+
+      let data = (JSON.parse(JSON.stringify(pagSeguro)));
+
+      let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+      data.creditCard.cdUsuarioLogado = cdUsuario;
+      data.creditCard.vlTotal = UtilsService.getBrToEn(data.vlTotal);
+      data.creditCard.documentoCpf = (data.creditCard.documentoCpf).replace(/[^0-9]/g, '');
+
+      delete data.boleto;
+      delete data.creditCard.configs;
+      delete data.creditCard.isActive;
+      delete data.debito;
+      delete data.isActive;
+      delete data.vlTotal;
+
+      console.log(data);
+
+      const url: string = this.carteiraService.urlService.getUrl() + '/wallet/pag-seguro/checkout/credit-card';
+      console.log(url);
+      this.carteiraService.http.post(url, data).subscribe((result: any) => {
+        console.log('sucesso!');
+        console.log(result.json());
+
+        const success = result.json();
+
+
+
+        //this.carteiraService.urlService.presentAlert('Sucesso!', success.message);
+        //return this.navController.navigateRoot('home');
+
+        //resolve(result.json());
+      },
+        (error) => {
+          console.log('error!');
+          console.log(error.json());
+          const success = error.json();
+          this.carteiraService.urlService.presentAlert('Error!', success.message);
+          //reject(error.json());
+        }, () => {
+          this.loadings.isBtnPagar = false;
+
+        });
+      //});
+      //return this.navController.navigateForward('home');
+
+    } else if (this.pagSeguro.boleto.isActive === true) {
+
+      const documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
+      if (!UtilsService.isValidCPF(documentoCpf)) {
+        this.pagSeguro.boleto.documentoCpf = '';
+        return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
+      }
+
+      console.log(this.pagSeguro);
+
+      /*
+           const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
+           console.log(url);
+           console.log(JSON.stringify(data));
+           //new Promise((resolve, reject) => {
+           this.pedidosService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
+             console.log('sucesso!');
+             console.log(result.json());
+       
+             const success = result.json();
+       
+             console.log(success.list[0].idPedido);
+       
+             this.pedidosService.params = this.params;
+             this.pedidosService.isReturnSuccess = true;
+             this.pedidosService.params.listPedidos = success.list;
+       
+             this.pedidosService.urlService.presentAlert('Sucesso!', success.message);
+             return this.navController.navigateRoot('home');
+       
+             //resolve(result.json());
+           },
+             (error) => {
+               console.log('error!');
+               console.log(error.json());
+               const success = error.json();
+               this.pedidosService.urlService.presentAlert('Error!', success.message);
+               //reject(error.json());
+             });
+           //});
+           //return this.navController.navigateForward('home');
+       
+       
+           */
+
+
     }
-    this.loadings.isBtnPagar = true;
+
     setTimeout(() => {
       this.loadings.isBtnPagar = false;
-    }, 3000);
-
-    console.log(this.pagSeguro);
+    }, 10000);
   }
 
   /**
@@ -427,11 +521,11 @@ export class PagamentoPage implements OnInit {
       vlTotal: vlTotal,
       debito: {},
       boleto: {
-        isActive: false,
+        isActive: true,
         code: ''
       },
       creditCard: {
-        isActive: true,
+        isActive: false,
         cardNumber: '',
         nome: '',
         dtMesAnoExp: date.toISOString(),
@@ -452,11 +546,6 @@ export class PagamentoPage implements OnInit {
             validationAlgorithm: ''
           }
         }
-      },
-      usuario: {
-        cpf: '',
-        dtNascimento: date.toISOString(),
-        telefone: ''
       }
     }
   }

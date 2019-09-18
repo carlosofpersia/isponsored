@@ -94,19 +94,19 @@
 
             <ion-item>
               <ion-label position="stacked">CPF do titular:</ion-label>
-              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.usuario.cpf" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.boleto.documentoCpf" [ngModelOptions]="{standalone: true}"
                 type="text" [brmasker]="{person: true}"></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="fixed">Data Nascimento:</ion-label>
-              <ion-datetime displayFormat="DD/MM/YYYY" placeholder="pagSeguro.usuario.dtNascimento" [(ngModel)]="pagSeguro.usuario.dtNascimento"
+              <ion-datetime displayFormat="DD/MM/YYYY" placeholder="pagSeguro.boleto.dtNascimento" [(ngModel)]="pagSeguro.boleto.dtNascimento"
                 [ngModelOptions]="{standalone: true}"></ion-datetime>
             </ion-item>
 
             <ion-item>
               <ion-label position="floating">Telefone</ion-label>
-              <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="pagSeguro.usuario.telefone" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="pagSeguro.boleto.telefone" [ngModelOptions]="{standalone: true}"
                 type="text" [brmasker]="{phone: true}"></ion-input>
             </ion-item>
 
@@ -149,6 +149,12 @@
             </ion-item>
 
             <ion-item>
+              <ion-label position="stacked">CPF do titular:</ion-label>
+              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.creditCard.documentoCpf" [ngModelOptions]="{standalone: true}"
+                type="text" [brmasker]="{person: true}"></ion-input>
+            </ion-item>
+
+            <ion-item>
               <ion-label position="fixed">Val. Mês Ano:</ion-label>
               <ion-datetime displayFormat="MM/YYYY" [min]="loadings.dateMin" slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.dtMesAnoExp"
                 [ngModelOptions]="{standalone: true}"></ion-datetime>
@@ -165,17 +171,13 @@
               <ion-label>Parcelar {{pagSeguro.creditCard.configs.installments.length}}x</ion-label>
               <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeInstallments($event)" multiple="false"
                 placeholder="Parcelamento">
-                <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela">
+                <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela.quantity">
                   {{parcela.quantity}}x {{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
                 </ion-select-option>
               </ion-select>
             </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">CPF do titular:</ion-label>
-              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.usuario.cpf" [ngModelOptions]="{standalone: true}"
-                type="text" [brmasker]="{person: true}"></ion-input>
-            </ion-item>
+
 
 
 
@@ -264,7 +266,7 @@
 <ion-footer>
   <ion-toolbar>
     <p style="padding-left:1em;padding-right:1em;">
-      <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block" (click)="onDoCheckout(pagSeguro)"
+      <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block" (click)="onDoCheckout()"
         class="ion-no-margin">
         <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
