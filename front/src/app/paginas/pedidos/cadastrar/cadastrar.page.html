@@ -75,28 +75,26 @@
           </ion-item>
 
           <ion-item *ngIf="params.pedido.idTipoPedido === 1">
-            <ion-label>Comprar {{produto.isChecked}}</ion-label>
-            <ion-checkbox [checked]="produto.isChecked" 
-                          slot="end" 
-                          (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
+            <span  slot="end" >Comprar</span>
+            <ion-checkbox [checked]="produto.isChecked" slot="end" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
           </ion-item>
 
-          <ion-item *ngIf="params.pedido.idTipoPedido === 2">
-            <p *ngIf="!params.pedido.hasPedido">
-              <ion-label>Sponsor-ME!</ion-label>
+          <p *ngIf="params.pedido.idTipoPedido === 2">
+            <ion-item *ngIf="!params.pedido.hasPedido">
+              <ion-label>Campanha Sponsor-ME!</ion-label>
               <ion-radio slot="start" (click)="onChangeSponsorme($event, produto)"></ion-radio>
-            </p>
+            </ion-item>
 
-            <p *ngIf="params.pedido.hasPedido">
-              <ion-text center color="danger">Sponsor-ME!
+            <ion-item *ngIf="params.pedido.hasPedido">
+              <ion-text center color="danger">Campanha Sponsor-ME!
                 <br/>
               </ion-text>Existe uma
               <ion-text color="secondary">
-                <i>campanha</i>
+                <i>Campanha Sponsor-ME!</i>
               </ion-text> em andamento.
-            </p>
+            </ion-item>
 
-          </ion-item>
+          </p>
 
           <ion-item>
             <p>

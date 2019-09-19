@@ -164,10 +164,16 @@ export class PagamentoPage implements OnInit {
 
     this.loadings.disabledBtnCheckout = true;
 
-
-
     if (this.pagSeguro.creditCard.isActive === true) {
 
+      if (!this.pagSeguro.creditCard.configs.brand.isActive) {
+        //this.cleanAndInit(false);
+        return this.carteiraService.urlService.presentAlert('Atenção', 'Cartão Inválido!');
+      }
+
+      if ((this.pagSeguro.creditCard.nome).length < 5) {
+        return this.carteiraService.urlService.presentAlert('Atenção', 'Nome impresso no cartão obrigatório');
+      }
 
       const documentoCpf = (this.pagSeguro.creditCard.documentoCpf).replace(/[^0-9]/g, '');
       if (!UtilsService.isValidCPF(documentoCpf)) {
@@ -175,19 +181,24 @@ export class PagamentoPage implements OnInit {
         return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
       }
 
-      if (!this.pagSeguro.creditCard.configs.brand.isActive) {
-        this.cleanAndInit(false);
-        return this.carteiraService.urlService.presentAlert('Atenção', 'Cartão Inválido!');
+      if (this.pagSeguro.creditCard.qtdParcelas <= 0) {
+        return this.carteiraService.urlService.presentAlert('Atenção', 'Quantidade de parcelas obritatória');
       }
+
       const pagSeguro = await this.getCreateCardToken();
+
+      if (pagSeguro == false) {
+        return;
+      }
       this.loadings.isBtnPagar = true;
+
 
       let data = (JSON.parse(JSON.stringify(pagSeguro)));
 
       let cdUsuario: number = this.passIdService.getPassId().idUsuario;
       data.creditCard.cdUsuarioLogado = cdUsuario;
       data.creditCard.vlTotal = UtilsService.getBrToEn(data.vlTotal);
-      data.creditCard.documentoCpf = (data.creditCard.documentoCpf).replace(/[^0-9]/g, '');
+      data.creditCard.documentoCpf = documentoCpf;
 
       delete data.boleto;
       delete data.creditCard.configs;
@@ -228,11 +239,13 @@ export class PagamentoPage implements OnInit {
 
     } else if (this.pagSeguro.boleto.isActive === true) {
 
-      const documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
+      let documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
       if (!UtilsService.isValidCPF(documentoCpf)) {
         this.pagSeguro.boleto.documentoCpf = '';
         return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
       }
+
+
 
       console.log(this.pagSeguro);
 
@@ -500,7 +513,8 @@ export class PagamentoPage implements OnInit {
       this.pagSeguro.creditCard.hash = PagSeguroDirectPayment.getSenderHash();
       return this.pagSeguro;
     }).catch((objError) => {
-      return this.carteiraService.urlService.presentAlert('Problema', objError.toString());
+      this.carteiraService.urlService.presentAlert('Problema', objError.toString());
+      return false;
     }).finally(() => {
       this.loadings.disabledBtnCheckout = false;
     });
@@ -522,12 +536,16 @@ export class PagamentoPage implements OnInit {
       debito: {},
       boleto: {
         isActive: true,
-        code: ''
+        code: '',
+        documentoCpf: '',
+        dtNascimento: date.toISOString(),
+        telefone: ''
       },
       creditCard: {
         isActive: false,
         cardNumber: '',
         nome: '',
+        documentoCpf: '',
         dtMesAnoExp: date.toISOString(),
         cvv: '',
         token: '',

@@ -39,12 +39,12 @@ export class PagSeguroService {
     {
       idTipoPedido: 1,
       isSelected: true,
-      noTipoPedido: 'Comprar'
+      noTipoPedido: 'Compra rápida'
     },
     {
       idTipoPedido: 2,
       isSelected: false,
-      noTipoPedido: 'Sponsor-ME!'
+      noTipoPedido: 'Campanha Sponsor-ME!'
     }
   ];
 
