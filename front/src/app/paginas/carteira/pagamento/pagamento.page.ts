@@ -199,6 +199,7 @@ export class PagamentoPage implements OnInit {
       data.creditCard.cdUsuarioLogado = cdUsuario;
       data.creditCard.vlTotal = UtilsService.getBrToEn(data.vlTotal);
       data.creditCard.documentoCpf = documentoCpf;
+      data.creditCard.cardNumber = (data.creditCard.cardNumber).replace(/[^0-9]/g, '');
 
       delete data.boleto;
       delete data.creditCard.configs;
@@ -217,10 +218,8 @@ export class PagamentoPage implements OnInit {
 
         const success = result.json();
 
-
-
-        //this.carteiraService.urlService.presentAlert('Sucesso!', success.message);
-        //return this.navController.navigateRoot('home');
+        this.carteiraService.urlService.presentAlert('Sucesso - Cartão!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
+        return this.navController.navigateRoot('vitrine-loja');
 
         //resolve(result.json());
       },
@@ -245,6 +244,8 @@ export class PagamentoPage implements OnInit {
         return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
       }
 
+      this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
+      return this.navController.navigateRoot('vitrine-loja');
 
 
       console.log(this.pagSeguro);

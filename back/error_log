@@ -1,0 +1,1385 @@
+[04-Sep-2019 20:16:17 America/Sao_Paulo] Slim Application Error:
+Type: RuntimeException
+Message: Callable debug does not exist
+File: /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolver.php
+Line: 99
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolver.php(58): Slim\CallableResolver->resolveCallable('debug', '__invoke')
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolverAwareTrait.php(41): Slim\CallableResolver->resolve('debug')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/DeferredCallable.php(50): Slim\DeferredCallable->resolveCallable('debug')
+#3 [internal function]: Slim\DeferredCallable->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response), Object(Slim\App))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(70): call_user_func(Object(Slim\DeferredCallable), Object(Slim\Http\Request), Object(Slim\Http\Response), Object(Slim\App))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->Slim\{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/index.php(36): Slim\App->run()
+#9 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:22:13 America/Sao_Paulo] Slim Application Error:
+Type: UnexpectedValueException
+Message: Middleware must return instance of \Psr\Http\Message\ResponseInterface
+File: /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php
+Line: 72
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->Slim\{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#3 /home/u573575673/public_html/app-sponsored/index.php(50): Slim\App->run()
+#4 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:41:21 America/Sao_Paulo] Slim Application Error:
+Type: RuntimeException
+Message: Callable debug does not exist
+File: /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolver.php
+Line: 99
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolver.php(58): Slim\CallableResolver->resolveCallable('debug', '__invoke')
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/CallableResolverAwareTrait.php(41): Slim\CallableResolver->resolve('debug')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/DeferredCallable.php(50): Slim\DeferredCallable->resolveCallable('debug')
+#3 [internal function]: Slim\DeferredCallable->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response), Object(Slim\App))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(70): call_user_func(Object(Slim\DeferredCallable), Object(Slim\Http\Request), Object(Slim\Http\Response), Object(Slim\App))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->Slim\{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/index.php(34): Slim\App->run()
+#9 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:43:20 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Static route &quot;/wallet/pag-seguro&quot; is shadowed by previously defined variable route &quot;/(.+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 95
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(30): FastRoute\DataGenerator\RegexBasedAbstract->addStaticRoute('GET', Array, 'route1')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route1')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/wallet/pag-seg...', 'route1')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(43): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:43:21 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Static route &quot;/wallet/pag-seguro&quot; is shadowed by previously defined variable route &quot;/(.+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 95
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(30): FastRoute\DataGenerator\RegexBasedAbstract->addStaticRoute('GET', Array, 'route1')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route1')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/wallet/pag-seg...', 'route1')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(43): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:55:38 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 2 passed to Closure::{closure}() must be an instance of Closure, instance of Slim\Http\Response given
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 9
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:55:51 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 2 passed to Closure::{closure}() must be an instance of Closure, instance of Slim\Http\Response given
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 9
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:55:53 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 2 passed to Closure::{closure}() must be an instance of Closure, instance of Slim\Http\Response given
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 9
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:55:59 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 2 passed to Closure::{closure}() must be an instance of Closure, instance of Slim\Http\Response given
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 9
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:55:59 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 2 passed to Closure::{closure}() must be an instance of Closure, instance of Slim\Http\Response given
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 9
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:24 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:25 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:27 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:55 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:56 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 20:56:59 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 21:00:30 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 21:01:22 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(37): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 21:01:31 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::header()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(37): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[04-Sep-2019 21:41:56 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Cannot use object of type Slim\App as array
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 15
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(36): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[06-Sep-2019 11:20:04 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 1 passed to Essencials\Model\Empresa::listByPerfilUsuario() must be of the type integer, null given, called in /home/u573575673/public_html/app-sponsored/api-companies.php on line 19
+File: /home/u573575673/public_html/app-sponsored/vendor/essencials/php-classes/src/Model/Empresa.php
+Line: 14
+Trace: #0 /home/u573575673/public_html/app-sponsored/api-companies.php(19): Essencials\Model\Empresa::listByPerfilUsuario(NULL)
+#1 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/index.php(37): Slim\App->run()
+#11 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[06-Sep-2019 11:20:55 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 1 passed to Essencials\Model\Empresa::listByPerfilUsuario() must be of the type integer, null given, called in /home/u573575673/public_html/app-sponsored/api-companies.php on line 19
+File: /home/u573575673/public_html/app-sponsored/vendor/essencials/php-classes/src/Model/Empresa.php
+Line: 14
+Trace: #0 /home/u573575673/public_html/app-sponsored/api-companies.php(19): Essencials\Model\Empresa::listByPerfilUsuario(NULL)
+#1 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/index.php(37): Slim\App->run()
+#11 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:08 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:10 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:16 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:16 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:34 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:01:38 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:02:30 America/Sao_Paulo] Slim Application Error:
+Type: FastRoute\BadRouteException
+Message: Cannot register two routes matching &quot;/companies/list/cd\-usuario/([^/]+)&quot; for method &quot;GET&quot;
+File: /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php
+Line: 111
+Trace: #0 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/DataGenerator/RegexBasedAbstract.php(32): FastRoute\DataGenerator\RegexBasedAbstract->addVariableRoute('GET', Array, 'route5')
+#1 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/RouteCollector.php(44): FastRoute\DataGenerator\RegexBasedAbstract->addRoute('GET', Array, 'route5')
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(229): FastRoute\RouteCollector->addRoute(Array, '/companies/list...', 'route5')
+#3 /home/u573575673/public_html/app-sponsored/vendor/nikic/fast-route/src/functions.php(25): Slim\Router->Slim\{closure}(Object(FastRoute\RouteCollector))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(240): FastRoute\simpleDispatcher(Object(Closure), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Router.php(193): Slim\Router->createDispatcher()
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(578): Slim\Router->dispatch(Object(Slim\Http\Request))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(497): Slim\App->dispatchRouterAndPrepareRoute(Object(Slim\Http\Request), Object(Slim\Router))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:05:41 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:05:42 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:06:26 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:06:30 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:11:48 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:20:53 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[14-Sep-2019 00:20:55 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:01:48 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:02:18 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:02:19 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:02:20 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:02:21 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:02:21 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:03:08 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:03:09 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:03:35 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:05:36 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:14:31 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 22
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:16:07 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 23
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:18:28 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 23
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:18:29 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 23
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:18:30 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 23
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:18:30 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByUsuario()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 23
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:24:36 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByEmpresa()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 32
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:24:37 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Essencials\Model\Empresa::listPerfilByEmpresa()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 32
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:27:27 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined function length()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 36
+Trace: #0 [internal function]: Closure->{closure}(Array)
+#1 /home/u573575673/public_html/app-sponsored/api-companies.php(40): array_map(Object(Closure), Array)
+#2 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 21:27:28 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined function length()
+File: /home/u573575673/public_html/app-sponsored/api-companies.php
+Line: 36
+Trace: #0 [internal function]: Closure->{closure}(Array)
+#1 /home/u573575673/public_html/app-sponsored/api-companies.php(40): array_map(Object(Closure), Array)
+#2 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#11 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#12 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:05:49 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 43
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:06:36 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 43
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:06:55 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 39
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:07:19 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 40
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:07:20 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 40
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[15-Sep-2019 22:07:21 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Pedidos' not found
+File: /home/u573575673/public_html/app-sponsored/api-vitrine.php
+Line: 40
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:45:48 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Request::getPost()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 48
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:46:08 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Response::getPost()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 48
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:48:25 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Request::getValues()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 49
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:48:35 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\Request::getRequest()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 49
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:52:49 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to a member function isPost() on null
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 49
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 00:55:03 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 1 passed to Closure::{closure}() must be an instance of Request, instance of Slim\Http\Request given
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 45
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:00:27 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 1 passed to Closure::{closure}() must be an instance of GuzzleHttp\Psr7\Request, instance of Slim\Http\Request given
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 45
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:26:30 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Class 'Slim' not found
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 50
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:26:39 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to a member function getBody() on null
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 50
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:26:47 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to a member function bindParam() on null
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 52
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\RequestBody), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:26:50 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to a member function bindParam() on null
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 52
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\RequestBody), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:27:12 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined method Slim\Http\RequestBody::getParsedBody()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 56
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\RequestBody), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[18-Sep-2019 01:39:15 America/Sao_Paulo] Slim Application Error:
+Type: TypeError
+Message: Argument 1 passed to Slim\Http\Request::getParams() must be of the type array, string given, called in /home/u573575673/public_html/app-sponsored/api-wallet.php on line 54
+File: /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Http/Request.php
+Line: 1191
+Trace: #0 /home/u573575673/public_html/app-sponsored/api-wallet.php(54): Slim\Http\Request->getParams('batata')
+#1 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#10 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#11 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+
+[19-Sep-2019 08:43:25 America/Sao_Paulo] Slim Application Error:
+Type: Error
+Message: Call to undefined function var_exports()
+File: /home/u573575673/public_html/app-sponsored/api-wallet.php
+Line: 54
+Trace: #0 [internal function]: Closure->{closure}(Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#1 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Handlers/Strategies/RequestResponse.php(40): call_user_func(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#2 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(281): Slim\Handlers\Strategies\RequestResponse->__invoke(Object(Closure), Object(Slim\Http\Request), Object(Slim\Http\Response), Array)
+#3 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\Route->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#4 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/Route.php(268): Slim\Route->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#5 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(503): Slim\Route->run(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#6 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/MiddlewareAwareTrait.php(117): Slim\App->__invoke(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#7 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(392): Slim\App->callMiddlewareStack(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#8 /home/u573575673/public_html/app-sponsored/vendor/slim/slim/Slim/App.php(297): Slim\App->process(Object(Slim\Http\Request), Object(Slim\Http\Response))
+#9 /home/u573575673/public_html/app-sponsored/index.php(35): Slim\App->run()
+#10 {main}
+View in rendered output by enabling the "displayErrorDetails" setting.
+

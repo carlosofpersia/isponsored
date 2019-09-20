@@ -16,6 +16,7 @@ session_start();
 require_once("vendor/autoload.php");
 
 $app = new \Slim\App();
+
 $app->options("/:name+");
 
 $app->options('debug', true);

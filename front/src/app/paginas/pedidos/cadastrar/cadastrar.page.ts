@@ -275,6 +275,14 @@ export class CadastrarPage implements OnInit {
     console.log(this.params.pedido.formComprar);
     console.log(this.params.pedido.formSponsorme);
 
+    const urlService = this.pedidosService.urlService;
+    const navController = this.navController;
+    setTimeout(function() {
+      (urlService).presentAlert('Sucesso!', "Visualizar pedido.");
+      //vitrine-sponsored ou vitrine-sponsorme
+      return (navController).navigateRoot('vitrine-sponsorme');
+    }, 1000);
+
     /*
         let data: any;
         data = (JSON.parse(JSON.stringify(this.params)));
