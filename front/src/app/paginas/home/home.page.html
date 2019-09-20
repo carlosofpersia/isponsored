@@ -4,52 +4,50 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>
-      Sponsored Sk8
+        Sk8 Family - Sponsor-ME!
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <ion-card class="welcome-card">
-    <ion-img src="/assets/shapes.svg"></ion-img>
+    <ion-img src="/assets/templates/home.png"></ion-img>
     <ion-card-header>
-      <ion-card-subtitle>Sponsored Sk8</ion-card-subtitle>
+      <ion-card-subtitle>I love my mini-ramp!</ion-card-subtitle>
       <ion-card-title>
         <b>{{noNome}}</b>
       </ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <p>APP relacionada a patrocinadas de Sk8.</p>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card>
-    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
       <ion-item>
+        <ion-icon slot="start" name="logo-freebsd-devil"></ion-icon>
+        <ion-label>Patrocinadas de Sk8 - Sponsor-ME!.</ion-label>
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onVitrineLoja()" fill="outline">
+          <ion-icon name="appstore"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item style="margin-top: 1em;">
         <ion-icon slot="start" name="cash"></ion-icon>
         <ion-label>Carteira</ion-label>
         <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
           <ion-icon name="add-circle"></ion-icon>
         </ion-button>
       </ion-item>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-item>
-        <ion-badge color="tertiary" slot="end">Saldo: R$ 7,00</ion-badge>
-      </ion-item>
+
     </ion-card-content>
   </ion-card>
 
   <ion-card>
     <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    <ion-item>
-      <ion-icon slot="start" name="contacts"></ion-icon>
-      <ion-label>Salva Nóix</ion-label>
-      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
-        <ion-icon name="eye"></ion-icon>
-      </ion-button>
-    </ion-item>
-  </ion-card-header>
+      <ion-item>
+        <ion-icon slot="start" name="contacts"></ion-icon>
+        <ion-label>Salva Nóix</ion-label>
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
+          <ion-icon name="eye"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card-header>
     <ion-card-content>
       <ion-item>
         <ion-label>Pendentes</ion-label>
@@ -64,18 +62,18 @@
 
   <ion-card>
     <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    <ion-item>
-      <ion-icon slot="start" name="contact"></ion-icon>
-      <ion-label>
-        Me Salva
-        <ion-icon name="thumbs-down"></ion-icon>
-        <ion-icon name="thumbs-up"></ion-icon>
-      </ion-label>
-      <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
-        <ion-icon name="eye"></ion-icon>
-      </ion-button>
-    </ion-item>
-  </ion-card-header>
+      <ion-item>
+        <ion-icon slot="start" name="contact"></ion-icon>
+        <ion-label>
+          Me Salva
+          <ion-icon name="thumbs-down"></ion-icon>
+          <ion-icon name="thumbs-up"></ion-icon>
+        </ion-label>
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
+          <ion-icon name="eye"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card-header>
     <ion-card-content>
       <!-- Default Progressbar with 50 percent -->
       <ion-progress-bar value="0.5"></ion-progress-bar>
@@ -92,3 +90,9 @@
     </ion-card-content>
   </ion-card>
 </ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-badge color="tertiary" slot="end">Saldo: R$ 7,00</ion-badge>
+  </ion-toolbar>
+</ion-footer>
