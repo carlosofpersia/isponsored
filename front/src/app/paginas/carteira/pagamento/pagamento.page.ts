@@ -243,12 +243,12 @@ export class PagamentoPage implements OnInit {
         this.pagSeguro.boleto.documentoCpf = '';
         return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
       }
-
+      console.log(this.pagSeguro);
       this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
       return this.navController.navigateRoot('vitrine-loja');
 
 
-      console.log(this.pagSeguro);
+
 
       /*
            const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
