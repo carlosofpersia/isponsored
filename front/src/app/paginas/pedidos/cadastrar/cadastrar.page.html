@@ -75,7 +75,7 @@
           </ion-item>
 
           <ion-item *ngIf="params.pedido.idTipoPedido === 1">
-            <span  slot="end" >Comprar</span>
+            <span slot="end">Comprar</span>
             <ion-checkbox [checked]="produto.isChecked" slot="end" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
           </ion-item>
 
@@ -109,6 +109,28 @@
 
     </ion-radio-group>
   </ion-list>
+
+
+
+  <!--ion-grid>
+    <ion-row>
+      <ion-col>
+        <div>
+          1 of 3
+        </div>
+      </ion-col>
+      <ion-col>
+        <div>
+          2 of 3
+        </div>
+      </ion-col>
+      <ion-col>
+        <div>
+          3 of 3
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid-->
 
 </ion-content>
 
