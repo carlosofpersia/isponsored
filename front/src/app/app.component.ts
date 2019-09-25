@@ -26,7 +26,7 @@ export class AppComponent {
     },
     {
       title: 'Carrinho',
-      url: '/vitrine-sponsorme',
+      url: '/carrinho-compras',
       icon: 'cart'
     },
     {
@@ -36,7 +36,7 @@ export class AppComponent {
     },
     {
       title: 'Campanhas',
-      url: '/vitrine-sponsored',
+      url: '/campanhas-tabs',
       icon: 'gift'
     },
     {

@@ -1,9 +1,30 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>tabs</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Campanhas</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+
+  <ion-tabs>
+
+    <ion-tab-bar slot="bottom" color="primary">
+
+      <ion-tab-button tab="me-salva">
+        <ion-icon name="contact"></ion-icon>
+        <ion-label>Me Salva</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="salva-noix">
+        <ion-icon name="contacts"></ion-icon>
+        <ion-label>Salva Nóix</ion-label>
+      </ion-tab-button>
+
+    </ion-tab-bar>
+
+  </ion-tabs>
 
 </ion-content>

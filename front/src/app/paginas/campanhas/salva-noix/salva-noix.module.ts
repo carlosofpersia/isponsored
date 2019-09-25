@@ -6,20 +6,14 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { SalvaNoixPage } from './salva-noix.page';
-
-const routes: Routes = [
-  {
-    path: '',
-    component: SalvaNoixPage
-  }
-];
+import { TabsPageRoutingModule } from '../tabs-routing.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes)
+    TabsPageRoutingModule
   ],
   declarations: [SalvaNoixPage]
 })

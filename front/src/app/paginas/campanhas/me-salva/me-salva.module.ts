@@ -6,21 +6,15 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { MeSalvaPage } from './me-salva.page';
-
-const routes: Routes = [
-  {
-    path: '',
-    component: MeSalvaPage
-  }
-];
+import { TabsPageRoutingModule } from '../tabs-routing.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes)
+    TabsPageRoutingModule
   ],
   declarations: [MeSalvaPage]
 })
-export class MeSalvaPageModule {}
+export class MeSalvaPageModule { }
