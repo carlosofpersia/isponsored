@@ -23,6 +23,7 @@
                                       usu.id as id_usuario, 
                                       usu.no_nome, 
                                       usu.nu_cpf, 
+                                      usu.tx_sobremim,
                                       usu.is_ativo, 
                                       usuLog.is_main as is_login_main
                                  FROM acesso_emails log 
@@ -47,6 +48,7 @@
         $outp .= '"idUsuario":        "' . $rs["id_usuario"]  . '",';
         $outp .= '"noNome":           "' . $rs["no_nome"]     . '",';
         $outp .= '"nuCpf":            "' . $rs["nu_cpf"]      . '",';
+        $outp .= '"txSobremim":       "' . $rs["tx_sobremim"] . '",';
         $outp .= '"isAtivo":          "' . $isAtivo           . '",';
         $outp .= '"txEmail":          "' . $rs["tx_email"]    . '"}';
 

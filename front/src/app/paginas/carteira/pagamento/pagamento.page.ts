@@ -52,7 +52,12 @@ export class PagamentoPage implements OnInit {
       cvv: '',
       token: '',
       hash: '',
-      qtdParcelas: 0,
+      parcelas: {
+        installmentAmount: 0,
+        interestFree: false,
+        quantity: 0,
+        totalAmount: 0
+      },
       configs: {
         bandeirasAceitas: [],
         installments: [],
@@ -154,7 +159,7 @@ export class PagamentoPage implements OnInit {
   onChangeInstallments(ev: any) {
     console.log('onChangeInstallments');
     console.log(ev.target.value);
-    this.pagSeguro.creditCard.qtdParcelas = ev.target.value;
+    this.pagSeguro.creditCard.parcelas = ev.target.value;
   }
 
   /**
@@ -181,7 +186,7 @@ export class PagamentoPage implements OnInit {
         return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
       }
 
-      if (this.pagSeguro.creditCard.qtdParcelas <= 0) {
+      if (this.pagSeguro.creditCard.parcelas.quantity <= 0) {
         return this.carteiraService.urlService.presentAlert('Atenção', 'Quantidade de parcelas obritatória');
       }
 
@@ -551,7 +556,12 @@ export class PagamentoPage implements OnInit {
         cvv: '',
         token: '',
         hash: '',
-        qtdParcelas: 0,
+        parcelas: {
+          installmentAmount: 0,
+          interestFree: false,
+          quantity: 0,
+          totalAmount: 0
+        },
         configs: {
           bandeirasAceitas: [],
           installments: [],

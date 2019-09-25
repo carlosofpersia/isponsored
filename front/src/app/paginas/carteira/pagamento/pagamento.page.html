@@ -171,7 +171,7 @@
               <ion-label>Parcelar {{pagSeguro.creditCard.configs.installments.length}}x</ion-label>
               <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert" (ionChange)="onChangeInstallments($event)" multiple="false"
                 placeholder="Parcelamento">
-                <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela.quantity">
+                <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments" [value]="parcela">
                   {{parcela.quantity}}x {{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
                 </ion-select-option>
               </ion-select>

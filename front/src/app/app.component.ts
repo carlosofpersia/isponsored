@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
@@ -18,27 +17,27 @@ export class AppComponent {
     {
       title: 'Carteira',
       url: '/carteira',
-      icon: 'cash'
+      icon: 'wallet'
     },
     {
-      title: 'Vitrine',
+      title: 'Vitrine - Loja',
       url: '/vitrine-loja',
       icon: 'appstore'
     },
     {
-      title: 'Salva Nóix',
+      title: 'Carrinho',
+      url: '/vitrine-sponsorme',
+      icon: 'cart'
+    },
+    {
+      title: 'Vitrine - Campanhas',
+      url: '/vitrine-campanhas',
+      icon: 'appstore'
+    },
+    {
+      title: 'Campanhas',
       url: '/vitrine-sponsored',
-      icon: 'contacts'
-    },
-    {
-      title: 'Me Salva',
-      url: '/vitrine-sponsorme',
-      icon: 'contact'
-    },
-    {
-      title: 'Minhas Compras',
-      url: '/vitrine-sponsorme',
-      icon: 'contact'
+      icon: 'gift'
     },
     {
       title: 'Picos',
@@ -56,7 +55,7 @@ export class AppComponent {
       icon: 'trending-up'
     },
     {
-      title: 'Contato',
+      title: 'Contatos',
       url: '/contato',
       icon: 'people'
     },

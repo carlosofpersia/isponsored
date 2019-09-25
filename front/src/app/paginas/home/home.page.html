@@ -13,54 +13,40 @@
   <ion-card class="welcome-card">
     <ion-img src="/assets/templates/home.png"></ion-img>
     <ion-card-header>
-      <ion-card-subtitle>I love my mini-ramp!</ion-card-subtitle>
+      <ion-card-subtitle>
+        {{usuario.txSobremim}}
+      </ion-card-subtitle>
       <ion-card-title>
-        <b>{{noNome}}</b>
+        <b>{{usuario.noNome}}</b>
       </ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-item>
-        <ion-icon slot="start" name="logo-freebsd-devil"></ion-icon>
-        <ion-label>Loja - Vitrine</ion-label>
+
+      <ion-item style="margin-top: 1em;">
+        <ion-icon slot="start" name="wallet"></ion-icon>
+        <ion-label>Carteira</ion-label>
+        <ion-badge color="tertiary" slot="end">Saldo: R$ 7,00</ion-badge>
+        <ion-button slot="end" style="margin: 0px;margin-left: 1em;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
+          <ion-icon name="cash"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item style="margin-top: 1em;">
+        <ion-icon slot="start" name="cart"></ion-icon>
+        <ion-label>Vitrine - Loja</ion-label>
         <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onVitrineLoja()" fill="outline">
           <ion-icon name="appstore"></ion-icon>
         </ion-button>
       </ion-item>
 
       <ion-item style="margin-top: 1em;">
-        <ion-icon slot="start" name="cash"></ion-icon>
-        <ion-label>Carteira</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
-          <ion-icon name="add-circle"></ion-icon>
-        </ion-button>
-      </ion-item>
-
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card>
-    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-      <ion-item>
         <ion-icon slot="start" name="gift"></ion-icon>
-        <ion-label>Campanhas</ion-label>
-        <!--ion-icon name="contact"></ion-icon-->
-      </ion-item>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-item>
-        <ion-badge slot="start" color="warning"> 8 </ion-badge>
-        <ion-label>Salva Nóix</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
-          <ion-icon name="eye"></ion-icon>
+        <ion-label>Vitrine - Campanhas</ion-label>
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onVitrineLoja()" fill="outline">
+          <ion-icon color="secondary" name="appstore"></ion-icon>
         </ion-button>
       </ion-item>
-      <ion-item>
-        <ion-badge slot="start" color="success"> 3 </ion-badge>
-        <ion-label>Me Salva</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
-          <ion-icon name="eye"></ion-icon>
-        </ion-button>
-      </ion-item>
+
     </ion-card-content>
   </ion-card>
 
@@ -71,21 +57,61 @@
         <ion-label>
           Carrinho
         </ion-label>
-        <ion-icon slot="end" name="thumbs-down"></ion-icon>
-        <ion-icon slot="end" name="thumbs-up"></ion-icon>
-      </ion-item>
-    </ion-card-header>
-    <ion-card-content>
-      <!-- Default Progressbar with 50 percent -->
-      <ion-progress-bar value="0.5"></ion-progress-bar>
-      <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-      <ion-item>
-        <ion-badge slot="start" color="warning"> 2 </ion-badge>
-        <ion-label>Em andamento</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
+        <!--ion-icon slot="end" name="thumbs-down"></ion-icon>
+        <ion-icon slot="end" name="thumbs-up"></ion-icon-->
+        <ion-button slot="end" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
           <ion-icon name="eye"></ion-icon>
         </ion-button>
       </ion-item>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-badge slot="start" color="warning"> 2 </ion-badge>
+        <ion-label>Em andamento</ion-label>
+      </ion-item>
+      <!-- Default Progressbar with 50 percent -->
+      <ion-progress-bar value="0.2"></ion-progress-bar>
+      <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+    </ion-card-content>
+  </ion-card>
+
+
+
+
+  <ion-card>
+    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+      <ion-item>
+        <ion-icon slot="start" name="gift"></ion-icon>
+        <ion-label>Campanhas</ion-label>
+        <!--ion-icon name="contact"></ion-icon-->
+      </ion-item>
+    </ion-card-header>
+    <ion-card-content>
+
+      <ion-item>
+        <ion-badge slot="start" color="warning"> 8 </ion-badge>
+        <ion-label>Salva Nóix</ion-label>
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
+          <ion-icon color="secondary" name="eye"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <!-- Default Progressbar with 50 percent -->
+      <ion-progress-bar color="secondary" value="0.4"></ion-progress-bar>
+      <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+
+    </ion-card-content>
+    <ion-card-content>
+
+      <ion-item>
+        <ion-badge slot="start" color="success"> 3 </ion-badge>
+        <ion-label>Me Salva</ion-label>
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
+          <ion-icon color="secondary" name="eye"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <!-- Default Progressbar with 50 percent -->
+      <ion-progress-bar color="secondary" value="0.8"></ion-progress-bar>
+      <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
     </ion-card-content>
   </ion-card>
 
@@ -95,6 +121,8 @@
 
 <ion-footer>
   <ion-toolbar>
-    <ion-badge color="tertiary" slot="end">Saldo: R$ 7,00</ion-badge>
+    <ion-item>
+      <ion-icon slot="end" name="logo-freebsd-devil"></ion-icon>
+    </ion-item>
   </ion-toolbar>
 </ion-footer>

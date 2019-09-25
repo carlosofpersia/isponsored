@@ -16,6 +16,7 @@ const routes: Routes = [
   { path: 'saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' },
   
   { path: 'vitrine-loja', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
+  { path: 'vitrine-campanhas', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
   { path: 'vitrine-sponsored', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
   { path: 'vitrine-sponsorme', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
   
@@ -29,7 +30,11 @@ const routes: Routes = [
   { path: 'empresas-listar', loadChildren: './paginas/empresas/listar/listar.module#ListarPageModule' },
   { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' },
     
-  { path: 'contato', loadChildren: './paginas/contato/contato.module#ContatoPageModule' },
+  { path: 'contato', loadChildren: './paginas/contato/contato.module#ContatoPageModule' },  { path: 'campanhas', loadChildren: './paginas/campanhas/campanhas.module#CampanhasPageModule' },
+  { path: 'tabs', loadChildren: './paginas/campanhas/tabs/tabs.module#TabsPageModule' },
+  { path: 'salva-noix', loadChildren: './paginas/campanhas/salva-noix/salva-noix.module#SalvaNoixPageModule' },
+  { path: 'me-salva', loadChildren: './paginas/campanhas/me-salva/me-salva.module#MeSalvaPageModule' },
+
 
 ];
 

@@ -9,20 +9,27 @@ import { PassIdService } from '../../provider/pass-id.service';
 })
 export class HomePage {
 
-  public noNome:string;
+  public usuario: {
+    noNome: string,
+    txSobremim: string
+  }
 
   constructor(
     public navController: NavController,
-    private passIdService: PassIdService 
+    private passIdService: PassIdService
   ) {
-    this.noNome = '';
+    this.usuario = {
+      noNome: '',
+      txSobremim: ''
+    };
   }
 
   ngOnInit() {
-    if( this.passIdService.isLogin() == false ) {
+    if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
-      this.noNome = this.passIdService.getPassId().noNome;
+      this.usuario.noNome = this.passIdService.getPassId().noNome;
+      this.usuario.txSobremim = this.passIdService.getPassId().txSobremim;
     }
   }
 
