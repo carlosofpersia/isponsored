@@ -41,12 +41,16 @@ export class HomePage {
     this.navController.navigateRoot('vitrine-loja');
   }
 
+  onCarrinhoCompras() {
+    this.navController.navigateRoot('carrinho-compras');
+  }
+
   onSalvaNoix() {
-    this.navController.navigateRoot('vitrine-sponsored');
+    this.navController.navigateRoot('campanhas-tabs/salva-noix');
   }
 
   onMeSalva() {
-    this.navController.navigateRoot('vitrine-sponsorme');
+    this.navController.navigateRoot('campanhas-tabs/me-salva');
   }
 
 }

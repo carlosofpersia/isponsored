@@ -41,7 +41,9 @@ $sql = "
 	                                        produto.nu_codigo_barras,
 	                                        produto.tx_resumo,
 	                                        produto.ds_produto,
-	                                        produto.vl_produto,
+                                                produto.vl_produto,
+                                                produto.vl_promocional,
+                                                produto.vl_frete,
 	                                        produto.is_ativo,
 	                                        imagem.tx_path, 
 	                                        imagem.tx_extensao,
@@ -73,6 +75,8 @@ if( $cdPedido > 0 ) {
 	while( $result = $query->fetch() ) {
 	    
 	    $vlUnidadeProduto = ($result["vl_produto"]) ? number_format($result["vl_produto"], 2, ',', '.') : 0;
+	    $vlPromocional = ($result["vl_promocional"]) ? number_format($result["vl_promocional"], 2, ',', '.') : 0;
+	    $vlFrete = ($result["vl_frete"]) ? number_format($result["vl_frete"], 2, ',', '.') : 0;
 	    
 	    
 		if ($out != "[") {
@@ -86,6 +90,8 @@ if( $cdPedido > 0 ) {
 		$out .= '"resumo"        : "' . $result["tx_resumo"]        . '",';
 		$out .= '"descricao"     : "' . $result["ds_produto"]       . '",';
 		$out .= '"valor"         : "' . $vlUnidadeProduto           . '",';
+		$out .= '"vlPromocional" : "' . $vlPromocional              . '",';
+		$out .= '"vlFrete"       : "' . $vlFrete                    . '",';
 		$out .= '"idPedido"      : "' . $result["id_pedido"]        . '",';
 		$out .= '"nuQuantidade"  : "' . $result["nu_quantidade"]    . '",';
 		$out .= '"dtPedido"      : "' . $result["dt_pedido"]        . '",';

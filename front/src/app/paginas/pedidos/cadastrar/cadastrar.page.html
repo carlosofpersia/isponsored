@@ -47,20 +47,27 @@
         <ion-card-header>
           <ion-card-subtitle>{{produto.noProduto}}</ion-card-subtitle>
           <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
-          <ion-card-title>{{produto.nuCodigo}}</ion-card-title>
+          <ion-card-title>
+            <ion-text *ngIf="produto.vlPromocional > 0" color="primary">
+              R$ {{produto.vlPromocional}}
+            </ion-text>
+            <ion-text *ngIf="produto.vlPromocional <= 0" color="primary">
+              R$ {{produto.vlProdutoBr}}
+            </ion-text>
+          </ion-card-title>
         </ion-card-header>
         <ion-card-content>
           <ion-label>
-            <p>
+            <!--p>
               <ion-text color="primary">
                 Valor: R$ {{produto.vlProdutoBr}}
               </ion-text>
-            </p>
-            <p>
-              <ion-text color="secondary">
+            </p-->
+            
+              <ion-text color="warning">
                 Frete: R$ {{produto.vlFreteBr}}
               </ion-text>
-            </p>
+            
             <hr/>
           </ion-label>
 

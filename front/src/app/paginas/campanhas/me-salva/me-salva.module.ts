@@ -7,14 +7,22 @@ import { IonicModule } from '@ionic/angular';
 
 import { MeSalvaPage } from './me-salva.page';
 import { TabsPageRoutingModule } from '../tabs-routing.module';
+import { ModalPatrocinadoresPage } from '../modal-patrocinadores/modal-patrocinadores.page';
+import { ModalTransfereFundosPage } from '../modal-transfere-fundos/modal-transfere-fundos.page';
+import { BrMaskerModule } from 'br-mask';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    TabsPageRoutingModule
+    TabsPageRoutingModule,
+    BrMaskerModule
   ],
-  declarations: [MeSalvaPage]
+  declarations: [MeSalvaPage,ModalPatrocinadoresPage,ModalTransfereFundosPage],
+  entryComponents: [
+    ModalPatrocinadoresPage,
+    ModalTransfereFundosPage
+  ]
 })
 export class MeSalvaPageModule { }

@@ -1,0 +1,32 @@
+<ion-header>
+
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+    <ion-title>Patrocinadores - Sponsors</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <!-- List of Text Items -->
+  <ion-list *ngFor="let patrocinador of listProdutos">
+    <ion-item>
+      <ion-badge slot="end" color="secondary">QTD: {{patrocinador.nuQuantidade}}</ion-badge>
+      <ion-label>
+        ({{patrocinador.codigo}}) {{patrocinador.nome}}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-round-back"></ion-icon> Voltar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

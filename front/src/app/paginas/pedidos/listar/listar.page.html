@@ -4,7 +4,7 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>
-      Salva Nóix - SPONSOR ME!
+      Carrinho - Compras
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -12,23 +12,18 @@
 
   <ion-card *ngFor="let pedido of listPedidos">
     <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-
       <ion-item>
-        <ion-icon name="appstore" slot="start"></ion-icon>
-        <ion-label>Sponsorship: {{pedido.idPedido}} </ion-label>
+        <ion-icon name="cart" slot="start"></ion-icon>
+        <ion-label>Pedido: {{pedido.idPedido}} </ion-label>
         <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-          <ion-icon name="contacts"></ion-icon>
+          <ion-icon name="list"></ion-icon>
         </ion-button>
       </ion-item>
-
     </ion-card-header>
     <ion-card-content>
 
       <ion-item>
-        <ion-avatar slot="start">
-          <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
-        </ion-avatar>
-        <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
+        <ion-label (click)="onViewPerfil()">Status: Em Andamento!</ion-label>
       </ion-item>
 
       <ion-item>
@@ -36,23 +31,15 @@
         <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
         <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
         &nbsp;
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
+        <!--ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
           <ion-icon name="gift"></ion-icon>
-        </ion-button>
+        </ion-button-->
 
       </ion-item>
 
       <ion-item>
-        <ion-thumbnail slot="start">
-          <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
-        </ion-thumbnail>
-        <ion-label>Shape Gringo</ion-label>
-        <ion-badge class="ion-text-end" color="warning">R$ 80,00</ion-badge>
-      </ion-item>
-
-      <ion-item>
-        <ion-label>Frete</ion-label>
-        <ion-badge class="ion-text-end" color="danger">R$ 20,00</ion-badge>
+          <ion-label>Valor total da compra</ion-label>
+          <ion-badge class="ion-text-end">R$ 240,00</ion-badge>
       </ion-item>
 
       <ion-item *ngIf="!pedido.isRecebido">

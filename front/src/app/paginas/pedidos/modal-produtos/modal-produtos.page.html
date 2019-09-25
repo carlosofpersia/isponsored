@@ -4,7 +4,7 @@
     <ion-button fill="light" slot="end" (click)="closeModal()">
       <ion-icon name="arrow-round-back"></ion-icon> Voltar
     </ion-button>
-    <ion-title>Patrocinadores - Sponsors</ion-title>
+    <ion-title>Produtos</ion-title>
   </ion-toolbar>
 
 </ion-header>
@@ -14,12 +14,20 @@
   <!-- List of Text Items -->
   <ion-list *ngFor="let produto of listProdutos">
     <ion-item>
-      <ion-badge slot="end" color="secondary">QTD: {{produto.nuQuantidade}}</ion-badge>
       <ion-label>
-        ({{produto.codigo}}) {{produto.nome}}
+        {{produto.nome}}
       </ion-label>
+      <ion-badge slot="end" color="primary">R$ {{produto.valor}}</ion-badge>
     </ion-item>
+
+    <ion-item>
+        <ion-label>
+          Frete: 
+        </ion-label>
+        <ion-badge slot="end" color="secondary">R$ {{produto.vlFrete}}</ion-badge>
+      </ion-item>
   </ion-list>
+
 
 </ion-content>
 

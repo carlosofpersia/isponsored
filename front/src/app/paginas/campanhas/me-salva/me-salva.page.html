@@ -1,9 +1,98 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>me-salva</ion-title>
-  </ion-toolbar>
-</ion-header>
-
+<!--ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>
+        Me Salva - SPONSOR ME!
+      </ion-title>
+    </ion-toolbar>
+  </ion-header-->
 <ion-content>
 
+  <ion-card *ngFor="let pedido of listPedidos">
+    <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+
+      <ion-item>
+        <ion-icon name="appstore" slot="start"></ion-icon>
+        <ion-label>Sponsorship: {{pedido.idPedido}} </ion-label>
+        <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
+          <ion-icon name="contacts"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+    </ion-card-header>
+    <ion-card-content>
+
+      <ion-item>
+        <ion-avatar slot="start">
+          <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
+        </ion-avatar>
+        <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
+      </ion-item>
+
+      <ion-item>
+        <!-- Default Progressbar with 50 percent -->
+        <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
+        <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+        &nbsp;
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
+          <ion-icon name="gift"></ion-icon>
+        </ion-button>
+
+      </ion-item>
+
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y">
+        </ion-thumbnail>
+        <ion-label>Shape Gringo</ion-label>
+        <ion-badge class="ion-text-end" color="warning">R$ 80,00</ion-badge>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Frete</ion-label>
+        <ion-badge class="ion-text-end" color="danger">R$ 20,00</ion-badge>
+      </ion-item>
+
+      <ion-item *ngIf="!pedido.isRecebido">
+        <ion-label>Recebido</ion-label>
+        <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}" (click)="onRecebido(pedido)"></ion-toggle>
+        <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.idPedido)">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item *ngIf="pedido.isRecebido">
+        <div>
+          Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+        </div>
+        <div *ngIf="pedido.isRecebido && pedido.nuDiasAtraso > 1">
+          <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
+        </div>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+  <br/>
+  <br/>
+  <br/>
+  <br/>
+
+  <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="onLancarPedido()">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-->
+
 </ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-label></ion-label>
+      <ion-badge color="tertiary" slot="end">Saldo: R$ {{transfereFundos.vlCaixa}}</ion-badge>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

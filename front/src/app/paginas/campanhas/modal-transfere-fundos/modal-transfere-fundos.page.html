@@ -1,0 +1,40 @@
+<ion-content>
+  <ion-card>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-card-title>
+          <ion-icon name="wallet"></ion-icon>Patrocinar </ion-card-title>
+        <ion-badge color="tertiary" slot="end">Saldo: R$ {{transfereFundos.vlCaixa}}</ion-badge>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="fixed">
+          * Add Valor:</ion-label>
+        <ion-input required clearInput placeholder="0,00" [(ngModel)]="transfereFundos.vlPatrocinar" type="text" [brmasker]="{money:true}"></ion-input>
+      </ion-item>
+
+      <ion-item style="margin : 1em;padding: 1em;">
+        <ion-button expand="block" size="large" slot="start" fill="solid" (click)="onAddRemoverFundos(false)" color="danger">
+          <ion-icon name="thumbs-down"></ion-icon>
+        </ion-button>
+
+        <ion-button expand="block" size="large" slot="end" fill="solid" (click)="onAddRemoverFundos(true)" color="secondary">
+          <ion-icon name="thumbs-up"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item>
+        <ion-button fill="light" (click)="closeModal()">
+          <ion-icon name="close"></ion-icon> Cancelar
+        </ion-button>
+        <ion-button expand="block" slot="end" fill="outline" (click)="onSalvarFundos()" color="secondary" class="ion-no-margin">
+          <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Confirmar&nbsp;
+          <!--ion-spinner name="dots"></ion-spinner-->
+        </ion-button>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>
