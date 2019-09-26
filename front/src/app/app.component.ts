@@ -25,7 +25,7 @@ export class AppComponent {
       icon: 'appstore'
     },
     {
-      title: 'Carrinho',
+      title: 'Carrinho - Compras',
       url: '/carrinho-compras',
       icon: 'cart'
     },

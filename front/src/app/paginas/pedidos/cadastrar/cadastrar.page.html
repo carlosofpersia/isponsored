@@ -44,7 +44,7 @@
     <ion-radio-group>
 
       <ion-card *ngFor="let produto of listProdutos" 
-                style="width: 46%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
+                style="width: 45%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
         <ion-card-header>
           <ion-card-title>
             <ion-text *ngIf="produto.vlPromocional > 0" color="primary">
@@ -78,8 +78,8 @@
           </ion-item>
 
           <ion-item *ngIf="params.pedido.idTipoPedido === 1">
-            <span slot="end">Comprar</span>
-            <ion-checkbox [checked]="produto.isChecked" slot="end" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
+            <ion-label>Comprar</ion-label>
+            <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
           </ion-item>
 
           <p *ngIf="params.pedido.idTipoPedido === 2">
