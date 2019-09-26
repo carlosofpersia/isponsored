@@ -81,9 +81,6 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
         $cdEmpresa = (int) $params['cdEmpresa'];
         $produtos = Produtos::listByEmpresa($cdEmpresa);
         $arrProdutos = array_map(function($arr) use ($cdEmpresa) {
-            //$vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
-            //$vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
-            //$vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
             return [
                 'idProduto' => (int) $arr["id_produto"],
                 'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
@@ -93,10 +90,9 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
                 'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
                 'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
                 'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-                'isEstoque' => $isEstoque,
+                'isEstoque' => $arr["is_estoque"] ? true : false,
                 'imagem' => $arr["tx_path"]
             ];
-            return $arr;
         }, $produtos);
 
         echo json_encode($arrProdutos);
@@ -114,9 +110,6 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
         $cdCategoria = (int) $params['cdCategoria'];
         $produtos = Produtos::listByCategoria($cdCategoria);
         $arrProdutos = array_map(function($arr) use ($cdCategoria) {
-            //$vlProduto = ($arr["vl_produto"]) ? number_format($arr["vl_produto"], 2, ',', '.') : 0;
-            //$vlPromocional = ($arr["vl_promocional"]) ? number_format($arr["vl_promocional"], 2, ',', '.') : 0;
-            //$vlFrete = ($arr["vl_frete"]) ? number_format($arr["vl_frete"], 2, ',', '.') : 0;
             return [
                 'idProduto' => (int) $arr["id_produto"],
                 'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
@@ -126,10 +119,38 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
                 'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
                 'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
                 'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-                'isEstoque' => $isEstoque,
+                'isEstoque' => $arr["is_estoque"] ? true : false,
                 'imagem' => $arr["tx_path"]
             ];
-            return $arr;
+        }, $produtos);
+        echo json_encode($arrProdutos);
+    } catch (Exception $ex) {
+        echo json_encode("Exception: " . $ex->getMessage());
+    }
+});
+
+/**
+ * https://luzicity.com.br/app-sponsored/vitrine/list-produtos/pagina/2
+ * 
+ */
+$app->get('/vitrine/list-produtos/pagina/{numPagina}', function($request, $response, $params) use ($app) {
+    try {
+        $numPagina = (int) $params['numPagina'];
+        $produtos = Produtos::listAll($numPagina);
+        $arrProdutos = array_map(function($arr) use ($numPagina) {
+            return [
+                'idProduto' => (int) $arr["id_produto"],
+                'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
+                'noProduto' => $arr["no_produto"],
+                'txResumo' => $arr["tx_resumo"],
+                'descricao' => $arr["ds_produto"],
+                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
+                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
+                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
+                'isEstoque' => $arr["is_estoque"] ? true : false,
+                'imagem' => $arr["tx_path"],
+                'pagina' => $numPagina
+            ];
         }, $produtos);
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {

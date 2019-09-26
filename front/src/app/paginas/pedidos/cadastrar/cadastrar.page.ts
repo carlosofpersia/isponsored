@@ -59,7 +59,10 @@ export class CadastrarPage implements OnInit {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
-      this.getListTipoPedidos();
+      //this.getListTipoPedidos();
+      this.params.pedido.idTipoPedido = 1;
+      this.getEmpresas();
+      this.getProdutosAll(0);
     }
   }
 
@@ -243,11 +246,44 @@ export class CadastrarPage implements OnInit {
             } else {
               obj.isChecked = false;
             }
+            return obj;
+          }, this.params.pedido.formComprar);
+          this.produtosLength = listDados.length;
+        }, err => {
+          const success = err.json();
+          urlService.presentAlert('Error!', success.message);
+        }, () => {
+          urlService.fecharLoding();
+        });
+  }
 
+  private getProdutosAll(numPagina) {
 
+    const urlService = this.pedidosService.urlService;
+    urlService.exibirLoading("Buscando Produtos...");
+    let url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/1';
+    console.log(url);
 
+    this.pedidosService.http.get(url, {})
+      .pipe(map(res => res.json()))
+      .subscribe(
+        listDados => {
+          console.log(listDados);
+          this.listProdutos = listDados.map((obj) => {
+            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
 
+            let index = this.params.pedido.formComprar.findIndex((ativo) => {
+              return ativo.idProduto == obj.idProduto;
+            }, obj);
 
+            console.log('getProdutos.index: ' + index);
+            if (index > -1) {
+              obj.isChecked = this.params.pedido.formComprar[index].isChecked;
+            } else {
+              obj.isChecked = false;
+            }
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = listDados.length;
@@ -277,10 +313,9 @@ export class CadastrarPage implements OnInit {
 
     const urlService = this.pedidosService.urlService;
     const navController = this.navController;
-    setTimeout(function() {
+    setTimeout(function () {
       (urlService).presentAlert('Sucesso!', "Visualizar pedido.");
-      //vitrine-sponsored ou vitrine-sponsorme
-      return (navController).navigateRoot('vitrine-sponsorme');
+      return (navController).navigateRoot('carrinho-compras');
     }, 1000);
 
     /*

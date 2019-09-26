@@ -6,7 +6,7 @@
     <ion-title>Vitrine - Loja</ion-title>
   </ion-toolbar>
 
-  <ion-item>
+  <!--ion-item>
     <ion-label>Sponsor-ME!</ion-label>
     <ion-select [interfaceOptions]="customActionSheetOptions" okText="OK" cancelText="Cancelar" interface="alert" (ionChange)="onChangeTipoPedido($event)"
       multiple="false" placeholder="Comprar|Sponsor-ME!">
@@ -14,7 +14,7 @@
         {{tipoPedido.noTipoPedido}}
       </ion-select-option>
     </ion-select>
-  </ion-item>
+  </ion-item-->
 
   <ion-item>
     <ion-label>Empresa</ion-label>
@@ -43,31 +43,27 @@
   <ion-list>
     <ion-radio-group>
 
-      <ion-card *ngFor="let produto of listProdutos">
+      <ion-card *ngFor="let produto of listProdutos" 
+                style="width: 46%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
         <ion-card-header>
-          <ion-card-subtitle>{{produto.noProduto}}</ion-card-subtitle>
-          <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
           <ion-card-title>
             <ion-text *ngIf="produto.vlPromocional > 0" color="primary">
-              R$ {{produto.vlPromocional}}
+              R$ {{produto.vlPromocionalBr}}
             </ion-text>
             <ion-text *ngIf="produto.vlPromocional <= 0" color="primary">
               R$ {{produto.vlProdutoBr}}
             </ion-text>
           </ion-card-title>
+          <ion-card-subtitle *ngIf="produto.vlFrete > 0">
+            Frete: R$ {{produto.vlFreteBr}}
+          </ion-card-subtitle>
+          <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
         </ion-card-header>
         <ion-card-content>
           <ion-label>
-            <!--p>
-              <ion-text color="primary">
-                Valor: R$ {{produto.vlProdutoBr}}
-              </ion-text>
-            </p-->
-            
-              <ion-text color="warning">
-                Frete: R$ {{produto.vlFreteBr}}
-              </ion-text>
-            
+            <ion-text color="tertiary">
+              {{produto.noProduto}}
+            </ion-text>
             <hr/>
           </ion-label>
 
@@ -103,7 +99,7 @@
 
           </p>
 
-          <ion-item>
+          <ion-item *ngIf="produto.txResumo">
             <p>
               <ion-text color="tertiary">
                 <sub>{{produto.txResumo}}</sub>
@@ -119,25 +115,6 @@
 
 
 
-  <!--ion-grid>
-    <ion-row>
-      <ion-col>
-        <div>
-          1 of 3
-        </div>
-      </ion-col>
-      <ion-col>
-        <div>
-          2 of 3
-        </div>
-      </ion-col>
-      <ion-col>
-        <div>
-          3 of 3
-        </div>
-      </ion-col>
-    </ion-row>
-  </ion-grid-->
 
 </ion-content>
 
@@ -151,6 +128,7 @@
       <sub>Frete: R$ {{params.pedido.vlTotalFrete}}</sub>
     </p>
     <ion-badge color="tertiary" slot="end">Meu saldo: R$ {{params.carteira.vlSaldo}}</ion-badge>
+
   </ion-item>
   <ion-toolbar>
     <ion-button expand="block" (click)="onClickSalvar()" type="submit">Efetuar {{params.pedido.idTipoPedido == 2 ? 'Sponsor-ME' : 'Compra'}}!
