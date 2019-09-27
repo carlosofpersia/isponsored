@@ -7,6 +7,9 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ListarPage implements OnInit {
 
+
+  public vendedoresList: any [];
+
   constructor() { }
 
   ngOnInit() {

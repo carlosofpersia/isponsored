@@ -7,7 +7,6 @@ import { NavParams, ModalController } from '@ionic/angular';
   styleUrls: ['./modal-enderecos.page.scss'],
 })
 export class ModalEnderecosPage implements OnInit {
-    s
 
   // Data passed in by componentProps -> parametros
   @Input() listEnderecos: string;

@@ -8,13 +8,23 @@ import { IonicModule } from '@ionic/angular';
 import { ModalTransfereFundosPage } from './modal-transfere-fundos.page';
 import { BrMaskerModule } from 'br-mask';
 
+const routes: Routes = [
+  {
+    path: '',
+    component: ModalTransfereFundosPage
+  }
+];
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    BrMaskerModule
+    BrMaskerModule,
+    RouterModule.forChild(routes)
   ],
-  declarations: [ModalTransfereFundosPage]
+  declarations: [ModalTransfereFundosPage],
+  exports: [
+  ]
 })
-export class ModalTransfereFundosPageModule {}
+export class ModalTransfereFundosPageModule { }

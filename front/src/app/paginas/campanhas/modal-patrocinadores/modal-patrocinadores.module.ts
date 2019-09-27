@@ -21,6 +21,8 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes)
   ],
-  declarations: [ModalPatrocinadoresPage]
+  declarations: [ModalPatrocinadoresPage],
+  exports: [
+  ]
 })
-export class ModalPatrocinadoresPageModule {}
+export class ModalPatrocinadoresPageModule { }

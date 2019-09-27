@@ -7,8 +7,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { DetalhesPage } from './detalhes.page';
 import { TabsPageRoutingModule } from '../../tabs-routing.module';
-import { ModalTelefonesPage } from '../modal-telefones/modal-telefones.page';
-import { ModalEnderecosPage } from '../modal-enderecos/modal-enderecos.page';
+import { EmpresaPageModule } from '../empresa.module';
 
 /*
 const routes: Routes = [
@@ -24,12 +23,10 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
-    TabsPageRoutingModule
+    TabsPageRoutingModule,
+    EmpresaPageModule
   ],
-  declarations: [DetalhesPage, ModalTelefonesPage, ModalEnderecosPage],
-  entryComponents: [
-    ModalTelefonesPage,
-    ModalEnderecosPage
-  ]
+  declarations: [DetalhesPage],
+  entryComponents: []
 })
 export class DetalhesPageModule { }

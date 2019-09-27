@@ -12,4 +12,10 @@ export class ListarPage implements OnInit {
   ngOnInit() {
   }
 
+
+  public onAddVendedor() {
+
+    console.log('onAddVendedor');
+  }
+
 }

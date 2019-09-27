@@ -184,7 +184,7 @@ export class MeSalvaPage implements OnInit {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalPatrocinadoresPage,
       componentProps: {
-        'listProdutos': listProdutos
+        'listPatrocinadores': listProdutos
       }
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {

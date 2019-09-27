@@ -10,8 +10,7 @@ import { IonicModule } from '@ionic/angular';
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
-    CarteiraPageModule
+    IonicModule
   ],
   declarations: []
 })

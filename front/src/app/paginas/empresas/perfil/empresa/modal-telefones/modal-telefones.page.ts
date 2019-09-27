@@ -6,12 +6,12 @@ import { NavParams, ModalController } from '@ionic/angular';
   templateUrl: './modal-telefones.page.html',
   styleUrls: ['./modal-telefones.page.scss'],
 })
-export class ModalTelefonesPage implements OnInit {s
+export class ModalTelefonesPage implements OnInit {
 
   // Data passed in by componentProps -> parametros
   @Input() listTelefones: string;
 
-  constructor(private navParams:NavParams, private modalCtrl:ModalController) {
+  constructor(private navParams: NavParams, private modalCtrl: ModalController) {
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('listTelefones'));
   }
@@ -19,12 +19,11 @@ export class ModalTelefonesPage implements OnInit {s
   ngOnInit() {
   }
 
-public onAddTelefone(){
-  console.log('onAddTelefone');
-}
+  public onAddTelefone() {
+    console.log('onAddTelefone');
+  }
 
-public closeModal()
-  {
+  public closeModal() {
     this.modalCtrl.dismiss();
   }
 }

@@ -127,7 +127,7 @@ export class PagamentoPage implements OnInit {
     });
   }
 
-  onChangeValueAfter() {
+  onChangeValueAfter(ev: any) {
     if (this.pagSeguro.isActive) {
       this.cleanAndInit(false);
     }
