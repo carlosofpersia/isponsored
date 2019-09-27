@@ -12,13 +12,30 @@ use \Essencials\Model\Pedidos;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
+class ApiVitrine {
 
+    public static function arrProdutos($arr) {
+        return [
+            'idProduto' => (int) $arr["id_produto"],
+            'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
+            'noProduto' => $arr["no_produto"],
+            'txResumo' => $arr["tx_resumo"],
+            'descricao' => $arr["ds_produto"],
+            'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
+            'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
+            'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
+            'isEstoque' => $arr["is_estoque"] ? true : false,
+            'imagem' => $arr["tx_path"]
+        ];
+    }
+
+}
 
 /**
  * Lista as empresas que o usuário pode visualizar.
- * @link https://luzicity.com.br/app-sponsored/vitrine/combo-empresas/cd-usuario/14
+ * @link https://luzicity.com.br/app-sponsored/vitrine/combo-empresas/cd-usuario/14/pagina/2
  */
-$app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}'
+$app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/pagina/{numPagina}'
         , function($req, $res, $args) use ($app) {
     try {
 
@@ -28,6 +45,15 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}'
         } else {
             throw new Exception("Usuário Obrigatório!");
         }
+
+        $numPagina = 0;
+        if (isset($args['numPagina'])) {
+            $numPagina = (int) $args['numPagina'];
+        } else {
+            throw new Exception("Número página obrigatório!");
+        }
+
+        //empresas
         $empresas = Empresa::comboAll();
         $arrEmpresas = array_map(function($arr) {
             return [
@@ -35,8 +61,9 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}'
                 'noEmpresa' => (strlen($arr["no_fantasia"]) >= 2) ? $arr["no_fantasia"] : $arr["no_razao_social"],
                 'nuCpf' => $arr["nu_cnpj_cpf"],
             ];
-            return $arr;
         }, $empresas);
+
+        //pedidos
         $pedido = Pedidos::hasPedido($cdUsuario);
         $hasPedido = ['hasPedido' => false, 'qtde' => 0];
         if (array_key_exists(0, $pedido)) {
@@ -44,7 +71,19 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}'
             $hasPedido['hasPedido'] = ($qtd > 0) ? true : false;
             $hasPedido['qtde'] = $qtd;
         }
-        echo json_encode(['empresas' => $arrEmpresas, 'pedido' => $hasPedido]);
+
+        //produtos
+        $produtos = Produtos::listAll($numPagina);
+        $arrProdutos = array_map(function($arr) use ($numPagina) {
+            return ApiVitrine::arrProdutos($arr);
+        }, $produtos);
+
+        //out
+        echo json_encode([
+            'empresas' => $arrEmpresas
+            , 'pedido' => $hasPedido
+            , 'produtos' => $arrProdutos
+        ]);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
     }
@@ -81,18 +120,7 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
         $cdEmpresa = (int) $params['cdEmpresa'];
         $produtos = Produtos::listByEmpresa($cdEmpresa);
         $arrProdutos = array_map(function($arr) use ($cdEmpresa) {
-            return [
-                'idProduto' => (int) $arr["id_produto"],
-                'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
-                'noProduto' => $arr["no_produto"],
-                'txResumo' => $arr["tx_resumo"],
-                'descricao' => $arr["ds_produto"],
-                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
-                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
-                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-                'isEstoque' => $arr["is_estoque"] ? true : false,
-                'imagem' => $arr["tx_path"]
-            ];
+            return ApiVitrine::arrProdutos($arr);
         }, $produtos);
 
         echo json_encode($arrProdutos);
@@ -110,18 +138,7 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
         $cdCategoria = (int) $params['cdCategoria'];
         $produtos = Produtos::listByCategoria($cdCategoria);
         $arrProdutos = array_map(function($arr) use ($cdCategoria) {
-            return [
-                'idProduto' => (int) $arr["id_produto"],
-                'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
-                'noProduto' => $arr["no_produto"],
-                'txResumo' => $arr["tx_resumo"],
-                'descricao' => $arr["ds_produto"],
-                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
-                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
-                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-                'isEstoque' => $arr["is_estoque"] ? true : false,
-                'imagem' => $arr["tx_path"]
-            ];
+            return ApiVitrine::arrProdutos($arr);
         }, $produtos);
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
@@ -138,19 +155,7 @@ $app->get('/vitrine/list-produtos/pagina/{numPagina}', function($request, $respo
         $numPagina = (int) $params['numPagina'];
         $produtos = Produtos::listAll($numPagina);
         $arrProdutos = array_map(function($arr) use ($numPagina) {
-            return [
-                'idProduto' => (int) $arr["id_produto"],
-                'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
-                'noProduto' => $arr["no_produto"],
-                'txResumo' => $arr["tx_resumo"],
-                'descricao' => $arr["ds_produto"],
-                'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
-                'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
-                'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-                'isEstoque' => $arr["is_estoque"] ? true : false,
-                'imagem' => $arr["tx_path"],
-                'pagina' => $numPagina
-            ];
+            return ApiVitrine::arrProdutos($arr);
         }, $produtos);
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {

@@ -62,7 +62,7 @@ export class CadastrarPage implements OnInit {
       //this.getListTipoPedidos();
       this.params.pedido.idTipoPedido = 1;
       this.getEmpresas();
-      this.getProdutosAll(0);
+      //this.getProdutosAll(0);
     }
   }
 
@@ -121,7 +121,7 @@ export class CadastrarPage implements OnInit {
     const urlService = this.pedidosService.urlService;
     urlService.exibirLoading("Buscando empresas...");
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario;
+    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/1';
     this.pedidosService.http.get(url, {})
       .pipe(map(res => res.json()))
       .subscribe(
@@ -135,8 +135,30 @@ export class CadastrarPage implements OnInit {
               noCategoria: 'Nenhuma categoria'
             }
           ];
+
+          //Produtos gerais, melhorar isso.
+          this.listProdutos = (listDados.produtos).map((obj) => {
+            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
+
+            let index = this.params.pedido.formComprar.findIndex((ativo) => {
+              return ativo.idProduto == obj.idProduto;
+            }, obj);
+
+            console.log('getProdutos.index: ' + index);
+            if (index > -1) {
+              obj.isChecked = this.params.pedido.formComprar[index].isChecked;
+            } else {
+              obj.isChecked = false;
+            }
+            return obj;
+          }, this.params.pedido.formComprar);
+          this.produtosLength = (listDados.produtos).length;
+
         }, err => {
           const success = err.json();
+          urlService.fecharLoding();
           urlService.presentAlert('Error!', success.message);
         }, () => {
           urlService.fecharLoding();
