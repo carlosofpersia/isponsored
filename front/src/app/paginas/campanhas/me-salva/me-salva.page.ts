@@ -173,7 +173,7 @@ export class MeSalvaPage implements OnInit {
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
-        console.log('The result:', detail.data);
+        console.log('The result:', detail);
       }
     });
     return await modal.present();
@@ -189,7 +189,7 @@ export class MeSalvaPage implements OnInit {
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
-        console.log('The result:', detail.data);
+        console.log('The result:', detail);
       }
     });
     return await modal.present();

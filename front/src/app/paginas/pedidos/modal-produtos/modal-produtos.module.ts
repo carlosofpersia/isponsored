@@ -5,8 +5,6 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { IonicModule, NavParams } from '@ionic/angular';
 import { ModalProdutosPage } from './modal-produtos.page';
-import { ListarPage } from '../listar/listar.page';
-import { ListarPageModule } from '../listar/listar.module';
 
 const routes: Routes = [
   {

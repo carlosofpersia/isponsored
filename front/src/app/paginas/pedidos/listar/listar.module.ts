@@ -22,12 +22,11 @@ const routes: Routes = [
     FormsModule,
     IonicModule,
     RouterModule.forChild(routes),
-    BrMaskerModule,
-    PedidosPageModule
+    BrMaskerModule
   ],
-  declarations: [ListarPage],
+  declarations: [ListarPage, ModalProdutosPage],
   entryComponents: [
-    
+    ModalProdutosPage
   ],
   exports: [
     

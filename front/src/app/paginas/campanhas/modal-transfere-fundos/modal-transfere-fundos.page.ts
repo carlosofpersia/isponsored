@@ -22,7 +22,7 @@ export class ModalTransfereFundosPage implements OnInit {
     private carteiraService: CarteiraService
   ) {
     // componentProps can also be accessed at construction time using NavParams
-    console.log(navParams.get('fundos'));
+    console.log(navParams.get('transfereFundos'));
   }
 
   ngOnInit() { }

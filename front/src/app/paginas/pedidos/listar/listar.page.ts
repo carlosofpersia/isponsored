@@ -41,6 +41,7 @@ export class ListarPage implements OnInit {
       this.navController.navigateRoot('login');
     } else {
       this.listPedidos = [];
+      this.listProdutos = [];
       this.getPedidos();
     }
   }
@@ -68,6 +69,9 @@ export class ListarPage implements OnInit {
   }
 
   public onListProdutos(pedido) {
+    console.log('onListProdutos');
+    console.log(pedido);
+    
     this.pedidosService.urlService.exibirLoading("Buscando Pedidos...");
     const cdPedido = pedido.idPedido;
     const cdEmpresa = pedido.idEmpresa;
@@ -85,6 +89,7 @@ export class ListarPage implements OnInit {
             return this.pedidosService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
           }
         });
+        
   }
 
   async onDelete(cdPedido) {
@@ -166,7 +171,7 @@ export class ListarPage implements OnInit {
     });
     return await modal.present();
   }
-
+  
   private setParams(params: any[]) {
     params.map(
       obj => {
@@ -176,4 +181,5 @@ export class ListarPage implements OnInit {
     );
     return params;
   }
+
 }
