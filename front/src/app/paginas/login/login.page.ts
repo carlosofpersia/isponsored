@@ -25,8 +25,8 @@ export class LoginPage implements OnInit {
     private passIdService: PassIdService,
     private router: Router
   ) {
-    this.email = '';
-    this.password = '';
+    this.email = 'carloseduardophp@gmail.com';
+    this.password = 'skater';
 
     this.href = this.router.url;
     let noRota = (this.router.url).substr(1, (this.router.url).length);

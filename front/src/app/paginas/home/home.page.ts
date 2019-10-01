@@ -41,8 +41,13 @@ export class HomePage {
     this.navController.navigateRoot('vitrine-loja');
   }
 
+
   onCarrinhoCompras() {
     this.navController.navigateRoot('carrinho-compras');
+  }
+
+  onVitrineCampanhas() {
+    this.navController.navigateRoot('vitrine-campanhas');
   }
 
   onSalvaNoix() {

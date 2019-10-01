@@ -30,7 +30,7 @@ const routes: Routes = [
   { path: 'vitrine-loja', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
   { path: 'carrinho-compras', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
   
-  { path: 'vitrine-campanhas', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
+  { path: 'vitrine-campanhas', loadChildren: './paginas/campanhas/loja/loja.module#LojaPageModule' },
   { path: 'campanhas-tabs', loadChildren: './paginas/campanhas/tabs/tabs.module#TabsPageModule' },
 
 ];
