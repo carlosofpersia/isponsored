@@ -66,6 +66,14 @@ export class LojaPage implements OnInit {
     }
   }
 
+
+  listProdutosOutput($e) {
+    console.log('listProdutosOutput');
+    console.log($e);
+
+    this.listProdutosOutput = $e;
+  }
+
   public onChangeTipoPedido(ev: any) {
     console.log('onChangeTipoPedido');
     const objPedido = ev.target.value;
@@ -358,6 +366,7 @@ export class LojaPage implements OnInit {
 
   public onSave() {
     console.log('onSave');
+
 
     console.log(this.params.pedido);
     console.log(this.params.pedido.formComprar);

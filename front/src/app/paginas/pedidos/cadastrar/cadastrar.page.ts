@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output } from '@angular/core';
 
 import { map } from 'rxjs/operators';
 import { UrlService } from '../../../provider/url.service';
@@ -55,12 +55,17 @@ export class CadastrarPage implements OnInit {
     this.loadInit();
   }
 
+  //@Output() listProdutosOutput: EventEmitter<any> = new EventEmitter<any>();
+
   ngOnInit() {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
       //this.getListTipoPedidos();
+      
       this.params.pedido.idTipoPedido = 1;
+
+      //this.listProdutosOutput.emit(this.params.pedido.idTipoPedido);
       this.getEmpresas();
       //this.getProdutosAll(0);
     }

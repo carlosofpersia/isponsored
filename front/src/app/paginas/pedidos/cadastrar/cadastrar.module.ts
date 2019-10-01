@@ -21,6 +21,9 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes),
   ],
-  declarations: [CadastrarPage]
+  declarations: [CadastrarPage],
+  exports: [
+    
+  ]
 })
 export class CadastrarPageModule {}
