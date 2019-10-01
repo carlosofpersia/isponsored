@@ -11,7 +11,22 @@ import { Http } from '@angular/http';
 })
 export class CadastrarPage implements OnInit {
 
-  usuario: {} = {};
+  usuario: {
+    nome: string,
+    email: string,
+    cpf: string,
+    telefone: string,
+    senha: string,
+    resenha: string,
+
+  } = {
+    nome: '',
+    email: '',
+    cpf: '',
+    telefone: '',
+    senha: '',
+    resenha: '',
+  };
 
   constructor(
     public navController: NavController,

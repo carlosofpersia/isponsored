@@ -18,7 +18,7 @@
 
   <ion-item>
     <ion-label>Empresa</ion-label>
-    <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" placeholder="Empresas" multiple="false"
+    <ion-select interface="action-sheet" placeholder="Empresas" multiple="false"
       (click)="onClickComboEmpresa()" (ionChange)="onChangeEmpresa($event)">
       <ion-select-option *ngFor="let empresa of listEmpresas" [value]="empresa">
         {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noEmpresa}}

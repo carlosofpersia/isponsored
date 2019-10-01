@@ -153,10 +153,6 @@ export class ListarPage implements OnInit {
     return this.navController.navigateRoot('vitrine-loja');
   }
 
-  public onViewPerfil() {
-    return this.navController.navigateRoot('usuario-tabs');
-  }
-
   async presentModalProdutos(listProdutos) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalProdutosPage,

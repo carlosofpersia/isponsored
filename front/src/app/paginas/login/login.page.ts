@@ -14,8 +14,8 @@ import { Router } from '@angular/router';
 })
 export class LoginPage implements OnInit {
 
-  email: string = 'carloseduardophp@gmail.com';
-  password: string = 'skater';
+  email: string;
+  password: string;
   href:string;
 
   constructor(public http: Http,
@@ -25,8 +25,8 @@ export class LoginPage implements OnInit {
     private passIdService: PassIdService,
     private router: Router
   ) {
-    //this.email = "carloseduardophp@gmail.com";
-    //this.password = "skater";
+    this.email = '';
+    this.password = '';
 
     this.href = this.router.url;
     let noRota = (this.router.url).substr(1, (this.router.url).length);
@@ -42,15 +42,16 @@ export class LoginPage implements OnInit {
   async onLogin() {
 
     let isSuccess = true;
-    if (this.email == undefined
-      || this.password == undefined
+    if ((this.email == undefined || this.email == '')
+      || (this.password == undefined || this.password == '')
     ) {
       isSuccess = false;
-      this.urlService.presentAlert('Atenção', 'Preencha todos os campos!');
+      return this.urlService.presentAlert('Atenção!', 'Preencha todos os campos.');
     }
 
     if ((/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(this.email) == false) {
       isSuccess = false;
+      return this.urlService.presentAlert('Atenção!', 'E-mail inválido.');
     }
 
     if (isSuccess) {
@@ -69,10 +70,10 @@ export class LoginPage implements OnInit {
                 this.passIdService.setPassId( data.dados );
                 this.navController.navigateBack('home');
               } else {
-                this.urlService.presentAlert('Atenção', 'Usuário Bloqueado!');
+                this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado.');
               }
             } else {
-              this.urlService.presentAlert('Atenção', data.result.message + '!');
+              this.urlService.presentAlert('Atenção!', data.result.message + '.');
             }
         });
     }
