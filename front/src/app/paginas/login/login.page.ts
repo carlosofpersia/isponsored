@@ -16,7 +16,7 @@ export class LoginPage implements OnInit {
 
   email: string;
   password: string;
-  href:string;
+  href: string;
 
   constructor(public http: Http,
     public urlService: UrlService,
@@ -31,7 +31,7 @@ export class LoginPage implements OnInit {
     this.href = this.router.url;
     let noRota = (this.router.url).substr(1, (this.router.url).length);
     console.log(noRota);
-    if( noRota == 'logout' ) {
+    if (noRota == 'logout') {
       this.onLogout();
     }
   }
@@ -67,7 +67,7 @@ export class LoginPage implements OnInit {
             if (data.result.success == true) {
               console.log(data.dados.isAtivo);
               if (data.dados.isAtivo) {
-                this.passIdService.setPassId( data.dados );
+                this.passIdService.setPassId(data.dados);
                 this.navController.navigateBack('home');
               } else {
                 this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado.');
@@ -75,7 +75,7 @@ export class LoginPage implements OnInit {
             } else {
               this.urlService.presentAlert('Atenção!', data.result.message + '.');
             }
-        });
+          });
     }
 
   }
@@ -91,5 +91,5 @@ export class LoginPage implements OnInit {
 
   public onEsqueciSenha() {
     this.navController.navigateRoot('esqueci-senha');
-  }  
+  }
 }

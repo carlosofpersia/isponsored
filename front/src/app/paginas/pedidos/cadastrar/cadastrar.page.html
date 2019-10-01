@@ -18,8 +18,7 @@
 
   <ion-item>
     <ion-label>Empresa</ion-label>
-    <ion-select interface="action-sheet" placeholder="Empresas" multiple="false"
-      (click)="onClickComboEmpresa()" (ionChange)="onChangeEmpresa($event)">
+    <ion-select interface="action-sheet" placeholder="Empresas" multiple="false" (click)="onClickComboEmpresa()" (ionChange)="onChangeEmpresa($event)">
       <ion-select-option *ngFor="let empresa of listEmpresas" [value]="empresa">
         {{ produtosLength > 0 ? '(' + produtosLength + ')' : ''}}{{empresa.noEmpresa}}
       </ion-select-option>
@@ -43,8 +42,7 @@
   <ion-list>
     <ion-radio-group>
 
-      <ion-card *ngFor="let produto of listProdutos" 
-                style="width: 45%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
+      <ion-card *ngFor="let produto of listProdutos" style="width: 45%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
         <ion-card-header>
           <ion-card-title>
             <ion-text *ngIf="produto.vlPromocional > 0" color="primary">

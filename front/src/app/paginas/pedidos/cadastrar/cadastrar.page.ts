@@ -126,6 +126,12 @@ export class CadastrarPage implements OnInit {
       .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
+          let listEmpresas = {
+            idEmpresa: 0,
+            noEmpresa: "Todas!",
+            nuCpf: "",
+          };
+          (listDados.empresas).push(listEmpresas);
           this.listEmpresas = listDados.empresas;
           this.params.pedido.hasPedido = listDados.pedido.hasPedido;
           this.params.pedido.qtde = listDados.pedido.qtde;
@@ -198,11 +204,16 @@ export class CadastrarPage implements OnInit {
     this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
     let url: string = urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
 
-    urlService.exibirLoading("Buscando categorias...");
+    urlService.exibirLoading("Buscando produtos e categorias...");
     this.pedidosService.http.get(url, {})
       .pipe(map(res => res.json()))
       .subscribe(
         res => {
+          let listCategorias = {
+            idCategoria: 0,
+            noCategoria: "Todas!"
+          }
+          res.push(listCategorias);
           this.listCategorias = res;
           this.getProdutos(true);
         }, err => {
@@ -226,25 +237,45 @@ export class CadastrarPage implements OnInit {
     const urlService = this.pedidosService.urlService;
     urlService.exibirLoading("Buscando Produtos...");
     let url: string = urlService.getUrl() + 'vitrine';
+
+
+    console.log(this.params.empresa.idEmpresa);
+
     if (isEmpresa) {
       if (this.params
-        && this.params.empresa
-        && this.params.empresa.idEmpresa) {
-        url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
-      } else {
-        urlService.fecharLoding();
-        return urlService.presentAlert('Atenção!', 'Selecione uma empresa válida.');
+        && this.params.empresa) {
+
+        if (this.params.empresa.idEmpresa > 0) {
+
+          url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
+        } else if (this.params.empresa.idEmpresa == 0) {
+
+          url = url + '/list-produtos/pagina/1';
+        } else {
+
+          urlService.fecharLoding();
+          return urlService.presentAlert('Atenção!', 'Selecione uma empresa válida.');
+        }
       }
     } else {
+
       if (this.params
         && this.params.categoria) {
+
         if (this.params.categoria.idCategoria > 0) {
+
           url = url + '/list-produtos/cd-categoria/' + this.params.categoria.idCategoria;
+
+        } else if (this.params.categoria.idCategoria == 0) {
+
+          url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
         } else {
+
           urlService.fecharLoding();
           return urlService.presentAlert('Atenção!', 'Selecione uma categoria válida.');
         }
       } else {
+
         return this.getProdutos(true);
       }
     }
