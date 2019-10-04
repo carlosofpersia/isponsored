@@ -14,7 +14,7 @@ namespace Essencials\PagSeguro;
  * @author carloss
  */
 class Shipping {
-    
+
     /**
      * 1 Encomenda normal (PAC)
      * 2 SEDEX
@@ -23,12 +23,51 @@ class Shipping {
     const PAC = 1;
     const SEDEX = 2;
     const OTHER = 3;
-    
+
     private $address;
     private $type;
     private $cost;
-    private $shippingAddressRequired;
-    
+    private $addressRequired;
+
+    public function __construct(Address $address
+    , int $type
+    , float $cost
+    , bool $addressRequired = true
+    ) {
+
+        if ($type < 1 || $type > 3) {
+            throw new Exception("Informe um tipo de frete válido.");
+        }
+
+        $this->address = $address;
+        $this->type = $type;
+        $this->cost = $cost;
+        $this->addressRequired = $addressRequired;
+    }
+
+    public function getDOMElement(): getDOMElement {
+
+        $dom = new \DOMDocument();
+
+        $shipping = $dom->createElement("shipping");
+        $shipping = $dom->appendChild($shipping);
+
+        $address = $this->address->getDOMElement();
+        $address = $dom->importNode($address, true);
+        $address = $shipping->appendChild($address);
+
+        $cost = $dom->createElement("cost", number_format($this->cost, 2, ".", ""));
+        $cost = $shipping->appendChild($cost);
+
+        $type = $dom->createElement("type", $this->type);
+        $type = $shipping->appendChild($type);
+
+        $addressRequired = $dom->createElement("addressRequired", ($this->addressRequired) ? "true" : "false");
+        $addressRequired = $shipping->appendChild($addressRequired);
+
+        return $shipping;
+    }
+
 }
 
 /*

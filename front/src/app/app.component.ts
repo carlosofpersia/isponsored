@@ -20,34 +20,34 @@ export class AppComponent {
       icon: 'wallet'
     },
     {
-      title: 'Vitrine - Loja',
+      title: 'Comprar nas Lojas',
       url: '/vitrine-loja',
       icon: 'appstore'
     },
     {
-      title: 'Carrinho - Compras',
+      title: 'Ver carrinho compras',
       url: '/carrinho-compras',
       icon: 'cart'
     },
     {
-      title: 'Vitrine - Campanhas',
+      title: 'Criar nova campanha',
       url: '/vitrine-campanhas',
       icon: 'appstore'
     },
     {
-      title: 'Campanhas',
+      title: 'Me Salva - Salva Nóix',
       url: '/campanhas-tabs',
       icon: 'gift'
-    },
-    {
-      title: 'Picos',
-      url: '/lugares',
-      icon: 'pin'
     },
     {
       title: 'Perfil',
       url: '/usuario-tabs',
       icon: 'person'
+    },
+    {
+      title: 'Picos',
+      url: '/lugares',
+      icon: 'pin'
     },
     {
       title: 'Empresas',

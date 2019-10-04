@@ -69,10 +69,10 @@ class Document {
         $document = $dom->appendChild($document);
         
         $type = $dom->createElement("type", $this->type);
-        $document->appendChild($type);
+        $type = $document->appendChild($type);
         
         $value = $dom->createElement("value", $this->value);
-        $document->appendChild($value);
+        $value = $document->appendChild($value);
         
         return $document;
     }

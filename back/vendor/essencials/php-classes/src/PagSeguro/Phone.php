@@ -40,10 +40,10 @@ class Phone {
         $phone = $dom->appendChild($phone);
 
         $areaCode = $dom->createElement("areaCode", $this->areaCode);
-        $phone->appendChild($areaCode);
+        $areaCode = $phone->appendChild($areaCode);
 
         $number = $dom->createElement("number", $this->number);
-        $phone->appendChild($number);
+        $number = $phone->appendChild($number);
 
         return $phone;
     }
