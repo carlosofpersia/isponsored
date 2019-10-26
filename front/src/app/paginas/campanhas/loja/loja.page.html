@@ -57,7 +57,7 @@
           </ion-card-subtitle>
         </ion-card-header>
 
-        <ion-img [src]="urlImagemProduto+produto.imagem" (click)="openDocument(urlImagemProduto+produto.imagem)" style="max-height: 100px; border-bottom: 1px solid #7E57FE;border-top: 1px solid #7E57FE;"></ion-img>
+        <ion-img [src]="urlImagemProduto+(produto.imagem)" (click)="openDocument(produto)" cache="true" style="max-height: 100px; border-bottom: 1px solid #7E57FE;border-top: 1px solid #7E57FE;"></ion-img>
 
         <ion-card-content>
 

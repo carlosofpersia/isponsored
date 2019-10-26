@@ -1,9 +1,69 @@
 <ion-header>
+    <ion-toolbar>
+        <ion-button fill="light" slot="end" (click)="closeModal()">
+          <ion-icon name="arrow-round-back"></ion-icon> Voltar
+        </ion-button>
+      </ion-toolbar>
 </ion-header>
 
 <ion-content>
 
-  <ion-img [src]="imageSource" style="margin: 0 auto; border: 1px solid #7E57FE;"></ion-img>
+  <ion-card style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left; width: 95%;">
+
+    <ion-card-header>
+
+      <ion-card-subtitle>
+        {{produto.nuCodigo}}
+      </ion-card-subtitle>
+      <ion-card-title>
+        {{produto.noProduto}}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-img [src]="urlImagemProduto+(produto.imagem)" cache="true" alt="Imagem do produto" style="border-bottom: 1px solid #7E57FE;border-top: 1px solid #7E57FE;"></ion-img>
+
+    <ion-card-content>
+      <div>
+
+        <ul style="list-style-type: none; float:left; width: 100%; border-bottom: 1px solid rgb(202, 188, 248);">
+
+          <li style="float: left; width: 20%;text-align: right;padding-right: 1em;">Preço:</li>
+          <li>
+            <ion-text color="primary">
+              R$ {{produto.vlProduto}}
+            </ion-text>
+          </li>
+        </ul>
+
+        <ul *ngIf="produto.vlPromocional > 0" style="list-style-type: none; float:left; width: 100%; border-bottom: 1px solid rgb(202, 188, 248);">
+
+          <li style="float: left; width: 20%;text-align: right;padding-right: 1em;">Promoção:</li>
+          <li>
+            <ion-text color="primary">
+              R$ {{produto.vlPromocional}}
+            </ion-text>
+          </li>
+        </ul>
+
+        <ul *ngIf="produto.vlFrete > 0" style="list-style-type: none; float:left; width: 100%; border-bottom: 1px solid rgb(202, 188, 248);">
+          <li style="float: left; width: 20%;text-align: right;padding-right: 1em;">Frete:</li>
+          <li>
+            <ion-text color="primary">
+              R$ {{produto.vlFrete}}
+            </ion-text>
+          </li>
+        </ul>
+      </div>
+
+      <ion-item *ngIf="produto.txResumo">
+        <p>
+          <ion-text color="tertiary">
+            <sub>{{produto.txResumo}}</sub>
+          </ion-text>
+        </p>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
 
 </ion-content>
 

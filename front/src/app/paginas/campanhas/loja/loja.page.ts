@@ -70,27 +70,22 @@ export class LojaPage implements OnInit {
   }
 
   
-  async openDocument(imageSource) {
-    console.log(imageSource);
+  async openDocument(produto) {
     const modal = await this.modalCtrl.create({
       component: ModalImagensComponent,
       componentProps: {
-        'imageSource': imageSource
+        'urlImagemProduto': this.urlImagemProduto,
+        'produto': produto,
       }
     });
 
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
-        console.log('The result:', detail.data);
+        console.log('The result:', detail);
       }
     });
 
     return modal.present();
-
-    //I was able to find out only opening another page in the other sources like
-    // this.modalCtrl.create(LoginPage, {}, { enableBackdropDismiss: false }).present();
-
-    //How can i display the image on modal on click over the view image..
   }
 
 

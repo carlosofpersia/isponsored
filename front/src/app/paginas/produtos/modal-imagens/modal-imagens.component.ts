@@ -9,15 +9,17 @@ import { NavParams, ModalController } from '@ionic/angular';
 export class ModalImagensComponent implements OnInit {
 
   // Data passed in by componentProps -> parametros
-  @Input() imageSource: string;
+  @Input() produto: string;
+  @Input() urlImagemProduto: string;
 
   constructor(@Inject(NavParams) public navParams: NavParams, private modalCtrl: ModalController) {
     // componentProps can also be accessed at construction time using NavParams
-    console.log(navParams.get('imageSource'));
+    console.log(navParams.get('produto'));
+    console.log(navParams.get('urlImagemProduto'));
   }
 
   ngOnInit() {
-    console.log(this.navParams.data);
+    console.log(this.navParams);
   }
 
   public closeModal() {
