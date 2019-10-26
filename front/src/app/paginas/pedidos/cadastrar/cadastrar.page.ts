@@ -2,11 +2,13 @@ import { Component, OnInit, EventEmitter, Output } from '@angular/core';
 
 import { map } from 'rxjs/operators';
 import { UrlService } from '../../../provider/url.service';
-import { NavController } from '@ionic/angular';
+import { NavController, ModalController } from '@ionic/angular';
 import { PedidosService } from '../pedidos.service';
 import { PassIdService } from '../../../provider/pass-id.service';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
+import { ModalImagensComponent } from '../../produtos/modal-imagens/modal-imagens.component';
+import { OverlayEventDetail } from '@ionic/core';
 
 @Component({
   selector: 'app-pedidos-cadastrar',
@@ -49,7 +51,8 @@ export class CadastrarPage implements OnInit {
 
   constructor(private navController: NavController,
     private pedidosService: PedidosService,
-    private passIdService: PassIdService
+    private passIdService: PassIdService,
+    public modalCtrl: ModalController
   ) {
 
     this.loadInit();
@@ -69,6 +72,29 @@ export class CadastrarPage implements OnInit {
       this.getEmpresas();
       //this.getProdutosAll(0);
     }
+  }
+  
+  async openDocument(imageSource) {
+    console.log(imageSource);
+    const modal = await this.modalCtrl.create({
+      component: ModalImagensComponent,
+      componentProps: {
+        'imageSource': imageSource
+      }
+    });
+
+    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
+      if (detail !== null) {
+        console.log('The result:', detail.data);
+      }
+    });
+
+    return modal.present();
+
+    //I was able to find out only opening another page in the other sources like
+    // this.modalCtrl.create(LoginPage, {}, { enableBackdropDismiss: false }).present();
+
+    //How can i display the image on modal on click over the view image..
   }
 
   public onChangeTipoPedido(ev: any) {
@@ -126,7 +152,7 @@ export class CadastrarPage implements OnInit {
     const urlService = this.pedidosService.urlService;
     urlService.exibirLoading("Buscando empresas...");
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/1';
+    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/0';
     this.pedidosService.http.get(url, {})
       .pipe(map(res => res.json()))
       .subscribe(
@@ -255,7 +281,7 @@ export class CadastrarPage implements OnInit {
           url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
         } else if (this.params.empresa.idEmpresa == 0) {
 
-          url = url + '/list-produtos/pagina/1';
+          url = url + '/list-produtos/pagina/0';
         } else {
 
           urlService.fecharLoding();
@@ -319,7 +345,7 @@ export class CadastrarPage implements OnInit {
 
     const urlService = this.pedidosService.urlService;
     urlService.exibirLoading("Buscando Produtos...");
-    let url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/1';
+    let url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/0';
     console.log(url);
 
     this.pedidosService.http.get(url, {})

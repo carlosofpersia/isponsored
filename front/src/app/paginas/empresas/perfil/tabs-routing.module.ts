@@ -5,8 +5,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { DetalhesPage as EmpresaDetalhes } from './empresa/detalhes/detalhes.page';
-import { ListarPage as Vendedores } from './vendedor/listar/listar.page';
-import { ListarPage as Clientes } from './cliente/listar/listar.page';
+import { ListarPage as ProdutosList } from './produtos/listar/listar.page';
 
 import { TabsPage } from './tabs/tabs.page';
 import { TabsPageModule } from './tabs/tabs.module';
@@ -23,14 +22,9 @@ const routes: Routes = [
           //loadChildren: './listar/listar.module#ListarPageModule'
         },
         {
-          path: 'vendedores',
-          component: Vendedores,
+          path: 'produtos',
+          component: ProdutosList,
           //loadChildren: './vendedor/listar/listar.module#ListarPageModule'
-        },
-        {
-          path: 'clientes',
-          component: Clientes,
-          //loadChildren: './cliente/listar/listar.module#ListarPageModule'
         },
         {
           path: '',

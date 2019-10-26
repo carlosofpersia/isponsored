@@ -12,13 +12,13 @@
             {{objEmpresa.noFantasia}}
             <br/> {{objEmpresa.noRazaoSocial}}
             <br/>
-            <b>Prazo: {{objEmpresa.nuPrazoMaximo}}</b>
-            <br/>VL Minimo: {{objEmpresa.vlMinimo}}
-            <br/>{{objEmpresa.txInscricao}}
+            <b>Prazo: {{objEmpresa.nuPrazoMaximo}}</b> dias
+            <br/>
+            <p>{{objEmpresa.txInscricao}}</p>
         </ion-card-content>
 
         <ion-item>
-            <ion-button style="margin: 0px;padding: 0px;" color="danger" slot="start">
+            <!--ion-button style="margin: 0px;padding: 0px;" color="danger" slot="start">
                 <ion-icon name="trash"></ion-icon>
             </ion-button>
             <ion-button style="margin: 0px;padding: 0px;margin-left: 10%;" slot="start">
@@ -26,7 +26,7 @@
             </ion-button>
             <ion-button style="margin: 0px;padding: 0px;margin-left: 10%;" slot="start">
                 <ion-icon name="save"></ion-icon>
-            </ion-button>
+            </ion-button-->
 
 
             <ion-button style="margin: 0px;padding: 0px;margin-right: 25%;" (click)="onModalTelefones()" slot="end">

@@ -6,6 +6,8 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { CadastrarPage } from '../cadastrar/cadastrar.page';
+import { ProdutosPageModule } from '../../produtos/produtos.module';
+import { ModalImagensComponent } from '../../produtos/modal-imagens/modal-imagens.component';
 
 const routes: Routes = [
   {
@@ -20,10 +22,11 @@ const routes: Routes = [
     FormsModule,
     IonicModule,
     RouterModule.forChild(routes),
+    ProdutosPageModule
   ],
   declarations: [CadastrarPage],
+  entryComponents: [ModalImagensComponent],
   exports: [
-    
   ]
 })
 export class CadastrarPageModule {}

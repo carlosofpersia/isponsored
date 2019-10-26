@@ -1,0 +1,102 @@
+
+flow team
+
+--------------------------------------------------------------
+
+Comandos para rodar a apk do sistema:
+
+ionic cordova platform add android
+ionic cordova resources android --force
+npm i -g cordova-res
+ionic cordova build android
+ionic cordova build android --verbose
+
+--Se necessario Check your ANDROID_SDK_ROOT / JAVA_HOME / PATH environment variables.
+
+----------------------------------------------------------------------
+
+Diretorio da apk do sistema:
+C:\Users\carloss\AndroidStudioProjects\appBatata\app\build\outputs\apk\debug
+
+
+----------------------------------------------------------------------
+
+Gerar as chaves para assinar a apk para enviar a produção:
+
+C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\nomeDoApk-unsigned.apk
+C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore
+C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\deployment_cert.der
+
+keytool -genkey -v -keystore C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore -alias sponsorTeste1 -keyalg RSA -keysize 2048 -validity 1000
+
+jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore  C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\nomeDoApk-unsigned.apk sponsorTeste1
+
+zipalign -v 4 app-sponsored.apk app-sponsored-v1.apk
+
+--------------------------------------------------------------------
+
+npm install -g ionic@latest
+
+app com camera e upload de imagem
+ionic cordova plugin add cordova-plugin-crop --save
+ionic cordova plugin add cordova-plugin-camera --save
+ionic cordova plugin add cordova-plugin-file-transfer --save
+ionic cordova plugin add cordova-plugin-file --save
+
+se quiser para web
+npm install @ionic-native/crop --save
+npm install @ionic-native/camera --save
+npm install @ionic-native/file-transfer --save
+npm install @ionic-native/file --save
+
+--------------------------------------------------------------------
+
+"start": "ng serve --proxy-config proxy.conf.json"
+
+--------------------------------------------------------------------
+
+ssh hostinger
+ssh -p 65002 u573575673@177.234.153.29
+ssh -p 65002 u573575673@177.234.153.29
+
+
+--------------------------------------------------------------------
+
+
+teste sandnbox
+    //Num: 4111 1111 1111 1111
+    //Bandeira: VISA
+    //Validade: 12/2030
+    //CVV: 123
+
+
+//Referencia: https://dev.pagseguro.uol.com.br/v3.1/reference#getinstallments
+
+ionic config set -g proxy https://stc.sandbox.pagseguro.uol.com.br
+
+ionic config set -g proxy http://i-sponsored.luzicity.com.br
+
+https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js
+
+https://dev.pagseguro.uol.com.br/reference#checkout-transparente-importando-a-biblioteca-javascript
+http://editor.swagger.io/
+/*MultiApp
+  "defaultProject": "myApp",
+  "projects": {
+    "myApp": {
+      "name": "My App",
+      "integrations": {},
+      "type": "angular",
+      "root": "apps/myApp"
+    },
+    "myOtherApp": {
+      "name": "My Other App",
+      "integrations": {},
+      "type": "angular",
+      "root": "apps/myOtherApp"
+    }
+  }
+http://localhost:8100/login
+
+
+curl -H "Content-Type: application/json" -X POST -d '{"username":"xyz","password":"xyz"}' https://www.luzicity.com.br/public/i-sponsored/payment/pagseguro

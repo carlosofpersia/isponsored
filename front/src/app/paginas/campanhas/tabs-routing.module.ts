@@ -27,7 +27,7 @@ const routes: Routes = [
         },
         {
           path: '',
-          redirectTo: 'me-salva',
+          redirectTo: 'salva-noix',
           pathMatch: 'full'
         }
       ]

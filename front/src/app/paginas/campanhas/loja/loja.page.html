@@ -44,7 +44,7 @@
 
       <ion-card *ngFor="let produto of listProdutos" style="width: 45%; border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
         <ion-card-header>
-          <ion-card-title>
+            <ion-card-title style="text-align: right">
             <ion-text *ngIf="produto.vlPromocional > 0" color="primary">
               R$ {{produto.vlPromocionalBr}}
             </ion-text>
@@ -52,21 +52,23 @@
               R$ {{produto.vlProdutoBr}}
             </ion-text>
           </ion-card-title>
-          <ion-card-subtitle *ngIf="produto.vlFrete > 0">
+          <ion-card-subtitle *ngIf="produto.vlFrete > 0" style="text-align: right">
             Frete: R$ {{produto.vlFreteBr}}
           </ion-card-subtitle>
-          <ion-img [src]="urlImagemProduto+produto.imagem" style="width: 35%; float: right;"></ion-img>
         </ion-card-header>
+
+        <ion-img [src]="urlImagemProduto+produto.imagem" (click)="openDocument(urlImagemProduto+produto.imagem)" style="max-height: 100px; border-bottom: 1px solid #7E57FE;border-top: 1px solid #7E57FE;"></ion-img>
+
         <ion-card-content>
-          <ion-label>
-            <ion-text color="tertiary">
-              {{produto.noProduto}}
-            </ion-text>
-            <hr/>
-          </ion-label>
 
           <ion-item>
-            <p *ngIf="produto.vlPromocional > 0">
+            <ion-text color="tertiary">
+              <sub>{{produto.noProduto}}</sub>
+            </ion-text>
+          </ion-item>
+
+          <ion-item *ngIf="produto.vlPromocional > 0">
+            <p>
               Valor Promocional: De:
               <ion-text color="danger">
                 <sub>R$ {{produto.vlProdutoBr}}</sub>
@@ -75,12 +77,12 @@
             </p>
           </ion-item>
 
-          <ion-item *ngIf="params.pedido.idTipoPedido === 1">
+          <!--ion-item *ngIf="params.pedido.idTipoPedido === 1">
             <ion-label>Comprar</ion-label>
             <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
-          </ion-item>
+          </ion-item->
 
-          <p *ngIf="params.pedido.idTipoPedido === 2">
+          <!--p *ngIf="params.pedido.idTipoPedido === 2"-->
             <ion-item *ngIf="!params.pedido.hasPedido">
               <ion-label>Campanha Sponsor-ME!</ion-label>
               <ion-radio slot="start" (click)="onChangeSponsorme($event, produto)"></ion-radio>
@@ -94,8 +96,7 @@
                 <i>Campanha Sponsor-ME!</i>
               </ion-text> em andamento.
             </ion-item>
-
-          </p>
+          <!--/p-->
 
           <ion-item *ngIf="produto.txResumo">
             <p>

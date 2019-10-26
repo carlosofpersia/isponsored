@@ -35,21 +35,30 @@ export class CarteiraService {
 
   public onAddRemoverFundos(isAddFundos: boolean, vlTotal: any) {
     console.log('CarteiraService.onAddRemoverFundos');
-    vlTotal = (vlTotal !== 'NaN') ? vlTotal: 0;
+    vlTotal = (vlTotal !== 'NaN') ? vlTotal : 0;
     vlTotal = UtilsService.getBrToEn(vlTotal);
     if (isAddFundos) {
       let vlTotalAux = vlTotal ? Math.ceil(vlTotal) : 1;
       vlTotal = Math.ceil(vlTotal) + Math.ceil(this.pagSeguroVlTotalAux);
       this.pagSeguroVlTotalAux = vlTotalAux;
     } else {
-      vlTotal = (vlTotal > 0) ? (((vlTotal - 10) > 0) ? vlTotal - 10 : 0) : 0;
+      if (vlTotal > 1000) {
+        vlTotal = vlTotal - 1000;
+      } else if (vlTotal > 100 && vlTotal <= 1000) {
+        vlTotal = vlTotal - 100;
+      } else if (vlTotal > 10 && vlTotal <= 100) {
+        vlTotal = (vlTotal - 10) > 10 ? vlTotal - 10 : 0;
+      } else {
+        vlTotal = (vlTotal > 0) ? (((vlTotal - 10) > 0) ? vlTotal - 10 : 0) : 0;
+      }
       this.pagSeguroVlTotalAux = vlTotal;
     }
-    return UtilsService.getEnToBr((vlTotal !== 'NaN') ? vlTotal: 1);
+    const vlTotalRetorno = UtilsService.getEnToBr((vlTotal !== 'NaN') ? vlTotal : 1);
+    if (isAddFundos && vlTotal < 10) {
+      return this.onAddRemoverFundos(true, vlTotalRetorno);
+    }
+    return vlTotalRetorno;
   }
-
-
-
 
   /*
   

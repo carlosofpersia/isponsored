@@ -1,0 +1,60 @@
+import { Component, OnInit } from '@angular/core';
+import { EmpresasService } from '../../../empresas.service';
+
+import { map } from 'rxjs/operators';
+
+
+@Component({
+  selector: 'app-listar',
+  templateUrl: './listar.page.html',
+  styleUrls: ['./listar.page.scss'],
+})
+export class ListarPage implements OnInit {
+
+  listProdutos: any[];
+  produtosLength: number;
+
+  public urlImagemProduto = this.empresasService.urlService.getUrl();
+
+  constructor(private empresasService: EmpresasService) {
+
+
+    this.onListProdutos();
+  }
+
+  ngOnInit() {
+  }
+
+
+
+
+  public onListProdutos() {
+    console.log('onListProdutos');
+
+    this.empresasService.urlService.exibirLoading("Buscando produtos...");
+
+    //const cdEmpresa = this.empresaService.params.cdEmpresa;
+    const cdEmpresa = 2;
+    //https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/2
+    const url: string = this.empresasService.urlService.getUrl() + 'vitrine/list-produtos/cd-empresa/' + cdEmpresa;
+
+
+    console.log(url);
+    this.empresasService.http.get(url)
+      .pipe(map(res => res.json()))
+      .subscribe(
+        listDados => {
+          this.empresasService.urlService.fecharLoding();
+          this.listProdutos = listDados;
+          this.produtosLength = listDados.length;
+          if (listDados.length > 0) {
+            console.log(this.listProdutos);
+          } else {
+            //return this.empresaService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
+          }
+        });
+
+  }
+
+
+}
