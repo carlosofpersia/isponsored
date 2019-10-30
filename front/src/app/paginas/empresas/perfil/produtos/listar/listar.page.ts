@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { EmpresasService } from '../../../empresas.service';
 
 import { map } from 'rxjs/operators';
+import { PassIdService } from '../../../../../provider/pass-id.service';
+import { NavController } from '@ionic/angular';
 
 
 @Component({
@@ -14,17 +16,27 @@ export class ListarPage implements OnInit {
   listProdutos: any[];
   produtosLength: number;
 
+  public params: any;
+
   public urlImagemProduto = this.empresasService.urlService.getUrl();
 
-  constructor(private empresasService: EmpresasService) {
+  constructor(private empresasService: EmpresasService,
+    public passIdService: PassIdService,
+    private navController: NavController
+  ) {
 
-
-    this.onListProdutos();
+    console.log('constructor');
+    console.log(this.empresasService);
+    this.params = this.empresasService.params;
   }
 
   ngOnInit() {
+    if (this.passIdService.isLogin() == false) {
+      this.navController.navigateRoot('login');
+    } else {
+      this.onListProdutos();
+    }
   }
-
 
 
 
@@ -53,8 +65,25 @@ export class ListarPage implements OnInit {
             //return this.empresaService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
           }
         });
-
   }
 
+  public onCadastrar() {
+    console.log('onCadastrar');
+    console.log(this.empresasService.params);
+    //this.empresasService.params = {};
+    //this.empresasService.params.cdEmpresa = cdEmpresa;
+    //this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+    this.navController.navigateRoot('empresa-tabs/produto-cadastrar');
+  }
+
+  public onAlterar(produto: any) {
+    console.log('onAlterar.produto: ');
+    console.log(produto);
+    console.log(this.empresasService.params);
+    //this.empresasService.params = {};
+    //this.empresasService.params.cdEmpresa = cdEmpresa;
+    //this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+    this.navController.navigateRoot('empresa-tabs/produto-alterar');
+  }
 
 }

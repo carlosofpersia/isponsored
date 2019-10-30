@@ -8,6 +8,7 @@
     <ion-card *ngFor="let produto of listProdutos" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; float: left;">
 
 
+
       <ion-card-header>
 
         <ion-card-subtitle>
@@ -15,11 +16,13 @@
         </ion-card-subtitle>
         <ion-card-title>
           {{produto.noProduto}}
+          <ion-button style="float:right;position:relative;top:-2em;" (click)="onAlterar(produto)" fill="outline">
+            <ion-icon name="create"></ion-icon>
+          </ion-button>
         </ion-card-title>
-
       </ion-card-header>
 
-      <ion-img [src]="urlImagemProduto+produto.imagem" style="border-bottom: 1px solid #7E57FE;border-top: 1px solid #7E57FE;"></ion-img>
+      <ion-img [src]="urlImagemProduto+produto.imagem" style="border-bottom: 1px solid #7E57FE;"></ion-img>
 
       <ion-card-content>
         <div>
@@ -77,7 +80,7 @@
   <br/>
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button>
+    <ion-fab-button (click)="onCadastrar()">
       <ion-icon name="add-circle"></ion-icon>
     </ion-fab-button>
   </ion-fab>

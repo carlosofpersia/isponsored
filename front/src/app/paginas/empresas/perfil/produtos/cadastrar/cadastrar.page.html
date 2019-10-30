@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Novo Produto</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+  <ion-toolbar color="danger">
+    <ion-title>Em Construção
+      <ion-icon name="construct"></ion-icon>
+    </ion-title>
+  </ion-toolbar>
+  <ion-img src="../../assets/icon/construcao.png"></ion-img>
+  <!--ion-toolbar color="warning">
+    <ion-title>Warning - </ion-title>
+  </ion-toolbar-->
+
+
+
+  <ion-list lines="full" class="ion-no-margin ion-no-padding">
+      <!--ion-list-header>Editar</ion-list-header-->
+      <ion-item>
+        <ion-label position="floating">Nome</ion-label>
+        <ion-input required [(ngModel)]="usuario.nome" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="floating">E-mail</ion-label>
+        <ion-input required [(ngModel)]="usuario.email" type="email" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="fixed">CPF</ion-label>
+        <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" maxlength="14" [ngModelOptions]="{standalone: true}"
+          type="text" [brmasker]="{person: true}"></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="floating">Telefone</ion-label>
+        <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" [ngModelOptions]="{standalone: true}"
+          type="text" [brmasker]="{phone: true}"></ion-input>
+      </ion-item>
+  
+      <ion-item>
+          <ion-label position="floating">Data Nascimento:</ion-label>
+          <ion-datetime displayFormat="DD/MM/YYYY" placeholder="usuario.dtNascimento" [(ngModel)]="usuario.dtNascimento"
+            [ngModelOptions]="{standalone: true}"></ion-datetime>
+        </ion-item>
+  
+      <ion-item>
+        <ion-label position="fixed">CEP:</ion-label>
+        <ion-input [(ngModel)]="usuario.endereco.postalCode" (change)="onChangePostalCode($event)" [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="stacked">Endereço:</ion-label>
+        <ion-input [(ngModel)]="usuario.endereco.street" placeholder="Endereço"></ion-input>
+        <ion-input [(ngModel)]="usuario.endereco.number" placeholder="Número"></ion-input>
+        <ion-input [(ngModel)]="usuario.endereco.complement" placeholder="Complemento"></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="fixed">Bairro:</ion-label>
+        <ion-input [(ngModel)]="usuario.endereco.district" placeholder="Bairro"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="fixed">Cidade UF:</ion-label>
+        <ion-input [(ngModel)]="usuario.endereco.city" placeholder="Cidade"></ion-input>
+        <ion-input [(ngModel)]="usuario.endereco.state" placeholder="UF"></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="fixed">País:</ion-label>
+        <ion-input [(ngModel)]="usuario.endereco.country" placeholder="País"></ion-input>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label position="floating">Observação</ion-label>
+        <ion-textarea [(ngModel)]="usuario.descricao"></ion-textarea>
+      </ion-item>
+  
+      <!--ion-item>
+          <ion-label>Senha: </ion-label>
+          <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" [ngModelOptions]="{standalone: true}"
+            clearInput></ion-input>
+        </ion-item>
+    
+        <ion-item>
+          <ion-label>Re-senha: </ion-label>
+          <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" [ngModelOptions]="{standalone: true}"
+            type="password" clearInput></ion-input>
+        </ion-item-->
+  
+    </ion-list>
+  
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+        <ion-icon slot="icon-only" name="save"></ion-icon> Salvar
+      </ion-button>
+    </div>
+
+</ion-content>

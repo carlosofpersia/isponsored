@@ -32,7 +32,11 @@ const routes: Routes = [
           pathMatch: 'full'
         }
       ]
-  }
+  },
+  { path: 'produto-alterar', loadChildren: './produtos/alterar/alterar.module#AlterarPageModule' },
+  { path: 'produto-cadastrar', loadChildren: './produtos/cadastrar/cadastrar.module#CadastrarPageModule' }
+
+
 ];
 
 @NgModule({
