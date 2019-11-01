@@ -12,8 +12,9 @@ import { HttpModule } from '@angular/http';
 
 import { Base64 } from '@ionic-native/base64/ngx';
 import { ImagePicker } from '@ionic-native/image-picker/ngx';
-
+import { Camera } from '@ionic-native/camera/ngx';
 import { BrMaskerModule } from 'br-mask';
+import { Storage, IonicStorageModule } from '@ionic/storage';
 
 @NgModule({
   declarations: [AppComponent],
@@ -22,14 +23,16 @@ import { BrMaskerModule } from 'br-mask';
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
+    IonicStorageModule.forRoot(),
     HttpModule,
-    BrMaskerModule
+    BrMaskerModule,
   ],
   providers: [
     StatusBar,
     SplashScreen,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     Base64,
+    Camera,
     ImagePicker
   ],
   bootstrap: [AppComponent]

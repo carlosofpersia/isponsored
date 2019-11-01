@@ -46,7 +46,7 @@ export class ListarPage implements OnInit {
     this.empresasService.urlService.exibirLoading("Buscando produtos...");
 
     //const cdEmpresa = this.empresaService.params.cdEmpresa;
-    const cdEmpresa = 2;
+    const cdEmpresa = this.empresasService.params.cdEmpresa;
     //https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/2
     const url: string = this.empresasService.urlService.getUrl() + 'vitrine/list-produtos/cd-empresa/' + cdEmpresa;
 

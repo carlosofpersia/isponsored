@@ -25,6 +25,7 @@ require_once("functions.php");
 require_once("api-wallet.php");
 require_once("api-companies.php");
 require_once("api-vitrine.php");
+require_once("api-produtos.php");
 
 //require_once("admin.php");
 //require_once("site.php");

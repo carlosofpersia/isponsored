@@ -33,7 +33,7 @@ class Produtos extends Model {
         return $sql->select($query);
     }
 
-    public function get($id) {
+    public static function get($id) {
         $sql = new Sql();
         $results = $sql->select("SELECT * FROM produtos WHERE id = :id", [
             ':id' => $id

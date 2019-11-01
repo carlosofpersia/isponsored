@@ -49,6 +49,12 @@ npm install @ionic-native/camera --save
 npm install @ionic-native/file-transfer --save
 npm install @ionic-native/file --save
 
+
+storage sqlite - offline
+ionic cordova plugin add cordova-sqlite-storage
+npm install --save @ionic/storage
+
+
 --------------------------------------------------------------------
 
 "start": "ng serve --proxy-config proxy.conf.json"
@@ -99,4 +105,4 @@ http://editor.swagger.io/
 http://localhost:8100/login
 
 
-curl -H "Content-Type: application/json" -X POST -d '{"username":"xyz","password":"xyz"}' https://www.luzicity.com.br/public/i-sponsored/payment/pagseguro
+curl -H "Content-Type: application/json" -X POST -d '{"username":"xyz","password":"xyz"}' https://luzicity.com.br/app-sponsored/produtos/empresa/2/produto/salvar-cadastro
