@@ -2,6 +2,11 @@
 
 namespace Essencials\PagSeguro;
 
+/*
+use \Exception;
+use \DOMDocument;
+use \DOMElement;
+*/
 /**
  * Description of Sender
  *
@@ -17,12 +22,12 @@ class Document {
 
     public function __construct(string $type, string $value) {
         if (!$value) {
-            throw new Exception("Informe o valor do documento.");
+            throw new \Exception("Informe o valor do documento.");
         }
         switch ($type) {
             case Document::CPF:
                 if (!Document::isValidCPF($value)) {
-                    throw new Exception("CPF inválido.");
+                    throw new \Exception("CPF inválido.");
                 }
                 break;
         }
@@ -61,7 +66,7 @@ class Document {
         return ($number{10} == ($rest < 2 ? 0 : 11 - $rest));
     }
 
-    public function getDOMElement() : getDOMElement {
+    public function getDOMElement() : \DOMElement {
         
         $dom = new \DOMDocument();
 

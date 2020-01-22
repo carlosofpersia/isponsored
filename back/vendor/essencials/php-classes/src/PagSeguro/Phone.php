@@ -8,6 +8,13 @@
 
 namespace Essencials\PagSeguro;
 
+
+/*
+use \Exception;
+use \DOMDocument;
+use \DOMElement;
+*/
+
 /**
  * Description of Sender
  *
@@ -21,18 +28,18 @@ class Phone {
     public function __construct(string $areaCode, string $number) {
 
         if (!$areaCode || $areaCode < 11 || $areaCode > 99) {
-            throw new Exception("Informe o DDD do telefone.");
+            throw new \Exception("Informe o DDD do telefone.");
         }
         
         if (!$number || strlen($number) < 8 || strlen($number) > 9) {
-            throw new Exception("Informe um número de telefone válido.");
+            throw new \Exception("Informe um número de telefone válido.");
         }
         
         $this->areaCode = $areaCode;
         $this->number = $number;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

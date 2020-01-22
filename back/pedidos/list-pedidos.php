@@ -15,35 +15,53 @@ try {
 		echo "Não foi possivel conectar com Banco de Dados!";
 	}
 
-	$query = $conexao->prepare( "SELECT pedido.id AS id_pedido,
-	                                    empresa.id as id_empresa,
-	                                    empresa.no_fantasia,
-	                                    pedido.nu_prazo,
-	                                    pedido.id_particularidade_opcoes,
-	                                    parcelas.no_opcao,
-	                                    vendedor.no_nome AS no_vendedor,
-	                                    cliente.no_nome AS no_cliente,
-	                                        (SELECT sum(nu_quantidade * vl_produto) 
-	                                           FROM `pedido_produtos` pp
-	                                     INNER JOIN produto ON pp.id_produto = produto.id
-	                                          WHERE pp.id_pedido = pedido.id) AS vl_total_pedido,
-	                                    pedido.dt_datetime,
-	                                    CASE WHEN pedido.dt_recebido IS NOT NULL 
-	                                         THEN true ELSE false END is_recebido,
-	                                    recebido.no_nome AS no_recebido,
-	                                    pedido.dt_recebido,
-	                                    pedido.tx_justificativa
-	                               FROM `pedidos` pedido
-	                         INNER JOIN `empresa` AS empresa  ON pedido.id_empresa = empresa.id
-	                    LEFT OUTER JOIN `particularidade_opcoes` AS parcelas ON parcelas.id = pedido.id_particularidade_opcoes
-	                         INNER JOIN `usuario` AS vendedor ON pedido.id_perfil_usuario_vendedor = vendedor.id
-	                         INNER JOIN `usuario` AS cliente  ON pedido.id_perfil_usuario_cliente = cliente.id
-	                    LEFT OUTER JOIN `usuario` as recebido on pedido.id_usuario_recebido = recebido.id
-	                              WHERE 1=1
-	                                AND pedido.id_perfil_usuario_vendedor = {$cdUsuario} 
-	                                AND pedido.is_ativo = 1 
-	                           ORDER BY pedido.dt_datetime DESC ");
+	
 
+//https://luzicity.com.br/app-sponsored/pedidos/list-pedidos.php?cdUsuario=14                                        
+                                      
+$sql = "
+    
+
+SELECT 
+pedidos.id as id_pedido, 
+pedidos.id_pedido_forma_compra, 
+pfc.no_forma_compra,
+pedidos.id_usuario_solicitante, 
+case when pedidos.vl_total_compra > 0 
+		then pedidos.vl_total_compra 
+     else 
+		(
+			select sum(produto.vl_produto) 
+			from produto 
+			inner join pedido_produtos as pepr on produto.id = pepr.id_produto 
+			where pepr.id_pedido = pedidos.id
+		) end vl_sum_produto,
+
+case when pedidos.vl_total_frete > 0 
+		then pedidos.vl_total_frete 
+     else 
+		(
+			select sum(produto.vl_frete) 
+			from produto 
+			inner join pedido_produtos as pepr on produto.id = pepr.id_produto 
+			where pepr.id_pedido = pedidos.id
+		) end vl_sum_frete, 
+
+pedidos.nu_cep, 
+pedidos.is_ativo, 
+pedidos.dt_datetime, 
+pedidos.id_usuario_recebido, 
+pedidos.dt_recebido, 
+pedidos.tx_justificativa 
+FROM pedidos 
+inner join pedido_forma_compra as pfc on pfc.id = pedidos.id_pedido_forma_compra
+where 1=1
+and pedidos.id_usuario_solicitante = $cdUsuario
+   AND pedidos.is_ativo = 1 
+ORDER BY pedidos.dt_datetime DESC 
+";
+
+$query = $conexao->prepare( $sql);
 	$query->execute();
     $out = "[";
 	while( $result = $query->fetch() ) {

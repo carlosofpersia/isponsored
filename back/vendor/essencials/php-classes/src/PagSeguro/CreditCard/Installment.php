@@ -20,16 +20,16 @@ class Installment {
                                 , float $value) {
 
         if ($quantity < 1 || $quantity > Config::MAX_INSTALLMENT) {
-            throw new Exception("Número de parcelas inválida.");
+            throw new \Exception("Número de parcelas inválida.");
         }
         if ($value <= 0) {
-            throw new Exception("Valor total inválido.");
+            throw new \Exception("Valor total inválido.");
         }
         $this->quantity = $quantity;
         $this->value = $value;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

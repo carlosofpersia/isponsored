@@ -8,6 +8,16 @@
 
 namespace Essencials\PagSeguro\CreditCard;
 
+
+/*
+use \Exception;
+use \DOMDocument;
+use \DOMElement;
+*/
+
+use \Essencials\PagSeguro\Document;
+use \Essencials\PagSeguro\Phone;
+
 /**
  * Description of Sender
  *
@@ -27,7 +37,7 @@ class Holder {
     ) {
 
         if (!$name) {
-            throw new Exception("Informe o nome do comprador.");
+            throw new \Exception("Informe o nome do comprador.");
         }
 
         $this->name      = $name;
@@ -36,11 +46,11 @@ class Holder {
         $this->phone     = $phone;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 
-        $holder = $dom->createElement("sender");
+        $holder = $dom->createElement("holder");
         $holder = $dom->appendChild($holder);
 
         $name = $dom->createElement("name", $this->name);

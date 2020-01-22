@@ -1,11 +1,5 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 namespace Essencials\PagSeguro;
 
 /**
@@ -14,11 +8,20 @@ namespace Essencials\PagSeguro;
  * @author carloss
  */
 class Bank {
-    
+
     private $name;
+
+    function __construct() {
+        
+    }
+
+    public function getDOMDocument(): \DOMElement
+    {
+        $dom = new \DOMDocument();
+
+        $bank = $dom->createElement("bank");
+        $bank = $dom->appendChild($bank);
+
+        return $bank;
+    }
 }
-
-/*
- */
-
-

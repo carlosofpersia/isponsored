@@ -17,7 +17,10 @@ require_once("vendor/autoload.php");
 
 $app = new \Slim\App();
 
-$app->options("/:name+");
+//$app->options("/:name+");
+$app->options('/optionsResponseHeaders/:id', function ($id) { 
+    //Return response headers 
+});
 
 $app->options('debug', true);
 

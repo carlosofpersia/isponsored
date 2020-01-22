@@ -8,8 +8,8 @@
 
 namespace Essencials\PagSeguro;
 
-use Essencials\PagSeguro\CreditCard\Installment;
-use Essencials\PagSeguro\CreditCard\Holder;
+use \Essencials\PagSeguro\CreditCard\Installment;
+use \Essencials\PagSeguro\CreditCard\Holder;
 
 /**
  * Description of Sender
@@ -31,7 +31,7 @@ class CreditCard {
             ) {
 
         if (!$token) {
-            throw new Exception("Informe o token do cartão de crédito.");
+            throw new \Exception("Informe o token do cartão de crédito.");
         }
 
         $this->token = $token;
@@ -40,7 +40,7 @@ class CreditCard {
         $this->billingAddress = $billingAddress;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

@@ -8,6 +8,13 @@
 
 namespace Essencials\PagSeguro;
 
+/*
+use \Exception;
+use \DOMDocument;
+use \DOMElement;
+*/
+
+
 /**
  * Description of Sender
  *
@@ -35,11 +42,11 @@ class Address {
     ) {
 
         if (!$street) {
-            throw new Exception("Informe o logradouro do endereço.");
+            throw new \Exception("Informe o logradouro do endereço.");
         }
 
         if (!$number) {
-            throw new Exception("Informe o número do endereço.");
+            throw new \Exception("Informe o número do endereço.");
         }
 
 //        if (!$complement) {
@@ -47,23 +54,23 @@ class Address {
 //        }
 
         if (!$district) {
-            throw new Exception("Informe o bairro do endereço.");
+            throw new \Exception("Informe o bairro do endereço.");
         }
 
         if (!$city) {
-            throw new Exception("Informe a cidade do endereço.");
+            throw new \Exception("Informe a cidade do endereço.");
         }
 
         if (!$state) {
-            throw new Exception("Informe o estado do endereço.");
+            throw new \Exception("Informe o estado do endereço.");
         }
 
         if (!$country) {
-            throw new Exception("Informe o país do endereço.");
+            throw new \Exception("Informe o país do endereço.");
         }
 
         if (!$postalCode) {
-            throw new Exception("Informe o CEP do endereço.");
+            throw new \Exception("Informe o CEP do endereço.");
         }
 
         $this->street     = $street;
@@ -77,7 +84,7 @@ class Address {
 
     }
 
-    public function getDOMElement($node = "address"): getDOMElement {
+    public function getDOMElement($node = "address"): \DOMElement {
 
         $dom = new \DOMDocument();
 

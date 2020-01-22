@@ -8,6 +8,8 @@
 
 namespace Essencials\PagSeguro;
 
+use \Essencials\PagSeguro\Address;
+
 /**
  * Description of Sender
  *
@@ -36,7 +38,7 @@ class Shipping {
     ) {
 
         if ($type < 1 || $type > 3) {
-            throw new Exception("Informe um tipo de frete válido.");
+            throw new \Exception("Informe um tipo de frete válido.");
         }
 
         $this->address = $address;
@@ -45,7 +47,7 @@ class Shipping {
         $this->addressRequired = $addressRequired;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

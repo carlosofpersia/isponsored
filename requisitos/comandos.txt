@@ -1,6 +1,13 @@
 
 flow team
 
+
+carloss@Carloss MINGW64 /
+$ ssh -p 65002 u573575673@177.234.153.29
+
+
+acessar luzicity por ssh :  ssh -p 65002 u573575673@177.234.153.29
+Sk8456Mudar
 --------------------------------------------------------------
 
 Comandos para rodar a apk do sistema:

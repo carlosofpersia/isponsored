@@ -9,6 +9,18 @@ use \GuzzleHttp\Client;
 use \Slim\Http\Request as Request;
 use \Slim\Http\Response as Response;
 
+use \Essencials\PagSeguro\Document;
+use \Essencials\PagSeguro\Phone;
+use \Essencials\PagSeguro\Address;
+use \Essencials\PagSeguro\Sender;
+use \Essencials\PagSeguro\CreditCard\Holder;
+use \Essencials\PagSeguro\Shipping;
+use \Essencials\PagSeguro\CreditCard\Installment;
+use \Essencials\PagSeguro\CreditCard;
+use \Essencials\PagSeguro\Item;
+use \Essencials\PagSeguro\Payment;
+
+
 $app->get('/wallet/pag-seguro', function($request, $response, $arguments) use ($app) {
     try {
 
@@ -44,6 +56,7 @@ $app->get('/wallet/pag-seguro', function($request, $response, $arguments) use ($
 
 
 
+
 /**
  * 
  * https://luzicity.com.br/app-sponsored//wallet/pag-seguro/checkout/credit-card
@@ -55,18 +68,185 @@ $app->post('/wallet/pag-seguro/checkout/credit-card', function(Request $request,
 
     try {
 
-//        $_POST = file_get_contents("php://input");
-//        $data = json_decode($_POST, true);
-//        var_dump($data);
-        //POST or PUT
-        $allPostPutVars = $request->getParsedBody();
-        echo json_encode($allPostPutVars);
+        
+        /**
+         * Order são os dados carregados pelo banco de dados do usuário.
+         * pode ser da sessão do token 
+         * 
+         * Temos o cart que são os detalhes dos produtos,
+         * Temos os dados do usuário que esta realizando a comra
+         * temos o endereço cadastrado
+         * temos o telefone
+         * 
+         */
 
+        
+        //criar um metodo recursivo para tornar esse array em objeto;
+        $allPostPutVars = $request->getParsedBody();
+
+        //$objArray = Essencials\Utils::arrayToObject($allPostPutVars, $allPostPutVars);
+        //var_dump($objArray);
+        //exit();
+        
+        
+        $objData = (object) $allPostPutVars;
+        $creditCardData = (object) $objData->creditCard;
+        $parcelas = (object) $creditCardData->parcelas;
+        
+        //pegar os dados do banco deste usuário
+        //var_dump($creditCardData->cdUsuarioLogado);
+        
+        
+        
+//        $dom = new DOMDocument();
+                
+
+
+        $documento = new Document(Document::CPF, $creditCardData->documentoCpf);
+        $documentoDOMElement = $documento->getDOMElement();
+        //$testNode = $dom->importNode($documentoDOMElement, true);
+        //$dom->appendChild($testNode);
+        
+        $phone = new Phone("61", "996711594");
+        $phoneDOMElement = $phone->getDOMElement();
+        //$testNode = $dom->importNode($phoneDOMElement, true);
+        //$dom->appendChild($testNode);
+
+        //Endereço de entrega
+        $shippingAddress = new Address(
+                'Rua 15, Quadra 63 Lote 24 - Parque Alvorada 1', 
+                '24', 
+                'BR040', 
+                'DF', 
+                'Luziânia -- CD_USUARIO::' . $creditCardData->cdUsuarioLogado, 
+                'GO', 
+                'Brasil', 
+                '72836100');
+        $shippingAddressDOMElement = $shippingAddress->getDOMElement();
+        //$testNode = $dom->importNode($shippingAddressDOMElement, true);
+        //$dom->appendChild($testNode);
+
+        $birthDate = new \DateTime();
+        $ip = "";
+        $sender = new Sender($creditCardData->nome, 
+                $documento, 
+                $birthDate, 
+                $phone, 
+                "carloseduardophp@gmail.com", 
+                $creditCardData->hash
+            );
+        $senderDOMElement = $sender->getDOMElement();
+        //$testNode = $dom->importNode($senderDOMElement, true);
+        //$dom->appendChild($testNode);
+
+        $holder = new Holder($creditCardData->nome, $documento, $birthDate, $phone);
+        $holderDOMElement = $holder->getDOMElement();
+        //$testNode = $dom->importNode($holderDOMElement, true);
+        //$dom->appendChild($testNode);
+        
+        $valorFrete = (float) "20.0";
+        $shipping = new Shipping($shippingAddress, Shipping::PAC, $valorFrete);
+        $shippingDOMElement = $shipping->getDOMElement();
+        //$testNode = $dom->importNode($shippingDOMElement, true);
+        //$dom->appendChild($testNode);
+
+        $installment = new Installment($parcelas->quantity, $parcelas->installmentAmount);
+        $installmentDOMElement = $installment->getDOMElement();
+//        $testNode = $dom->importNode($installmentDOMElement, true);
+//        $dom->appendChild($testNode);
+
+        
+        //Endereço do cartão
+        $billingAddress = $shippingAddress;
+        $billingAddressDOMElement = $billingAddress->getDOMElement();
+        //$testNode = $dom->importNode($billingAddressDOMElement, true);
+        //$dom->appendChild($testNode);
+
+        $creditCard = new CreditCard($creditCardData->token,
+                $installment, 
+                $holder,
+                $billingAddress);
+        $creditCardDOMElement = $creditCard->getDOMElement();
+        //$testNode = $dom->importNode($creditCardDOMElement, true);
+        //$dom->appendChild($testNode);
+
+
+        $payment = new Payment( "reference",  $sender,  $shipping);
+
+        
+        /*
+         * 
+        foreach($card->getProducts as $keyProd => $valueProd) {
+            //
+         * 
+ $item = new Item(501,
+                "ADD Fundos para a Carteira do Usuário::" . $creditCardData->cdUsuarioLogado . " em: " . $dataHoraCompra->getTimestamp(),
+                1,
+                $creditCardData->vlTotal);
+         * 
+         * 
+         * $payment->add($item);
+         * 
+        }
+         * 
+         * 
+         * 
+         *
+         */
+        $dataHoraCompra = new \DateTime();
+        $item1 = new Item(500,
+                "ADD Fundos para a Carteira do Usuário::" . $creditCardData->cdUsuarioLogado . " em: " . $dataHoraCompra->getTimestamp(),
+                1,
+                $creditCardData->vlTotal);
+//        $itemDOMElement = $item1->getDOMElement();
+//        $testNode = $dom->importNode($itemDOMElement, true);
+//        $dom->appendChild($testNode);
+
+        sleep(1);
+        $dataHoraCompra = new \DateTime();
+        $item2 = new Item(501,
+                "ADD Fundos para a Carteira do Usuário::" . $creditCardData->cdUsuarioLogado . " em: " . $dataHoraCompra->getTimestamp(),
+                1,
+                $creditCardData->vlTotal);
+//        $itemDOMElement = $item2->getDOMElement();
+//        $testNode = $dom->importNode($itemDOMElement, true);
+//        $dom->appendChild($testNode);
+
+        $payment->addItem($item1);
+        $payment->addItem($item2);
+
+        $payment->setCreditCard($creditCard);
+
+        $dom = $payment->getDOMDocument();
+
+        echo $dom->saveXml();
+
+        file_put_contents('./arquivo.log', html_entity_decode($dom->saveXml()) );
+
+        exit();
         /*
           foreach ($allPostPutVars as $key => $param) {
           //POST or PUT parameters list
           var_dump("$key => $param");
           }
+
+        
+
+
+        //        $_POST = file_get_contents("php://input");
+//        $data = json_decode($_POST, true);
+//        var_dump($data);
+        //POST or PUT
+        //file_put_contents('./arquivo.log', $objData->creditCard['nome'] );
+                //$_POST = file_get_contents("php://input");
+        //$data = json_decode($_POST, true);
+        //file_put_contents('./arquivo.log', $data['creditCard']);
+        //POST or PUT
+        //$allPostPutVars = json_decode(json_encode($request->getParsedBody()), true);
+        //$allPostPutVars['creditCard']['nome']
+        //file_put_contents('./arquivo.log', $allPostPutVars['creditCard']['nome']);
+        //file_put_contents('./arquivo.log', $allPostPutVars->creditCard->nome);
+        
 
          */
        /*
@@ -225,4 +405,27 @@ $app->post('/wallet/pag-seguro/checkout/credit-card', function(Request $request,
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
     }
+
 });
+
+
+
+/**
+ * 
+ * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
+
+  curl -H "Content-Type: application/json" -X POST -d '{ "name": "Carloss", "id": 1011, "rank": 7 }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
+
+ */
+$app->post('/wallet/pag-seguro/checkout/notification', function(Request $request, Response $response, $args) use ($app) {
+
+    try {
+        
+        echo "ok";
+        
+    } catch (Exception $ex) {
+
+    }
+});
+
+

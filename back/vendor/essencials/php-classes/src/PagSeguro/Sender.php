@@ -8,6 +8,14 @@
 
 namespace Essencials\PagSeguro;
 
+use Essencials\PagSeguro\Phone;
+/*
+use \Exception;
+use \DOMDocument;
+use \DOMElement;
+use \DateTime;
+*/
+
 /**
  * Description of Sender
  *
@@ -29,19 +37,18 @@ class Sender {
                                 , Phone $phone
                                 , string $email
                                 , string $hash
-                                , string $ip
     ) {
 
         if (!$name) {
-            throw new Exception("Informe o nome do comprador.");
+            throw new \Exception("Informe o nome do comprador.");
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new Exception("Informe um e-mail válido do comprador.");
+            throw new \Exception("Informe um e-mail válido do comprador.");
         }
 
         if (!$hash) {
-            throw new Exception("Informe a identificação do comprador.");
+            throw new \Exception("Informe a identificação do comprador.");
         }
 
 
@@ -54,7 +61,7 @@ class Sender {
         $this->ip       = $_SERVER["REMOTE_ADDR"];
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

@@ -219,12 +219,12 @@ export class PagamentoPage implements OnInit {
       console.log(url);
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
         console.log('sucesso!');
-        console.log(result.json());
+        console.log(result);
+        
 
         const success = result.json();
-
         this.carteiraService.urlService.presentAlert('Sucesso - Cartão!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
-        return this.navController.navigateRoot('vitrine-loja');
+        //return this.navController.navigateRoot('vitrine-loja');
 
         //resolve(result.json());
       },
@@ -250,7 +250,7 @@ export class PagamentoPage implements OnInit {
       }
       console.log(this.pagSeguro);
       this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
-      return this.navController.navigateRoot('vitrine-loja');
+      //return this.navController.navigateRoot('vitrine-loja');
 
 
 
@@ -359,10 +359,12 @@ export class PagamentoPage implements OnInit {
     this.pagSeguro.isActive = false;
     this.loadings.isBtnContinuar = true;
     const valor: number = UtilsService.getBrToEn(vlTotal);
-    if (valor < 10.0) {
+    /**
+     * @todo carloss, parei aqui!
+     * if (valor < 10.0) {
       this.loadings.isBtnContinuar = false;
       return this.carteiraService.urlService.presentAlert('Atenção', 'Valor mínimo: R$ 10,00');
-    }
+    }*/
     return await new Promise((resolve, reject) => {
       PagSeguroDirectPayment.getPaymentMethods({
         amount: (valor),

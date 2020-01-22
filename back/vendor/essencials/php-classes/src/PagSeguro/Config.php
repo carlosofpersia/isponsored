@@ -29,6 +29,9 @@ class Config {
     
     const MAX_INSTALLMENT_NO_INTEREST = 2;
     const MAX_INSTALLMENT = 18;
+    
+    //retorno do pagseguro para salvar as informações
+    const NOTIFICATION_URL = "https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification";
 
     public static function getAuthentication(): array {
 

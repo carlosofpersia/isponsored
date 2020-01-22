@@ -27,19 +27,19 @@ class Item {
             ) {
 
         if (!$id || !($id > 0)) {
-            throw new Exception("Informe o ID do item.");
+            throw new \Exception("Informe o ID do item.");
         }
 
         if (!$description) {
-            throw new Exception("Informe a descrição do item.");
+            throw new \Exception("Informe a descrição do item.");
         }
 
         if (!$quantity || !($quantity > 0)) {
-            throw new Exception("Informe a quantidade de itens.");
+            throw new \Exception("Informe a quantidade de itens.");
         }
 
         if (!$amount || !($amount > 0)) {
-            throw new Exception("Informe o valor total do item.");
+            throw new \Exception("Informe o valor total do item.");
         }
 
         $this->id          = $id;
@@ -48,7 +48,7 @@ class Item {
         $this->amount      = $amount;
     }
 
-    public function getDOMElement(): getDOMElement {
+    public function getDOMElement(): \DOMElement {
 
         $dom = new \DOMDocument();
 

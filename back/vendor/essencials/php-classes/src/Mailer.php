@@ -1,102 +1,112 @@
-<?php 
+<?php
 
 namespace Essencials;
 
 use Rain\Tpl;
 
 class Mailer {
-	
-	const USERNAME = "carloseduardophp@gmail.com";
-	const PASSWORD = "Sk8456Mudar";
-	const NAME_FROM = "Sponsored Sk8 Store::" . new Date();
+    /*
 
-	private $mail;
+     * 
+      Host: smtp.mailtrap.io
+      Port: 25 or 465 or 587 or 2525
+      Username: 25e093edd87574
+      Password: 16c198848520fe
 
-	public function __construct($toAddress, $toName, $subject, $tplName, $data = array())
-	{
+      private static String EMAIL_FROM = "smtp.mailtrap.io";
+      private static String EMAIL_USER = "25e093edd87574";
+      private static String EMAIL_PASSWORD = "16c198848520fe";
+     * 
+     * 
+     */
 
-		$config = array(
-			"tpl_dir"       => $_SERVER["DOCUMENT_ROOT"]."/views/email/",
-			"cache_dir"     => $_SERVER["DOCUMENT_ROOT"]."/views-cache/",
-			"debug"         => false
-	    );
+    private $objDateTimeNow;
 
-		Tpl::configure( $config );
+    const USERNAME = "25e093edd87574";
+    const PASSWORD = "16c198848520fe";
+    const NAME_FROM = "smtp.mailtrap.io";
 
-		$tpl = new Tpl;
+    private $mail;
 
-		foreach ($data as $key => $value) {
-			$tpl->assign($key, $value);
-		}
+    public function __construct($toAddress, $toName, $subject, $tplName, $data = array())
+    {
+        $objDateTime = new DateTime('NOW');
+        
+        $config = array(
+            "tpl_dir" => $_SERVER["DOCUMENT_ROOT"] . "/views/email/",
+            "cache_dir" => $_SERVER["DOCUMENT_ROOT"] . "/views-cache/",
+            "debug" => false
+        );
 
-		$html = $tpl->draw($tplName, true);
+        Tpl::configure($config);
 
-		$this->mail = new \PHPMailer;
+        $tpl = new Tpl;
 
-		//Tell PHPMailer to use SMTP
-		$this->mail->isSMTP();
+        foreach ($data as $key => $value) {
+            $tpl->assign($key, $value);
+        }
 
-		//Enable SMTP debugging
-		// 0 = off (for production use)
-		// 1 = client messages
-		// 2 = client and server messages
-		$this->mail->SMTPDebug = 0;
+        $html = $tpl->draw($tplName, true);
 
-		//Ask for HTML-friendly debug output
-		$this->mail->Debugoutput = 'html';
+        $this->mail = new \PHPMailer;
 
-		//Set the hostname of the mail server
-		$this->mail->Host = 'smtp.gmail.com';
-		// use
-		// $this->mail->Host = gethostbyname('smtp.gmail.com');
-		// if your network does not support SMTP over IPv6
+        //Tell PHPMailer to use SMTP
+        $this->mail->isSMTP();
 
-		//Set the SMTP port number - 587 for authenticated TLS, a.k.a. RFC4409 SMTP submission
-		$this->mail->Port = 587;
+        //Enable SMTP debugging
+        // 0 = off (for production use)
+        // 1 = client messages
+        // 2 = client and server messages
+        $this->mail->SMTPDebug = 0;
 
-		//Set the encryption system to use - ssl (deprecated) or tls
-		$this->mail->SMTPSecure = 'tls';
+        //Ask for HTML-friendly debug output
+        $this->mail->Debugoutput = 'html';
 
-		//Whether to use SMTP authentication
-		$this->mail->SMTPAuth = true;
+        //Set the hostname of the mail server
+        $this->mail->Host = 'smtp.gmail.com';
+        // use
+        // $this->mail->Host = gethostbyname('smtp.gmail.com');
+        // if your network does not support SMTP over IPv6
+        //Set the SMTP port number - 587 for authenticated TLS, a.k.a. RFC4409 SMTP submission
+        $this->mail->Port = 587;
 
-		//Username to use for SMTP authentication - use full email address for gmail
-		$this->mail->Username = Mailer::USERNAME;
+        //Set the encryption system to use - ssl (deprecated) or tls
+        $this->mail->SMTPSecure = 'tls';
 
-		//Password to use for SMTP authentication
-		$this->mail->Password = Mailer::PASSWORD;
+        //Whether to use SMTP authentication
+        $this->mail->SMTPAuth = true;
 
-		//Set who the message is to be sent from
-		$this->mail->setFrom(Mailer::USERNAME, Mailer::NAME_FROM);
+        //Username to use for SMTP authentication - use full email address for gmail
+        $this->mail->Username = Mailer::USERNAME;
 
-		//Set an alternative reply-to address
-		//$this->mail->addReplyTo('replyto@example.com', 'First Last');
+        //Password to use for SMTP authentication
+        $this->mail->Password = Mailer::PASSWORD;
 
-		//Set who the message is to be sent to
-		$this->mail->addAddress($toAddress, $toName);
+        //Set who the message is to be sent from
+        $this->mail->setFrom(Mailer::USERNAME, Mailer::NAME_FROM);
 
-		//Set the subject line
-		$this->mail->Subject = $subject;
+        //Set an alternative reply-to address
+        //$this->mail->addReplyTo('replyto@example.com', 'First Last');
+        //Set who the message is to be sent to
+        $this->mail->addAddress($toAddress, $toName);
 
-		//Read an HTML message body from an external file, convert referenced images to embedded,
-		//convert HTML into a basic plain-text alternative body
-		$this->mail->msgHTML($html);
+        //Set the subject line
+        $this->mail->Subject = $subject;
 
-		//Replace the plain text body with one created manually
-		$this->mail->AltBody = 'This is a plain-text message body';
+        //Read an HTML message body from an external file, convert referenced images to embedded,
+        //convert HTML into a basic plain-text alternative body
+        $this->mail->msgHTML($html);
 
-		//Attach an image file
-		//$mail->addAttachment('images/phpmailer_mini.png');
+        //Replace the plain text body with one created manually
+        $this->mail->AltBody = 'This is a plain-text message body';
 
-	}
+        //Attach an image file
+        //$mail->addAttachment('images/phpmailer_mini.png');
+    }
 
-	public function send()
-	{
+    public function send() {
 
-		return $this->mail->send();
-
-	}
+        return $this->mail->send();
+    }
 
 }
-
- ?>

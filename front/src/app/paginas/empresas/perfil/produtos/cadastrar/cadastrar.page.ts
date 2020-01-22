@@ -40,7 +40,6 @@ export class CadastrarPage implements OnInit {
   ngOnInit() {
   }
 
-
   cropUpload() {
     console.log('cropUpload');
     console.log(this.empresasService);
@@ -48,7 +47,6 @@ export class CadastrarPage implements OnInit {
     const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/' + cdEmpresa + '/produto/salvar-cadastro';
     console.log(url);
     this.imagePicker.getPictures({ maximumImagesCount: 1, outputType: 0 }).then((results) => {
-
 
       console.log('carloss::1');
       for (let i = 0; i < results.length; i++) {
