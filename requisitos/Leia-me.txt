@@ -2,3 +2,13 @@
 
 
 https://luzicity.com.br/app-sponsored//wallet/pag-seguro/checkout/credit-card
+
+{"creditCard":{"cardNumber":"5447315750652853",
+"nome":"carlos eduardo dos",
+"documentoCpf":"97714267100",
+"dtMesAnoExp":"2027-04-20T22:34:08.002-03:00",
+"cvv":"879",
+"token":"c84999b03ebc45d1829b3140f1e57217",
+"hash":"cc9fbab0a71b16683fe3c2a946809e588370ae4aef815f4d04e4b9b3c7c7d4b1",
+"parcelas":{"quantity":1,"installmentAmount":"1,00","totalAmount":"1,00","interestFree":true},
+"cdUsuarioLogado":"14","vlTotal":1}}

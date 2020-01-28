@@ -22,5 +22,3 @@ class OrderStatus extends Model {
 	}
 
 }
-
-?>
