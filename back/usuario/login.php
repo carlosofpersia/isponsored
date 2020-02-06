@@ -2,7 +2,7 @@
 
     /**
      * 
-     * https://www.luzicity.com.br/public/i-pedidos/usuario/login.php?email=carloseduardophp@gmail.com&password=skater
+     * https://www.luzicity.com.br/app-sponsored/usuario/login.php?email=carloseduardophp@gmail.com&password=skater
      * 
      */
 
@@ -25,19 +25,17 @@
                                       usu.nu_cpf, 
                                       usu.tx_sobremim,
                                       usu.is_ativo, 
-                                      usuLog.is_main as is_login_main
+                                      log.is_main as is_login_main
                                  FROM acesso_emails log 
-                           INNER JOIN usuario_logins usuLog ON usuLog.id_login = log.id 
-                           INNER JOIN usuario usu           ON usuLog.id_usuario = usu.id 
+                           INNER JOIN usuario usu ON log.id_usuario = usu.id 
                                 WHERE log.tx_login    = '{$email}' 
-                                  AND log.tx_password = '{$password}'
-                                  AND usuLog.is_main     = true "); 
+                                  AND log.tx_password = '{$password}'"); 
 
 	$sql->execute();
-    
+
     $outp = "";
     if( $rs = $sql->fetch() ) {
-        
+
         $isAtivo = ($rs["is_ativo"]==1)?true:false;
         $isLoginMain = ($rs["is_login_main"]==1)?true:false;
         if ($outp != "") {

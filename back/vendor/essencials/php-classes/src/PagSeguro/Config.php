@@ -10,22 +10,32 @@ namespace Essencials\PagSeguro;
 
 class Config {
 
-    const SANDBOX = false;
+    /********* SANDBOX **********/
+
+    const SANDBOX = true;
     
     const SANDBOX_EMAIL = "carloseduardophp@gmail.com";
     const SANDBOX_TOKEN = "33F14C8920584CB89114D64FD73F1344";
-    const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
-    const SANDBOX_TRANSACTIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/transactions";
+    
     const SANDBOX_URL_JS = "https://stc.sandbox.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
     const SANDBOX_URL_IMG = "https://stc.pagseguro.uol.com.br";
+
+    const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
+    const SANDBOX_TRANSACTIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/transactions";
+    const SANDBOX_URL_TRANSACTION = "https://ws.sandbox.pagseguro.uol.com.br/v2/transactions";
+    
+    /********* PRODUCTION **********/
     
     const PRODUCTION_EMAIL = "carloseduardophp@gmail.com";
-    const PRODUCTION_TOKEN = "8b25aa34-7b31-4546-9f97-3456b5c7cb196a6a445e4914a58f509762a8a729f9fa199a-b994-4d38-8b05-4c356670c07a";
-    const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
-    const PRODUCTION_TRANSACTIONS = "https://ws.pagseguro.uol.com.br/v2/transactions";
+    const PRODUCTION_TOKEN = "1990a8b0-5a2b-4bbb-8aac-62cbc498c2b24c452e844767be930c6a64a394c494289213-efba-4889-a33c-fa2b191f5f80";
+    
     const PRODUCTION_URL_JS = "https://stc.pagseguro.uol.com.br/pagseguro/api/v2/checkout/pagseguro.directpayment.js";
     const PRODUCTION_URL_IMG = "https://stc.pagseguro.uol.com.br";
     const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
+    
+    const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
+    const PRODUCTION_TRANSACTIONS = "https://ws.pagseguro.uol.com.br/v2/transactions";
+    const PRODUCTION_URL_TRANSACTION = "https://ws.pagseguro.uol.com.br/v2/transactions";
     
     const MAX_INSTALLMENT_NO_INTEREST = 2;
     const MAX_INSTALLMENT = 18;
@@ -76,4 +86,9 @@ class Config {
         return Config::PRODUCTION_URL_IMG_SMALL;
     }
 
+        
+    public static function getUrlTransaction(): string {
+        return (Config::SANDBOX === true) ? Config::SANDBOX_URL_TRANSACTION : Config::PRODUCTION_URL_TRANSACTION;
+    }
+    
 }

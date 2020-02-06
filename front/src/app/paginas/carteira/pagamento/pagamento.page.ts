@@ -215,7 +215,7 @@ export class PagamentoPage implements OnInit {
 
       console.log(data);
 
-      const url: string = this.carteiraService.urlService.getUrl() + '/wallet/pag-seguro/checkout/credit-card';
+      const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
       console.log(url);
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
         console.log('sucesso!');

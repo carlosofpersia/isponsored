@@ -1,11 +1,11 @@
 <?php 
 
-namespace Hcode\Model;
+namespace Essencials\Model;
 
-use \Hcode\DB\Sql;
-use \Hcode\Model;
-use \Hcode\Mailer;
-use \Hcode\Model\User;
+use Essencials\DB\Sql;
+use Essencials\Model;
+//use \Essencials\Mailer;
+use Essencials\Model\Usuarios;
 
 class Cart extends Model {
 

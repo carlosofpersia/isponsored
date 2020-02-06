@@ -28,4 +28,40 @@ class PagSeguroOrder extends Model
 
         return $arrResult;
     }
+
+    public function save( string $code
+                        , string $descode
+                        , float $grossAmount
+                        , float $discountAmount
+                        , float $feeAmount
+                        , float $netAmount
+                        , float $extraAmount
+                        , string $paymentLink )
+    {
+
+        $sql = new Sql();
+
+        
+        $results = $sql->select("CALL sp_orderspagseguro_save(
+                  :pidorder
+                , :pdescode
+                , :pvlgrossamount
+                , :pvldiscountamount
+                , :pvlfeeamount
+                , :pvlnetamount
+                , :pvlextraamount
+                , :pdespaymentlink
+                )", [ 
+                  ':pidorder'          => $code
+                , ':pdescode'          => $descode
+                , ':pvlgrossamount'    => $grossAmount
+                , ':pvldiscountamount' => $discountAmount
+                , ':pvlfeeamount'      => $feeAmount
+                , ':pvlnetamount'      => $netAmount
+                , ':pvlextraamount'    => $extraAmount
+                , ':pdespaymentlink'   => $paymentLink
+        ]);
+
+        return $results;
+    }
 }

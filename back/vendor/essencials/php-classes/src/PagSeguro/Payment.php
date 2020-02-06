@@ -82,7 +82,8 @@ class Payment {
         $notificationURL = $dom->createElement("notificationURL", Config::NOTIFICATION_URL);
         $notificationURL = $payment->appendChild($notificationURL);
 
-        $receiverEmail = $dom->createElement("receiverEmail", Config::PRODUCTION_EMAIL);
+        $email = Config::getAuthentication();
+        $receiverEmail = $dom->createElement("receiverEmail", $email['email']);
         $receiverEmail = $payment->appendChild($receiverEmail);
 
         $sender = $this->sender->getDOMElement();

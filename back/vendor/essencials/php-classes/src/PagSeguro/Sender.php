@@ -38,13 +38,24 @@ class Sender {
                                 , string $email
                                 , string $hash
     ) {
+        
 
         if (!$name) {
             throw new \Exception("Informe o nome do comprador.");
         }
 
+        $arrName = preg_match_all('/\s+/', trim($name));
+        if( $arrName < 1 ) {
+            throw new \Exception("Informe o nome completo.");    
+        }
+
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new \Exception("Informe um e-mail válido do comprador.");
+        }
+
+        $authentication = Config::getAuthentication();
+        if ($email == $authentication['email']) {
+            throw new \Exception("O email é o mesmo do dono da loja, ta querendo me fude porra! - o email enviado é relacionado com o recebido");
         }
 
         if (!$hash) {
@@ -86,7 +97,7 @@ class Sender {
 
         $phone = $this->phone->getDOMElement();
         $phone = $dom->importNode($phone, true);
-        $phone = $documents->appendChild($phone);
+        $phone = $sender->appendChild($phone);
 
         $hash = $dom->createElement("hash", $this->hash);
         $hash = $sender->appendChild($hash);

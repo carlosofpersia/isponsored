@@ -12,16 +12,15 @@ use Essencials\PagSeguro\Config;
 class Installment {
 
     private $quantity;
-    private $value;
+    private $value;//float depois de tratar somente
     //private $noInterestInstallmentQuantity;
 
-
-    public function __construct(    int $quantity
-                                , float $value) {
+    public function __construct(    int $quantity, string $value) {
 
         if ($quantity < 1 || $quantity > Config::MAX_INSTALLMENT) {
             throw new \Exception("Número de parcelas inválida.");
         }
+        $value = (float) preg_replace("/[,]/", ".", $value);
         if ($value <= 0) {
             throw new \Exception("Valor total inválido.");
         }
