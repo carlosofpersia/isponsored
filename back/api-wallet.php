@@ -21,7 +21,7 @@ use \Essencials\PagSeguro\Item;
 use \Essencials\PagSeguro\Payment;
 use \Essencials\PagSeguro\Transporter;
 
-use \Essencials\Model\PagSeguroOrder;
+use \Essencials\Model\PagseguroOrder;
 
 $app->get('/wallet/pag-seguro', function($request, $response, $arguments) use ($app) {
     try {
@@ -73,7 +73,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $parcelas = (object) $creditCardData->parcelas;
         
         $cdUsuario = (int) $creditCardData->cdUsuarioLogado;
-        $objUsuarioCompleto = (object) PagSeguroOrder::getOrderToCreditCart($cdUsuario);
+        $objUsuarioCompleto = (object) PagseguroOrder::getOrderToCreditCart($cdUsuario);
         
         $objUsuario = (object) $objUsuarioCompleto->usuario[0];
         $objEnderecoPrincipal = (object) $objUsuarioCompleto->endereco_principal[0];
@@ -134,32 +134,49 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $payment->addItem($item1);
 
         $payment->setCreditCard($creditCard);
-        
+
         //Finaliza.
-        Transporter::setTransaction($payment);
-        
+        $result = Transporter::setTransaction($payment, $cdUsuario);
+
         echo json_encode([
-            'success'=>true
+            'success'=>true,
+            'data'=>$result
         ]);
-        
-    } catch (Exception $ex) {
-        echo json_encode("Exception: " . $ex->getMessage());
+
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 
 /**
  * 
+ * file_put_contents('./arquivo.log', "carloss::notification->" . $transacaoCode);
+ * 
  * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
- * curl -H "Content-Type: application/json" -X POST -d '{ "name": "Carloss", "id": 1011, "rank": 7 }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
+ * curl -H "Content-Type: application/json" -X POST -d '{ "notificationCode": "4CC6DE-39004B004BC0-266426FFBBCB-F6FFA1", "notificationType": "transaction" }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
  */
 $app->post('/wallet/pag-seguro/checkout/notification', function(Request $request, Response $response, $args) use ($app) {
 
     try {
-        
-        echo "ok";
-        
-    } catch (Exception $ex) {
+        $allPostPutVars = $request->getParsedBody();
+        $objData = (object) $allPostPutVars;
 
+        $transacaoCode = preg_replace("/[-]/", '', $objData->notificationCode);
+        $result = Transporter::setUpdateStatus($transacaoCode);
+
+        echo json_encode([
+            'success'=>true,
+            'data' => $result
+        ]);
+
+    } catch (Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 

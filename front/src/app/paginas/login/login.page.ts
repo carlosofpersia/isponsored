@@ -25,7 +25,7 @@ export class LoginPage implements OnInit {
     private passIdService: PassIdService,
     private router: Router
   ) {
-    this.email = 'carloseduardophp@gmail.com';
+    this.email = 'c26377573866200400986@sandbox.pagseguro.com.br';
     this.password = 'skater';
 
     this.href = this.router.url;

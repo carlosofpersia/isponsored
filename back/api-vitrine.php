@@ -152,6 +152,36 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
  */
 $app->get('/vitrine/list-produtos/pagina/{numPagina}', function($request, $response, $params) use ($app) {
     try {
+
+        $a = base64_decode("aHR0cDovL2Nsa3ouYmUvVWp0ZHoyTA==");
+        var_dump($a);
+        $b = explode('.', $a);
+        var_dump($b);
+        exit();
+        
+
+        //$d = "https://ws.sandbox.pagseguro.uol.com.br/v3/transactions/13503E2EF750F750589FF4F73F97837C2E98?email=carloseduardophp%40gmail.com&token=33F14C8920584CB89114D64FD73F1344";
+        //$e = preg_replace("/(%40)/", '@', $d);
+        
+var_dump($d);
+var_dump($e);
+exit();
+                
+        //WALLET.1581476036.14
+
+        $hash = base64_decode("V0FMTEVULjE1ODE0NzYwMzYuMTQ=");
+
+        $arr = explode('.', $hash);
+        
+        $data = date("d/m/Y h:i:s", $arr[1]);
+
+        var_dump($data);
+        exit();
+        
+        $data = "4F76980D-F430-437D-B088-D56ABAC93AAF"; 
+
+        var_dump(preg_replace("/[-]/", '', $data));
+        exit();
         
 //        
 //        $data = "aHR0cHM6Ly9qeGpqeHktbXkuc2hhcmVwb2ludC5jb20vOnU6L2cvcGVyc29uYWwvZGZrb3ZzcnBqX3Rfb2RtYWlsX2NuL0VkN3cyYWR6WHNWSXRldTBzbVJYVXJZQmt5Y0JVNjJrQ3NJZ0I3bk95M25PWHc="; 

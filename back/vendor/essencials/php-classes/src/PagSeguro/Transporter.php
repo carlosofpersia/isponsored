@@ -4,7 +4,7 @@ namespace Essencials\PagSeguro;
 
 use \GuzzleHttp\Client;
 
-use \Essencials\Model\PagSeguroOrder;
+use \Essencials\Model\PagseguroOrder;
 
 class Transporter {
 
@@ -20,13 +20,12 @@ class Transporter {
         return ((string)$xml->id);
     }
 
-    public static function setTransaction(Payment $payment)
+    public static function setTransaction(Payment $payment, int $cdUsuario)
     {
         $client = new Client();
-        
-        $response = $client->request('POST', Config::getUrlTransaction() . "?" .
+        $response = $client->request('POST', Config::getTransactions() . "?" .
                 http_build_query(Config::getAuthentication()), [
-                    "verify" => false,
+                    'verify' => false,
                     'headers' => [
                         'Content-Type'=>'application/xml'
                     ],
@@ -36,170 +35,124 @@ class Transporter {
         $xmlString = $response->getBody()->getContents();
         $xml = simplexml_load_string($xmlString);
 
-        $reference = $xml->reference;
+        $email = Config::getAuthentication();
+        $pagSeguroOrder = new PagseguroOrder(); 
+        $pagSeguroOrder->getBegin();
 
-        
-        $pagSeguroOrder = new PagSeguroOrder();
+        try {
 
-        $pagSeguroOrder->save(  $xml->code,
+            $idOrder = $pagSeguroOrder->saveOrder(
+                  $cdUsuario
+                , $xml->reference
+                , $xml->code
+                , $xml->date
+                , $email['email']
+                , $xml->sender->documents[0]->document->type . ": " . $xml->sender->documents[0]->document->value
+                , $xml->shipping->type
+                , $xml->shipping->cost
+                , "Valor adicionado: {$xml->grossAmount}, Juros pagseguro: {$xml->feeAmount} e Valor recebido: {$xml->netAmount} [{$xml->gatewaySystem->establishmentCode}::{$xml->gatewaySystem->acquirerName}]"
+                , $xml->type
+                , $xml->status
+                , $xml->sender->name
+                , $xml->sender->email
+                , $xml->shipping->address->street
+                , $xml->shipping->address->number
+                , $xml->shipping->address->complement
+                , $xml->shipping->address->district
+                , $xml->shipping->address->city
+                , $xml->shipping->address->state
+                , $xml->shipping->address->postalCode
+                , '('. $xml->sender->phone->areaCode .')'. $xml->sender->phone->number
+                , $xml->itemCount
+                , $xml->installmentCount ? $xml->installmentCount : 1 );
+
+            $idOrderItems = $pagSeguroOrder->saveOrderItems(
+                  $idOrder
+                , $cdUsuario
+                , $xml->reference
+                , $xml->items->item->id
+                , $xml->items->item->description
+                , (float) $xml->items->item->amount
+                , $xml->items->item->quantity
+                , (float) $xml->shipping->cost);
+
+            $idOrderStatus = $pagSeguroOrder->saveOrderStatus( $idOrder
+                                                         , $cdUsuario
+                                                         , $xml->reference
+                                                         , $xml->status
+                                                         , $xml->code
+                                                         , ''
+                                                         , $xml->date );
+
+            $result = $pagSeguroOrder->saveOrderValor(  $idOrder,
+                                $cdUsuario,
                                 $xml->reference,
+                                $xml->code,
                                 (float) $xml->grossAmount,
                                 (float) $xml->discountAmount,
                                 (float) $xml->feeAmount,
                                 (float) $xml->netAmount,
                                 (float) $xml->extraAmount,
                                 "" );
-/*
-        $xml->status;
-        $xml->lastEventDate;
-        $xml->establishmentCode;//1056784170
-        $xml->acquirerName;//CIELO
-*/
-        var_dump($xml);
-        
-        return $xml;
+
+            $pagSeguroOrder->getCommit();
+
+            return ['status' => PagseguroOrder::SUCCESS
+                  , 'idOrderStatus' => $idOrderStatus];
+
+        } catch (\Exception $ex) {
+            $pagSeguroOrder->getRollback();
+            throw new \Exception(PagseguroOrder::ERROR . ': ' . $ex->getMessage());
+        }
     }
-    
+
+    /**
+     * https://ws.sandbox.pagseguro.uol.com.br/v3/transactions/notifications/C3357905EA6FEA6F5D2664E85F83E82CF68F?email=carloseduardophp@gmail.com&token=33F14C8920584CB89114D64FD73F1344
+     * 
+     * file_put_contents('./arquivo.log', "carloss::" . $xml->reference);
+     * 
+     * @param type $transacaoCode
+     * @return type
+     */
+    public static function  setUpdateStatus($transacaoCode)
+    {
+        $client = new Client();
+        $url = Config::getUrlTransaction() . "/{$transacaoCode}?" . http_build_query(Config::getAuthentication());
+
+        $response = $client->request('GET', $url, ['verify' => false]);
+
+        $xmlString = $response->getBody()->getContents();
+        $xml = simplexml_load_string($xmlString);
+
+        $transactId = (string) $xml->code;
+        $reference = (string) $xml->reference;
+        $idStatus = (int) $xml->status;
+
+        $txReference = explode('.', base64_decode($reference));
+        $idUsuario = $txReference[2];
+
+        $dataHora = new \DateTime();
+        $dataHora = date("Y-m-d h:i:s", $dataHora->getTimestamp());
+        $pagSeguroOrder = new PagseguroOrder(); 
+        $pagSeguroOrder->getBegin();
+
+        try {
+
+            $idOrderStatus = $pagSeguroOrder->updateOrderStatus( $idStatus
+                                                               , $idUsuario
+                                                               , $reference
+                                                               , $transacaoCode
+                                                               , $transactId
+                                                               , $dataHora );
+
+            $pagSeguroOrder->getCommit();
+
+            return ['status' => PagseguroOrder::SUCCESS
+                  , 'idOrderStatus' => $idOrderStatus];
+
+        } catch (\Exception $ex) {
+            $pagSeguroOrder->getRollback();
+            throw new \Exception(PagseguroOrder::ERROR . ': ' . $ex->getMessage());
+        }
+    }
 }
-
-
-/*
-
-"object(SimpleXMLElement)#104 (19) {
-  ["date"]=>
-  string(29) "2020-02-04T23:27:29.000-03:00"
-  ["code"]=>
-  string(36) "F1F2A14C-45B2-43D9-88E1-BB68D0AC0435"
-  ["reference"]=>
-  string(28) "V0FMTEVULjE1ODA4Njk2NDcuMTQ="
-  ["type"]=>
-  string(1) "1"
-  ["status"]=>
-  string(1) "2"
-  ["lastEventDate"]=>
-  string(29) "2020-02-04T23:27:31.000-03:00"
-  ["paymentMethod"]=>
-  object(SimpleXMLElement)#117 (2) {
-    ["type"]=>
-    string(1) "1"
-    ["code"]=>
-    string(3) "101"
-  }
-  ["grossAmount"]=>
-  string(5) "17.00"
-  ["discountAmount"]=>
-  string(4) "0.00"
-  ["feeAmount"]=>
-  string(4) "1.08"
-  ["netAmount"]=>
-  string(5) "15.92"
-  ["extraAmount"]=>
-  string(4) "0.00"
-  ["escrowEndDate"]=>
-  string(29) "2020-03-05T23:27:31.000-03:00"
-  ["installmentCount"]=>
-  string(1) "1"
-  ["itemCount"]=>
-  string(1) "1"
-  ["items"]=>
-  object(SimpleXMLElement)#123 (1) {
-    ["item"]=>
-    object(SimpleXMLElement)#96 (4) {
-      ["id"]=>
-      string(10) "1580869661"
-      ["description"]=>
-      string(71) "ADD Fundos para a Carteira do Usuïrio::Carlos Eduardo14 em: 04/02/2020"
-      ["quantity"]=>
-      string(1) "1"
-      ["amount"]=>
-      string(5) "17.00"
-    }
-  }
-  ["sender"]=>
-  object(SimpleXMLElement)#99 (4) {
-    ["name"]=>
-    string(14) "Carlos Eduardo"
-    ["email"]=>
-    string(46) "c26377573866200400986@sandbox.pagseguro.com.br"
-    ["phone"]=>
-    object(SimpleXMLElement)#96 (2) {
-      ["areaCode"]=>
-      string(2) "61"
-      ["number"]=>
-      string(9) "996711594"
-    }
-    ["documents"]=>
-    object(SimpleXMLElement)#122 (1) {
-      ["document"]=>
-      object(SimpleXMLElement)#108 (2) {
-        ["type"]=>
-        string(3) "CPF"
-        ["value"]=>
-        string(11) "97714267100"
-      }
-    }
-  }
-  ["shipping"]=>
-  object(SimpleXMLElement)#115 (3) {
-    ["address"]=>
-    object(SimpleXMLElement)#122 (8) {
-      ["street"]=>
-      string(17) "Asa Norte Blobo C"
-      ["number"]=>
-      string(3) "221"
-      ["complement"]=>
-      string(16) "proximo semaforo"
-      ["district"]=>
-      string(9) "asa norte"
-      ["city"]=>
-      string(9) "brasïlia"
-      ["state"]=>
-      string(2) "DF"
-      ["country"]=>
-      string(3) "BRA"
-      ["postalCode"]=>
-      string(8) "70766530"
-    }
-    ["type"]=>
-    string(1) "1"
-    ["cost"]=>
-    string(4) "0.00"
-  }
-  ["gatewaySystem"]=>
-  object(SimpleXMLElement)#116 (10) {
-    ["type"]=>
-    string(5) "cielo"
-    ["rawCode"]=>
-    object(SimpleXMLElement)#122 (0) {
-    }
-    ["rawMessage"]=>
-    object(SimpleXMLElement)#96 (0) {
-    }
-    ["normalizedCode"]=>
-    object(SimpleXMLElement)#108 (0) {
-    }
-    ["normalizedMessage"]=>
-    object(SimpleXMLElement)#106 (0) {
-    }
-    ["authorizationCode"]=>
-    string(1) "0"
-    ["nsu"]=>
-    string(1) "0"
-    ["tid"]=>
-    string(1) "0"
-    ["establishmentCode"]=>
-    string(10) "1056784170"
-    ["acquirerName"]=>
-    string(5) "CIELO"
-  }
-}
-object(SimpleXMLElement)#99 (1) {
-  [0]=>
-  string(28) "V0FMTEVULjE1ODA4Njk2NDcuMTQ="
-}
-"
-
-
- * 
- * 
- *  */
