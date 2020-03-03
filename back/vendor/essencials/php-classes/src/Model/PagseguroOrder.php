@@ -23,26 +23,17 @@ class PagseguroOrder extends Model
 
     public static function getOrderToCreditCart($cdUsuario)
     {
-
         try {
-
             $usuario = Usuarios::getFindById($cdUsuario);
-
             $endereco = Enderecos::getIsMainByCdUsuario($cdUsuario);
-
             $telefone = Telefones::getIsMainByCdUsuario($cdUsuario);
-
             $arrResult = ['usuario'=>$usuario
                         , 'endereco_principal'=>$endereco
                         , 'telefone_principal'=>$telefone];
-
             return $arrResult;
-
         } catch (\Exception $ex) {
-
-            throw new Exception($ex);
+            throw new Exception($ex->getMessage());
         }
-        
     }
 
     public function saveOrder($idUsuario
@@ -67,95 +58,84 @@ class PagseguroOrder extends Model
                             , $cliCEP
                             , $cliTelefone
                             , $numItens
-                            , $parcelas )
-    {
-
+                            , $parcelas ) {
         try {
-        
-        $query = "INSERT INTO pagseguro_order ( 
-              id_usuario
-            , tx_reference
-            , TransacaoID
-            , DataTransacao
-            , VendedorEmail
-            , Extras
-            , TipoFrete
-            , ValorFrete
-            , Anotacao
-            , TipoPagamento
-            , StatusTransacao
-            , CliNome
-            , CliEmail
-            , CliEndereco
-            , CliNumero
-            , CliComplemento
-            , CliBairro
-            , CliCidade
-            , CliEstado
-            , CliCEP
-            , CliTelefone
-            , NumItens
-            , Parcelas 
+            $query = " INSERT INTO pagseguro_order ( id_usuario
+                                                   , tx_reference
+                                                   , TransacaoID
+                                                   , DataTransacao
+                                                   , VendedorEmail
+                                                   , Extras
+                                                   , TipoFrete
+                                                   , ValorFrete
+                                                   , Anotacao
+                                                   , TipoPagamento
+                                                   , StatusTransacao
+                                                   , CliNome
+                                                   , CliEmail
+                                                   , CliEndereco
+                                                   , CliNumero
+                                                   , CliComplemento
+                                                   , CliBairro
+                                                   , CliCidade
+                                                   , CliEstado
+                                                   , CliCEP
+                                                   , CliTelefone
+                                                   , NumItens
+                                                   , Parcelas 
+                                      ) VALUES (
+                                                     :id_usuario
+                                                    ,:tx_reference
+                                                    ,:TransacaoID
+                                                    ,:DataTransacao
+                                                    ,:VendedorEmail
+                                                    ,:Extras
+                                                    ,:TipoFrete
+                                                    ,:ValorFrete
+                                                    ,:Anotacao
+                                                    ,:TipoPagamento
+                                                    ,:StatusTransacao
+                                                    ,:CliNome
+                                                    ,:CliEmail
+                                                    ,:CliEndereco
+                                                    ,:CliNumero
+                                                    ,:CliComplemento
+                                                    ,:CliBairro
+                                                    ,:CliCidade
+                                                    ,:CliEstado
+                                                    ,:CliCEP
+                                                    ,:CliTelefone
+                                                    ,:NumItens
+                                                    ,:Parcelas )";
 
-            ) VALUES (
-
-                :id_usuario
-               ,:tx_reference
-               ,:TransacaoID
-               ,:DataTransacao
-               ,:VendedorEmail
-               ,:Extras
-               ,:TipoFrete
-               ,:ValorFrete
-               ,:Anotacao
-               ,:TipoPagamento
-               ,:StatusTransacao
-               ,:CliNome
-               ,:CliEmail
-               ,:CliEndereco
-               ,:CliNumero
-               ,:CliComplemento
-               ,:CliBairro
-               ,:CliCidade
-               ,:CliEstado
-               ,:CliCEP
-               ,:CliTelefone
-               ,:NumItens
-               ,:Parcelas )";
-
-        $id = $this->_sql->insert($query, [
-
-                ':id_usuario'      => $idUsuario
-              , ':tx_reference'    => $txReference
-              , ':TransacaoID'     => $transacaoID
-              , ':DataTransacao'   => $dataTransacao
-              , ':VendedorEmail'   => $vendedorEmail
-              , ':Extras'          => $extras
-              , ':TipoFrete'       => $tipoFrete
-              , ':ValorFrete'      => $valorFrete
-              , ':Anotacao'        => $anotacao
-              , ':TipoPagamento'   => $tipoPagamento
-              , ':StatusTransacao' => $statusTransacao
-              , ':CliNome'         => $cliNome
-              , ':CliEmail'        => $cliEmail
-              , ':CliEndereco'     => $cliEndereco
-              , ':CliNumero'       => $cliNumero
-              , ':CliComplemento'  => $cliComplemento
-              , ':CliBairro'       => $cliBairro
-              , ':CliCidade'       => $cliCidade
-              , ':CliEstado'       => $cliEstado
-              , ':CliCEP'          => $cliCEP
-              , ':CliTelefone'     => $cliTelefone
-              , ':NumItens'        => $numItens
-              , ':Parcelas'        => $parcelas 
-        ]);
-        return $id;
+            $id = $this->_sql->insert($query, [ ':id_usuario'      => $idUsuario
+                                              , ':tx_reference'    => $txReference
+                                              , ':TransacaoID'     => $transacaoID
+                                              , ':DataTransacao'   => $dataTransacao
+                                              , ':VendedorEmail'   => $vendedorEmail
+                                              , ':Extras'          => $extras
+                                              , ':TipoFrete'       => $tipoFrete
+                                              , ':ValorFrete'      => $valorFrete
+                                              , ':Anotacao'        => $anotacao
+                                              , ':TipoPagamento'   => $tipoPagamento
+                                              , ':StatusTransacao' => $statusTransacao
+                                              , ':CliNome'         => $cliNome
+                                              , ':CliEmail'        => $cliEmail
+                                              , ':CliEndereco'     => $cliEndereco
+                                              , ':CliNumero'       => $cliNumero
+                                              , ':CliComplemento'  => $cliComplemento
+                                              , ':CliBairro'       => $cliBairro
+                                              , ':CliCidade'       => $cliCidade
+                                              , ':CliEstado'       => $cliEstado
+                                              , ':CliCEP'          => $cliCEP
+                                              , ':CliTelefone'     => $cliTelefone
+                                              , ':NumItens'        => $numItens
+                                              , ':Parcelas'        => $parcelas ]);
+            return $id;
 
         } catch (\Exception $ex) {
-
             throw new \Exception($ex->getMessage());
         }
-        
     }
 
     public function saveOrderItems(   $idPagseguroOrder
@@ -165,49 +145,41 @@ class PagseguroOrder extends Model
                                     , $ProdDescricao
                                     , $ProdValor
                                     , $ProdQuantidade
-                                    , $ProdFrete)
-    {
-        
+                                    , $ProdFrete) {
         try {
 
-        $query = "INSERT INTO pagseguro_order_items (
-              id_pagseguro_order
-            , id_usuario
-            , tx_reference
-            , ProdID
-            , ProdDescricao
-            , ProdValor
-            , ProdQuantidade
-            , ProdFrete
+            $query = "INSERT INTO pagseguro_order_items ( id_pagseguro_order
+                                                        , id_usuario
+                                                        , tx_reference
+                                                        , ProdID
+                                                        , ProdDescricao
+                                                        , ProdValor
+                                                        , ProdQuantidade
+                                                        , ProdFrete
+                                            ) VALUES (
+                                                          :id_pagseguro_order
+                                                        , :id_usuario
+                                                        , :tx_reference
+                                                        , :ProdID
+                                                        , :ProdDescricao
+                                                        , :ProdValor
+                                                        , :ProdQuantidade
+                                                        , :ProdFrete)";
 
-            ) VALUES (
-
-              :id_pagseguro_order
-            , :id_usuario
-            , :tx_reference
-            , :ProdID
-            , :ProdDescricao
-            , :ProdValor
-            , :ProdQuantidade
-            , :ProdFrete)";
-
-        $id = $this->_sql->insert($query, [
-                  ':id_pagseguro_order' => $idPagseguroOrder
-                , ':id_usuario'          => $idUsuario
-                , ':tx_reference'       => $txReference
-                , ':ProdID'             => $ProdID
-                , ':ProdDescricao'      => $ProdDescricao
-                , ':ProdValor'          => $ProdValor
-                , ':ProdQuantidade'     => $ProdQuantidade
-                , ':ProdFrete'          => $ProdFrete
-        ]);
-        return $id;
+            $id = $this->_sql->insert($query, [
+                      ':id_pagseguro_order' => $idPagseguroOrder
+                    , ':id_usuario'          => $idUsuario
+                    , ':tx_reference'       => $txReference
+                    , ':ProdID'             => $ProdID
+                    , ':ProdDescricao'      => $ProdDescricao
+                    , ':ProdValor'          => $ProdValor
+                    , ':ProdQuantidade'     => $ProdQuantidade
+                    , ':ProdFrete'          => $ProdFrete ]);
+            return $id;
 
         } catch (\Exception $ex) {
-
             throw new \Exception($ex->getMessage());
         }
-        
     }
 
     public function saveOrderStatus ( $idPagseguroOrder
@@ -218,94 +190,93 @@ class PagseguroOrder extends Model
                                     , $transactionCodeFirst
                                     , $dataTransacao )
     {
-        
+
         try {
 
-        $query = "INSERT INTO pagseguro_order_status (
-              id_pagseguro_order
-            , id_usuario
-            , tx_reference
-            , id_pagseguro_status
-            , transaction_code
-            , transaction_code_first
-            , dt_datetime
+            $query = "INSERT INTO pagseguro_order_status ( id_pagseguro_order
+                                                         , id_usuario
+                                                         , tx_reference
+                                                         , id_pagseguro_status
+                                                         , transaction_code
+                                                         , transaction_code_first
+                                                         , dt_datetime
+                                                ) VALUES (
+                                                          :id_pagseguro_order
+                                                        , :id_usuario
+                                                        , :tx_reference
+                                                        , :id_pagseguro_status
+                                                        , :transaction_code
+                                                        , :transaction_code_first
+                                                        , :dt_datetime )";
 
-                    ) VALUES (
+            $id = $this->_sql->insert($query, [
+                      ':id_pagseguro_order'     => $idPagseguroOrder
+                    , ':id_usuario'             => $idUsuario
+                    , ':tx_reference'           => $txReference
+                    , ':id_pagseguro_status'    => $idPagseguroStatus
+                    , ':transaction_code'       => $transactionCode
+                    , ':transaction_code_first' => $transactionCodeFirst
+                    , ':dt_datetime'            => $dataTransacao ]);
+            return $id;
 
-              :id_pagseguro_order
-            , :id_usuario
-            , :tx_reference
-            , :id_pagseguro_status
-            , :transaction_code
-            , :transaction_code_first
-            , :dt_datetime
-
-             )";
-
-        $id = $this->_sql->insert($query, [
-                  ':id_pagseguro_order'     => $idPagseguroOrder
-                , ':id_usuario'             => $idUsuario
-                , ':tx_reference'           => $txReference
-                , ':id_pagseguro_status'    => $idPagseguroStatus
-                , ':transaction_code'       => $transactionCode
-                , ':transaction_code_first' => $transactionCodeFirst
-                , ':dt_datetime'            => $dataTransacao
-        ]);
-        return $id;
-        
-        
         } catch (\Exception $ex) {
-
             throw new \Exception($ex->getMessage());
         }
-        
     }
 
     public function saveOrderValor( int $idPagseguroOrder
-                        , int $idUsuario
-                        , string $txReference
-                        , string $descode
-                        , float $grossAmount
-                        , float $discountAmount
-                        , float $feeAmount
-                        , float $netAmount
-                        , float $extraAmount
-                        , string $paymentLink )
-    {
-
+                                  , int $idUsuario
+                                , string $txReference
+                                , string $descode
+                                 , float $grossAmount
+                                 , float $discountAmount
+                                 , float $feeAmount
+                                 , float $netAmount
+                                 , float $extraAmount
+                                , string $paymentLink ) {
         try {
 
-        $results = $this->_sql->select("CALL sp_pagseguro_order_valor_save (
-                  :pidorder
-                , :id_usuario
-                , :tx_reference
-                , :pdescode
-                , :pvlgrossamount
-                , :pvldiscountamount
-                , :pvlfeeamount
-                , :pvlnetamount
-                , :pvlextraamount
-                , :pdespaymentlink
-                )", [ 
-                  ':pidorder'          => $idPagseguroOrder
-                , ':id_usuario'        => $idUsuario
-                , ':tx_reference'      => $txReference
-                , ':pdescode'          => $descode
-                , ':pvlgrossamount'    => $grossAmount
-                , ':pvldiscountamount' => $discountAmount
-                , ':pvlfeeamount'      => $feeAmount
-                , ':pvlnetamount'      => $netAmount
-                , ':pvlextraamount'    => $extraAmount
-                , ':pdespaymentlink'   => $paymentLink
-        ]);
+            $queryDelete = " DELETE FROM pagseguro_order_valor WHERE id_pagseguro_order = :id_pagseguro_order ";
+            $this->_sql->query($queryDelete, [ ':id_pagseguro_order' => $idPagseguroOrder ]);
 
-        return $idPagseguroOrder;
+            $queryOrderValor = ' INSERT INTO pagseguro_order_valor ( id_pagseguro_order
+                                                                   , id_usuario
+                                                                   , tx_reference
+                                                                   , descode
+                                                                   , vlgrossamount
+                                                                   , vldiscountamount
+                                                                   , vlfeeamount
+                                                                   , vlnetamount
+                                                                   , vlextraamount
+                                                                   , despaymentlink 
+                                                    ) VALUES (
+                                                                     :pidorder
+                                                                   , :id_usuario
+                                                                   , :tx_reference
+                                                                   , :pdescode
+                                                                   , :pvlgrossamount
+                                                                   , :pvldiscountamount
+                                                                   , :pvlfeeamount
+                                                                   , :pvlnetamount
+                                                                   , :pvlextraamount
+                                                                   , :pdespaymentlink ) ';
+
+            $id = $this->_sql->insert($queryOrderValor, [ 
+                      ':pidorder'          => $idPagseguroOrder
+                    , ':id_usuario'        => $idUsuario
+                    , ':tx_reference'      => $txReference
+                    , ':pdescode'          => $descode
+                    , ':pvlgrossamount'    => $grossAmount
+                    , ':pvldiscountamount' => $discountAmount
+                    , ':pvlfeeamount'      => $feeAmount
+                    , ':pvlnetamount'      => $netAmount
+                    , ':pvlextraamount'    => $extraAmount
+                    , ':pdespaymentlink'   => $paymentLink ]);
+            return $id;
 
         } catch (\Exception $ex) {
-
             throw new \Exception($ex->getMessage());
         }
-        
     }
 
     public function updateOrderStatus ( $idPagseguroStatus
@@ -317,32 +288,30 @@ class PagseguroOrder extends Model
     {
         try {
 
+            $query = " SELECT id 
+                         FROM pagseguro_order 
+                        WHERE tx_reference = :tx_reference 
+                     ORDER BY DataTransacao DESC 
+                        LIMIT 1;";
 
-         $query = " SELECT id 
-                      FROM pagseguro_order 
-                     WHERE tx_reference = :tx_reference 
-                  ORDER BY DataTransacao DESC 
-                     LIMIT 1;";
+            $result = $this->_sql->select($query, [':tx_reference'  => $txReference]);
+            $idPagseguroOrder = (integer) $result[0]['id'];
 
-        $result = $this->_sql->select($query, [':tx_reference'  => $txReference]);
-        $idPagseguroOrder = (integer) $result[0]['id'];
-
-            $query = "INSERT INTO pagseguro_order_status (
-                                  id_pagseguro_order
-                                , id_usuario
-                                , tx_reference
-                                , id_pagseguro_status
-                                , transaction_code
-                                , transaction_code_first
-                                , dt_datetime
-                    ) VALUES (
-                                  :id_pagseguro_order
-                                , :id_usuario
-                                , :tx_reference
-                                , :id_pagseguro_status
-                                , :transaction_code
-                                , :transaction_code_first
-                                , :dt_datetime )";
+            $query = "INSERT INTO pagseguro_order_status ( id_pagseguro_order
+                                                         , id_usuario
+                                                         , tx_reference
+                                                         , id_pagseguro_status
+                                                         , transaction_code
+                                                         , transaction_code_first
+                                                         , dt_datetime
+                                            ) VALUES (
+                                                          :id_pagseguro_order
+                                                        , :id_usuario
+                                                        , :tx_reference
+                                                        , :id_pagseguro_status
+                                                        , :transaction_code
+                                                        , :transaction_code_first
+                                                        , :dt_datetime )";
 
             $id = $this->_sql->insert($query, [
                       ':id_pagseguro_order'    => $idPagseguroOrder
@@ -351,17 +320,14 @@ class PagseguroOrder extends Model
                     , ':id_pagseguro_status'   => $idPagseguroStatus
                     , ':transaction_code'      => $transactionCode
                     , ':transaction_code_first'=> $transactionCodeFirst
-                    , ':dt_datetime'           => $dataTransacao
-            ]);
+                    , ':dt_datetime'           => $dataTransacao]);
             return $id;
 
         } catch (\Exception $ex) {
-
             throw new \Exception($ex->getMessage());
         }
-            
     }
-    
+
     public function getBegin()
     {
         return $this->_sql->transactionBegin();

@@ -65,10 +65,9 @@ class Sql {
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    
     public function transactionBegin()
     {
-        //$this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+        $this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 
         return $this->conn->beginTransaction();
   //$dbh->exec("insert into staff (id, first, last) values (23, 'Joe', 'Bloggs')");
@@ -113,6 +112,39 @@ class Sql {
 }
 
 --------------------------------------------------------------
+     * 
+     * 
+     * 
+        $results = $this->_sql->insert("CALL sp_pagseguro_order_valor_save (
+                  :pidorder
+                , :id_usuario
+                , :tx_reference
+                , :pdescode
+                , :pvlgrossamount
+                , :pvldiscountamount
+                , :pvlfeeamount
+                , :pvlnetamount
+                , :pvlextraamount
+                , :pdespaymentlink
+                )", [ 
+                  ':pidorder'          => $idPagseguroOrder
+                , ':id_usuario'        => $idUsuario
+                , ':tx_reference'      => $txReference
+                , ':pdescode'          => $descode
+                , ':pvlgrossamount'    => $grossAmount
+                , ':pvldiscountamount' => $discountAmount
+                , ':pvlfeeamount'      => $feeAmount
+                , ':pvlnetamount'      => $netAmount
+                , ':pvlextraamount'    => $extraAmount
+                , ':pdespaymentlink'   => $paymentLink
+
+        ]);
+             * 
+             * return $idPagseguroOrder;
+
+
+--------------------------------------------------------------
+
 
 try {
   $dbh = new PDO('odbc:SAMPLE', 'db2inst1', 'ibmdb2', 
