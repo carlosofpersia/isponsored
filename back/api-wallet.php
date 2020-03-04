@@ -228,7 +228,49 @@ $app->get('/wallet/pag-seguro/transaction/{cdUsuario}', function($request, $resp
     try {
         $cdUsuario = (int) $params['cdUsuario'];
         
-        
+        /*
+
+
+with tbl_status as (
+    select max(dt_datetime) as dt_datetime, tx_reference
+    from u573575673_ispon.pagseguro_order_status 
+    where id_usuario = 14
+    group by tx_reference
+),
+tbl_carteira_financeira as (
+SELECT CAST(sum(carteira.vl_gasto) as DECIMAL(10,2) ) as vl_gasto_carteira 
+  FROM u573575673_ispon.usuario_carteira_financeira carteira
+where carteira.id_tipo_gasto = 2 
+  and carteira.id_usuario_patrocinador = 14
+),
+tbl_carteira_pagseguro as (
+	select CAST(sum(valor.vlnetamount) as DECIMAL(10,2) ) as vl_credito_aprovado from u573575673_ispon.pagseguro_order_valor valor
+    inner join u573575673_ispon.pagseguro_order_status stt on valor.tx_reference = stt.tx_reference
+    inner join tbl_status tblStt on (tblStt.tx_reference = stt.tx_reference and tblStt.dt_datetime = stt.dt_datetime)
+    where valor.id_usuario = 14
+    and ( stt.id_pagseguro_status = 3 or stt.id_pagseguro_status = 4)
+)
+select 
+
+    pstatus.cd_status
+    , pstatus.no_status
+    , valor.vlgrossamount
+    , valor.vlfeeamount
+    , valor.vlnetamount
+    , (SELECT vl_credito_aprovado FROM tbl_carteira_pagseguro) as vl_credito_aprovado
+    , (SELECT vl_gasto_carteira FROM tbl_carteira_financeira) as vl_gasto_carteira
+
+from u573575673_ispon.pagseguro_order_status ostatus 
+inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
+inner join tbl_status st on st.dt_datetime = ostatus.dt_datetime and ostatus.tx_reference = st.tx_reference
+inner join u573575673_ispon.pagseguro_order_valor valor on ostatus.tx_reference = valor.tx_reference
+where ostatus.id_usuario = 14;
+
+
+
+         * 
+         * 
+         *          */
         
         //$empresas = Empresa::listCategorias($cdUsuario);
         /*

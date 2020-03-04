@@ -132,7 +132,7 @@ class Transporter {
         $idUsuario = $txReference[2];
 
         $dataHora = new \DateTime();
-        $dataHora = date("Y-m-d h:i:s", $dataHora->getTimestamp());
+        $dataHora = date("Y-m-d H:i:s", $dataHora->getTimestamp());
         $pagSeguroOrder = new PagseguroOrder(); 
         $pagSeguroOrder->getBegin();
 

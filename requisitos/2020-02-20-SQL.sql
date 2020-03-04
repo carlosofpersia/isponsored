@@ -2,42 +2,119 @@
 SELECT id FROM u573575673_ispon.pagseguro_order where Referencia = 'V0FMTEVULjE1ODE0NzcxNDQuMTQ=';
 
 SELECT * FROM u573575673_ispon.pagseguro_order where id >= 1;
+/*
 delete FROM u573575673_ispon.pagseguro_order where id >= 1;
+*/
 
 SELECT * FROM u573575673_ispon.pagseguro_order_items;
+/*
 delete FROM u573575673_ispon.pagseguro_order_items where id >= 1;
+*/
 
 SELECT * FROM u573575673_ispon.pagseguro_order_valor where id >= 1;
+/*
 delete FROM u573575673_ispon.pagseguro_order_valor where id >= 1;
+*/
 
 SELECT * FROM u573575673_ispon.pagseguro_order_status where id >= 1;
-delete FROM u573575673_ispon.pagseguro_order_status where id >= 1;
+/*
+delete FROM u573575673_ispon.pagseguro_order_status where id >= 62;
+*/
 
 /******************************************/
 
-SELECT 
-	max(ostatus.id_pagseguro_order), ostatus.id_pagseguro_status, pstatus.no_status, ostatus.tx_reference 
-FROM u573575673_ispon.pagseguro_order_status ostatus
-inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
-where ostatus.id >= 1
-group by ostatus.id_pagseguro_status, pstatus.no_status, ostatus.tx_reference 
-order by ostatus.id_pagseguro_order asc, ostatus.id_pagseguro_status asc;
+
+	select pstatus.no_status, pstatus.cd_status, ostatus.TX_REFERENCE
+    from u573575673_ispon.pagseguro_order_status ostatus
+    inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
+		where 1=1
+
+        and ostatus.id_usuario = 14
+        
+        GROUP BY  ostatus.TX_REFERENCE, ostatus.dt_datetime, ostatus.id;
+
+
+
+
 
 
 SELECT * FROM u573575673_ispon.pagseguro_order_status where id >= 1;
 SELECT * FROM u573575673_ispon.pagseguro_status where id >= 1;
 
+/******************************************/
+
+
+SELECT 
+	max(ostatus.id_pagseguro_order), ostatus.id_pagseguro_status, pstatus.no_status, ostatus.tx_reference 
+FROM u573575673_ispon.pagseguro_order_status ostatus
+
+inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
+
+where ostatus.id >= 1
+group by ostatus.id_pagseguro_status, pstatus.no_status, ostatus.tx_reference 
+
+order by ostatus.id_pagseguro_order asc, ostatus.id_pagseguro_status asc;
 
 
 /******************************************/
 
+
+with tbl_status as (
+    select max(dt_datetime) as dt_datetime, tx_reference
+    from u573575673_ispon.pagseguro_order_status 
+    where id_usuario = 14
+    group by tx_reference
+),
+tbl_carteira_financeira as (
+SELECT CAST(sum(carteira.vl_gasto) as DECIMAL(10,2) ) as vl_gasto_carteira 
+  FROM u573575673_ispon.usuario_carteira_financeira carteira
+where carteira.id_tipo_gasto = 2 
+  and carteira.id_usuario_patrocinador = 14
+),
+tbl_carteira_pagseguro as (
+	select CAST(sum(valor.vlnetamount) as DECIMAL(10,2) ) as vl_credito_aprovado from u573575673_ispon.pagseguro_order_valor valor
+    inner join u573575673_ispon.pagseguro_order_status stt on valor.tx_reference = stt.tx_reference
+    inner join tbl_status tblStt on (tblStt.tx_reference = stt.tx_reference and tblStt.dt_datetime = stt.dt_datetime)
+    where valor.id_usuario = 14
+    and ( stt.id_pagseguro_status = 3 or stt.id_pagseguro_status = 4)
+)
+select 
+
+    pstatus.cd_status
+    , pstatus.no_status
+    , valor.vlgrossamount
+    , valor.vlfeeamount
+    , valor.vlnetamount
+    , (SELECT vl_credito_aprovado FROM tbl_carteira_pagseguro) as vl_credito_aprovado
+    , (SELECT vl_gasto_carteira FROM tbl_carteira_financeira) as vl_gasto_carteira
+
+from u573575673_ispon.pagseguro_order_status ostatus 
+inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
+inner join tbl_status st on st.dt_datetime = ostatus.dt_datetime and ostatus.tx_reference = st.tx_reference
+inner join u573575673_ispon.pagseguro_order_valor valor on ostatus.tx_reference = valor.tx_reference
+where ostatus.id_usuario = 14;
+
+
+
+    
+    select * from u573575673_ispon.pagseguro_order_valor where id >=1;
+    select * from u573575673_ispon.pagseguro_order_status where id >=1;
+    
+
+
 select *, (saldo_real - vl_gasto) as saldo_liquido from (
 SELECT 
-SUM(VLNETAMOUNT) saldo_real,
-(SELECT sum(carteira.vl_gasto) as vl_gasto FROM u573575673_ispon.usuario_carteira_financeira carteira
-inner join u573575673_ispon.pedidos as pedidos on carteira.id_pedido = pedidos.id
-where id_tipo_gasto = 2
-and pedidos.id_usuario_solicitante = 14) as vl_gasto
+valor.tx_reference,
+SUM(vlgrossamount) saldo_real,
+(
+
+SELECT CAST(sum(carteira.vl_gasto) as DECIMAL(10,2) ) as vl_gasto 
+  FROM u573575673_ispon.usuario_carteira_financeira carteira
+where carteira.id_tipo_gasto = 2 
+  and carteira.id_usuario_patrocinador = 14
+
+) as vl_gasto
+
  FROM u573575673_ispon.pagseguro_order_valor valor 
 where 1=1
 AND valor.tx_reference IN (
@@ -49,6 +126,9 @@ AND valor.tx_reference IN (
 	ORDER BY status.dt_datetime DESC
 )
 AND id_usuario = 14) as X;
+
+SELECT * FROM u573575673_ispon.pagseguro_order_valor where id >= 1;
+select * FROM u573575673_ispon.usuario_carteira_financeira where id_usuario_patrocinador = 14;
 
 /******************************************/
 
