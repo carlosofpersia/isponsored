@@ -140,12 +140,15 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
 
         echo json_encode([
             'success'=>true,
-            'data'=>$result
+            'data'=>$result,
+            'environment' => Config::getEnvironment(),
+            'message'=>'Carteira atualizada com sucesso!'
         ]);
 
     } catch (\Exception $ex) {
         echo json_encode([
             'success' => false,
+            'environment' => Config::getEnvironment(),
             'message' => $ex->getMessage()
         ]);
     }
@@ -169,15 +172,90 @@ $app->post('/wallet/pag-seguro/checkout/notification', function(Request $request
 
         echo json_encode([
             'success'=>true,
-            'data' => $result
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message'=>'Status da carteira atualizado com sucesso!'
         ]);
 
     } catch (Exception $ex) {
         echo json_encode([
             'success' => false,
+            'environment' => Config::getEnvironment(),
             'message' => $ex->getMessage()
         ]);
     }
 });
 
+
+/**
+ * 
+ * file_put_contents('./arquivo.log', "carloss::notification->" . $transacaoCode);
+ * 
+ * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list
+ * curl -H "Content-Type: application/json" -X POST -d '{ "notificationCode": "4CC6DE-39004B004BC0-266426FFBBCB-F6FFA1", "notificationType": "transaction" }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
+ */
+$app->get('/wallet/pag-seguro/transaction/list', function(Request $request, Response $response, $args) use ($app) {
+
+    try {
+        $allPostPutVars = $request->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $transacaoCode = preg_replace("/[-]/", '', $objData->notificationCode);
+        $result = Transporter::setUpdateStatus($transacaoCode);
+
+        echo json_encode([
+            'success'=>true,
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message'=>'Status da carteira atualizado com sucesso!'
+        ]);
+
+    } catch (Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+/**
+ * https://luzicity.com.br/app-sponsored/vitrine/combo-categorias/cd-empresa/1
+ * 
+ */
+$app->get('/wallet/pag-seguro/transaction/{cdUsuario}', function($request, $response, $params) use ($app) {
+    try {
+        $cdUsuario = (int) $params['cdUsuario'];
+        
+        
+        
+        //$empresas = Empresa::listCategorias($cdUsuario);
+        /*
+        $arrEmpresas = array_map(function($arr) use ($cdEmpresa) {
+            return [
+                'idCategoria' => (int) $arr["id_categoria"],
+                'noCategoria' => $arr["no_categoria"]
+            ];
+            return $arr;
+        }, $empresas);
+        */
+        
+        $result = [];
+
+        echo json_encode([
+            'success'=>true,
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message'=>'Status da carteira atualizado com sucesso!'
+        ]);
+
+    } catch (Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
 

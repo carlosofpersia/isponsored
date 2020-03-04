@@ -28,7 +28,9 @@ SELECT * FROM u573575673_ispon.pagseguro_order_status where id >= 1;
 SELECT * FROM u573575673_ispon.pagseguro_status where id >= 1;
 
 
+
 /******************************************/
+
 select *, (saldo_real - vl_gasto) as saldo_liquido from (
 SELECT 
 SUM(VLNETAMOUNT) saldo_real,

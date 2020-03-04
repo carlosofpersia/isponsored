@@ -91,4 +91,8 @@ class Config {
         return (Config::SANDBOX === true) ? Config::SANDBOX_URL_TRANSACTION : Config::PRODUCTION_URL_TRANSACTION;
     }
     
+    public static function getEnvironment(): string {
+        return (Config::SANDBOX === true) ? 'SANDBOX' : 'PRODUCTION';
+    }
+
 }
