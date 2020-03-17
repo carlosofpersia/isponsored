@@ -8,6 +8,7 @@ import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../../provider/utils.service';
 import { createInjectionToken } from '@angular/compiler/src/core';
+import { PagSeguroService } from '../../../provider/pag-seguro.service';
 
 //import { FormGroup, FormControl, Validators } from '@angular/forms';
 
@@ -33,6 +34,7 @@ export class PagamentoPage implements OnInit {
   };
 
   public pagSeguro: any = {
+    vlSaldoLiquido: UtilsService.getEnToBr(''+this.pagSeguroService.vlSaldoLiquido),
     isActive: false,
     vlTotal: 0,
     debito: {},
@@ -77,8 +79,12 @@ export class PagamentoPage implements OnInit {
   constructor(
     private navController: NavController,
     private carteiraService: CarteiraService,
-    private passIdService: PassIdService
+    private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService
   ) {
+    this.pagSeguro;
+    console.log(this.pagSeguroService.vlSaldoLiquido);
+    
     this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
     const date: Date = new Date(Date.now());
     this.loadings.dateMin = (date.getFullYear() + '-' + ("00" + (date.getMonth() + 1)).slice(-2) + '-01');
@@ -197,7 +203,6 @@ export class PagamentoPage implements OnInit {
       }
       this.loadings.isBtnPagar = true;
 
-
       let data = (JSON.parse(JSON.stringify(pagSeguro)));
 
       let cdUsuario: number = this.passIdService.getPassId().idUsuario;
@@ -220,20 +225,25 @@ export class PagamentoPage implements OnInit {
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
         console.log('sucesso!');
         console.log(result);
-        
 
-        const success = result.json();
-        this.carteiraService.urlService.presentAlert('Sucesso - Cartão!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
-        //return this.navController.navigateRoot('vitrine-loja');
+        const objResult = result.json();
+        //if( objResult.success == true ) {
+          //objResult.data.idOrderStatus
+          //cdUsuario
+          //let vlSaldoLiquido:Number = objResult.data.vlSaldoLiquido;
+          //this.pagSeguroService.vlSaldoLiquido = UtilsService.getEnToBr(vlSaldoLiquido);
+          //this.pagSeguro.vlSaldoLiquido = this.pagSeguroService.vlSaldoLiquido;
 
-        //resolve(result.json());
+          this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
+          return this.navController.navigateRoot('carteira-saldo');
+        //}
       },
         (error) => {
           console.log('error!');
           console.log(error.json());
-          const success = error.json();
-          this.carteiraService.urlService.presentAlert('Error!', success.message);
-          //reject(error.json());
+          const objResult = error.json();
+          this.carteiraService.urlService.presentAlert('Error!', objResult.message);
+
         }, () => {
           this.loadings.isBtnPagar = false;
 
@@ -250,6 +260,9 @@ export class PagamentoPage implements OnInit {
       }
       console.log(this.pagSeguro);
       this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
+
+
+      //this.router.navigate(['/detail', { id: itemId }]);
       //return this.navController.navigateRoot('vitrine-loja');
 
 
@@ -539,6 +552,7 @@ export class PagamentoPage implements OnInit {
     const vlTotal = this.pagSeguro.vlTotal;
     const date: Date = new Date(Date.now());
     this.pagSeguro = {
+      vlSaldoLiquido: UtilsService.getEnToBr(''+this.pagSeguroService.vlSaldoLiquido),
       isActive: false,
       vlTotal: vlTotal,
       debito: {},

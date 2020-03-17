@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { Http } from '@angular/http';
 import { PassIdService } from '../../provider/pass-id.service';
 import { Router } from '@angular/router';
+import { PagSeguroService } from '../../provider/pag-seguro.service';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class LoginPage implements OnInit {
     public navController: NavController,
     public loading: LoadingController,
     private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService,
     private router: Router
   ) {
     this.email = 'c26377573866200400986@sandbox.pagseguro.com.br';
@@ -56,18 +58,29 @@ export class LoginPage implements OnInit {
 
     if (isSuccess) {
       this.urlService.exibirLoading("Verificando Login...");
-      let url: string = this.urlService.getUrl() + 'usuario/login.php';
-      url = url + '?email=' + this.email;
-      url = url + '&password=' + this.password;
-      this.http.get(url)
+      let url: string = this.urlService.getUrl() + '/auth/usuario/login';
+      //url = url + '?email=' + this.email;
+      //url = url + '&password=' + this.password;
+
+    let params = {
+      email : this.email,
+      password : this.password
+};
+
+      this.http.post(url, params)
         .pipe(map(res => res.json()))
         .subscribe(
           data => {
             this.urlService.fecharLoding();
-            if (data.result.success == true) {
-              console.log(data.dados.isAtivo);
-              if (data.dados.isAtivo) {
-                this.passIdService.setPassId(data.dados);
+            if (data.success == true) {
+              console.log(data.data.isAtivo);
+              console.log(data);
+              if (data.data.isAtivo) {
+                this.passIdService.setPassId(data.data);
+
+                this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
+                console.log(this.pagSeguroService.vlSaldoLiquido);
+
                 this.navController.navigateBack('home');
               } else {
                 this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado.');

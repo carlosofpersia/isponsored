@@ -5,7 +5,9 @@ import { Injectable } from '@angular/core';
 })
 export class PagSeguroService {
 
-  private pagSeguro: any;
+  public pagSeguro: any;
+
+  public vlSaldoLiquido: number;
 
   public static statusPagamento = [
     {

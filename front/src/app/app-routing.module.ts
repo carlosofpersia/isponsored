@@ -13,7 +13,7 @@ const routes: Routes = [
   { path: 'logout', loadChildren: './paginas/login/login.module#LoginPageModule' },
 
   { path: 'carteira', loadChildren: './paginas/carteira/pagamento/pagamento.module#PagamentoPageModule' },
-  { path: 'saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' },
+  { path: 'carteira-saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' },
     
   { path: 'usuario-tabs', loadChildren: './paginas/usuarios/perfil/tabs/tabs.module#TabsPageModule' },
   { path: 'usuario-cadastrar', loadChildren: './paginas/usuarios/cadastrar/cadastrar.module#CadastrarPageModule' },

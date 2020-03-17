@@ -22,6 +22,7 @@ use \Essencials\PagSeguro\Payment;
 use \Essencials\PagSeguro\Transporter;
 
 use \Essencials\Model\PagseguroOrder;
+use \Essencials\Model\PagseguroOrderStatus;
 
 $app->get('/wallet/pag-seguro', function($request, $response, $arguments) use ($app) {
     try {
@@ -71,10 +72,10 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $objData = (object) $allPostPutVars;
         $creditCardData = (object) $objData->creditCard;
         $parcelas = (object) $creditCardData->parcelas;
-        
+
         $cdUsuario = (int) $creditCardData->cdUsuarioLogado;
         $objUsuarioCompleto = (object) PagseguroOrder::getOrderToCreditCart($cdUsuario);
-        
+
         $objUsuario = (object) $objUsuarioCompleto->usuario[0];
         $objEnderecoPrincipal = (object) $objUsuarioCompleto->endereco_principal[0];
         $objTelefonePrincipal = (object) $objUsuarioCompleto->telefone_principal[0];
@@ -95,7 +96,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
                 $objEnderecoPrincipal->tx_uf, 
                 $objEnderecoPrincipal->tx_pais, 
                 $objEnderecoPrincipal->nu_cep);
-        
+
         $birthDate = new \DateTime($objUsuario->dt_nascimento);
 
         $ip = "";
@@ -108,7 +109,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
             );
 
         $holder = new Holder($creditCardData->nome, $documento, $birthDate, $phone);
-        
+
         $valorFrete = (float) "0.0";
         $shipping = new Shipping($shippingAddress, Shipping::PAC, $valorFrete);
 
@@ -138,6 +139,11 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         //Finaliza.
         $result = Transporter::setTransaction($payment, $cdUsuario);
 
+        
+        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
+        $result['vlSaldoLiquido'] = $vlSaldoLiquido;
+        
         echo json_encode([
             'success'=>true,
             'data'=>$result,
@@ -161,7 +167,9 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
  * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
  * curl -H "Content-Type: application/json" -X POST -d '{ "notificationCode": "4CC6DE-39004B004BC0-266426FFBBCB-F6FFA1", "notificationType": "transaction" }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
  */
-$app->post('/wallet/pag-seguro/checkout/notification', function(Request $request, Response $response, $args) use ($app) {
+$app->post('/wallet/pag-seguro/checkout/notification', 
+            function(Request $request, Response $response, $args) 
+            use ($app) {
 
     try {
         $allPostPutVars = $request->getParsedBody();
@@ -185,105 +193,47 @@ $app->post('/wallet/pag-seguro/checkout/notification', function(Request $request
         ]);
     }
 });
-
 
 /**
  * 
  * file_put_contents('./arquivo.log', "carloss::notification->" . $transacaoCode);
  * 
- * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list
- * curl -H "Content-Type: application/json" -X POST -d '{ "notificationCode": "4CC6DE-39004B004BC0-266426FFBBCB-F6FFA1", "notificationType": "transaction" }' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/notification
+ * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
+ * curl -H "Content-Type: application/json" -X GET -d '{}' https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
  */
-$app->get('/wallet/pag-seguro/transaction/list', function(Request $request, Response $response, $args) use ($app) {
-
+$app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}', 
+            function($request, $response, $params) 
+            use ($app) {
     try {
-        $allPostPutVars = $request->getParsedBody();
-        $objData = (object) $allPostPutVars;
 
-        $transacaoCode = preg_replace("/[-]/", '', $objData->notificationCode);
-        $result = Transporter::setUpdateStatus($transacaoCode);
-
-        echo json_encode([
-            'success'=>true,
-            'data' => $result,
-            'environment' => Config::getEnvironment(),
-            'message'=>'Status da carteira atualizado com sucesso!'
-        ]);
-
-    } catch (Exception $ex) {
-        echo json_encode([
-            'success' => false,
-            'environment' => Config::getEnvironment(),
-            'message' => $ex->getMessage()
-        ]);
-    }
-});
-
-
-/**
- * https://luzicity.com.br/app-sponsored/vitrine/combo-categorias/cd-empresa/1
- * 
- */
-$app->get('/wallet/pag-seguro/transaction/{cdUsuario}', function($request, $response, $params) use ($app) {
-    try {
         $cdUsuario = (int) $params['cdUsuario'];
-        
-        /*
 
+        $listStatus = PagseguroOrderStatus::getListStatusByUsuario($cdUsuario);
 
-with tbl_status as (
-    select max(dt_datetime) as dt_datetime, tx_reference
-    from u573575673_ispon.pagseguro_order_status 
-    where id_usuario = 14
-    group by tx_reference
-),
-tbl_carteira_financeira as (
-SELECT CAST(sum(carteira.vl_gasto) as DECIMAL(10,2) ) as vl_gasto_carteira 
-  FROM u573575673_ispon.usuario_carteira_financeira carteira
-where carteira.id_tipo_gasto = 2 
-  and carteira.id_usuario_patrocinador = 14
-),
-tbl_carteira_pagseguro as (
-	select CAST(sum(valor.vlnetamount) as DECIMAL(10,2) ) as vl_credito_aprovado from u573575673_ispon.pagseguro_order_valor valor
-    inner join u573575673_ispon.pagseguro_order_status stt on valor.tx_reference = stt.tx_reference
-    inner join tbl_status tblStt on (tblStt.tx_reference = stt.tx_reference and tblStt.dt_datetime = stt.dt_datetime)
-    where valor.id_usuario = 14
-    and ( stt.id_pagseguro_status = 3 or stt.id_pagseguro_status = 4)
-)
-select 
+        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
+        $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
+        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
 
-    pstatus.cd_status
-    , pstatus.no_status
-    , valor.vlgrossamount
-    , valor.vlfeeamount
-    , valor.vlnetamount
-    , (SELECT vl_credito_aprovado FROM tbl_carteira_pagseguro) as vl_credito_aprovado
-    , (SELECT vl_gasto_carteira FROM tbl_carteira_financeira) as vl_gasto_carteira
-
-from u573575673_ispon.pagseguro_order_status ostatus 
-inner join u573575673_ispon.pagseguro_status pstatus on ostatus.id_pagseguro_status = pstatus.cd_status
-inner join tbl_status st on st.dt_datetime = ostatus.dt_datetime and ostatus.tx_reference = st.tx_reference
-inner join u573575673_ispon.pagseguro_order_valor valor on ostatus.tx_reference = valor.tx_reference
-where ostatus.id_usuario = 14;
-
-
-
-         * 
-         * 
-         *          */
-        
-        //$empresas = Empresa::listCategorias($cdUsuario);
-        /*
-        $arrEmpresas = array_map(function($arr) use ($cdEmpresa) {
+        $arrListStatus = array_map(function($arr) use ($cdUsuario) {
             return [
-                'idCategoria' => (int) $arr["id_categoria"],
-                'noCategoria' => $arr["no_categoria"]
+                'idPagseguroOrder' => (int) $arr["id_pagseguro_order"],
+                'txReference' => $arr["tx_reference"],
+                'cdStatus' => $arr["cd_status"],
+                'no_status' => $arr["no_status"],
+                'vlgrossamount' => $arr["vlgrossamount"],
+                'vlfeeamount' => $arr["vlfeeamount"],
+                'vlnetamount' => $arr["vlnetamount"]
             ];
             return $arr;
-        }, $empresas);
-        */
-        
-        $result = [];
+        }, $listStatus);
+
+        $result = [
+            'vlCreditoPago'  => $vlCreditoPago,
+            'vlGastoCarteira'  => $vlGastoCarteira,
+            'vlSaldoLiquido'  => $vlSaldoLiquido,
+            'listStatus' =>$arrListStatus,
+        ];
 
         echo json_encode([
             'success'=>true,

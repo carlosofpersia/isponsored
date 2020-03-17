@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { PassIdService } from '../../provider/pass-id.service';
+import { PagSeguroService } from '../../provider/pag-seguro.service';
+import { UtilsService } from '../../provider/utils.service';
 
 @Component({
   selector: 'app-home',
@@ -14,14 +16,22 @@ export class HomePage {
     txSobremim: string
   }
 
+  public pagSeguro: {
+    vlSaldoLiquido: number
+  }
+
   constructor(
     public navController: NavController,
-    private passIdService: PassIdService
+    private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService
   ) {
     this.usuario = {
       noNome: '',
       txSobremim: ''
     };
+    this.pagSeguro = {
+      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
+    }
   }
 
   ngOnInit() {
@@ -30,6 +40,8 @@ export class HomePage {
     } else {
       this.usuario.noNome = this.passIdService.getPassId().noNome;
       this.usuario.txSobremim = this.passIdService.getPassId().txSobremim;
+      console.log(this.pagSeguro.vlSaldoLiquido);
+      //this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);  
     }
   }
 
