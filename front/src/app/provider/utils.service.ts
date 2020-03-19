@@ -15,10 +15,15 @@ export class UtilsService {
   }
 
   public static getEnToBr(valor) {
-    return valor.toLocaleString('pt-BR', { currency: 'BRL', timeZone: 'UTC', minimumFractionDigits: 2 });
-    //return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', timeZone: 'UTC', minimumFractionDigits: 2 });
-  }
+    try {
+      //return valor.toLocaleString('pt-BR', { currency: 'BRL', timeZone: 'UTC', minimumFractionDigits: 2 });
+      let rsValor:any = (parseFloat(valor)).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+      return ((rsValor.trim()).substring(3));
 
+    } catch (e) {
+      return e​.name === 'RangeError';
+    }
+  }
 
   /**
    * https://gist.github.com/joaohcrangel/8bd48bcc40b9db63bef7201143303937

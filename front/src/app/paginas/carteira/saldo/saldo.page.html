@@ -1,11 +1,47 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>saldo</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      Carteira - Status
+    </ion-title>
   </ion-toolbar>
 </ion-header>
-
 <ion-content>
 
+  <ion-item>
+    <ion-label><h1>Ordens de Pagamento</h1></ion-label>
+    <!--ion-badge color="tertiary" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge-->
+  </ion-item>
 
-  Aqui! Sucesso
+<ion-list *ngFor="let dataStatus of listVlTotalStatus">
+    <ion-item>
+          <ion-label>
+              {{dataStatus.idPagseguroOrder}}. {{dataStatus.noStatus}} 
+          </ion-label>
+          <ion-badge color="{{dataStatus.cdStatus == 3 ? 'success': 'warning'}}" slot="end">R$ {{dataStatus.vlgrossamount}}</ion-badge>
+      </ion-item>
+</ion-list>
+
+  <br/>
+  <br/>
+  <br/>
+  <br/>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onAddFundos()" fill="outline">
+        <ion-icon name="cash"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-label></ion-label>
+      <ion-badge color="tertiary" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

@@ -220,7 +220,7 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
                 'idPagseguroOrder' => (int) $arr["id_pagseguro_order"],
                 'txReference' => $arr["tx_reference"],
                 'cdStatus' => $arr["cd_status"],
-                'no_status' => $arr["no_status"],
+                'noStatus' => $arr["no_status"],
                 'vlgrossamount' => $arr["vlgrossamount"],
                 'vlfeeamount' => $arr["vlfeeamount"],
                 'vlnetamount' => $arr["vlnetamount"]

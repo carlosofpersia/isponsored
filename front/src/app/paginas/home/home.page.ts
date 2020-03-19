@@ -17,7 +17,7 @@ export class HomePage {
   }
 
   public pagSeguro: {
-    vlSaldoLiquido: number
+    vlSaldoLiquido: any
   }
 
   constructor(
@@ -68,6 +68,10 @@ export class HomePage {
 
   onMeSalva() {
     this.navController.navigateRoot('campanhas-tabs/me-salva');
+  }
+
+  onListVlTotalStatus() {
+    this.navController.navigateRoot('carteira-saldo');
   }
 
 }

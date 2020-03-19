@@ -7,7 +7,7 @@ export class PagSeguroService {
 
   public pagSeguro: any;
 
-  public vlSaldoLiquido: number;
+  public vlSaldoLiquido: any;
 
   public static statusPagamento = [
     {

@@ -83,8 +83,6 @@ export class PagamentoPage implements OnInit {
     private pagSeguroService: PagSeguroService
   ) {
     this.pagSeguro;
-    console.log(this.pagSeguroService.vlSaldoLiquido);
-    
     this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
     const date: Date = new Date(Date.now());
     this.loadings.dateMin = (date.getFullYear() + '-' + ("00" + (date.getMonth() + 1)).slice(-2) + '-01');
@@ -197,7 +195,6 @@ export class PagamentoPage implements OnInit {
       }
 
       const pagSeguro = await this.getCreateCardToken();
-
       if (pagSeguro == false) {
         return;
       }
@@ -217,26 +214,66 @@ export class PagamentoPage implements OnInit {
       delete data.debito;
       delete data.isActive;
       delete data.vlTotal;
+      const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
+      this.carteiraService.http.post(url, data).subscribe((result: any) => {
+        const objResult = result.json();
+        let vlSaldoLiquido:number = objResult.data.vlSaldoLiquido;
+        this.pagSeguroService.vlSaldoLiquido = vlSaldoLiquido;
+        this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
+        this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
+        return this.navController.navigateRoot('carteira-saldo');
+      },
+        (error) => {
+          const objResult = error.json();
+          this.carteiraService.urlService.presentAlert('Error!', objResult.message);
+        }, () => {
+          this.loadings.isBtnPagar = false;
+        });
 
+    } else if (this.pagSeguro.boleto.isActive === true) {
+
+      let documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
+      if (!UtilsService.isValidCPF(documentoCpf)) {
+        this.pagSeguro.boleto.documentoCpf = '';
+        return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
+      }
+
+      let data:any = {};
+      let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+      data.boleto = {};
+      data.boleto.cdUsuarioLogado = cdUsuario;
+      data.boleto.documentoCpf = documentoCpf;
+      data.boleto.dtNascimento = this.pagSeguro.boleto.dtNascimento;
+      data.boleto.telefone = this.pagSeguro.boleto.telefone;
+      data.boleto.vlTotal = UtilsService.getBrToEn(this.pagSeguro.vlTotal);
+
+      console.log('print this.pagSeguro'); 
+      console.log(this.pagSeguro);
+
+      console.log('print data');
       console.log(data);
 
-      const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
-      console.log(url);
+
+
+
+      /*
+
+
+
+      @todo carloss, parei aqui!
+
+
+
+
+            const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
-        console.log('sucesso!');
-        console.log(result);
-
         const objResult = result.json();
-        //if( objResult.success == true ) {
-          //objResult.data.idOrderStatus
-          //cdUsuario
-          //let vlSaldoLiquido:Number = objResult.data.vlSaldoLiquido;
-          //this.pagSeguroService.vlSaldoLiquido = UtilsService.getEnToBr(vlSaldoLiquido);
-          //this.pagSeguro.vlSaldoLiquido = this.pagSeguroService.vlSaldoLiquido;
-
-          this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
-          return this.navController.navigateRoot('carteira-saldo');
-        //}
+        console.log(objResult.data.vlSaldoLiquido);
+        let vlSaldoLiquido:Number = objResult.data.vlSaldoLiquido;
+        this.pagSeguroService.vlSaldoLiquido = UtilsService.getEnToBr(vlSaldoLiquido);
+        this.pagSeguro.vlSaldoLiquido = this.pagSeguroService.vlSaldoLiquido;
+        this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
+        return this.navController.navigateRoot('carteira-saldo');
       },
         (error) => {
           console.log('error!');
@@ -246,63 +283,61 @@ export class PagamentoPage implements OnInit {
 
         }, () => {
           this.loadings.isBtnPagar = false;
-
         });
-      //});
-      //return this.navController.navigateForward('home');
 
-    } else if (this.pagSeguro.boleto.isActive === true) {
 
-      let documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
-      if (!UtilsService.isValidCPF(documentoCpf)) {
-        this.pagSeguro.boleto.documentoCpf = '';
-        return this.carteiraService.urlService.presentAlert('Atenção', 'CPF Inválido!');
-      }
-      console.log(this.pagSeguro);
+
+
+
+
+
+
+
+
+{vlSaldoLiquido: "1178.13", isActive: true, vlTotal: "34,00", debito: {…}, boleto: {…}, …}
+
+vlSaldoLiquido: "1178.13"
+
+isActive: true
+
+vlTotal: "34,00"
+debito: {}
+boleto:isActive: true
+code: 202
+documentoCpf: "977.142.671-00"
+dtNascimento: "1983-12-07T23:28:21.880-03:00"
+telefone: "(61) 99671-1594"
+__proto__: Object
+creditCard: {isActive: false, cardNumber: "", nome: "", documentoCpf: "", dtMesAnoExp: "2020-03-19T02:28:21.880Z", …}
+__proto__: Object
+
+
+
+
+
+
+
+
+    boleto: {
+      isActive: false,
+      code: '',
+      documentoCpf: '',
+      dtNascimento: new Date(),
+      telefone: ''
+    },
+    creditCard: {
+
+
+
+
+
+      
+      */
+
+
+
+
       this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
-
-
-      //this.router.navigate(['/detail', { id: itemId }]);
-      //return this.navController.navigateRoot('vitrine-loja');
-
-
-
-
-      /*
-           const url: string = this.pedidosService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
-           console.log(url);
-           console.log(JSON.stringify(data));
-           //new Promise((resolve, reject) => {
-           this.pedidosService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
-             console.log('sucesso!');
-             console.log(result.json());
-       
-             const success = result.json();
-       
-             console.log(success.list[0].idPedido);
-       
-             this.pedidosService.params = this.params;
-             this.pedidosService.isReturnSuccess = true;
-             this.pedidosService.params.listPedidos = success.list;
-       
-             this.pedidosService.urlService.presentAlert('Sucesso!', success.message);
-             return this.navController.navigateRoot('home');
-       
-             //resolve(result.json());
-           },
-             (error) => {
-               console.log('error!');
-               console.log(error.json());
-               const success = error.json();
-               this.pedidosService.urlService.presentAlert('Error!', success.message);
-               //reject(error.json());
-             });
-           //});
-           //return this.navController.navigateForward('home');
-       
-       
-           */
-
 
     }
 
@@ -374,10 +409,11 @@ export class PagamentoPage implements OnInit {
     const valor: number = UtilsService.getBrToEn(vlTotal);
     /**
      * @todo carloss, parei aqui!
-     * if (valor < 10.0) {
+     */
+     if (valor < 10.0) {
       this.loadings.isBtnContinuar = false;
       return this.carteiraService.urlService.presentAlert('Atenção', 'Valor mínimo: R$ 10,00');
-    }*/
+    }
     return await new Promise((resolve, reject) => {
       PagSeguroDirectPayment.getPaymentMethods({
         amount: (valor),
@@ -596,5 +632,8 @@ export class PagamentoPage implements OnInit {
   }
 
 
+  onListVlTotalStatus() {
+    this.navController.navigateRoot('carteira-saldo');
+  }
 
 }
