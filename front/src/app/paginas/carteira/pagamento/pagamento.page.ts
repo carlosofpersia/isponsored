@@ -214,6 +214,7 @@ export class PagamentoPage implements OnInit {
       delete data.debito;
       delete data.isActive;
       delete data.vlTotal;
+
       const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
         const objResult = result.json();
@@ -226,12 +227,12 @@ export class PagamentoPage implements OnInit {
         (error) => {
           const objResult = error.json();
           this.carteiraService.urlService.presentAlert('Error!', objResult.message);
-        }, () => {
+      }, () => {
           this.loadings.isBtnPagar = false;
-        });
+      });
 
     } else if (this.pagSeguro.boleto.isActive === true) {
-
+      
       let documentoCpf = (this.pagSeguro.boleto.documentoCpf).replace(/[^0-9]/g, '');
       if (!UtilsService.isValidCPF(documentoCpf)) {
         this.pagSeguro.boleto.documentoCpf = '';
@@ -246,6 +247,7 @@ export class PagamentoPage implements OnInit {
       data.boleto.dtNascimento = this.pagSeguro.boleto.dtNascimento;
       data.boleto.telefone = this.pagSeguro.boleto.telefone;
       data.boleto.vlTotal = UtilsService.getBrToEn(this.pagSeguro.vlTotal);
+      data.boleto.hash = PagSeguroDirectPayment.getSenderHash();
 
       console.log('print this.pagSeguro'); 
       console.log(this.pagSeguro);
@@ -253,92 +255,21 @@ export class PagamentoPage implements OnInit {
       console.log('print data');
       console.log(data);
 
-
-
-
-      /*
-
-
-
-      @todo carloss, parei aqui!
-
-
-
-
-            const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/credit-card';
+      const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/checkout/boleto';
       this.carteiraService.http.post(url, data).subscribe((result: any) => {
         const objResult = result.json();
-        console.log(objResult.data.vlSaldoLiquido);
-        let vlSaldoLiquido:Number = objResult.data.vlSaldoLiquido;
-        this.pagSeguroService.vlSaldoLiquido = UtilsService.getEnToBr(vlSaldoLiquido);
-        this.pagSeguro.vlSaldoLiquido = this.pagSeguroService.vlSaldoLiquido;
+        let vlSaldoLiquido:number = objResult.data.vlSaldoLiquido;
+        this.pagSeguroService.vlSaldoLiquido = vlSaldoLiquido;
+        this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
         this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
         return this.navController.navigateRoot('carteira-saldo');
       },
         (error) => {
-          console.log('error!');
-          console.log(error.json());
           const objResult = error.json();
           this.carteiraService.urlService.presentAlert('Error!', objResult.message);
-
-        }, () => {
+      }, () => {
           this.loadings.isBtnPagar = false;
-        });
-
-
-
-
-
-
-
-
-
-
-{vlSaldoLiquido: "1178.13", isActive: true, vlTotal: "34,00", debito: {…}, boleto: {…}, …}
-
-vlSaldoLiquido: "1178.13"
-
-isActive: true
-
-vlTotal: "34,00"
-debito: {}
-boleto:isActive: true
-code: 202
-documentoCpf: "977.142.671-00"
-dtNascimento: "1983-12-07T23:28:21.880-03:00"
-telefone: "(61) 99671-1594"
-__proto__: Object
-creditCard: {isActive: false, cardNumber: "", nome: "", documentoCpf: "", dtMesAnoExp: "2020-03-19T02:28:21.880Z", …}
-__proto__: Object
-
-
-
-
-
-
-
-
-    boleto: {
-      isActive: false,
-      code: '',
-      documentoCpf: '',
-      dtNascimento: new Date(),
-      telefone: ''
-    },
-    creditCard: {
-
-
-
-
-
-      
-      */
-
-
-
-
-      this.carteiraService.urlService.presentAlert('Sucesso - Boleto!', "Dados ficticios, sistema ainda esta sendo desenvolvido, se vc chegou ate aqui, aguente firme que estamos correndo, Dinheiro na conta, agora bora gastar patrocinando e comprando.");
-
+      });
     }
 
     setTimeout(() => {

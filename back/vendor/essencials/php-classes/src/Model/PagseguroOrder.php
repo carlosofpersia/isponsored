@@ -21,7 +21,7 @@ class PagseguroOrder extends Model
         $this->_sql = new Sql();
     }
 
-    public static function getOrderToCreditCart($cdUsuario)
+    public static function getOrderToPagseguro($cdUsuario)
     {
         try {
             $usuario = Usuarios::getFindById($cdUsuario);

@@ -44,6 +44,8 @@ class PagseguroOrderStatus extends Model {
                              , valor.vlnetamount
                              , (SELECT vl_credito_pago FROM tbl_carteira_pagseguro) as vl_credito_pago
                              , (SELECT vl_gasto_carteira FROM tbl_carteira_financeira) as vl_gasto_carteira
+                             , valor.id as id_pagseguro_valor
+                             , valor.despaymentlink
                           FROM pagseguro_order_status ostatus 
                     INNER JOIN pagseguro_status pstatus ON ostatus.id_pagseguro_status = pstatus.cd_status
                     INNER JOIN tbl_status st ON (st.dt_datetime = ostatus.dt_datetime AND ostatus.tx_reference = st.tx_reference)

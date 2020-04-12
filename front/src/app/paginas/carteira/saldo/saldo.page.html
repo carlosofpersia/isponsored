@@ -10,24 +10,54 @@
 </ion-header>
 <ion-content>
 
-  <ion-item>
-    <ion-label><h1>Ordens de Pagamento</h1></ion-label>
-    <!--ion-badge color="tertiary" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge-->
-  </ion-item>
-
-<ion-list *ngFor="let dataStatus of listVlTotalStatus">
+<ion-card>
+    <ion-card-header style="padding-bottom:2px;padding-top:10px">
+      <ion-item>
+        <ion-card-title>
+          <ion-icon name="wallet"></ion-icon> Fundos </ion-card-title>
+          <ion-badge color="tertiary" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge>
+      </ion-item>
+    </ion-card-header>
+  <ion-card-content>
     <ion-item>
+      <ion-label><h1>Ordens de Pagamento</h1></ion-label>
+    </ion-item>
+    <ion-list *ngFor="let dataStatus of listVlTotalStatus">
+      <ion-item>
           <ion-label>
               {{dataStatus.idPagseguroOrder}}. {{dataStatus.noStatus}} 
           </ion-label>
-          <ion-badge color="{{dataStatus.cdStatus == 3 ? 'success': 'warning'}}" slot="end">R$ {{dataStatus.vlgrossamount}}</ion-badge>
+          <!--ion-button *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
+                      style="cursor: pointer;" 
+                      (click)="onOpenLocalPdf(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">
+            <ion-icon name="download"></ion-icon>
+          </ion-button-->
+          <ion-button  *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
+                        style="cursor: pointer;" 
+                        (click)="onDownloadOpenPdf(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">
+            <ion-icon name="cloud-download"></ion-icon>
+          </ion-button>
+        <ion-badge color="{{dataStatus.cdStatus == 3 ? 'success': 'warning'}}" slot="end">R$ {{dataStatus.vlgrossamount}}</ion-badge>
       </ion-item>
-</ion-list>
+    </ion-list>
+  </ion-card-content>
+</ion-card>
+
 
   <br/>
   <br/>
   <br/>
   <br/>
+
+
+
+
+
+
+
+
+
+
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button (click)="onAddFundos()" fill="outline">
@@ -39,9 +69,9 @@
 
 <ion-footer>
   <ion-toolbar>
-    <ion-item>
+    <!--ion-item>
       <ion-label></ion-label>
       <ion-badge color="tertiary" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge>
-    </ion-item>
+    </ion-item-->
   </ion-toolbar>
 </ion-footer>

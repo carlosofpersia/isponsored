@@ -12,11 +12,15 @@ Sk8456Mudar
 
 Comandos para rodar a apk do sistema:
 
+cordova run android --device
 ionic cordova platform add android
 ionic cordova resources android --force
 npm i -g cordova-res
 ionic cordova build android
 ionic cordova build android --verbose
+
+
+$ ionic cordova build android --prod --verbose --release
 
 --Se necessario Check your ANDROID_SDK_ROOT / JAVA_HOME / PATH environment variables.
 
@@ -34,11 +38,13 @@ C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debu
 C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore
 C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\deployment_cert.der
 
-keytool -genkey -v -keystore C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore -alias sponsorTeste1 -keyalg RSA -keysize 2048 -validity 1000
+keytool -genkey -v -keystore app-debug.keystore -alias sponsorTeste1 -keyalg RSA -keysize 2048 -validity 1000
+keytool -importkeystore -srckeystore app-debug.keystore -destkeystore app-debug.keystore -deststoretype pkcs12
 
-jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\debug.keystore  C:\Desenvolvimento\iSponsored\front\platforms\android\app\build\outputs\apk\debug\nomeDoApk-unsigned.apk sponsorTeste1
+jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore app-debug.keystore app-debug.apk sponsorTeste1
 
-zipalign -v 4 app-sponsored.apk app-sponsored-v1.apk
+zipalign -v 4 debug/app-debug.apk release/app-sponsored-v1.apk
+
 
 --------------------------------------------------------------------
 
@@ -47,15 +53,24 @@ npm install -g ionic@latest
 app com camera e upload de imagem
 ionic cordova plugin add cordova-plugin-crop --save
 ionic cordova plugin add cordova-plugin-camera --save
-ionic cordova plugin add cordova-plugin-file-transfer --save
 ionic cordova plugin add cordova-plugin-file --save
+ionic cordova plugin add cordova-plugin-file-opener2 --save
+ionic cordova plugin add cordova-plugin-file-transfer --save
+ionic cordova plugin add cordova-plugin-document-viewer --save
+
+
 
 se quiser para web
-npm install @ionic-native/crop --save
-npm install @ionic-native/camera --save
-npm install @ionic-native/file-transfer --save
-npm install @ionic-native/file --save
 
+
+
+
+npm install @ionic-native/crop@beta --save
+npm install @ionic-native/camera@beta --save
+npm install @ionic-native/file@beta --save
+npm install @ionic-native/file-opener@beta --save
+npm install @ionic-native/file-transfer@beta --save
+npm install @ionic-native/document-viewer@beta --save
 
 storage sqlite - offline
 ionic cordova plugin add cordova-sqlite-storage

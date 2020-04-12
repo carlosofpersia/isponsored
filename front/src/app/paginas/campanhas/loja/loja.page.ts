@@ -33,7 +33,7 @@ export class LojaPage implements OnInit {
       idUsuario: number
     },
     carteira: {
-      vlSaldo: number
+      vlSaldo: any
     }
     pedido: {
       idTipoPedido: number,
@@ -52,24 +52,30 @@ export class LojaPage implements OnInit {
   constructor(private navController: NavController,
     private campanhasService: CampanhasService,
     private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService,
     public modalCtrl: ModalController
   ) {
-
-    this.loadInit();
+    
+    console.log('LojaPage.constructor.campanha' + this.pagSeguroService.vlSaldoLiquido);
   }
 
   ngOnInit() {
     if (this.passIdService.isLogin() == false) {
       this.navController.navigateRoot('login');
     } else {
+
+      this.loadInit();
+
       //this.getListTipoPedidos();
       this.params.pedido.idTipoPedido = 2;
+
+      console.log('LojaPage.ngOnInit.campanha' + this.pagSeguroService.vlSaldoLiquido);
+
       this.getEmpresas();
       //this.getProdutosAll(0);
     }
   }
 
-  
   async openDocument(produto) {
     const modal = await this.modalCtrl.create({
       component: ModalImagensComponent,
@@ -466,7 +472,7 @@ export class LojaPage implements OnInit {
         idUsuario: 0,
       },
       carteira: {
-        vlSaldo: 0
+        vlSaldo: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido),
       },
       pedido: {
         idTipoPedido: 0,

@@ -20,7 +20,7 @@ class Transporter {
         return ((string)$xml->id);
     }
 
-    public static function setTransaction(Payment $payment, int $cdUsuario)
+    public static function setTransaction(Payment $payment, int $cdUsuario, $vlTotalBoleto = 0)
     {
         $client = new Client();
         $response = $client->request('POST', Config::getTransactions() . "?" .
@@ -41,6 +41,12 @@ class Transporter {
 
         try {
 
+            if($vlTotalBoleto > 2) {
+                $msgAnotation = "Valor adicionado: {$vlTotalBoleto} [BOLETO]";
+            }  else {
+                $msgAnotation = "Valor adicionado: {$xml->grossAmount}, Juros pagseguro: {$xml->feeAmount} e Valor recebido: {$xml->netAmount} [{$xml->gatewaySystem->establishmentCode}::{$xml->gatewaySystem->acquirerName}]";
+            }
+            
             $idOrder = $pagSeguroOrder->saveOrder(
                   $cdUsuario
                 , $xml->reference
@@ -50,7 +56,7 @@ class Transporter {
                 , $xml->sender->documents[0]->document->type . ": " . $xml->sender->documents[0]->document->value
                 , $xml->shipping->type
                 , $xml->shipping->cost
-                , "Valor adicionado: {$xml->grossAmount}, Juros pagseguro: {$xml->feeAmount} e Valor recebido: {$xml->netAmount} [{$xml->gatewaySystem->establishmentCode}::{$xml->gatewaySystem->acquirerName}]"
+                , $msgAnotation
                 , $xml->type
                 , $xml->status
                 , $xml->sender->name
@@ -93,7 +99,7 @@ class Transporter {
                                 (float) $xml->feeAmount,
                                 (float) $xml->netAmount,
                                 (float) $xml->extraAmount,
-                                "" );
+                                $xml->paymentLink );
 
             $pagSeguroOrder->getCommit();
 
@@ -105,7 +111,7 @@ class Transporter {
             throw new \Exception(PagseguroOrder::ERROR . ': ' . $ex->getMessage());
         }
     }
-
+        
     /**
      * https://ws.sandbox.pagseguro.uol.com.br/v3/transactions/notifications/C3357905EA6FEA6F5D2664E85F83E82CF68F?email=carloseduardophp@gmail.com&token=33F14C8920584CB89114D64FD73F1344
      * 

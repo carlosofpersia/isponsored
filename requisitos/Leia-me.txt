@@ -1,14 +1,22 @@
 
 
 
-https://luzicity.com.br/app-sponsored//wallet/pag-seguro/checkout/credit-card
 
-{"creditCard":{"cardNumber":"5447315750652853",
-"nome":"carlos eduardo dos",
-"documentoCpf":"97714267100",
-"dtMesAnoExp":"2027-04-20T22:34:08.002-03:00",
-"cvv":"879",
-"token":"c84999b03ebc45d1829b3140f1e57217",
-"hash":"cc9fbab0a71b16683fe3c2a946809e588370ae4aef815f4d04e4b9b3c7c7d4b1",
-"parcelas":{"quantity":1,"installmentAmount":"1,00","totalAmount":"1,00","interestFree":true},
-"cdUsuarioLogado":"14","vlTotal":1}}
+
+
+{vlSaldoLiquido: "1178.13", isActive: true, vlTotal: "34,00", debito: {…}, boleto: {…}, …}
+
+vlSaldoLiquido: "1178.13"
+
+isActive: true
+
+vlTotal: "34,00"
+debito: {}
+boleto:isActive: true
+code: 202
+documentoCpf: "977.142.671-00"
+dtNascimento: "1983-12-07T23:28:21.880-03:00"
+telefone: "(61) 99671-1594"
+__proto__: Object
+creditCard: {isActive: false, cardNumber: "", nome: "", documentoCpf: "", dtMesAnoExp: "2020-03-19T02:28:21.880Z", …}
+__proto__: Object

@@ -33,7 +33,7 @@ export class CadastrarPage implements OnInit {
       idUsuario: number
     },
     carteira: {
-      vlSaldo: number
+      vlSaldo: any
     }
     pedido: {
       idTipoPedido: number,
@@ -52,10 +52,12 @@ export class CadastrarPage implements OnInit {
   constructor(private navController: NavController,
     private pedidosService: PedidosService,
     private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService,
     public modalCtrl: ModalController
   ) {
 
     this.loadInit();
+    console.log('CadastrarPage.constructor.loja' + this.pagSeguroService.vlSaldoLiquido);
   }
 
   //@Output() listProdutosOutput: EventEmitter<any> = new EventEmitter<any>();
@@ -67,6 +69,8 @@ export class CadastrarPage implements OnInit {
       //this.getListTipoPedidos();
       
       this.params.pedido.idTipoPedido = 1;
+
+      console.log('CadastrarPage.ngOnInit.loja' + this.pagSeguroService.vlSaldoLiquido);
 
       //this.listProdutosOutput.emit(this.params.pedido.idTipoPedido);
       this.getEmpresas();
@@ -463,7 +467,7 @@ export class CadastrarPage implements OnInit {
         idUsuario: 0,
       },
       carteira: {
-        vlSaldo: 0
+        vlSaldo: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido),
       },
       pedido: {
         idTipoPedido: 0,

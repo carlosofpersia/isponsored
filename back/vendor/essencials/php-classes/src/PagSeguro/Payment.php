@@ -89,7 +89,7 @@ class Payment {
         $sender = $this->sender->getDOMElement();
         $sender = $dom->importNode($sender, true);
         $sender = $payment->appendChild($sender);
-       
+
         $items = $dom->createElement("items");
         $items = $payment->appendChild($items);
 

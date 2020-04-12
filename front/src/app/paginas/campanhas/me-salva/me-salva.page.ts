@@ -8,10 +8,8 @@ import { PassIdService } from '../../../provider/pass-id.service';
 
 import { OverlayEventDetail } from '@ionic/core';
 import { map } from 'rxjs/operators';
-
-
-
-
+import { PagSeguroService } from '../../../provider/pag-seguro.service';
+import { UtilsService } from '../../../provider/utils.service';
 
 @Component({
   selector: 'app-me-salva',
@@ -20,7 +18,6 @@ import { map } from 'rxjs/operators';
 })
 export class MeSalvaPage implements OnInit {
 
-
   listPedidos: any[];
   pedidosLength: number;
   listProdutos: any[];
@@ -28,18 +25,23 @@ export class MeSalvaPage implements OnInit {
 
   transfereFundos: {
     vlCaixa:any,
-    vlPatrocinar:any
+    vlPatrocinar:any,
+    vlSaldoLiquido:any
   }
 
   constructor(
     private navController: NavController,
     private campanhasService: CampanhasService,
     private modalController: ModalController,
-    private passIdService: PassIdService
+    private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService
   ) {
+
+    console.log('MeSalvaPage.constructor.andamento.pedido' + this.pagSeguroService.vlSaldoLiquido);
     this.transfereFundos = {
-      vlCaixa: '12,00',
-      vlPatrocinar: '0,00'
+      vlCaixa: '0,00',
+      vlPatrocinar: '0,00',
+      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
     }
   }
 

@@ -25,7 +25,7 @@ export class CadastrarPage implements OnInit {
     private navController: NavController,
 
     private imagePicker: ImagePicker,
-    private photoService: PhotoService,
+    public photoService: PhotoService,
     private crop: Crop,
     private navCtrl: NavController,
     private loadingController: LoadingController,
@@ -71,6 +71,10 @@ export class CadastrarPage implements OnInit {
         });
       }
     })
+  }
+
+  onSave(event:Event) {
+
   }
 
   onVoltar() {

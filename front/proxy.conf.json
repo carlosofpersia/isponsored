@@ -1,7 +1,7 @@
 {
     "/pagamento": {
         "target": "https://luzicity.com.br",
-        "secure": false,
+        "secure": true,
         "changeOrigin": true
     }
 }

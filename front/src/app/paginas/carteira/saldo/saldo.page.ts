@@ -1,10 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { NavController, ModalController } from '@ionic/angular';
+import { NavController, ModalController, Platform } from '@ionic/angular';
 import { PassIdService } from '../../../provider/pass-id.service';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
 import { CarteiraService } from '../carteira.service';
 import { map } from 'rxjs/operators';
+import { File } from '@ionic-native/file/ngx';
+import { FileOpener } from '@ionic-native/file-opener/ngx';
+import { FileTransfer } from '@ionic-native/file-transfer/ngx';
+
+import { DocumentViewer, DocumentViewerOptions } from '@ionic-native/document-viewer/ngx';
 
 @Component({
   selector: 'app-saldo',
@@ -26,6 +31,11 @@ export class SaldoPage implements OnInit {
     private passIdService: PassIdService,
     private pagSeguroService: PagSeguroService,
     private carteiraService: CarteiraService,
+    private platform: Platform,
+    private file: File,
+    private fileOpener: FileOpener,
+    private fileTransfer: FileTransfer,
+    private documentViewer: DocumentViewer
   ) {
     this.pagSeguro = {
       vlSaldoLiquido:  UtilsService.getEnToBr(''+this.pagSeguroService.vlSaldoLiquido)
@@ -81,5 +91,72 @@ export class SaldoPage implements OnInit {
     this.navController.navigateRoot('carteira');
   }
 
+  onOpenLocalPdf(idPagseguroValor:number, despaymentlink:string):void {
+
+    
+    if( this.platform.is('android') ) {
+      
+      this.carteiraService.urlService.presentAlert('Atenção Android!', 'onOpenLocalPdf[' + idPagseguroValor + ']::' + despaymentlink);
+      
+      
+      /*
+      const filePath = this.file.applicationDirectory + 'wwww/assets';
+      let fakeName = Date.now();
+      this.file.copyFile(filePath, 'arquivo.pdf', this.file.dataDirectory, `${fakeName}.pdf`).then(result => {
+        this.fileOpener.open(result.nativeURL, 'application/pdf');
+      });
+      */
+
+      this.fileOpener.open(despaymentlink, 'application/pdf');
+
+    } else {
+
+      const options : DocumentViewerOptions = {
+        title: 'My PDF',
+      }
+      this.documentViewer.viewDocument('algumPdf...', 'application/pdf', options); 
+
+      this.carteiraService.urlService.presentAlert('Atenção!', 'Não é android');
+    }
+
+    
+  }
+
+  onDownloadOpenPdf(idPagseguroValor:number, despaymentlink:string):void {
+
+
+
+    let downloadUrl = despaymentlink.toString();
+
+    let path = this.file.dataDirectory;
+
+    const transfer = this.fileTransfer.create();
+
+    transfer.download(downloadUrl, `${path + '_' + idPagseguroValor}.pdf`, ).then(entry => {
+
+      let url = entry.toUrl();
+
+      if( this.platform.is('ios') ) {
+
+        this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 3');
+        this.documentViewer.viewDocument('algumPdf...', 'application/pdf', {}); 
+      } else {
+
+        this.carteiraService.urlService.presentAlert('Atenção!', 'onDownloadOpenPdf[' + idPagseguroValor + ']::' + despaymentlink);
+        this.fileOpener.open(entry.nativeURL, 'application/pdf');
+      }
+
+
+    });
+
+
+  }
+
+  onIsButtonPdf(message:string): boolean {
+    return (message!='') ? true : false;
+  }
 
 }
+
+
+

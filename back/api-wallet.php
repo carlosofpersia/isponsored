@@ -74,8 +74,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $parcelas = (object) $creditCardData->parcelas;
 
         $cdUsuario = (int) $creditCardData->cdUsuarioLogado;
-        $objUsuarioCompleto = (object) PagseguroOrder::getOrderToCreditCart($cdUsuario);
-
+        $objUsuarioCompleto = (object) PagseguroOrder::getOrderToPagseguro($cdUsuario);
         $objUsuario = (object) $objUsuarioCompleto->usuario[0];
         $objEnderecoPrincipal = (object) $objUsuarioCompleto->endereco_principal[0];
         $objTelefonePrincipal = (object) $objUsuarioCompleto->telefone_principal[0];
@@ -124,7 +123,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
                 $billingAddress);
 
         $dataHoraCompra = new \DateTime();
-        $reference = base64_encode('WALLET.' . $dataHoraCompra->getTimestamp() . "." . $cdUsuario); 
+        $reference = base64_encode('WALLET.CREDIT-CARD.' . $dataHoraCompra->getTimestamp() . "." . $cdUsuario); 
         //$reference .= "_" . base64_decode($reference);
         $payment = new Payment( $reference,  $sender,  $shipping);
 
@@ -135,11 +134,10 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $payment->addItem($item1);
 
         $payment->setCreditCard($creditCard);
-
+        
         //Finaliza.
         $result = Transporter::setTransaction($payment, $cdUsuario);
 
-        
         $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
         $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
         $result['vlSaldoLiquido'] = $vlSaldoLiquido;
@@ -195,6 +193,140 @@ $app->post('/wallet/pag-seguro/checkout/notification',
 });
 
 /**
+ * carloss, parei aqui!
+ * 
+ * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/boleto
+ * curl -H "Content-Type: application/json" -X POST -d '{ "name": "Carloss", "id": 1011, "rank": 7 }' https://luzicity.com.br/app-sponsored//wallet/pag-seguro/checkout/boleto
+ */
+$app->post('/wallet/pag-seguro/checkout/boleto', 
+        function(Request $request, Response $response, $args) 
+        use ($app) {
+
+    try {
+
+        $allPostPutVars = $request->getParsedBody();
+
+        $objData = (object) $allPostPutVars;
+        $boletoData = (object) $objData->boleto;
+
+        $cdUsuario = (int) $boletoData->cdUsuarioLogado;
+        $objUsuarioCompleto = (object) PagseguroOrder::getOrderToPagseguro($cdUsuario);
+
+        $objUsuario = (object) $objUsuarioCompleto->usuario[0];
+        $objEnderecoPrincipal = (object) $objUsuarioCompleto->endereco_principal[0];
+
+        $noNome = $objUsuario->no_nome;
+        $cdUsuarioLogado = $objUsuario->id_usuario;
+        $documentoCpf = $boletoData->documentoCpf;
+        $dtNascimento = $boletoData->dtNascimento;
+        $objTelefone = $boletoData->telefone;
+        $vlTotal = $boletoData->vlTotal;
+
+        //Documento
+        $documento = new Document(Document::CPF, $documentoCpf);
+
+        //Fone
+        $telefoneFormatado = preg_replace("/[^0-9]+/", "", $objTelefone);
+        $ddd = substr($telefoneFormatado, 0, 2);
+        $telefone = substr($telefoneFormatado, 2, strlen($telefoneFormatado));
+        $phone = new Phone($ddd, $telefone);
+        
+        //Data aniverário
+        $birthDate = new \DateTime($dtNascimento);
+
+        //Endereço de entrega
+        $shippingAddress = new Address(
+                $objEnderecoPrincipal->tx_endereco, 
+                $objEnderecoPrincipal->tx_numero, 
+                $objEnderecoPrincipal->tx_complemento, 
+                $objEnderecoPrincipal->tx_bairro, 
+                $objEnderecoPrincipal->tx_cidade, 
+                $objEnderecoPrincipal->tx_uf, 
+                $objEnderecoPrincipal->tx_pais, 
+                $objEnderecoPrincipal->nu_cep);
+
+        $ip = "";
+        $sender = new Sender($noNome, 
+                $documento, 
+                $birthDate, 
+                $phone, 
+                $objUsuario->email_principal, 
+                $boletoData->hash);
+
+        $valorFrete = (float) "0.0";
+        $shipping = new Shipping($shippingAddress, Shipping::PAC, $valorFrete);
+
+        $dataHoraCompra = new \DateTime();
+
+        $reference = base64_encode('WALLET.BOLETO.' . $dataHoraCompra->getTimestamp() . "." . $cdUsuarioLogado); 
+        //$reference .= "_" . base64_decode($reference);
+        $payment = new Payment( $reference,  $sender,  $shipping);
+        
+        $item1 = new Item($dataHoraCompra->getTimestamp() + $cdUsuarioLogado,
+                "ADD Fundos para a Carteira do Usuário::" . $noNome . 
+                "[{$cdUsuarioLogado}] em: " . $dataHoraCompra->format("d/m/Y"),
+                1,
+                $vlTotal);
+        $payment->addItem($item1);
+        $payment->setBoleto();
+
+        //Finaliza.
+        $result = Transporter::setTransaction($payment, $cdUsuarioLogado, $vlTotal);
+
+        //
+        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
+        $result['vlSaldoLiquido'] = $vlSaldoLiquido;
+        
+        echo json_encode([
+            'success'=>true,
+            'data'=>$result,
+            'environment' => Config::getEnvironment(),
+            'message'=>'Carteira atualizada com sucesso!'
+        ]);
+
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+/**
+ * carloss, parei aqui!
+ * 
+ * https://luzicity.com.br/app-sponsored/wallet/pag-seguro/checkout/boleto/notification
+ * curl -H "Content-Type: application/json" -X POST -d '{ "name": "Carloss", "id": 1011, "rank": 7 }' https://luzicity.com.br/app-sponsored//wallet/pag-seguro/checkout/boleto
+ */
+$app->get('/wallet/pag-seguro/checkout/boleto/notification', 
+        function(Request $request, Response $response, $args) 
+        use ($app) {
+
+    try {
+
+        $allPostPutVars = $request->getParsedBody();
+
+        $objData = (object) $allPostPutVars;
+
+        var_dump('================================');
+        var_dump($objData);
+        exit();
+
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+
+/**
  * 
  * file_put_contents('./arquivo.log', "carloss::notification->" . $transacaoCode);
  * 
@@ -223,7 +355,9 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
                 'noStatus' => $arr["no_status"],
                 'vlgrossamount' => $arr["vlgrossamount"],
                 'vlfeeamount' => $arr["vlfeeamount"],
-                'vlnetamount' => $arr["vlnetamount"]
+                'vlnetamount' => $arr["vlnetamount"],
+                'idPagseguroValor' => $arr["id_pagseguro_valor"],
+                'despaymentlink' => $arr["despaymentlink"]
             ];
             return $arr;
         }, $listStatus);
