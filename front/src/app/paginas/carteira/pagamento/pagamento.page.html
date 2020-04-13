@@ -30,13 +30,13 @@
 
       <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
         <ion-button expand="block" fill="solid" style="height: auto;margin: 0 auto;" (click)="onAddRemoverFundos(true)" color="secondary">
-          <img src="../../assets/templates/madison.jpg" style="padding: 1em;" />
+          <ion-img src="../../assets/templates/madison.jpg" style="padding: 1em;" ></ion-img>
         </ion-button>
       </ion-item>
 
       <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
         <ion-button expand="block" fill="solid" style="height: auto;width: 75%;margin: 0 auto;" (click)="onAddRemoverFundos(false)" color="danger">
-          <img src="../../assets/templates/madison.jpg" style="padding: 1em;" />
+          <ion-img src="../../assets/templates/madison.jpg" style="padding: 1em;" ></ion-img>
         </ion-button>
       </ion-item>
 
@@ -65,8 +65,7 @@
 
       <ion-segment-button value="1">
 
-        <img style="margin:15px;" *ngIf="pagSeguro.creditCard.configs.brand.isActive" src="{{pagSeguro.creditCard.configs.brand.image}}"
-        />
+        <ion-img style="margin:15px;" *ngIf="pagSeguro.creditCard.configs.brand.isActive" src="{{pagSeguro.creditCard.configs.brand.image}}"></ion-img>
         <ion-icon style="margin:13px;" *ngIf="!pagSeguro.creditCard.configs.brand.isActive" name="card"></ion-icon>
         <label>{{pagSeguro.creditCard.configs.brand.name}}</label>
 
@@ -247,7 +246,7 @@
 
           <ion-list style="width: 100%;padding-left: 1em;">
             <ion-thumbnail style="float:left;" *ngFor="let item of pagSeguro.creditCard.configs.bandeirasAceitas">
-              <img [alt]="item.name" [src]="item.image" />
+              <ion-img [alt]="item.name" [src]="item.image" ></ion-img>
             </ion-thumbnail>
           </ion-list>
 

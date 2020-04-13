@@ -24,7 +24,7 @@
     "@ionic-native/camera": "^5.15.1",
     "@ionic-native/core": "^5.0.0",
     "@ionic-native/crop": "^5.15.1",
-    "@ionic-native/document-viewer": "^5.22.0-beta-1",
+    "@ionic-native/document-viewer": "^5.23.0",
     "@ionic-native/file": "^5.22.0-beta-1",
     "@ionic-native/file-opener": "^5.22.0-beta-1",
     "@ionic-native/file-transfer": "^5.22.0-beta-1",
