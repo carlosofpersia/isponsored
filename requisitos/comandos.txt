@@ -16,11 +16,14 @@ cordova run android --device
 ionic cordova platform add android
 ionic cordova resources android --force
 npm i -g cordova-res
+ionic cordova build android --prod --verbose --release --l
+
+
+ionic cordova build android --prod --verbose --release
+--prod --platform android --target cordova
 ionic cordova build android
 ionic cordova build android --verbose
-
-
-$ ionic cordova build android --prod --verbose --release
+ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsor-me --type=ionic-angular
 
 --Se necessario Check your ANDROID_SDK_ROOT / JAVA_HOME / PATH environment variables.
 
