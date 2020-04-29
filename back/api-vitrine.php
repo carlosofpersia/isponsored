@@ -152,6 +152,16 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
  */
 $app->get('/vitrine/list-produtos/pagina/{numPagina}', function($request, $response, $params) use ($app) {
     try {
+        
+        
+        //Note: For FTP Link user: softcobra pass: softcobra.com
+
+
+        
+        $dataEncode = base64_decode("U2FsdGVkX19+tBZPaBYJnyNm9Avcg1bQre0Gjtfeey+V+xp+KQJWncXy3Mb2FmSp"); 
+        
+        var_dump($dataEncode);
+        exit();
 
         $a = base64_decode("aHR0cDovL2Nsa3ouYmUvVWp0ZHoyTA==");
         var_dump($a);
@@ -184,9 +194,7 @@ exit();
         exit();
         
 //        
-//        $data = "aHR0cHM6Ly9qeGpqeHktbXkuc2hhcmVwb2ludC5jb20vOnU6L2cvcGVyc29uYWwvZGZrb3ZzcnBqX3Rfb2RtYWlsX2NuL0VkN3cyYWR6WHNWSXRldTBzbVJYVXJZQmt5Y0JVNjJrQ3NJZ0I3bk95M25PWHc="; 
-//        var_dump(base64_decode($data));
-//        exit();
+
 //        
         $numPagina = (int) $params['numPagina'];
         $produtos = Produtos::listAll($numPagina);
