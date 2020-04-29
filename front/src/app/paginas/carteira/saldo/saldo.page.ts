@@ -7,8 +7,8 @@ import { CarteiraService } from '../carteira.service';
 import { map } from 'rxjs/operators';
 import { File } from '@ionic-native/file/ngx';
 import { FileOpener } from '@ionic-native/file-opener/ngx';
-import { FileTransfer } from '@ionic-native/file-transfer/ngx';
 
+import { FileTransfer, FileUploadOptions, FileTransferObject } from '@ionic-native/file-transfer/ngx';
 import { DocumentViewer, DocumentViewerOptions } from '@ionic-native/document-viewer/ngx';
 
 @Component({
@@ -22,8 +22,8 @@ export class SaldoPage implements OnInit {
   listVlTotalStatus: any[];
 
   pagSeguro: {
-    vlSaldoLiquido:any
-  }
+    vlSaldoLiquido: any
+  };
 
   constructor(
     private navController: NavController,
@@ -38,31 +38,30 @@ export class SaldoPage implements OnInit {
     private documentViewer: DocumentViewer
   ) {
     this.pagSeguro = {
-      vlSaldoLiquido:  UtilsService.getEnToBr(''+this.pagSeguroService.vlSaldoLiquido)
-    }
+      vlSaldoLiquido:  UtilsService.getEnToBr('' + this.pagSeguroService.vlSaldoLiquido)
+    };
   }
 
   ngOnInit() {
 
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
 
       this.vlTotalStatusLength = 0;
       this.listVlTotalStatus = [];
-   
+
       this.getListVlTotalStatus();
     }
   }
 
-
   public getListVlTotalStatus() {
     console.log('getListVlTotalStatus');
-    
-    this.carteiraService.urlService.exibirLoading("Buscando Total do Saldo Liquido...");
-    
-    let cdUsuarioLogado: number = this.passIdService.getPassId().idUsuario;
-    //https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
+
+    this.carteiraService.urlService.exibirLoading('Buscando Total do Saldo Liquido...');
+
+    const cdUsuarioLogado: number = this.passIdService.getPassId().idUsuario;
+// https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/transaction/list/usuario/' + cdUsuarioLogado;
 
     console.log(url);
@@ -79,26 +78,29 @@ export class SaldoPage implements OnInit {
           this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
 
           if (this.listVlTotalStatus.length > 0) {
-            //return this.carteiraService.urlService.presentAlert('Sucesso!', 'Valor total liquido: ' + this.pagSeguro.vlSaldoLiquido);
+            // return this.carteiraService.urlService.presentAlert('Sucesso!', 'Valor total liquido: ' + this.pagSeguro.vlSaldoLiquido);
           } else {
             return this.carteiraService.urlService.presentAlert('Atenção!', 'Não existem ordens de pagamentos.');
           }
         });
-        
   }
 
   onAddFundos() {
     this.navController.navigateRoot('carteira');
   }
 
-  onOpenLocalPdf(idPagseguroValor:number, despaymentlink:string):void {
+  onOpenLocalPdf(idPagseguroValor: number, despaymentlink: string): void {
 
-    
-    if( this.platform.is('android') ) {
-      
+
+    this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 1');
+
+    if ( this.platform.is('android') ) {
+
+
+      this.carteiraService.urlService.presentAlert('Atenção!', 'Problema AAAAA');
+
       this.carteiraService.urlService.presentAlert('Atenção Android!', 'onOpenLocalPdf[' + idPagseguroValor + ']::' + despaymentlink);
-      
-      
+
       /*
       const filePath = this.file.applicationDirectory + 'wwww/assets';
       let fakeName = Date.now();
@@ -107,41 +109,61 @@ export class SaldoPage implements OnInit {
       });
       */
 
-      this.fileOpener.open(despaymentlink, 'application/pdf');
+      console.error('despaymentlink::' + despaymentlink);
+
+      this.fileOpener.open(despaymentlink.toString(), 'application/pdf').then(() => {
+          console.log('File is opened');
+          console.error(despaymentlink);
+          this.carteiraService.urlService.presentAlert('Atenção!', 'open Carloss1');
+        }).catch(err =>  {
+            this.carteiraService.urlService.presentAlert('Atenção!', 'Problema Carloss2');
+            this.carteiraService.urlService.presentAlert('Atenção!', err);
+            console.error('Error openening file: ' + err);
+        });
+
+      this.documentViewer.viewDocument(despaymentlink, 'application/pdf', {});
+
+
+      this.carteiraService.urlService.presentAlert('Atenção!', 'Problema CCCCCC');
 
     } else {
 
-      const options : DocumentViewerOptions = {
-        title: 'My PDF',
-      }
-      this.documentViewer.viewDocument('algumPdf...', 'application/pdf', options); 
+      this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 2');
+
+      const options: DocumentViewerOptions = {
+        title: 'My PDF'
+      };
+      this.documentViewer.viewDocument('algumPdf...', 'application/pdf', options);
 
       this.carteiraService.urlService.presentAlert('Atenção!', 'Não é android');
     }
-
-    
   }
 
-  onDownloadOpenPdf(idPagseguroValor:number, despaymentlink:string):void {
+  onDownloadOpenPdf(idPagseguroValor: number, despaymentlink: string): void {
 
+    console.error(despaymentlink);
 
+    const downloadUrl = despaymentlink.toString();
 
-    let downloadUrl = despaymentlink.toString();
-
-    let path = this.file.dataDirectory;
+    const path = this.file.dataDirectory;
 
     const transfer = this.fileTransfer.create();
 
+    this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 6');
+
     transfer.download(downloadUrl, `${path + '_' + idPagseguroValor}.pdf`, ).then(entry => {
 
-      let url = entry.toUrl();
+      const url = entry.toUrl();
 
-      if( this.platform.is('ios') ) {
+      this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 7' + url);
 
-        this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 3');
-        this.documentViewer.viewDocument('algumPdf...', 'application/pdf', {}); 
+      if ( this.platform.is('ios') ) {
+
+        this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 8----' + url);
+        this.documentViewer.viewDocument('algumPdf...', 'application/pdf', {});
       } else {
 
+        this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 9' + url);
         this.carteiraService.urlService.presentAlert('Atenção!', 'onDownloadOpenPdf[' + idPagseguroValor + ']::' + despaymentlink);
         this.fileOpener.open(entry.nativeURL, 'application/pdf');
       }
@@ -152,8 +174,8 @@ export class SaldoPage implements OnInit {
 
   }
 
-  onIsButtonPdf(message:string): boolean {
-    return (message!='') ? true : false;
+  onIsButtonPdf(message: string): boolean {
+    return (message !== '') ? true : false;
   }
 
 }

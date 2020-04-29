@@ -19,7 +19,7 @@ const routes: Routes = [
         {
           path: 'detalhes',
           component: EmpresaDetalhes,
-          //loadChildren: './listar/listar.module#ListarPageModule'
+          // loadChildren: './listar/listar.module#ListarPageModule'
         },
         {
           path: 'produtos',

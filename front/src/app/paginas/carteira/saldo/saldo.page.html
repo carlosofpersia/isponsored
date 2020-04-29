@@ -27,11 +27,11 @@
           <ion-label>
               {{dataStatus.idPagseguroOrder}}. {{dataStatus.noStatus}} 
           </ion-label>
-          <!--ion-button *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
+          <ion-button *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
                       style="cursor: pointer;" 
                       (click)="onOpenLocalPdf(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">
             <ion-icon name="download"></ion-icon>
-          </ion-button-->
+          </ion-button>
           <ion-button  *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
                         style="cursor: pointer;" 
                         (click)="onDownloadOpenPdf(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">

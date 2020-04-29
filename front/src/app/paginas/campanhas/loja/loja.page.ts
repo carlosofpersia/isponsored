@@ -50,12 +50,11 @@ export class LojaPage implements OnInit {
   };
 
   constructor(private navController: NavController,
-    private campanhasService: CampanhasService,
-    private passIdService: PassIdService,
-    private pagSeguroService: PagSeguroService,
-    public modalCtrl: ModalController
-  ) {
-    
+              private campanhasService: CampanhasService,
+              private passIdService: PassIdService,
+              private pagSeguroService: PagSeguroService,
+              public modalCtrl: ModalController) {
+
     console.log('LojaPage.constructor.campanha' + this.pagSeguroService.vlSaldoLiquido);
   }
 
@@ -66,13 +65,13 @@ export class LojaPage implements OnInit {
 
       this.loadInit();
 
-      //this.getListTipoPedidos();
+      // this.getListTipoPedidos();
       this.params.pedido.idTipoPedido = 2;
 
       console.log('LojaPage.ngOnInit.campanha' + this.pagSeguroService.vlSaldoLiquido);
 
       this.getEmpresas();
-      //this.getProdutosAll(0);
+      // this.getProdutosAll(0);
     }
   }
 
@@ -142,7 +141,7 @@ export class LojaPage implements OnInit {
       this.params.pedido.formComprar.push(produto);
     }
 
-    //this.listProdutos[index].isChecked = produto.isChecked;
+    // this.listProdutos[index].isChecked = produto.isChecked;
     console.log(this.params);
     console.log(produto);
   }
@@ -178,14 +177,15 @@ export class LojaPage implements OnInit {
             }
           ];
 
-          //Produtos gerais, melhorar isso.
+          // Produtos gerais, melhorar isso.
           this.listProdutos = (listDados.produtos).map((obj) => {
+
             obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
             obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
             obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
 
             let index = this.params.pedido.formComprar.findIndex((ativo) => {
-              return ativo.idProduto == obj.idProduto;
+              return ativo.idProduto === obj.idProduto;
             }, obj);
 
             console.log('getProdutos.index: ' + index);
@@ -253,9 +253,9 @@ export class LojaPage implements OnInit {
           this.listCategorias = res;
           this.getProdutos(true);
         }, err => {
-          var errors = [];
-          for (let code in err.errors) {
-            errors.push(err.errors[code]);
+          let errors = [];
+          for (let i in err.errors) {
+            errors.push(err.errors[i]);
           }
         }, () => {
           urlService.fecharLoding();

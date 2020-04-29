@@ -14,7 +14,7 @@ const routes: Routes = [
 
   { path: 'carteira', loadChildren: './paginas/carteira/pagamento/pagamento.module#PagamentoPageModule' },
   { path: 'carteira-saldo', loadChildren: './paginas/carteira/saldo/saldo.module#SaldoPageModule' },
-    
+
   { path: 'usuario-tabs', loadChildren: './paginas/usuarios/perfil/tabs/tabs.module#TabsPageModule' },
   { path: 'usuario-cadastrar', loadChildren: './paginas/usuarios/cadastrar/cadastrar.module#CadastrarPageModule' },
   { path: 'usuario-editar', loadChildren: './paginas/usuarios/editar/editar.module#EditarPageModule' },
@@ -24,12 +24,12 @@ const routes: Routes = [
 
   { path: 'empresas-listar', loadChildren: './paginas/empresas/listar/listar.module#ListarPageModule' },
   { path: 'empresa-tabs', loadChildren: './paginas/empresas/perfil/tabs/tabs.module#TabsPageModule' },
-    
+
   { path: 'contato', loadChildren: './paginas/contato/contato.module#ContatoPageModule' },
 
   { path: 'vitrine-loja', loadChildren: './paginas/pedidos/cadastrar/cadastrar.module#CadastrarPageModule' },
   { path: 'carrinho-compras', loadChildren: './paginas/pedidos/listar/listar.module#ListarPageModule' },
-  
+
   { path: 'vitrine-campanhas', loadChildren: './paginas/campanhas/loja/loja.module#LojaPageModule' },
   { path: 'campanhas-tabs', loadChildren: './paginas/campanhas/tabs/tabs.module#TabsPageModule' },
 

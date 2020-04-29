@@ -20,20 +20,19 @@ export class LoginPage implements OnInit {
   href: string;
 
   constructor(public http: Http,
-    public urlService: UrlService,
-    public navController: NavController,
-    public loading: LoadingController,
-    private passIdService: PassIdService,
-    private pagSeguroService: PagSeguroService,
-    private router: Router
-  ) {
+              public urlService: UrlService,
+              public navController: NavController,
+              public loading: LoadingController,
+              private passIdService: PassIdService,
+              private pagSeguroService: PagSeguroService,
+              private router: Router) {
     this.email = 'c26377573866200400986@sandbox.pagseguro.com.br';
     this.password = 'skater';
 
     this.href = this.router.url;
-    let noRota = (this.router.url).substr(1, (this.router.url).length);
+    const noRota = (this.router.url).substr(1, (this.router.url).length);
     console.log(noRota);
-    if (noRota == 'logout') {
+    if (noRota === 'logout') {
       this.onLogout();
     }
   }
@@ -51,28 +50,25 @@ export class LoginPage implements OnInit {
       return this.urlService.presentAlert('Atenção!', 'Preencha todos os campos.');
     }
 
-    if ((/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(this.email) == false) {
+    if ((/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(this.email) === false) {
       isSuccess = false;
       return this.urlService.presentAlert('Atenção!', 'E-mail inválido.');
     }
 
     if (isSuccess) {
       this.urlService.exibirLoading("Verificando Login...");
-      let url: string = this.urlService.getUrl() + '/auth/usuario/login';
-      //url = url + '?email=' + this.email;
-      //url = url + '&password=' + this.password;
+      const url: string = this.urlService.getUrl() + '/auth/usuario/login';
+      // url = url + '?email=' + this.email;
+      // url = url + '&password=' + this.password;
 
-    let params = {
-      email : this.email,
-      password : this.password
-};
+    const params = {email: this.email, password: this.password};
 
       this.http.post(url, params)
         .pipe(map(res => res.json()))
         .subscribe(
           data => {
             this.urlService.fecharLoding();
-            if (data.success == true) {
+            if (data.success === true) {
               console.log(data.data.isAtivo);
               console.log(data);
               if (data.data.isAtivo) {
