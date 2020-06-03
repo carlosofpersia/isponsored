@@ -7,8 +7,8 @@ import { AlertController, LoadingController } from '@ionic/angular';
 
 export class UrlService {
 
-  url: string = 'https://luzicity.com.br/app-sponsored/';
-  loading = false;
+  public url = 'https://luzicity.com.br/app-sponsored/';
+  public loading = false;
 
   constructor(
     public alertController: AlertController,
@@ -30,7 +30,7 @@ export class UrlService {
   }
 
   async presentAlertConfirm(msg: string) {
-    let alertconfirm = await this.alertController.create({
+    const alertconfirm = await this.alertController.create({
       header: 'Atenção!',
       message: '<strong>' + msg + '</strong>',
       buttons: [
@@ -59,12 +59,12 @@ export class UrlService {
 
 
   async exibirLoading(message) {
-    if (this.loading == true) {
+    if (this.loading === true) {
       return false;
     }
-    this.loading = true
+    this.loading = true;
     return await this.loadingController.create({
-      message: message
+      message
     }).then(a => {
       a.present().then(() => {
         if (!this.loading) {

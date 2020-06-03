@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../provider/url.service';
-import { Http } from '@angular/http';
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { PassIdService } from '../../../provider/pass-id.service';
 
 import { map } from 'rxjs/operators';
@@ -38,7 +38,7 @@ export class EditarPage implements OnInit {
     public navController: NavController,
     public urlService: UrlService,
     public passIdService: PassIdService,
-    public http: Http
+    public http: HttpClient
   ) { }
 
   ngOnInit() {
@@ -62,9 +62,10 @@ export class EditarPage implements OnInit {
       const postalCode = (this.usuario.endereco.postalCode).replace(/[^0-9]/, '');
       let url: string = "https://viacep.com.br/ws/" + postalCode + "/json/";
       this.http.get(url, {})
-        .pipe(map(res => res.json()))
+        /*.pipe(map(res => res.json()))*/
         .subscribe(
           listDados => {
+/*
             this.urlService.fecharLoding();
             console.log(listDados);
             this.usuario.endereco = {
@@ -77,6 +78,7 @@ export class EditarPage implements OnInit {
               state: listDados.uf,
               country: (listDados.uf != '' ? 'Brasil' : '')
             };
+            */
           });
     }
   }

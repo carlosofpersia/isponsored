@@ -11,6 +11,8 @@ import { FileOpener } from '@ionic-native/file-opener/ngx';
 import { FileTransfer, FileUploadOptions, FileTransferObject } from '@ionic-native/file-transfer/ngx';
 import { DocumentViewer, DocumentViewerOptions } from '@ionic-native/document-viewer/ngx';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-saldo',
   templateUrl: './saldo.page.html',
@@ -26,6 +28,7 @@ export class SaldoPage implements OnInit {
   };
 
   constructor(
+    private http: HttpClient,
     private navController: NavController,
     private modalController: ModalController,
     private passIdService: PassIdService,
@@ -67,9 +70,10 @@ export class SaldoPage implements OnInit {
     console.log(url);
 
     this.carteiraService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+/*
           this.carteiraService.urlService.fecharLoding();
           this.listVlTotalStatus = listDados.data.listStatus;
           this.vlTotalStatusLength = listDados.data.listStatus.length;
@@ -82,6 +86,7 @@ export class SaldoPage implements OnInit {
           } else {
             return this.carteiraService.urlService.presentAlert('Atenção!', 'Não existem ordens de pagamentos.');
           }
+*/
         });
   }
 

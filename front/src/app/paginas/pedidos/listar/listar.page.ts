@@ -7,6 +7,8 @@ import { ModalProdutosPage } from '../modal-produtos/modal-produtos.page';
 import { OverlayEventDetail } from '@ionic/core';
 import { PassIdService } from '../../../provider/pass-id.service';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-listar',
   templateUrl: './listar.page.html',
@@ -25,6 +27,7 @@ export class ListarPage implements OnInit {
   }
 
   constructor(
+    private http: HttpClient,
     private navController: NavController,
     private pedidosService: PedidosService,
     private modalController: ModalController,
@@ -57,13 +60,15 @@ export class ListarPage implements OnInit {
       let cdUsuario = this.passIdService.getPassId().idUsuario;
       const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
       this.pedidosService.http.get(url)
-        .pipe(map(res => res.json()))
+        /*.pipe(map(res => res.json()))*/
         .subscribe(
           listDados => {
+            /*
             this.pedidosService.urlService.fecharLoding();
             console.log(listDados);
             this.listPedidos = this.setParams(listDados);
             this.pedidosLength = listDados.length;
+            */
           });
     }
   }
@@ -77,9 +82,10 @@ export class ListarPage implements OnInit {
     const cdEmpresa = pedido.idEmpresa;
     const url: string = this.pedidosService.urlService.getUrl() + 'pedidos/list-produtos.php?cdEmpresa=' + cdEmpresa + '&cdPedido=' + cdPedido;
     this.pedidosService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+          /*
           this.pedidosService.urlService.fecharLoding();
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
@@ -88,6 +94,7 @@ export class ListarPage implements OnInit {
           } else {
             return this.pedidosService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
           }
+          */
         });
         
   }

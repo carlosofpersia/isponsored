@@ -11,6 +11,8 @@ import { map } from 'rxjs/operators';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-me-salva',
   templateUrl: './me-salva.page.html',
@@ -30,6 +32,7 @@ export class MeSalvaPage implements OnInit {
   }
 
   constructor(
+    private http: HttpClient,
     private navController: NavController,
     private campanhasService: CampanhasService,
     private modalController: ModalController,
@@ -65,13 +68,15 @@ export class MeSalvaPage implements OnInit {
       let cdUsuario = this.passIdService.getPassId().idUsuario;
       const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
       this.campanhasService.http.get(url)
-        .pipe(map(res => res.json()))
+        /*.pipe(map(res => res.json()))*/
         .subscribe(
           listDados => {
+            /*
             this.campanhasService.urlService.fecharLoding();
             console.log(listDados);
             this.listPedidos = this.setParams(listDados);
             this.pedidosLength = listDados.length;
+            */
           });
     }
   }
@@ -82,9 +87,10 @@ export class MeSalvaPage implements OnInit {
     const cdEmpresa = pedido.idEmpresa;
     const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-produtos.php?cdEmpresa=' + cdEmpresa + '&cdPedido=' + cdPedido;
     this.campanhasService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+/*
           this.campanhasService.urlService.fecharLoding();
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
@@ -93,6 +99,7 @@ export class MeSalvaPage implements OnInit {
           } else {
             return this.campanhasService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
           }
+*/
         });
   }
 

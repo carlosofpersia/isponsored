@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../../provider/url.service';
-import { Http } from '@angular/http';
+//import { Http } from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { PassIdService } from '../../../../provider/pass-id.service';
 import { UsuariosService } from '../../usuarios.service';
 
@@ -18,7 +19,7 @@ export class DetalhesPage implements OnInit {
   constructor(
     public navController: NavController,
     public urlService: UrlService,
-    public http: Http,
+    public http: HttpClient,
     public passIdService: PassIdService,
     public usuariosService: UsuariosService
 

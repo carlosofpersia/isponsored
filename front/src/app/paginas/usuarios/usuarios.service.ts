@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AlertController, LoadingController, NavController } from '@ionic/angular';
 import { UrlService } from '../../provider/url.service';
-import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { PassIdService } from '../../provider/pass-id.service';
 

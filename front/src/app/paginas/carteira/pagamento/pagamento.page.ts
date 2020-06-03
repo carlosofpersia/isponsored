@@ -4,7 +4,7 @@ import { CarteiraService } from '../carteira.service';
 import { PassIdService } from '../../../provider/pass-id.service';
 import { map } from 'rxjs/operators';
 
-import { Http, RequestOptions, Headers } from '@angular/http';
+//import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../../provider/utils.service';
 import { createInjectionToken } from '@angular/compiler/src/core';
@@ -77,6 +77,7 @@ export class PagamentoPage implements OnInit {
   }
 
   constructor(
+    private http: HttpClient,
     private navController: NavController,
     private carteiraService: CarteiraService,
     private passIdService: PassIdService,
@@ -287,7 +288,9 @@ export class PagamentoPage implements OnInit {
     let cdUsuario = this.passIdService.getPassId().idUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
     return await new Promise((resolve, reject) => {
-      let header: Headers = new Headers();
+
+      /*
+      let header: HttpHeaders = new HttpHeaders();
       let auth = 'carloss';
       header.set('Authorization', ('Token ' + auth));
       header.append('Access-Control-Allow-Origin', '*');
@@ -299,12 +302,11 @@ export class PagamentoPage implements OnInit {
         headers: header,
         params: new HttpParams(),
         withCredentials: true,
-        /*mode: 'no-cors'*/
+        mode: 'no-cors'
       };
-      let requestOptions = new RequestOptions(reqOpts);
-      this.carteiraService.http.get(url, {})
-        .pipe(map(res => res.json()))
-        .subscribe(
+      let requestOptions = new HttpParams(reqOpts);
+      */
+      this.carteiraService.http.get(url, {}).subscribe(
           res => {
             resolve(res);
           }, (err) => {

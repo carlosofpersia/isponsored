@@ -5,6 +5,8 @@ import { PassIdService } from '../../../provider/pass-id.service';
 import { map } from 'rxjs/operators';
 import { NavController } from '@ionic/angular';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-listar',
   templateUrl: './listar.page.html',
@@ -46,12 +48,14 @@ export class ListarPage implements OnInit {
     console.log(cdUsuario);
     let url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
     this.empresasService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+/*
           this.empresasService.urlService.fecharLoding();
           this.empresasList = listDados;
           this.empresasLength = listDados.length;
+*/
         });
   }
 

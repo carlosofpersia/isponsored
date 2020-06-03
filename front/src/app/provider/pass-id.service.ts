@@ -9,7 +9,7 @@ export class PassIdService {
 
   constructor() {}
 
-  public setPassId(data): void {
+  public setPassId(data: any): void {
     this.passId = data;
   }
 
@@ -17,6 +17,6 @@ export class PassIdService {
     return this.passId;
   }
   public isLogin() {
-    return (this.passId == undefined) ? false : true;
+    return (this.passId === undefined || this.passId === null) ? false : true;
   }
 }

@@ -48,6 +48,27 @@ ionic cordova build android --verbose
 
 ----------------------------------------------------------------------
 
+-- zerar tudo
+$ rm -rf node_modules/ package-lock.json resources/ plugins/ platforms/ config.xml resources/
+
+
+--cordova install
+
+$ ionic integrations enable cordova --add
+
+--add no config.xml
+			<?xml version='1.0' encoding='utf-8'?>
+			<widget id="io.ionic.sponsorme" version="2.0.1" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+				<name>SponsorMe</name>
+				<description>An awesome Ionic/Cordova app.</description>
+				<author email="carloseduardophp@gmail.com" href="http://luzicity.com.br/">Sk8 board na veia dos irmaos</author>
+
+			 <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+$ cordova repare --no-build
+
+
+----------------------------------------------------------------------
+
 Diretorio da apk do sistema:
 C:\Users\carloss\AndroidStudioProjects\appBatata\app\build\outputs\apk\debug
 

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { AlertController, LoadingController } from '@ionic/angular';
 import { UrlService } from '../../provider/url.service';
-import { Http, RequestOptions, Headers } from '@angular/http';
+//import { Http, RequestOptions, Headers } from '@angular/http';
+
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../provider/utils.service';
 import { isNumber } from 'util';
@@ -28,7 +29,7 @@ export class CarteiraService {
 
   constructor(
     public urlService: UrlService,
-    public http: Http
+    public http: HttpClient
   ) {
     this.pagSeguroVlTotalAux = 0;
   }

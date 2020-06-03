@@ -10,6 +10,8 @@ import { UtilsService } from '../../../provider/utils.service';
 import { ModalImagensComponent } from '../../produtos/modal-imagens/modal-imagens.component';
 import { OverlayEventDetail } from '@ionic/core';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-pedidos-cadastrar',
   templateUrl: './cadastrar.page.html',
@@ -49,7 +51,9 @@ export class CadastrarPage implements OnInit {
     },
   };
 
-  constructor(private navController: NavController,
+  constructor(
+    private http: HttpClient,
+    private navController: NavController,
     private pedidosService: PedidosService,
     private passIdService: PassIdService,
     private pagSeguroService: PagSeguroService,
@@ -153,10 +157,11 @@ export class CadastrarPage implements OnInit {
     urlService.exibirLoading("Buscando empresas...");
     let cdUsuario: number = this.passIdService.getPassId().idUsuario;
     let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/0';
+    /*.pipe(map(res => res.json()))*/
     this.pedidosService.http.get(url, {})
-      .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
+/*
           let listEmpresas = {
             idEmpresa: 0,
             noEmpresa: "Todas!",
@@ -192,7 +197,7 @@ export class CadastrarPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = (listDados.produtos).length;
-
+*/
         }, err => {
           const success = err.json();
           urlService.fecharLoding();
@@ -236,10 +241,11 @@ export class CadastrarPage implements OnInit {
     let url: string = urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
 
     urlService.exibirLoading("Buscando produtos e categorias...");
+    /*.pipe(map(res => res.json()))*/
     this.pedidosService.http.get(url, {})
-      .pipe(map(res => res.json()))
       .subscribe(
         res => {
+          /*
           let listCategorias = {
             idCategoria: 0,
             noCategoria: "Todas!"
@@ -247,6 +253,7 @@ export class CadastrarPage implements OnInit {
           res.push(listCategorias);
           this.listCategorias = res;
           this.getProdutos(true);
+          */
         }, err => {
           var errors = [];
           for (let code in err.errors) {
@@ -311,10 +318,11 @@ export class CadastrarPage implements OnInit {
       }
     }
 
+    /*.pipe(map(res => res.json()))*/
     this.pedidosService.http.get(url, {})
-      .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
+/*
           this.listProdutos = listDados.map((obj) => {
             obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
             obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
@@ -333,6 +341,7 @@ export class CadastrarPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = listDados.length;
+*/
         }, err => {
           const success = err.json();
           urlService.presentAlert('Error!', success.message);
@@ -348,10 +357,11 @@ export class CadastrarPage implements OnInit {
     let url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/0';
     console.log(url);
 
+    /*.pipe(map(res => res.json()))*/
     this.pedidosService.http.get(url, {})
-      .pipe(map(res => res.json()))
       .subscribe(
         listDados => {
+/*
           console.log(listDados);
           this.listProdutos = listDados.map((obj) => {
             obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
@@ -371,6 +381,7 @@ export class CadastrarPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = listDados.length;
+*/
         }, err => {
           const success = err.json();
           urlService.presentAlert('Error!', success.message);

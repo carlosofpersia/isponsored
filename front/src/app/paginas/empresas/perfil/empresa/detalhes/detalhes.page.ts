@@ -7,6 +7,8 @@ import { ModalTelefonesPage } from '../modal-telefones/modal-telefones.page';
 import { OverlayEventDetail } from '@ionic/core';
 import { ModalEnderecosPage } from '../modal-enderecos/modal-enderecos.page';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+
 @Component({
   selector: 'app-detalhes',
   templateUrl: './detalhes.page.html',
@@ -18,6 +20,7 @@ export class DetalhesPage implements OnInit {
   public cdEmpresa: number;
 
   constructor(
+    private http: HttpClient,
     public empresasService: EmpresasService,
     public passIdService: PassIdService,
     private navController: NavController,
@@ -42,12 +45,14 @@ export class DetalhesPage implements OnInit {
     const cdUsuario = this.empresasService.params.cdUsuario;
     const url: string = this.empresasService.urlService.getUrl() + '/empresa/detail.php?cdEmpresa=' + cdEmpresa + '&cdUsuario=' + cdUsuario;
     this.empresasService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+/*
           this.empresasService.urlService.fecharLoding();
           this.empresasService.params.listDados = listDados;
           this.objEmpresa = listDados.dados;
+*/
         });
   }
 

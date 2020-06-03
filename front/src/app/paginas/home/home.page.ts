@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { PassIdService } from '../../provider/pass-id.service';
 import { PagSeguroService } from '../../provider/pag-seguro.service';
@@ -9,16 +9,16 @@ import { UtilsService } from '../../provider/utils.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
 })
-export class HomePage {
+export class HomePage implements OnInit {
 
   public usuario: {
     noNome: string,
     txSobremim: string
-  }
+  };
 
   public pagSeguro: {
     vlSaldoLiquido: any
-  }
+  };
 
   constructor(
     public navController: NavController,
@@ -31,17 +31,18 @@ export class HomePage {
     };
     this.pagSeguro = {
       vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
-    }
+    };
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    console.log(this.passIdService.isLogin());
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
       this.usuario.noNome = this.passIdService.getPassId().noNome;
       this.usuario.txSobremim = this.passIdService.getPassId().txSobremim;
       console.log(this.pagSeguro.vlSaldoLiquido);
-      //this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);  
+      // this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
     }
   }
 

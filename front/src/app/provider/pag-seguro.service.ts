@@ -9,6 +9,7 @@ export class PagSeguroService {
 
   public vlSaldoLiquido: any;
 
+  // tslint:disable-next-line:member-ordering
   public static statusPagamento = [
     {
       id: 1,
@@ -37,6 +38,7 @@ export class PagSeguroService {
     }
   ];
 
+  // tslint:disable-next-line:member-ordering
   public static tipoPedido = [
     {
       idTipoPedido: 1,
@@ -49,8 +51,4 @@ export class PagSeguroService {
       noTipoPedido: 'Campanha Sponsor-ME!'
     }
   ];
-
-  constructor() {
-  }
-
 }

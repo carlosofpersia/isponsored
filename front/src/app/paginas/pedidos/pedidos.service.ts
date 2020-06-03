@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AlertController, LoadingController } from '@ionic/angular';
 import { UrlService } from '../../provider/url.service';
-import { Http, RequestOptions, Headers } from '@angular/http';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
@@ -15,7 +14,7 @@ export class PedidosService {
 
   constructor(
     public urlService: UrlService,
-    public http: Http
+    public http: HttpClient
   ) { }
 
   /*

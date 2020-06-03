@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { PassIdService } from '../../../../../provider/pass-id.service';
 import { NavController } from '@ionic/angular';
 
+import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-listar',
@@ -20,7 +21,9 @@ export class ListarPage implements OnInit {
 
   public urlImagemProduto = this.empresasService.urlService.getUrl();
 
-  constructor(private empresasService: EmpresasService,
+  constructor(
+    private http: HttpClient,
+    private empresasService: EmpresasService,
     public passIdService: PassIdService,
     private navController: NavController
   ) {
@@ -53,9 +56,10 @@ export class ListarPage implements OnInit {
 
     console.log(url);
     this.empresasService.http.get(url)
-      .pipe(map(res => res.json()))
+      /*.pipe(map(res => res.json()))*/
       .subscribe(
         listDados => {
+/*
           this.empresasService.urlService.fecharLoding();
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
@@ -64,6 +68,7 @@ export class ListarPage implements OnInit {
           } else {
             //return this.empresaService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
           }
+*/
         });
   }
 

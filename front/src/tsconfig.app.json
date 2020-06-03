@@ -1,11 +1,26 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "outDir": "../out-tsc/app",
-    "types": []
+    "outDir": "./out-tsc/app",
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@app/*": ["./app/*"]
+    }
   },
+  "files": [
+    "./main.ts",
+    "./polyfills.ts"
+  ],
+  "include": [
+    "./**/*.ts",
+    "./**/*.d.ts",
+    "./*.ts",
+    "./*.d.ts"
+  ],
   "exclude": [
-    "test.ts",
-    "**/*.spec.ts"
+    "./**/*.spec.ts",
+    "./*.spec.ts"
   ]
 }

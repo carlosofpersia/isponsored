@@ -22,7 +22,7 @@ export class AppComponent {
     {
       title: 'Comprar nas Lojas',
       url: '/vitrine-loja',
-      icon: 'appstore'
+      icon: 'wallet-outline'
     },
     {
       title: 'Ver carrinho compras',
@@ -32,7 +32,7 @@ export class AppComponent {
     {
       title: 'Criar nova campanha',
       url: '/vitrine-campanhas',
-      icon: 'appstore'
+      icon: 'wallet-outline'
     },
     {
       title: 'Me Salva - Salva Nóix',

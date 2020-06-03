@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Camera, CameraOptions } from '@ionic-native/camera/ngx'
+import { Camera, CameraOptions } from '@ionic-native/camera/ngx';
 import { Storage } from '@ionic/storage';
 
 @Injectable({
@@ -7,7 +7,7 @@ import { Storage } from '@ionic/storage';
 })
 export class PhotoService {
 
-  public photos: Photo[] = []; 
+  public photos: Photo[] = [];
   constructor(
     private camera: Camera,
     private storage: Storage
@@ -20,13 +20,13 @@ export class PhotoService {
       saveToPhotoAlbum: true,
       encodingType: this.camera.EncodingType.JPEG,
       mediaType: this.camera.MediaType.PICTURE
-    }
-    this.camera.getPicture(options).then((imageData)=>{
+    };
+    this.camera.getPicture(options).then((imageData) => {
       this.photos.unshift({
         data: 'data:image/jpeg;base64,' + imageData
       });
-      this.storage.set('photos',this.photos)
-    });    
+      this.storage.set( 'photos', this.photos );
+    });
   }
 
   loadSave(){
@@ -37,5 +37,5 @@ export class PhotoService {
 }
 
 class Photo{
-  data:any;
+  data: any;
 }
