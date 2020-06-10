@@ -27,14 +27,14 @@ export class ListarPage implements OnInit {
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
       this.getEmpresas();
     }
   }
 
-  public onDetalhes( cdEmpresa : number ) {
+  public onDetalhes( cdEmpresa: number ) {
     this.empresasService.params = {};
     this.empresasService.params.cdEmpresa = cdEmpresa;
     this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
@@ -43,19 +43,14 @@ export class ListarPage implements OnInit {
 
   private getEmpresas() {
     this.empresasLength = 0;
-    this.empresasService.urlService.exibirLoading("Buscando empresas...");
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    console.log(cdUsuario);
-    let url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
-    this.empresasService.http.get(url)
-      /*.pipe(map(res => res.json()))*/
-      .subscribe(
-        listDados => {
-/*
+    this.empresasService.urlService.exibirLoading('Buscando empresas...');
+    const cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    const url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
+    this.empresasService.http.get(url).subscribe(
+        (listDados: any) => {
           this.empresasService.urlService.fecharLoding();
           this.empresasList = listDados;
           this.empresasLength = listDados.length;
-*/
         });
   }
 

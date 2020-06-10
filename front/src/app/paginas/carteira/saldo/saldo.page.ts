@@ -64,7 +64,7 @@ export class SaldoPage implements OnInit {
     this.carteiraService.urlService.exibirLoading('Buscando Total do Saldo Liquido...');
 
     const cdUsuarioLogado: number = this.passIdService.getPassId().idUsuario;
-// https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
+    // https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/transaction/list/usuario/' + cdUsuarioLogado;
 
     console.log(url);
@@ -72,8 +72,7 @@ export class SaldoPage implements OnInit {
     this.carteiraService.http.get(url)
       /*.pipe(map(res => res.json()))*/
       .subscribe(
-        listDados => {
-/*
+        (listDados: any) => {
           this.carteiraService.urlService.fecharLoding();
           this.listVlTotalStatus = listDados.data.listStatus;
           this.vlTotalStatusLength = listDados.data.listStatus.length;
@@ -86,7 +85,6 @@ export class SaldoPage implements OnInit {
           } else {
             return this.carteiraService.urlService.presentAlert('Atenção!', 'Não existem ordens de pagamentos.');
           }
-*/
         });
   }
 

@@ -24,7 +24,7 @@ const routes: Routes = [
         {
           path: 'produtos',
           component: ProdutosList,
-          //loadChildren: './vendedor/listar/listar.module#ListarPageModule'
+          // loadChildren: './vendedor/listar/listar.module#ListarPageModule'
         },
         {
           path: '',
@@ -33,10 +33,14 @@ const routes: Routes = [
         }
       ]
   },
-  { path: 'produto-alterar', loadChildren: './produtos/alterar/alterar.module#AlterarPageModule' },
-  { path: 'produto-cadastrar', loadChildren: './produtos/cadastrar/cadastrar.module#CadastrarPageModule' }
-
-
+  {
+    path: 'produto-alterar',
+    loadChildren: () => import('./produtos/alterar/alterar.module').then(m => m.AlterarPageModule)
+  },
+  {
+    path: 'produto-cadastrar',
+    loadChildren: () => import('./produtos/cadastrar/cadastrar.module').then(m => m.CadastrarPageModule)
+  }
 ];
 
 @NgModule({

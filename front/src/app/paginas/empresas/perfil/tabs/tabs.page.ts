@@ -7,13 +7,6 @@ import { Router, RouterEvent } from '@angular/router';
 
 export class TabsPage {
 
-
-  
-  constructor() {
-
-  }
-
-  ngOnInit() {
-  }
+  constructor() {}
 
 }

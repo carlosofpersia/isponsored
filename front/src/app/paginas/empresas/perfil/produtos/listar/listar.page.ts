@@ -27,57 +27,55 @@ export class ListarPage implements OnInit {
     public passIdService: PassIdService,
     private navController: NavController
   ) {
-
     console.log('constructor');
     console.log(this.empresasService);
     this.params = this.empresasService.params;
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
       this.onListProdutos();
     }
   }
 
-
-
   public onListProdutos() {
     console.log('onListProdutos');
 
-    this.empresasService.urlService.exibirLoading("Buscando produtos...");
+    this.empresasService.urlService.exibirLoading('Buscando produtos...');
 
-    //const cdEmpresa = this.empresaService.params.cdEmpresa;
+    // const cdEmpresa = this.empresaService.params.cdEmpresa;
     const cdEmpresa = this.empresasService.params.cdEmpresa;
-    //https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/2
+    // https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/2
     const url: string = this.empresasService.urlService.getUrl() + 'vitrine/list-produtos/cd-empresa/' + cdEmpresa;
-
 
     console.log(url);
     this.empresasService.http.get(url)
       /*.pipe(map(res => res.json()))*/
       .subscribe(
-        listDados => {
-/*
+        (listDados: any) => {
+          console.log(listDados);
           this.empresasService.urlService.fecharLoding();
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
+          /*
           if (listDados.length > 0) {
-            console.log(this.listProdutos);
+            // console.log(this.listProdutos);
           } else {
-            //return this.empresaService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
+            this.empresasService.urlService.presentAlert('Atenção!',
+            'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
           }
-*/
+          */
         });
   }
 
   public onCadastrar() {
     console.log('onCadastrar');
     console.log(this.empresasService.params);
-    //this.empresasService.params = {};
-    //this.empresasService.params.cdEmpresa = cdEmpresa;
-    //this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+    // this.empresasService.params = {};
+    // this.empresasService.params.cdEmpresa = cdEmpresa;
+    // this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
     this.navController.navigateRoot('empresa-tabs/produto-cadastrar');
   }
 
@@ -85,9 +83,9 @@ export class ListarPage implements OnInit {
     console.log('onAlterar.produto: ');
     console.log(produto);
     console.log(this.empresasService.params);
-    //this.empresasService.params = {};
-    //this.empresasService.params.cdEmpresa = cdEmpresa;
-    //this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+    // this.empresasService.params = {};
+    // this.empresasService.params.cdEmpresa = cdEmpresa;
+    // this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
     this.navController.navigateRoot('empresa-tabs/produto-alterar');
   }
 

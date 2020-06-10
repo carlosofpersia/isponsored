@@ -15,43 +15,30 @@ import { ImagePicker } from '@ionic-native/image-picker/ngx';
 })
 export class CadastrarPage implements OnInit {
 
+  public foto: any = '../../assets/icon/construcao.png';
 
-  public foto: string = '../../assets/icon/construcao.png';
+  constructor(private empresasService: EmpresasService,
+              private navController: NavController,
+              private imagePicker: ImagePicker,
+              public photoService: PhotoService,
+              private crop: Crop,
+              private navCtrl: NavController,
+              private loadingController: LoadingController,
+              private alertController: AlertController,
+              private transfer: FileTransfer) {}
 
-  constructor(
-
-    private empresasService: EmpresasService,
-    public passIdService: PassIdService,
-    private navController: NavController,
-
-    private imagePicker: ImagePicker,
-    public photoService: PhotoService,
-    private crop: Crop,
-    private navCtrl: NavController,
-    private loadingController: LoadingController,
-    private alertController: AlertController,
-    private transfer: FileTransfer
-
-  ) {
-
-
-  }
-
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   cropUpload() {
     console.log('cropUpload');
     console.log(this.empresasService);
-    const cdEmpresa = 2; //this.empresasService.params.cdEmpresa;
+    const cdEmpresa = this.empresasService.params.cdEmpresa;
     const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/' + cdEmpresa + '/produto/salvar-cadastro';
     console.log(url);
     this.imagePicker.getPictures({ maximumImagesCount: 1, outputType: 0 }).then((results) => {
 
       console.log('carloss::1');
       for (let i = 0; i < results.length; i++) {
-
-
         console.log('carloss::1: ' + i);
         this.crop.crop(results[i], { quality: 100 }).then(newImage => {
           const fileTransfer: FileTransferObject = this.transfer.create();
@@ -64,16 +51,18 @@ export class CadastrarPage implements OnInit {
             .then((data) => {
               console.log(data.response);
               this.foto = newImage;
-
-              //requisição http para nossa API para atulizar o banco de dados na tabela de restaurante 
-              //com URL da Imagem
-            })
+              /*
+              requisição http para nossa API para atulizar o banco de
+              dados na tabela de restaurante
+              com URL da Imagem
+              */
+            });
         });
       }
-    })
+    });
   }
 
-  onSave(event:Event) {
+  onSave(event: Event) {
 
   }
 
@@ -81,5 +70,4 @@ export class CadastrarPage implements OnInit {
     console.log('onVoltar');
     this.navController.navigateRoot('login');
   }
-
 }

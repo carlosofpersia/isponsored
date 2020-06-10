@@ -2,7 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { NavParams, ModalController } from '@ionic/angular';
 
 @Component({
-  selector: 'modal-enderecos-page',
+  selector: 'app-modal-enderecos',
   templateUrl: './modal-enderecos.page.html',
   styleUrls: ['./modal-enderecos.page.scss'],
 })

@@ -2,7 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { NavParams, ModalController } from '@ionic/angular';
 
 @Component({
-  selector: 'modal-telefones-page',
+  selector: 'app-modal-telefones',
   templateUrl: './modal-telefones.page.html',
   styleUrls: ['./modal-telefones.page.scss'],
 })

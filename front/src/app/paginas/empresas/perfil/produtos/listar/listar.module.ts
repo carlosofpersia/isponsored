@@ -19,7 +19,7 @@ const routes: Routes = [
     FormsModule,
     IonicModule,
     TabsPageRoutingModule
-    //RouterModule.forChild(routes)
+    // RouterModule.forChild(routes)
   ],
   declarations: [ListarPage]
 })

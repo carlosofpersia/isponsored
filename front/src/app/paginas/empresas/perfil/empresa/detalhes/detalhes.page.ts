@@ -30,7 +30,7 @@ export class DetalhesPage implements OnInit {
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
       this.cdEmpresa = this.empresasService.params.cdEmpresa;
@@ -40,19 +40,15 @@ export class DetalhesPage implements OnInit {
 
   private getEmpresa() {
     console.log('getEmpresa');
-    this.empresasService.urlService.exibirLoading("Buscando Empresa...");
+    this.empresasService.urlService.exibirLoading('Buscando Empresa...');
     const cdEmpresa = this.cdEmpresa;
     const cdUsuario = this.empresasService.params.cdUsuario;
     const url: string = this.empresasService.urlService.getUrl() + '/empresa/detail.php?cdEmpresa=' + cdEmpresa + '&cdUsuario=' + cdUsuario;
-    this.empresasService.http.get(url)
-      /*.pipe(map(res => res.json()))*/
-      .subscribe(
-        listDados => {
-/*
+    this.empresasService.http.get(url).subscribe(
+        (listDados: any) => {
           this.empresasService.urlService.fecharLoding();
           this.empresasService.params.listDados = listDados;
           this.objEmpresa = listDados.dados;
-*/
         });
   }
 
@@ -87,9 +83,7 @@ export class DetalhesPage implements OnInit {
   async presentModalTelefones(listTelefones) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalTelefonesPage,
-      componentProps: {
-        'listTelefones': listTelefones
-      }
+      componentProps: {listTelefones}
     });
 
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
@@ -103,9 +97,7 @@ export class DetalhesPage implements OnInit {
   async presentModalEnderecos(listEnderecos) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalEnderecosPage,
-      componentProps: {
-        'listEnderecos': listEnderecos
-      }
+      componentProps: {listEnderecos}
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {

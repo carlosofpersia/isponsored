@@ -14,12 +14,15 @@
     "./polyfills.ts"
   ],
   "include": [
+    "./environments/*.ts",
+    "./environments/*prod.ts",
     "./**/*.ts",
     "./**/*.d.ts",
     "./*.ts",
     "./*.d.ts"
   ],
   "exclude": [
+    "./test.ts",
     "./**/*.spec.ts",
     "./*.spec.ts"
   ]
