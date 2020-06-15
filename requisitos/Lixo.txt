@@ -11,6 +11,75 @@
 
 
 
+
+
+
+
+customActionSheetOptions = {
+
+    title: 'Select Farm to Plant',
+    buttons: [
+      {
+        text: 'Add New Farm',
+        icon:'add',
+        handler: () => {
+          console.log('Destructive clicked');
+        }
+      },
+
+    ]
+
+  };
+
+
+
+
+
+
+
+-----------------------------------------------------------------------------
+pagamento.page.ts -> PagamentoPage
+
+
+
+
+      const header: HttpHeaders = new HttpHeaders();
+      const auth = 'carloss';
+      header.set('Authorization', ('Token ' + auth));
+      header.append('Access-Control-Allow-Origin', '*');
+      header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+      header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
+      // header.append('Access-Control-Allow-Credentials, 'true');
+      header.append('Content-Type', 'application/text');
+      const reqOpts = {
+        headers: header,
+        params: new HttpParams(),
+        withCredentials: true,
+        mode: 'no-cors'
+      };
+      let requestOptions = new HttpParams(reqOpts);
+
+
+
+
+      /*
+      let header: HttpHeaders = new HttpHeaders();
+      let auth = 'carloss';
+      header.set('Authorization', ('Token ' + auth));
+      header.append('Access-Control-Allow-Origin', '*');
+      header.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+      header.append('Access-Control-Allow-Headers', 'Origin, X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization, content-type');
+      header.append("Access-Control-Allow-Credentials", "true");
+      header.append('Content-Type', 'application/text');
+      let reqOpts = {
+        headers: header,
+        params: new HttpParams(),
+        withCredentials: true,
+        mode: 'no-cors'
+      };
+      let requestOptions = new HttpParams(reqOpts);
+      */
+
 -----------------------------------------------------------------------------
 
 

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Platform } from '@ionic/angular';
+import { Platform, NavController } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
 
@@ -8,6 +8,9 @@ import { StatusBar } from '@ionic-native/status-bar/ngx';
   templateUrl: 'app.component.html'
 })
 export class AppComponent {
+
+  private flag = false;
+
   public appPages = [
     {
       title: 'Home',
@@ -69,9 +72,27 @@ export class AppComponent {
   constructor(
     private platform: Platform,
     private splashScreen: SplashScreen,
-    private statusBar: StatusBar
+    private statusBar: StatusBar,
+    private navController: NavController
   ) {
     this.initializeApp();
+
+    /* localStorage
+     * Implementar para sessao local. Colocar para inicar no login.
+     * com localStorage
+     *
+    if ( this.flag !== true) {
+      if ( localStorage.getItem('intro') === 'sim' ) {
+        if ( localStorage.getItem('user_logado') !== null ) {
+          this.navController.navigateForward('home');
+          console.log('AppComponent::constructor -> usuario_logado');
+        } else {
+          this.navController.navigateForward('login');
+        }
+      }
+    }
+    */
+
   }
 
   initializeApp() {

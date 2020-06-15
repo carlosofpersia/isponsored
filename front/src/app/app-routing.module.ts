@@ -55,6 +55,10 @@ const routes: Routes = [
     loadChildren: () => import('./paginas/empresas/perfil/tabs/tabs.module').then(m => m.TabsPageModule)
   },
   {
+    path: 'empresa-cadastrar',
+    loadChildren: () => import('./paginas/empresas/cadastrar/cadastrar.module').then( m => m.CadastrarPageModule)
+  },
+  {
     path: 'contato',
     loadChildren: () => import('./paginas/contato/contato.module').then(m => m.ContatoPageModule)
   },

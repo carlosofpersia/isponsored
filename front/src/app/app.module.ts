@@ -21,6 +21,9 @@ import { FileTransfer } from '@ionic-native/file-transfer/ngx';
 import { DocumentViewer } from '@ionic-native/document-viewer/ngx';
 import { Camera } from '@ionic-native/camera/ngx';
 
+import { GoogleMaps } from '@ionic-native/google-maps/ngx';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
+
 @NgModule({
   declarations: [AppComponent],
   entryComponents: [],
@@ -42,7 +45,9 @@ import { Camera } from '@ionic-native/camera/ngx';
     FileBatata,
     FileOpener,
     FileTransfer,
-    DocumentViewer
+    DocumentViewer,
+    GoogleMaps,
+    Geolocation
   ],
   bootstrap: [AppComponent]
 })

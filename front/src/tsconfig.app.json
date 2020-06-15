@@ -3,7 +3,8 @@
   "compilerOptions": {
     "outDir": "./out-tsc/app",
     "types": [
-      "node"
+      "node",
+      "googlemaps"
     ],
     "paths": {
       "@app/*": ["./app/*"]
@@ -11,11 +12,12 @@
   },
   "files": [
     "./main.ts",
-    "./polyfills.ts"
+    "./polyfills.ts",
+    "./app/paginas/carteira/carteira.module.ts",
+    "./environments/environment.prod.ts"
   ],
   "include": [
-    "./environments/*.ts",
-    "./environments/*prod.ts",
+    "./app/paginas/provider/*.ts",
     "./**/*.ts",
     "./**/*.d.ts",
     "./*.ts",

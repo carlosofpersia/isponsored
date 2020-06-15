@@ -26,10 +26,10 @@ export class MeSalvaPage implements OnInit {
   produtosLength: number;
 
   transfereFundos: {
-    vlCaixa:any,
-    vlPatrocinar:any,
-    vlSaldoLiquido:any
-  }
+    vlCaixa: any,
+    vlPatrocinar: any,
+    vlSaldoLiquido: any
+  };
 
   constructor(
     private http: HttpClient,
@@ -45,11 +45,11 @@ export class MeSalvaPage implements OnInit {
       vlCaixa: '0,00',
       vlPatrocinar: '0,00',
       vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
-    }
+    };
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
       this.listPedidos = [];
@@ -64,51 +64,53 @@ export class MeSalvaPage implements OnInit {
       this.listPedidos = params;
       this.pedidosLength = params.length;
     } else {
-      this.campanhasService.urlService.exibirLoading("Buscando Pedidos...");
-      let cdUsuario = this.passIdService.getPassId().idUsuario;
+      this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
+      const cdUsuario = this.passIdService.getPassId().idUsuario;
       const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
       this.campanhasService.http.get(url)
-        /*.pipe(map(res => res.json()))*/
         .subscribe(
-          listDados => {
-            /*
+          (listDados: any) => {
+
             this.campanhasService.urlService.fecharLoding();
             console.log(listDados);
             this.listPedidos = this.setParams(listDados);
             this.pedidosLength = listDados.length;
-            */
+
           });
     }
   }
 
   public onListProdutos(pedido) {
-    this.campanhasService.urlService.exibirLoading("Buscando Pedidos...");
+    this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
     const cdPedido = pedido.idPedido;
     const cdEmpresa = pedido.idEmpresa;
-    const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-produtos.php?cdEmpresa=' + cdEmpresa + '&cdPedido=' + cdPedido;
+    const url: string = this.campanhasService.urlService.getUrl() +
+    'pedidos/list-produtos.php?cdEmpresa=' +
+    cdEmpresa + '&cdPedido=' + cdPedido;
+
     this.campanhasService.http.get(url)
-      /*.pipe(map(res => res.json()))*/
+
       .subscribe(
-        listDados => {
-/*
+        (listDados: any) => {
+
           this.campanhasService.urlService.fecharLoding();
           this.listProdutos = listDados;
           this.produtosLength = listDados.length;
           if (listDados.length > 0) {
             this.presentModalProdutos(listDados);
           } else {
-            return this.campanhasService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
+            return this.campanhasService.urlService.presentAlert('Atenção!',
+            'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
           }
-*/
         });
   }
 
   async onDelete(cdPedido) {
-    let alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja realmente remover o pedido?');
+    const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja realmente remover o pedido?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
-        this.campanhasService.urlService.exibirLoading("Removendo Pedido...");
+        this.campanhasService.urlService.exibirLoading('Removendo Pedido...');
         const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/delete.php?cdPedido=' + cdPedido;
         this.campanhasService.http.delete(url).subscribe((result: any) => {
           this.campanhasService.urlService.fecharLoding();
@@ -117,8 +119,7 @@ export class MeSalvaPage implements OnInit {
           return new Promise((resolve, reject) => {
             this.campanhasService.isReturnSuccess = false;
             this.getPedidos();
-          }).then(function () {
-
+          }).then(() => {
             this.campanhasService.urlService.presentAlert('Sucesso!', success.message);
           });
         },
@@ -133,12 +134,12 @@ export class MeSalvaPage implements OnInit {
   }
 
   async onRecebido(pedido) {
-    let alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');
+    const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
-        this.campanhasService.urlService.exibirLoading("Recebendo Pedido...");
-        let cdUsuario = this.passIdService.getPassId().idUsuario;
+        this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
+        const cdUsuario = this.passIdService.getPassId().idUsuario;
         const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/recebido.php?cdUsuario=' + cdUsuario;
         this.campanhasService.http.put(url, JSON.stringify({ idPedido: pedido.idPedido, isRecebido: pedido.isRecebido }))
           .subscribe((result: any) => {
@@ -174,10 +175,11 @@ export class MeSalvaPage implements OnInit {
 
   async presentModalTransfereFundos() {
     const valores = 0;
+    const transfereFundos = this.transfereFundos;
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalTransfereFundosPage,
       componentProps: {
-        'transfereFundos': this.transfereFundos
+        transfereFundos
       }
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
@@ -188,12 +190,12 @@ export class MeSalvaPage implements OnInit {
     return await modal.present();
   }
 
-
   async presentModalProdutos(listProdutos) {
+    const listPatrocinadores = listProdutos;
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalPatrocinadoresPage,
       componentProps: {
-        'listPatrocinadores': listProdutos
+        listPatrocinadores
       }
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
@@ -206,7 +208,7 @@ export class MeSalvaPage implements OnInit {
 
   private setParams(params: any[]) {
     params.map(
-      obj => {
+      (obj) => {
         obj.idPedido = (obj.idPedido).padStart(6, 0);
         obj.isRecebido = obj.isRecebido > 0 ? true : false;
       }
@@ -214,8 +216,3 @@ export class MeSalvaPage implements OnInit {
     return params;
   }
 }
-
-
-
-
-

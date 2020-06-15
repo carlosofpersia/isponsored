@@ -20,7 +20,14 @@ import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 
 export class LojaPage implements OnInit {
 
-  public listTipoPedidos: any[]
+  customActionSheetOptions: any = {
+/*
+    header: 'Colors',
+    subHeader: '#00ff00'
+*/
+  };
+
+  public listTipoPedidos: any[];
   public listEmpresas: any[];
   public listProdutos: any[];
   public listCategorias: any[];
@@ -62,7 +69,7 @@ export class LojaPage implements OnInit {
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
 
@@ -79,11 +86,12 @@ export class LojaPage implements OnInit {
   }
 
   async openDocument(produto) {
+    const urlImagemProduto: any = this.urlImagemProduto;
     const modal = await this.modalCtrl.create({
       component: ModalImagensComponent,
       componentProps: {
-        'urlImagemProduto': this.urlImagemProduto,
-        'produto': produto,
+        urlImagemProduto,
+        produto,
       }
     });
 
@@ -109,7 +117,7 @@ export class LojaPage implements OnInit {
     const objPedido = ev.target.value;
     this.params.pedido.formComprar = [];
     this.params.pedido.formSponsorme = {};
-    if (this.params.pedido.idTipoPedido == 0) {
+    if (this.params.pedido.idTipoPedido === 0) {
       this.getEmpresas();
     }
     this.params.pedido.idTipoPedido = (objPedido).idTipoPedido;
@@ -121,8 +129,8 @@ export class LojaPage implements OnInit {
     let vlProd = produto.vlProduto;
     vlProd = parseFloat((vlPromo > 0) ? vlPromo : vlProd);
 
-    let vlTotalProduto = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalProduto)).toString());
-    let vlTotalFrete = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalFrete)).toString());
+    const vlTotalProduto = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalProduto)).toString());
+    const vlTotalFrete = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalFrete)).toString());
     if (!ev.target.checked) {
       this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto - vlProd);
       this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete - vlFrete);
@@ -134,8 +142,8 @@ export class LojaPage implements OnInit {
       produto.isChecked = true;
     }
 
-    let index = (this.params.pedido.formComprar).findIndex((obj) => {
-      return obj.idProduto == produto.idProduto;
+    const index = (this.params.pedido.formComprar).findIndex((obj) => {
+      return obj.idProduto === produto.idProduto;
     }, produto);
     console.log('onChangeComprar.index:' + index);
     if (index > -1) {
@@ -157,19 +165,18 @@ export class LojaPage implements OnInit {
     console.log('getEmpresas');
     this.produtosLength = 0;
     const urlService = this.campanhasService.urlService;
-    urlService.exibirLoading("Buscando empresas...");
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
-    let url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/0';
+    urlService.exibirLoading('Buscando empresas...');
+    const cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    const url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/' + cdUsuario + '/pagina/0';
     this.campanhasService.http.get(url, {})
-      /*.pipe(map(res => res.json()))*/
       .subscribe(
-        listDados => {
-          let listEmpresas = {
+        (listDados: any) => {
+          const listEmpresas = {
             idEmpresa: 0,
-            noEmpresa: "Todas!",
-            nuCpf: "",
+            noEmpresa: 'Todas!',
+            nuCpf: '',
           };
-/*
+
           (listDados.empresas).push(listEmpresas);
           this.listEmpresas = listDados.empresas;
           this.params.pedido.hasPedido = listDados.pedido.hasPedido;
@@ -184,11 +191,11 @@ export class LojaPage implements OnInit {
           // Produtos gerais, melhorar isso.
           this.listProdutos = (listDados.produtos).map((obj) => {
 
-            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
-            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
-            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
+            obj.vlProdutoBr = UtilsService.getEnToBr(parseFloat(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(parseFloat(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(parseFloat(obj.vlPromocional));
 
-            let index = this.params.pedido.formComprar.findIndex((ativo) => {
+            const index = this.params.pedido.formComprar.findIndex((ativo) => {
               return ativo.idProduto === obj.idProduto;
             }, obj);
 
@@ -201,8 +208,8 @@ export class LojaPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = (listDados.produtos).length;
-*/
-        }, err => {
+
+        }, (err: any) => {
           const success = err.json();
           urlService.fecharLoding();
           urlService.presentAlert('Error!', success.message);
@@ -234,35 +241,36 @@ export class LojaPage implements OnInit {
       }
     ];
 
-    if (this.params.pedido.idTipoPedido == 0) {
-      this.campanhasService.urlService.presentAlert('Atenção!', "Informe a forma que deseja adquirir o produto.");
+    if (this.params.pedido.idTipoPedido === 0) {
+      this.campanhasService.urlService.presentAlert('Atenção!', 'Informe a forma que deseja adquirir o produto.');
       return false;
     }
 
     this.params.categoria.idCategoria = null;
     this.produtosLength = 0;
     this.params.empresa.idEmpresa = objEmpresa.idEmpresa;
-    let url: string = urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
+    const url: string = urlService.getUrl() + 'vitrine/combo-categorias/cd-empresa/' + this.params.empresa.idEmpresa;
 
-    urlService.exibirLoading("Buscando produtos e categorias...");
+    urlService.exibirLoading('Buscando produtos e categorias...');
     this.campanhasService.http.get(url, {})
-      /*.pipe(map(res => res.json()))*/
       .subscribe(
-        res => {
-          let listCategorias = {
+        (res: any) => {
+          const listCategorias = {
             idCategoria: 0,
-            noCategoria: "Todas!"
-          }
-          /*
+            noCategoria: 'Todas!'
+          };
+
           res.push(listCategorias);
           this.listCategorias = res;
-          */
+
           this.getProdutos(true);
         }, err => {
-          let errors = [];
+          const errors = [];
+          /*
           for (let i in err.errors) {
             errors.push(err.errors[i]);
           }
+          */
         }, () => {
           urlService.fecharLoding();
         });
@@ -277,7 +285,7 @@ export class LojaPage implements OnInit {
   private getProdutos(isEmpresa) {
 
     const urlService = this.campanhasService.urlService;
-    urlService.exibirLoading("Buscando Produtos...");
+    urlService.exibirLoading('Buscando Produtos...');
     let url: string = urlService.getUrl() + 'vitrine';
 
 
@@ -290,7 +298,7 @@ export class LojaPage implements OnInit {
         if (this.params.empresa.idEmpresa > 0) {
 
           url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
-        } else if (this.params.empresa.idEmpresa == 0) {
+        } else if (this.params.empresa.idEmpresa === 0) {
 
           url = url + '/list-produtos/pagina/0';
         } else {
@@ -308,7 +316,7 @@ export class LojaPage implements OnInit {
 
           url = url + '/list-produtos/cd-categoria/' + this.params.categoria.idCategoria;
 
-        } else if (this.params.categoria.idCategoria == 0) {
+        } else if (this.params.categoria.idCategoria === 0) {
 
           url = url + '/list-produtos/cd-empresa/' + this.params.empresa.idEmpresa;
         } else {
@@ -323,17 +331,15 @@ export class LojaPage implements OnInit {
     }
 
     this.campanhasService.http.get(url, {})
-      /*.pipe(map(res => res.json()))*/
-      .subscribe(
-        listDados => {
-          /*
-          this.listProdutos = listDados.map((obj) => {
-            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
-            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
-            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
+      .subscribe((listDados: any) => {
 
-            let index = this.params.pedido.formComprar.findIndex((ativo) => {
-              return ativo.idProduto == obj.idProduto;
+          this.listProdutos = listDados.map((obj) => {
+            obj.vlProdutoBr = UtilsService.getEnToBr(parseFloat(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(parseFloat(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(parseFloat(obj.vlPromocional));
+
+            const index = this.params.pedido.formComprar.findIndex((ativo) => {
+              return ativo.idProduto === obj.idProduto;
             }, obj);
 
             console.log('getProdutos.index: ' + index);
@@ -345,7 +351,6 @@ export class LojaPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = listDados.length;
-          */
         }, err => {
           const success = err.json();
           urlService.presentAlert('Error!', success.message);
@@ -357,23 +362,22 @@ export class LojaPage implements OnInit {
   private getProdutosAll(numPagina) {
 
     const urlService = this.campanhasService.urlService;
-    urlService.exibirLoading("Buscando Produtos...");
-    let url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/0';
+    urlService.exibirLoading('Buscando Produtos...');
+    const url: string = urlService.getUrl() + 'vitrine/list-produtos/pagina/0';
     console.log(url);
 
     this.campanhasService.http.get(url, {})
-      /*.pipe(map(res => res.json()))*/
-      .subscribe(
-        listDados => {
-          console.log(listDados);
-          /*
-          this.listProdutos = listDados.map((obj) => {
-            obj.vlProdutoBr = UtilsService.getEnToBr(new Number(obj.vlProduto));
-            obj.vlFreteBr = UtilsService.getEnToBr(new Number(obj.vlFrete));
-            obj.vlPromocionalBr = UtilsService.getEnToBr(new Number(obj.vlPromocional));
 
-            let index = this.params.pedido.formComprar.findIndex((ativo) => {
-              return ativo.idProduto == obj.idProduto;
+      .subscribe((listDados: any) => {
+          console.log(listDados);
+
+          this.listProdutos = listDados.map((obj) => {
+            obj.vlProdutoBr = UtilsService.getEnToBr(parseFloat(obj.vlProduto));
+            obj.vlFreteBr = UtilsService.getEnToBr(parseFloat(obj.vlFrete));
+            obj.vlPromocionalBr = UtilsService.getEnToBr(parseFloat(obj.vlPromocional));
+
+            const index = this.params.pedido.formComprar.findIndex((ativo) => {
+              return ativo.idProduto === obj.idProduto;
             }, obj);
 
             console.log('getProdutos.index: ' + index);
@@ -385,7 +389,7 @@ export class LojaPage implements OnInit {
             return obj;
           }, this.params.pedido.formComprar);
           this.produtosLength = listDados.length;
-          */
+
         }, err => {
           const success = err.json();
           urlService.presentAlert('Error!', success.message);
@@ -412,8 +416,8 @@ export class LojaPage implements OnInit {
 
     const urlService = this.campanhasService.urlService;
     const navController = this.navController;
-    setTimeout(function () {
-      (urlService).presentAlert('Sucesso!', "Visualizar pedido.");
+    setTimeout(() => {
+      (urlService).presentAlert('Sucesso!', 'Visualizar pedido.');
       return (navController).navigateRoot('carrinho-compras');
     }, 1000);
 
@@ -444,18 +448,18 @@ export class LojaPage implements OnInit {
         this.campanhasService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
           console.log('sucesso!');
           console.log(result.json());
-    
+
           const success = result.json();
-    
+
           console.log(success.list[0].idPedido);
-    
+
           this.campanhasService.params = this.params;
           this.campanhasService.isReturnSuccess = true;
           this.campanhasService.params.listPedidos = success.list;
-    
+
           this.campanhasService.urlService.presentAlert('Sucesso!', success.message);
           return this.navController.navigateRoot('home');
-    
+
           //resolve(result.json());
         },
           (error) => {
@@ -467,8 +471,6 @@ export class LojaPage implements OnInit {
           });
         //});
         //return this.navController.navigateForward('home');
-    
-    
         */
   }
 
@@ -507,4 +509,5 @@ export class LojaPage implements OnInit {
     this.listProdutos = [];
     this.produtosLength = 0;
   }
+
 }

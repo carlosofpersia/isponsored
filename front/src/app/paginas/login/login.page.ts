@@ -65,6 +65,28 @@ export class LoginPage implements OnInit {
           this.urlService.fecharLoding();
           if (data.success === true) {
             if (data.data.isAtivo) {
+
+              /*
+               * User localStorage
+               * Implementar depois. e colocar a questao no
+               * AppComponents app.componentes para ele resolver no inicio, como se fosse um bootstrap.
+               * Fazendo a sessao o usuario nao precisa ficar autenticando todo tempo.
+               *
+               * if( localStorage.getItem('deslogado') === 'sim' ) {
+               * localStorage.setItem('deslogado', 'nao');
+               * location.reload();
+               * }
+               * if( localStorage.getItem('user_logado') != null) {
+               * console.log('autenticacao');
+               // this.autenticar();
+               * this.navController.navigateForward('home');
+               * }
+               *
+               *
+               localStorage.setItem('userData', data.data);
+               this.hasSessaoAtiva();
+               */
+
               this.passIdService.setPassId(data.data);
               this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
               this.navController.navigateBack('home');
@@ -83,9 +105,25 @@ export class LoginPage implements OnInit {
     }
   }
 
+  /* Implementar depois a localStorage para um melhor manuseamento do tempo da sessao
+  hasSessaoAtiva() {
+    this.passIdService.setPassId(localStorage.getItem('userData'));
+  }
+  */
+
   public onLogout() {
+
+    /*
+     * Implementar com localStorage depois!
+     * localStorage.removeItem('user_logado');
+     * localStorage.setItem('deslogado', 'sim');
+     * localStorage.clear();
+     * location.reload();
+     */
+
     this.initDefault();
     this.navController.navigateRoot('login');
+    // location.reload();
   }
 
   public onCriarConta() {

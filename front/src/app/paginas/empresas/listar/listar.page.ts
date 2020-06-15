@@ -54,4 +54,8 @@ export class ListarPage implements OnInit {
         });
   }
 
+  public onCadastrar() {
+    this.navController.navigateForward('empresa-cadastrar');
+  }
+
 }
