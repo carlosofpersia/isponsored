@@ -129,7 +129,9 @@
               "src/tsconfig.spec.json",
               "e2e/tsconfig.json"
             ],
-            "exclude": ["**/node_modules/**"]
+            "exclude": [
+              "**/node_modules/**"
+            ]
           }
         },
         "e2e": {
@@ -175,7 +177,8 @@
     }
   },
   "cli": {
-    "defaultCollection": "@ionic/angular-toolkit"
+    "defaultCollection": "@ionic/angular-toolkit",
+    "analytics": "123c5875-6d35-47fe-be5a-4ed758c07f5a"
   },
   "schematics": {
     "@ionic/angular-toolkit:component": {

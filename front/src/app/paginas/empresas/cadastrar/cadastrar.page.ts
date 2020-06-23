@@ -1,8 +1,9 @@
-import { Component, Input, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ElementRef, Output } from '@angular/core';
 import { NavController, Platform } from '@ionic/angular';
 
-import { GoogleMaps, GoogleMap, CameraPosition, LatLng, GoogleMapsEvent, MarkerOptions, Marker } from '@ionic-native/google-maps/ngx';
+import { GoogleMaps, GoogleMap, CameraPosition, LatLng, GoogleMapsEvent, MarkerOptions, Marker, GoogleMapOptions } from '@ionic-native/google-maps/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { EventEmitter } from 'events';
 
 @Component({
   selector: 'app-cadastrar',
@@ -23,21 +24,15 @@ export class CadastrarPage {
 
   ngAfterInit()
   {
-              /*
-    private plt: Platform
-    this.plt.ready().then(() => {
-      this.initMap();
-    });
-    */
+
   }
 
   initMap() {
     const element = this.mapElement.nativeElement;
-    this.map = this.googleMaps.create(element);
+    this.map = GoogleMaps.create(element);
   }
 
   async getLocation() {
-
     return this.geoLoc.getCurrentPosition();
   }
 
@@ -51,55 +46,67 @@ export class CadastrarPage {
   }
 
   ionViewDidEnter() {
-
-    // let loc: LatLng;
-
     this.initMap();
-
-
     this.map.one(GoogleMapsEvent.MAP_READY).then((data: any) => {
-
       this.getLocation().then(res => {
         console.log(res.coords.latitude);
         console.log(res.coords.longitude);
-
         const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
-
         const position = {
           target: coordinates,
-          zoom: 17
+          zoom: 15
         };
-
         this.map.animateCamera(position);
-
         const markerOptions: MarkerOptions = {
           position: coordinates,
           // icon: "../../assets/images/icons8-Marker-64.png",
-          title: 'Our first POI',
-          infoClick: () => {
-            console.log('carloss.click');
-            // this.nav.push(RestaurantPage);
-            this.navController.navigateForward('empresa-cadastrar');
-          }
+          title: 'Our first POI'
         };
+        const marker = this.map.addMarker(markerOptions).then(( markerAux: Marker ) => {
+          markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {
+            console.log('Clicou no icon');
+            console.log(JSON.stringify(e));
+            // this.navController.navigateForward('home');
+          });
+          markerAux.on(GoogleMapsEvent.INFO_CLICK).subscribe((e) => {
+            console.log('Clicou no info do icon');
+            console.log(JSON.stringify(e));
+          });
+          markerAux.showInfoWindow();
 
-        const marker = this.map.addMarker(markerOptions)
-          .then(( markerAux: Marker ) => {
-            markerAux.showInfoWindow();
+          this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res) => {                    
+            console.log('Click Map');
+            console.log(JSON.stringify(res));
+            const coordinates: LatLng = new LatLng(res[0].lat, res[0].lng);
+            const markerOptions: MarkerOptions = {
+              position: coordinates,
+              // icon: "../../assets/images/icons8-Marker-64.png",
+              title: 'Our first POI'
+            };
+            this.map.addMarker(markerOptions)
+              .then((marker: Marker) => {
+                // marker.showInfoWindow();
+                console.log('Map is ready!');
+                marker.on(GoogleMapsEvent.MARKER_CLICK).subscribe(
+                    (data) => {
+                      console.log("Marker MAP");
+                      console.log(data);
+                      marker.setVisible(false);
+                      marker.hideInfoWindow();
+                    }
+                );
+              });
+          });
         });
-
-
       }).catch(err => {
         console.log(err);
       });
-
       // https://www.javascripttuts.com/implementing-native-google-maps-in-an-ionic-application/
       // https://codeburst.io/native-google-maps-and-geolocation-ionic-fe635a00249d
       // https://stackoverflow.com/questions/43893599/move-camera-to-current-position-in-ionic-maps
       // https://www.techiediaries.com/ionic-geolocation-google-maps-places-api/
+    });    
 
-
-    });
   }
 
  /*
