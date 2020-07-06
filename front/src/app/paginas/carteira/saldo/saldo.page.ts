@@ -9,6 +9,7 @@ import { File } from '@ionic-native/file/ngx';
 import { FileOpener } from '@ionic-native/file-opener/ngx';
 
 import { FileTransfer, FileUploadOptions, FileTransferObject } from '@ionic-native/file-transfer/ngx';
+
 import { DocumentViewer, DocumentViewerOptions } from '@ionic-native/document-viewer/ngx';
 
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
@@ -37,7 +38,7 @@ export class SaldoPage implements OnInit {
     private platform: Platform,
     private file: File,
     private fileOpener: FileOpener,
-    private fileTransfer: FileTransfer,
+    public fileTransfer: FileTransfer,
     private documentViewer: DocumentViewer
   ) {
     this.pagSeguro = {
@@ -69,9 +70,7 @@ export class SaldoPage implements OnInit {
 
     console.log(url);
 
-    this.carteiraService.http.get(url)
-      /*.pipe(map(res => res.json()))*/
-      .subscribe(
+    this.carteiraService.http.get(url).subscribe(
         (listDados: any) => {
           this.carteiraService.urlService.fecharLoding();
           this.listVlTotalStatus = listDados.data.listStatus;
@@ -92,11 +91,64 @@ export class SaldoPage implements OnInit {
     this.navController.navigateRoot('carteira');
   }
 
-  onOpenLocalPdf(idPagseguroValor: number, despaymentlink: string): void {
-
+  onOpenLocalPdf(idPagseguroValor: number, despaymentlink: any): void {
 
     this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 1');
+    
+      const opt: DocumentViewerOptions = {
+        title: "Meu primeiro documento!"
+      };
 
+      var blob = new Blob(['http://localhost:8100/assets/pdf-pag-seguro/boleto1.pdf'], { type: 'application/pdf' });
+
+      console.log(blob);
+
+
+      let path = null;
+
+      if( this.platform.is('ios') ) {
+        path = this.file.documentsDirectory;
+      } else {
+        path = this.file.dataDirectory;
+      }
+
+      // path = this.file.applicationDirectory + 'assets/pdf-pag-seguro';
+
+      // this.documentViewer.viewDocument('http://localhost:8100/assets/pdf-pag-seguro/boleto1.pdf', 'application/pdf', opt);
+
+    let url = encodeURI('http://localhost:8100/assets/pdf-pag-seguro/boleto1.pdf');
+
+console.log(this.file.externalApplicationStorageDirectory);
+
+    const ft: FileTransferObject = this.fileTransfer.create()
+
+    ft.download(url, path + Date.now() + '.pdf').then((result: any) => {
+
+      console.log("Code = " + result.responseCode);
+      console.log("Response = " + result.response);
+      console.log("Sent = " + result.bytesSent);
+
+      let url = result.toURL();
+      this.documentViewer.viewDocument(url, 'application/pdf', opt);
+
+    }).catch((err: any) => {
+
+      console.log('err');
+      console.log(err);
+
+      console.log('download error source ' + err.source);
+      console.log('download error target ' + err.target);
+      console.log('upload error code is ' + err.code);
+    });
+
+    
+    
+    
+    
+    
+
+
+/*
     if ( this.platform.is('android') ) {
 
 
@@ -104,13 +156,14 @@ export class SaldoPage implements OnInit {
 
       this.carteiraService.urlService.presentAlert('Atenção Android!', 'onOpenLocalPdf[' + idPagseguroValor + ']::' + despaymentlink);
 
-      /*
-      const filePath = this.file.applicationDirectory + 'wwww/assets';
+      const filePath = this.file.applicationDirectory + '/assets/pdf-pag-seguro';
+
+console.log(filePath);
+
       let fakeName = Date.now();
-      this.file.copyFile(filePath, 'arquivo.pdf', this.file.dataDirectory, `${fakeName}.pdf`).then(result => {
+      this.file.copyFile(filePath, 'boleto1.pdf', this.file.dataDirectory, `${fakeName}.pdf`).then(result => {
         this.fileOpener.open(result.nativeURL, 'application/pdf');
       });
-      */
 
       console.error('despaymentlink::' + despaymentlink);
 
@@ -140,21 +193,39 @@ export class SaldoPage implements OnInit {
 
       this.carteiraService.urlService.presentAlert('Atenção!', 'Não é android');
     }
+    */
+
   }
 
   onDownloadOpenPdf(idPagseguroValor: number, despaymentlink: string): void {
 
+
+    despaymentlink = encodeURI('http://localhost:8100/assets/pdf-pag-seguro/boleto1.pdf');
+
     console.error(despaymentlink);
 
-    const downloadUrl = despaymentlink.toString();
+    const downloadUrl = despaymentlink;
 
-    const path = this.file.dataDirectory;
+    let path = this.file.dataDirectory;
+
+    path = this.file.applicationDirectory + 'assets/pdf-pag-seguro/';
+    console.log(path);
 
     const transfer = this.fileTransfer.create();
 
     this.carteiraService.urlService.presentAlert('Atenção!', 'Problema 6');
 
-    transfer.download(downloadUrl, `${path + '_' + idPagseguroValor}.pdf`, ).then(entry => {
+    console.log(`${path + '_' + idPagseguroValor}.pdf`);
+
+    const options: DocumentViewerOptions = {
+      title: 'My PDF'
+    }
+    this.documentViewer.viewDocument(despaymentlink, 'application/pdf', options);
+
+
+
+
+    transfer.download(downloadUrl, `${path + '_' + idPagseguroValor}.pdf` ).then(entry => {
 
       const url = entry.toUrl();
 

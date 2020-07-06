@@ -52,6 +52,7 @@ export class CadastrarPage {
         console.log(res.coords.latitude);
         console.log(res.coords.longitude);
         const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+        this.moveCamera(coordinates);
         const position = {
           target: coordinates,
           zoom: 15
@@ -73,7 +74,6 @@ export class CadastrarPage {
             console.log(JSON.stringify(e));
           });
           markerAux.showInfoWindow();
-
           this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res) => {                    
             console.log('Click Map');
             console.log(JSON.stringify(res));
@@ -101,26 +101,8 @@ export class CadastrarPage {
       }).catch(err => {
         console.log(err);
       });
-      // https://www.javascripttuts.com/implementing-native-google-maps-in-an-ionic-application/
-      // https://codeburst.io/native-google-maps-and-geolocation-ionic-fe635a00249d
-      // https://stackoverflow.com/questions/43893599/move-camera-to-current-position-in-ionic-maps
-      // https://www.techiediaries.com/ionic-geolocation-google-maps-places-api/
-    });    
-
+    });
   }
-
- /*
- import 'rxjs/add/operator/map';
-   ngAfterViewInit() {
-     this.plt.ready().then(() => {
-       this.http.get('https://oghuxxw1e6.execute-api.us-east-1.amazonaws.com/dev')
-       .map(res => res.json())
-       .subscribe(restaurants => this.initMap(restaurants));
-     });
-   }
-   */
-
-
 
   /*
   listLojas(restaurants: any) {

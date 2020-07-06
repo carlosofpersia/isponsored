@@ -1,0 +1,81 @@
+<?php
+
+namespace Essencials\Model;
+
+use \Essencials\DB\Sql;
+use \Essencials\Model;
+
+class Imagem extends Model {
+
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        if( $sql ) {
+            $this->_sql = $sql;
+        } else {
+            $this->_sql = new Sql();
+        }
+        
+    }
+
+    public function saveImage($extensao, $pathFull) {
+
+        try {
+            $query = " INSERT INTO imagem (tx_extensao, tx_path) VALUES (:tx_extensao, :tx_path)";
+            $id = $this->_sql->insert($query, [
+                ':tx_extensao' => $extensao
+              , ':tx_path'   => $pathFull
+            ]);
+            return $id;
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }        
+    }
+    
+    public static function saveImageEmpresaProduto($photos, $cdEmpresa, $pathUpload, $extensao) {
+        
+        $fileEncode = $photos['photo'];
+        $cdPhoto = $photos['cdPhoto'];
+        if( $fileEncode ) {
+            $namePhoto = md5(uniqid(rand(), true));
+            $extensao = $extensao ? $extensao : 'png';
+            $fileName = 'cdEmpresa' . $cdEmpresa . '_' . $namePhoto . '.' . $extensao;
+            $binaryData = base64_decode($fileEncode, true);
+            if( !$binaryData ) {
+                $encodeData = base64_encode(file_get_contents($fileEncode));
+                $binaryData = base64_decode($encodeData);
+            }
+            $pathUpload = $pathUpload ? $pathUpload : "./assets/empresa{$cdEmpresa}ProdutoImg/";
+            if( is_dir($pathUpload) === false ) {
+                mkdir($pathUpload);
+            }
+            $pathFull = $pathUpload . $fileName;
+            unlink($pathFull);
+            file_put_contents($pathFull, $binaryData);
+            $arrSuccess[$key]['pathFull'] = $pathFull;
+            $arrSuccess[$key]['fileName'] = $fileName;
+            $arrSuccess[$key]['cdPhoto'] = $cdPhoto;
+        }
+        return $pathFull;
+    }
+
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
+    }
+    
+}

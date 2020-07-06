@@ -17,18 +17,40 @@ class ApiVitrine {
     public static function arrProdutos($arr) {
         return [
             'idProduto' => (int) $arr["id_produto"],
-            'nuCodigo' => $arr["nu_codigo"] ? $arr["nu_codigo"] : $arr["id_produto"],
+            'cdProduto' => (int) $arr["nu_codigo"] ? $arr["nu_codigo"]: ($arr["tx_referencia"] ? $arr["tx_referencia"] : $arr["id_produto"]),
+            'cdEmpresa' => $arr["id_empresa"],
+            'cdUsuario' => $arr["id_usuario"],
+            'cdPedidoFormaCompra' => $arr["id_pedido_forma_compra"],
+            'noPedidoFormaCompra' => $arr["no_forma_compra"],
             'noProduto' => $arr["no_produto"],
             'txResumo' => $arr["tx_resumo"],
-            'descricao' => $arr["ds_produto"],
-            'vlProduto' => $arr["vl_produto"] ? $arr["vl_produto"] : 0,
-            'vlPromocional' => $arr["vl_promocional"] ? $arr["vl_promocional"] : 0,
-            'vlFrete' => $arr["vl_frete"] ? $arr["vl_frete"] : 0,
-            'isEstoque' => $arr["is_estoque"] ? true : false,
-            'imagem' => $arr["tx_path"]
+            'txDescricao' => $arr["ds_produto"],
+            'vlProduto' => (float) $arr["vl_produto"] ? $arr["vl_produto"] : 0.0,
+            'vlPromocional' => (float) $arr["vl_promocional"] ? $arr["vl_promocional"] : 0.0,
+            'vlFrete' => (float) $arr["vl_frete"] ? $arr["vl_frete"] : 0.0,
+            'nuEstoque' => $arr["nu_estoque"],
+            'isDestaque' => $arr["is_destaque"],
+            'isAtivo' => $arr["is_ativo"],
+            'nuLargura' => (int) $arr["nu_largura"],
+            'nuAltura' => (int) $arr["nu_altura"],
+            'nuComprimento' => (int) $arr["nu_comprimento"],
+            'nuPeso' => (int) $arr["nu_peso"]
         ];
     }
-
+    public static function arrImagens($arr) {
+        return [
+            'idImagem' => (int) $arr["id_imagem"],
+            'idProduto' => (int) $arr["id_produto"],
+            'isCapa' => (int) $arr["is_capa"],
+            'txPath' => $arr["tx_path"]
+        ];
+    }
+    public static function arrCategorias($arr) {
+        return [
+            'idCategoria' => (int) $arr["id_categoria"],
+            'noCategoria' => $arr["no_categoria"]
+        ];
+    }
 }
 
 /**
@@ -123,6 +145,24 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
 
+        foreach( $arrProdutos as $key=>$value ) {
+            $cdProduto = $value['idProduto'];
+            $imagens = Produtos::listByImagens($cdProduto);
+            $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrImagens($arr);
+            }, $imagens);
+            $arrProdutos[$key]['arrImagem'] = $arrImagens[$cdProduto];
+        }
+        
+        foreach( $arrProdutos as $key=>$value ) {
+            $cdProduto = $value['idProduto'];
+            $categorias = Produtos::listByProdutoCategoria($cdProduto);
+            $arrCategorias[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrCategorias($arr);
+            }, $categorias);
+            $arrProdutos[$key]['arrCategorias'] = $arrCategorias[$cdProduto];
+        }
+        
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());

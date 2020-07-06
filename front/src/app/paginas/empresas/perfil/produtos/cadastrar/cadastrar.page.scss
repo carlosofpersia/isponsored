@@ -1,0 +1,24 @@
+
+
+.imgFoto {
+    text-align: center;
+    margin: 0 auto;
+    border: 1px solid #f8f8f8;
+}
+
+.is-invalid {
+    border-bottom: 1px solid #ea6153;
+}
+
+.invalid-feedback {
+    color: #ea6153;
+    position: relative;
+    float:left;
+    width: 100%;
+}
+
+ion-slides {
+    height: 100%;
+    --bullet-background: radial-gradient(circle, transparent 30%, red 40%);
+    --bullet-background-active: radial-gradient(circle, transparent 30%, rebeccapurple 40%);    
+}

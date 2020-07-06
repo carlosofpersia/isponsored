@@ -4,15 +4,65 @@
 
 
 
+  customActionSheetOptions: any = {
+    multiple: true,
+    header: 'Colors',
+    subHeader: 'Select your favorite color'
+  };
+
+
+          <ion-item>
+            <ion-label>Categoria</ion-label>
+            <ion-select [(ngModel)]="produto" [interfaceOptions]="customActionSheetOptions" interface="action-sheet" placeholder="Selecione">
+              <ion-select-option *ngFor="let categoria of categorias" [value]="categoria.idCategoria">{{categoria.noCategoria}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+
+-----------------
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!--ion-back-button defaultHref="empresas-listar"></ion-back-button-->
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title>Novo</ion-title>
+
+    <!--ion-buttons slot="secondary">
+      <ion-button color="medium" size="large" (click)="photoService.takePicture()">
+        <ion-icon slot="start" name="camera"></ion-icon>
+      </ion-button>
+      <ion-button color="medium" size="large" (click)="photoService.galeryPicture()">
+        <ion-icon slot="start" name="images"></ion-icon>
+      </ion-button>
+    </ion-buttons-->
+  </ion-toolbar>
+</ion-header>
 
 
 
+        // $_POST = file_get_contents( 'php://input' );
+        // echo json_encode($status, $req, $res);
+        // file_put_contents('./arquivo.log', json_encode(['Status'=>$status, 'file'=>$pathUpload . $fileName]));
+// file_put_contents('./arquivo.log', json_encode(['Status'=>$status, 'pathFull'=>]));
 
 
+      this.photoData.arrPhotos[this.photoData.fileName] = this.photoData.pathFull;
 
+      this.photoService.arrPhoto.push({
+        'photo': this.photoService.novaFoto,
+        'pathFull': result.pathFull,
+        'fileName': result.fileName,
+        'fileEncode': result.fileEncode
+      });
+      console.log(this.photoService.arrPhoto);
 
-
-
+      this.photoData.pathFull = result.pathFull;
+      console.log(this.photoData.pathFull);
 
 
 customActionSheetOptions = {

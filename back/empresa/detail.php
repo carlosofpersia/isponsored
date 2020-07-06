@@ -2,7 +2,7 @@
 
 /**
  * @author carloss
- * https://www.luzicity.com.br/public/i-pedidos/empresa/detail.php?cdEmpresa=1&cdUsuario=17
+ * https://www.luzicity.com.br/app-sponsored/empresa/detail.php?cdEmpresa=1&cdUsuario=17
  */
 
 date_default_timezone_set('America/Sao_Paulo');
@@ -211,9 +211,58 @@ try {
 	}
 	$objCliente .= "]";
 
-    /*****************************************************************/
+    
+    /*** CATEGORIAS *******************************************************************/
 
-	echo  "{\"dados\":$objDados,\"telefones\":$objTel,\"enderecos\":$objEnd,\"vendedores\": $objVendedores,\"clientes\":$objCliente}";
+    $sqlCategorias = " SELECT categoria.id as id_categoria
+                            , categoria.id_pai
+                            , categoria.id_empresa
+                            , categoria.no_categoria
+                         FROM categoria
+                        WHERE is_ativo = 1
+                          AND id_empresa = {$cdEmpresa}
+                     ORDER BY no_categoria ASC ";
+
+	$queryCategoria = $conexao->prepare( $sqlCategorias );
+	$queryCategoria->execute();
+        $objCategorias = "[";
+	while( $resultCategorias = $queryCategoria->fetch() ) {
+		if ($objCategorias != "[") {
+			$objCategorias .= ",";
+		}
+                $objCategorias .= '{"idCategoria":"' . $resultCategorias["id_categoria"] . '",';
+                $objCategorias .= '"idPai":"'        . $resultCategorias["id_pai"]       . '",';
+                $objCategorias .= '"noCategoria":"'  . $resultCategorias["no_categoria"] . '"}';
+        }
+        $objCategorias .= "]";
+
+        
+    /*** PEDIDO-FORMA-COMPRA *******************************************************************/
+
+    $sqlPedidoFormaCompra = " SELECT id as id_pedido_forma_compra
+                                   , is_combo
+                                   , no_forma_compra
+                                   , ds_forma_compra
+                                   , dt_datetime
+                                FROM pedido_forma_compra ";
+
+	$queryPedidoFormaCompra = $conexao->prepare( $sqlPedidoFormaCompra );
+	$queryPedidoFormaCompra->execute();
+        $objPedidoFormaCompra = "[";
+	while( $resultPedidoFormaCompra = $queryPedidoFormaCompra->fetch() ) {
+		if ($objPedidoFormaCompra != "[") {
+			$objPedidoFormaCompra .= ",";
+		}
+                $objPedidoFormaCompra .= '{"cdPedidoFormaCompra":"' . $resultPedidoFormaCompra["id_pedido_forma_compra"] . '",';
+                $objPedidoFormaCompra .= '"isCombo":"'        . $resultPedidoFormaCompra["is_combo"]       . '",';
+                $objPedidoFormaCompra .= '"noPedidoFormaCompra":"'        . $resultPedidoFormaCompra["no_forma_compra"]       . '",';
+                $objPedidoFormaCompra .= '"dsPedidoFormaCompra":"'  . $resultPedidoFormaCompra["ds_forma_compra"] . '"}';
+        }
+        $objPedidoFormaCompra .= "]";
+
+        /*****************************************************************/
+        
+	echo  "{\"dados\":$objDados,\"telefones\":$objTel,\"enderecos\":$objEnd,\"vendedores\": $objVendedores,\"clientes\":$objCliente,\"categorias\":$objCategorias,\"pedidoFormaCompras\":$objPedidoFormaCompra}";
 
 } catch (Exception $e) {
 	echo "Erro: ". $e->getMessage();

@@ -21,6 +21,7 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes)
   ],
-  declarations: [SaldoPage]
+  declarations: [SaldoPage],
+  providers: []
 })
 export class SaldoPageModule {}

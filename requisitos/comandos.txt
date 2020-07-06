@@ -1,4 +1,10 @@
 
+
+
+export ANDROID_SDK_ROOT=/usr/lib/android-sdk in your ~/.bashrc or /etc/profile
+
+
+
 carloss@Carloss MINGW64 /c/Desenvolvimento/iSponsored/front (feature/vitrine)
 
 $ ionic  deploy add
@@ -9,6 +15,16 @@ $ ionic  deploy add
 
 $ ionic deploy configure
 
+
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+export PATH=$JAVA_HOME/bin:$PATH
+
+export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
+export PATH=$ANDROID_SDK_ROOT/tools:$PATH
+
+echo $JAVA_HOME
+echo $ANDROID_SDK_ROOT
+echo $PATH
 
 
 flow team
@@ -25,6 +41,7 @@ Sk8456Mudar
 Comandos para rodar a apk do sistema:
 
 cordova run android --device
+ionic cordova run browser --livereload
 
 ionic cordova compile android --device
 ionic cordova emulate android -lcs
@@ -71,7 +88,7 @@ https://dashboard.ionicframework.com/
 ----------------------------------------------------------------------
 
 -- zerar tudo
-$ rm -rf node_modules/ package-lock.json resources/ plugins/ platforms/ config.xml resources/
+$ rm -rf node_modules/ package-lock.json plugins/ platforms/
 
 
 --cordova install
@@ -86,7 +103,7 @@ $ ionic integrations enable cordova --add
 				<author email="carloseduardophp@gmail.com" href="http://luzicity.com.br/">Sk8 board na veia dos irmaos</author>
 
 			 <preference name="AndroidPersistentFileLocation" value="Compatibility" />
-$ cordova repare --no-build
+$ cordova prepare --no-build
 
 
 ----------------------------------------------------------------------
