@@ -34,6 +34,49 @@ class Empresa extends Model {
                                     ", []);
         return $results;
     }
+    
+    public static function comboAllGeoLocalizacao($txLatitude = '', $txLongitude = '') {
+        $sql = new Sql();
+
+        $query = " WITH RECURSIVE my_cte AS (
+			     (SELECT empresa.id as cd_empresa
+				  , empresa.id_usuario
+				  , empresa.no_razao_social
+				  , empresa.no_fantasia
+				  , empresa.nu_cnpj_cpf
+				  , empresa.nu_ordem
+				  , endereco.tx_latitude
+				  , endereco.tx_longitude
+				  , SQRT(POW((69.1 * (endereco.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (endereco.tx_longitude - :txLongitude)), 2)) AS distance 
+			       FROM empresa 
+	            LEFT OUTER JOIN empresa_endereco emp_end 
+				 ON emp_end.id_empresa = empresa.id
+		INNER JOIN endereco ON endereco.id = emp_end.id_endereco
+		              WHERE emp_end.is_main = true
+				AND nu_ordem < 100
+				AND empresa.is_ativo = true
+		              ORDER BY nu_ordem ASC) 
+                              UNION 
+                            (SELECT empresa.id as cd_empresa
+				  , empresa.id_usuario
+				  , empresa.no_razao_social
+				  , empresa.no_fantasia
+				  , empresa.nu_cnpj_cpf
+				  , empresa.nu_ordem
+				  , endereco.tx_latitude
+				  , endereco.tx_longitude
+				  , SQRT(POW((69.1 * (endereco.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (endereco.tx_longitude - :txLongitude)), 2)) AS distance 
+			       FROM empresa 
+	            LEFT OUTER JOIN empresa_endereco emp_end 
+				 ON emp_end.id_empresa = empresa.id
+                         INNER JOIN endereco ON endereco.id = emp_end.id_endereco
+			      WHERE emp_end.is_main = true
+				AND empresa.is_ativo = true
+		           ORDER BY distance ASC )) SELECT * FROM my_cte ";
+
+        $results = $sql->select($query, [':txLatitude'=>$txLatitude, ':txLongitude'=>$txLongitude]);
+        return $results;
+    }
 
     public static function listCategorias(int $cdEmpresa) {
         $sql = new Sql();
@@ -60,3 +103,24 @@ class Empresa extends Model {
       }
      */
 }
+
+
+
+/*
+$query = "SELECT empresa.id as cd_empresa
+               , empresa.id_usuario
+               , empresa.no_razao_social
+               , empresa.no_fantasia
+               , empresa.nu_cnpj_cpf
+               , endereco.tx_latitude
+               , endereco.tx_longitude
+               , nu_ordem
+               , SQRT(POW((69.1 * (endereco.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (endereco.tx_longitude - :txLongitude)), 2)) AS distance 
+            FROM empresa 
+ LEFT OUTER JOIN empresa_endereco emp_end 
+               ON empEnd.id_empresa = empresa.id
+       INNER JOIN endereco ON endereco.id = emp_end.id_endereco
+            WHERE emp_end.is_main = true
+              AND empresa.is_ativo = true
+         ORDER BY nu_ordem, distance ASC";
+*/

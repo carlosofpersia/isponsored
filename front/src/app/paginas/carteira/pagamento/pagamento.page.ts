@@ -210,7 +210,7 @@ export class PagamentoPage implements AfterViewInit {
 
       const data = (JSON.parse(JSON.stringify(pagSeguro)));
 
-      const cdUsuario: number = this.passIdService.getPassId().idUsuario;
+      const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
       data.creditCard.cdUsuarioLogado = cdUsuario;
       data.creditCard.vlTotal = UtilsService.getBrToEn(data.vlTotal);
       data.creditCard.documentoCpf = documentoCpf;
@@ -248,7 +248,7 @@ export class PagamentoPage implements AfterViewInit {
       }
 
       const data: any = {};
-      const cdUsuario: number = this.passIdService.getPassId().idUsuario;
+      const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
       data.boleto = {};
       data.boleto.cdUsuarioLogado = cdUsuario;
       data.boleto.documentoCpf = documentoCpf;
@@ -292,7 +292,7 @@ export class PagamentoPage implements AfterViewInit {
   async initPagSeguro() {
 
     this.carteiraService.urlService.exibirLoading('Aguarde...');
-    const cdUsuario = this.passIdService.getPassId().idUsuario;
+    const cdUsuario = this.passIdService.getPassId().cdUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
     return await new Promise((resolve, reject) => {
       this.carteiraService.http.get(url, {}).subscribe(

@@ -1,0 +1,195 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title><ion-icon name="create"></ion-icon>Produto</ion-title>
+
+    <ion-buttons *ngIf="indexSignupSlider == 0" slot="secondary">
+      <ion-button color="medium" size="large" (click)="photoService.onTakePicture()">
+        <ion-icon slot="start" name="camera"></ion-icon>
+      </ion-button>
+      <ion-button color="medium" size="large" (click)="photoService.onGaleryPicture()">
+        <ion-icon slot="start" name="images"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen class="ion-padding" scroll-y="true" scroll-x="false">
+
+  <form [formGroup]="registerForm">
+
+    <ion-slides [options]="slideOpts" #signupSlider>
+      <ion-slide>
+
+        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+
+          <ion-list-header>
+            <ion-label>
+              Adicionar Imagens
+            </ion-label>
+          </ion-list-header>
+
+          <ion-card *ngIf="photoService.arrPhoto.length == 0">
+            <ion-card-content class="imgFoto">
+              <img [src]="imgSemFoto" class="img" *ngIf="photoService.arrPhoto.length == 0">
+            </ion-card-content>
+          </ion-card>
+          <ion-card *ngFor="let photo of photoService.arrPhoto; let i = index;">
+            <ion-card-content class="imgFoto">
+              <img [src]="photo.photo" class="img">
+              <ion-grid>
+                <ion-row></ion-row>
+                <ion-row>
+                  <ion-col (click)="onTrashPicture(i)">
+                    <ion-icon name="trash-outline"></ion-icon>&nbsp;Excluir?
+                  </ion-col>
+                  <ion-col (click)="photoService.onCapaProduto(i)">
+                    <ion-icon *ngIf="photo.isPhotoCapa == true" name="radio-button-on-outline"></ion-icon>
+                    <ion-icon *ngIf="photo.isPhotoCapa == false" name="radio-button-off-outline"></ion-icon>
+                    &nbsp;Capa?
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-card-content>
+          </ion-card>
+        </ion-list>
+
+      </ion-slide>
+
+      <ion-slide>
+
+        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+          <ion-list-header>
+            <ion-label>
+              Informacoes Basicas
+            </ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-label position="floating">Codigo Referencia:</ion-label>
+            <ion-input formControlName="cdProduto" [(ngModel)]="produto.cdProduto" type="text" clearInput></ion-input>
+            <div *ngIf="submitted && produtoForm.cdProduto.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.cdProduto.errors.required">Obrigatorio!</div>
+            </div>
+
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Produto:</ion-label>
+            <ion-input formControlName="noProduto" [(ngModel)]="produto.noProduto" [ngClass]="{ 'is-invalid': submitted && produtoForm.noProduto.errors }" type="text" clearInput></ion-input>
+            <div *ngIf="submitted && produtoForm.noProduto.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.noProduto.errors.required">Obrigatorio!</div>
+              <div *ngIf="produtoForm.noProduto.errors.minlength">Proibido menor 3!</div>
+              <div *ngIf="produtoForm.noProduto.errors.maxlength">Proibido maior 80!</div>
+              <div *ngIf="produtoForm.noProduto.errors.pattern">Textos Simples!</div>
+            </div>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="fixed">Valor R$:</ion-label>
+            <ion-input formControlName="vlProduto" type="text" [(ngModel)]="produto.vlProduto.value" [ngClass]="{ 'is-invalid': submitted && produtoForm.vlProduto.errors }" [brmasker]="{money:true}" clearInput></ion-input>
+            <div *ngIf="submitted && produtoForm.vlProduto.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.vlProduto.errors.required">Obrigatorio!</div>
+            </div>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="fixed">Promo R$:</ion-label>
+            <ion-input formControlName="vlPromocional" [(ngModel)]="produto.vlPromocional.value" type="text" [brmasker]="{money:true}" clearInput></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="fixed">Frete R$:</ion-label>
+            <ion-input formControlName="vlFrete" type="text" [(ngModel)]="produto.vlFrete.value" [brmasker]="{money:true}" clearInput></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="fixed">QTDE</ion-label>
+            <ion-input formControlName="nuEstoque" type="number" [(ngModel)]="produto.nuEstoque" clearInput></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-checkbox formControlName="isDestaque" [(ngModel)]="produto.isDestaque"  color="tertiary" slot="end"></ion-checkbox>
+            <ion-label>Destaque?</ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-checkbox formControlName="isAtivo" [(ngModel)]="produto.isAtivo" color="tertiary" checked slot="end"></ion-checkbox>
+            <ion-label>Ativo?</ion-label>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Resumo:</ion-label>
+            <ion-input [(ngModel)]="produto.txResumo" placeholder="..." formControlName="txResumo" [ngClass]="{ 'is-invalid': submitted && produtoForm.txResumo.errors }"type="text" clearInput></ion-input>
+            <div *ngIf="submitted && produtoForm.txResumo.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.txResumo.errors.required">Obrigatorio!</div>
+              <div *ngIf="produtoForm.txResumo.errors.minlength">Proibido menor 3!</div>
+              <div *ngIf="produtoForm.txResumo.errors.maxlength">Proibido maior 140!</div>
+              <div *ngIf="produtoForm.txResumo.errors.pattern">Textos Simples!</div>
+            </div>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Descricao:</ion-label>
+            <ion-textarea placeholder="..." [(ngModel)]="produto.txDescricao" [ngClass]="{ 'is-invalid': submitted && produtoForm.txDescricao.errors }" formControlName="txDescricao" clearOnEdit="true"></ion-textarea>
+            <div *ngIf="submitted && produtoForm.txDescricao.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.txDescricao.errors.minlength">Proibido menor 3!</div>
+              <div *ngIf="produtoForm.txDescricao.errors.maxlength">Proibido maior 255!</div>
+              <div *ngIf="produtoForm.txDescricao.errors.pattern">Textos Simples!</div>
+            </div>
+          </ion-item>
+        </ion-list>
+      </ion-slide>
+      <ion-slide>
+
+        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+          <ion-list-header>
+            <ion-label>
+              Informacoes Complementares
+            </ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-label>Tipo Venda</ion-label>
+            <ion-select name="namePedidoFormaCompra" formControlName="cdPedidoFormaCompra" [(ngModel)]="produto.cdPedidoFormaCompra">
+              <ion-select-option *ngFor="let pedidoFormaCompra of listPedidoFormaCompras" [value]="pedidoFormaCompra.cdPedidoFormaCompra" title="{{pedidoFormaCompra.noPedidoFormaCompra}}">{{pedidoFormaCompra.noPedidoFormaCompra}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>  
+            <ion-label>Categoria</ion-label>
+            <ion-select multiple="true" formControlName="arrCategorias" name="fillCategorias" [(ngModel)]="arrCategoriasIds">
+              <ion-select-option *ngFor="let categoria of listCategorias; let i = index" value="{{categoria.cdCategoria}}">{{categoria.noCategoria}}</ion-select-option>
+            </ion-select>
+          </ion-item> 
+
+        </ion-list>
+      </ion-slide>
+    </ion-slides>
+  </form>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-button (click)="onSignupSliderPrev()"><ion-icon slot="start" name="arrow-back"></ion-icon> Prev</ion-button>
+    </ion-buttons>
+
+    <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
+    </ion-button>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="onSignupSliderNext()">Next <ion-icon slot="end" name="arrow-forward"></ion-icon></ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-footer>

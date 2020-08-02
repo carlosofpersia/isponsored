@@ -52,11 +52,15 @@ const routes: Routes = [
   },
   {
     path: 'empresa-tabs',
-    loadChildren: () => import('./paginas/empresas/perfil/tabs/tabs.module').then(m => m.TabsPageModule)
+    loadChildren: () => import('./paginas/empresas/perfil/empresa/tabs/tabs.module').then(m => m.TabsPageModule)
   },
   {
     path: 'empresa-cadastrar',
     loadChildren: () => import('./paginas/empresas/cadastrar/cadastrar.module').then( m => m.CadastrarPageModule)
+  },
+  {
+    path: 'empresa-alterar',
+    loadChildren: () => import('./paginas/empresas/perfil/alterar/alterar.module').then( m => m.AlterarPageModule)
   },
   {
     path: 'contato',
@@ -64,15 +68,7 @@ const routes: Routes = [
   },
   {
     path: 'vitrine-loja',
-    loadChildren: () => import('./paginas/pedidos/cadastrar/cadastrar.module').then(m => m.CadastrarPageModule)
-  },
-  {
-    path: 'carrinho-compras',
-    loadChildren: () => import('./paginas/pedidos/listar/listar.module').then(m => m.ListarPageModule)
-  },
-  {
-    path: 'vitrine-campanhas',
-    loadChildren: () => import('./paginas/campanhas/loja/loja.module').then(m => m.LojaPageModule)
+    loadChildren: () => import('./paginas/loja/comprar/comprar.module').then(m => m.ComprarPageModule)
   },
   {
     path: 'campanhas-tabs',

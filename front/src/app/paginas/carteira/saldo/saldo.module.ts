@@ -7,6 +7,8 @@ import { IonicModule } from '@ionic/angular';
 
 import { SaldoPage } from './saldo.page';
 
+import { InAppBrowser } from '@ionic-native/in-app-browser/ngx';
+
 const routes: Routes = [
   {
     path: '',
@@ -22,6 +24,8 @@ const routes: Routes = [
     RouterModule.forChild(routes)
   ],
   declarations: [SaldoPage],
-  providers: []
+  providers: [
+    InAppBrowser
+  ]
 })
 export class SaldoPageModule {}

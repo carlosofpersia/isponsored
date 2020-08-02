@@ -21,6 +21,35 @@ class Imagem extends Model {
         }
         
     }
+    
+    public function getImagensUsuario($cdUsuario) {
+        $query = " SELECT img.id as id_imagem
+                      , img.tx_extensao
+                      , img.tx_path 
+                   FROM usuario_imagem usu_img 
+             INNER JOIN imagem img ON usu_img.id_imagem = img.id
+                  WHERE usu_img.id_usuario = :cdUsuario ";
+
+        $sql = new Sql();
+        $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
+        return $results;
+    }
+    
+    public function getImagensEmpresa($cdEmpresa) {
+
+        $query = " SELECT empresa_imagem.id_empresa
+                        , empresa_imagem.id_imagem
+                        , empresa_imagem.is_main
+                        , imagem.tx_extensao
+                        , imagem.tx_path 
+                     FROM empresa_imagem 
+          LEFT OUTER JOIN imagem ON empresa_imagem.id_imagem = imagem.id
+                    WHERE empresa_imagem.id_empresa = :cdEmpresa ";
+
+        $sql = new Sql();
+        $results = $sql->select($query, [':cdEmpresa' => $cdEmpresa]);
+        return $results;
+    }
 
     public function saveImage($extensao, $pathFull) {
 
@@ -33,7 +62,7 @@ class Imagem extends Model {
             return $id;
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
-        }        
+        }
     }
     
     public static function saveImageEmpresaProduto($photos, $cdEmpresa, $pathUpload, $extensao) {

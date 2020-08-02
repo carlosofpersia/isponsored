@@ -92,7 +92,7 @@ if( $cdPedido > 0 ) {
 		$out .= '"valor"         : "' . $vlUnidadeProduto           . '",';
 		$out .= '"vlPromocional" : "' . $vlPromocional              . '",';
 		$out .= '"vlFrete"       : "' . $vlFrete                    . '",';
-		$out .= '"idPedido"      : "' . $result["id_pedido"]        . '",';
+		$out .= '"cdPedido"      : "' . $result["id_pedido"]        . '",';
 		$out .= '"nuQuantidade"  : "' . $result["nu_quantidade"]    . '",';
 		$out .= '"dtPedido"      : "' . $result["dt_pedido"]        . '",';
 		$out .= '"imagem"        : "' . $result["tx_path"]          . '",';

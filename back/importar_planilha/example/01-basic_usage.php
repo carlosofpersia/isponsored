@@ -35,8 +35,8 @@ if( $conexao ) {
 
 $html .= "</select>";
 $html .= "<br/><br/>";
-$html .= "<label for='idEmpresa'>Empresa: </label>";
-$html .= "<select name='idEmpresa' id='idEmpresa'>";
+$html .= "<label for='cdEmpresa'>Empresa: </label>";
+$html .= "<select name='cdEmpresa' id='cdEmpresa'>";
 
 if( $conexao ) {
     $smtp = $conexao->prepare("SELECT id, nu_cnpj_cpf FROM empresa order by no_razao_social asc,no_fantasia asc");
@@ -66,8 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $idUsuario = $_POST['idUsuario'];
     var_dump( "Usuário id: " . $idUsuario );
     echo '<br/>';
-    $idEmpresa = $_POST['idEmpresa'];
-    var_dump( "Empreda id: " . $idEmpresa );
+    $cdEmpresa = $_POST['cdEmpresa'];
+    var_dump( "Empreda id: " . $cdEmpresa );
     echo '<br/>';
     echo '<br/>';
     
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 						//@todo carloss, parei aqui!
 						//$valor += 3;
-						$sql = " UPDATE produto SET id_empresa       = {$idEmpresa}, 
+						$sql = " UPDATE produto SET id_empresa       = {$cdEmpresa}, 
 													id_usuario       = 14, 
 													no_produto       = '{$row[1]}',
 													nu_ncm           = '{$row[2]}', 
@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 													  nu_ncm, 
 													  nu_codigo_barras, 
 													  vl_produto
-													) values( {$idEmpresa}, 
+													) values( {$cdEmpresa}, 
 													          14, 
 															  '{$row[0]}', 
 															  '{$row[1]}', 

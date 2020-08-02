@@ -49,4 +49,12 @@ class Enderecos extends Model {
 
         return $results;
     }
+
+    public static function getCdUsuario($cdUsuario) {
+        $query = self::$_SQL_ENDERECO;
+        $query .= " WHERE end.id_usuario = :cdUsuario";
+        $sql = new Sql();
+        $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
+        return $results;
+    }
 }

@@ -53,7 +53,7 @@ try {
 		if ($out != "[") {
 			$out .= ",";
 		}
-		$out .= '{"idEmpresa":"' . $result["id_empresa"]           . '",';
+		$out .= '{"cdEmpresa":"' . $result["id_empresa"]           . '",';
 		$out .= '"noFantasia":"' . $result["no_fantasia"]          . '",';
 		$out .= '"nuCnpjCpf":"' . $result["nu_cnpj_cpf"]          . '",';
 		$out .= '"nuPrazoMaximo":"' . $result["nu_prazo_maximo"]      . '",';

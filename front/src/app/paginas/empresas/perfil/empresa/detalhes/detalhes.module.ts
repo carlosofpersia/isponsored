@@ -6,7 +6,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { DetalhesPage } from './detalhes.page';
-import { TabsPageRoutingModule } from '../../tabs-routing.module';
+import { TabsPageRoutingModule } from '../tabs-routing.module';
 import { EmpresaPageModule } from '../empresa.module';
 
 /*

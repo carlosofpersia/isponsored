@@ -41,11 +41,11 @@ try {
 		if ($out != "[") {
 			$out .= ",";
 		}
-		$out .= '{"idUsuario":"' . $result["id_usuario"] . '",';
+		$out .= '{"cdUsuario":"' . $result["id_usuario"] . '",';
 		$out .=  '"noNome":"'    . $result["no_nome"]    . '",';
 		$out .=  '"nuCpf":"'     . $result["nu_cpf"]     . '",';
-		$out .=  '"idEmpresa":"' . $result["id_empresa"] . '",';
-		$out .=  '"idPerfil":"'  . $result["id_perfil"]  . '",';
+		$out .=  '"cdEmpresa":"' . $result["id_empresa"] . '",';
+		$out .=  '"cdPerfil":"'  . $result["id_perfil"]  . '",';
 		$out .=  '"noPerfil":"'  . $result["no_perfil"]  . '"}';
 	}
 	$out .= "]";

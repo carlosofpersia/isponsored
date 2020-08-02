@@ -1,0 +1,76 @@
+
+<ion-content>
+
+  <ion-list>
+
+    <ion-card *ngFor="let pedido of listPedidos">
+      <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+        <ion-item>
+          <ion-icon name="cart" slot="start"></ion-icon>
+          <ion-label>Pedido: {{pedido.cdPedido}} </ion-label>
+          <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
+            <ion-icon name="list"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-card-header>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label>Status: {{pedido.status}}!</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <!-- Default Progressbar with 50 percent -->
+          <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
+          <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+        </ion-item>
+
+        <ion-item>
+            <ion-label>Valor total da compra</ion-label>
+            <ion-badge class="ion-text-end">R$ 240,00</ion-badge>
+        </ion-item>
+
+        <ion-item *ngIf="!pedido.isRecebido">
+          <ion-label>Recebido</ion-label>
+          <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}" (click)="onRecebido(pedido)"></ion-toggle>
+          <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.cdPedido)">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-item *ngIf="pedido.isRecebido">
+          <div>
+            Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+          </div>
+          <div *ngIf="pedido.isRecebido && pedido.nuDiasAtraso > 1">
+            <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
+          </div>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+
+  </ion-list>
+
+  <br/>
+  <br/>
+  <br/>
+  <br/>
+
+  <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onLancarPedido()">
+      <ion-icon name="add-circle"></ion-icon>
+    </ion-fab-button>
+  </ion-fab-->
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-label></ion-label>
+      <ion-badge color="tertiary" slot="end">Saldo: R$ {{transfereFundos.vlSaldoLiquido}}</ion-badge>
+    </ion-item>
+  </ion-toolbar>
+</ion-footer>

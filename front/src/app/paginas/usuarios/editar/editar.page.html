@@ -3,7 +3,10 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Editar</ion-title>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <ion-title><ion-icon name="create"></ion-icon> Editar</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -51,7 +54,7 @@
 
     <ion-item>
       <ion-label position="fixed">CEP:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.postalCode" (change)="onChangePostalCode($event)" [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999"></ion-input>
+      <ion-input [(ngModel)]="usuario.endereco.postalCode" (change)="onChangePostalCode($event)" maxlength="10" [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999"></ion-input>
     </ion-item>
     
     <ion-item>
@@ -95,11 +98,15 @@
       </ion-item-->
 
   </ion-list>
+  
+</ion-content>
 
-  <div class="ion-padding">
+<ion-footer>
+  <ion-toolbar>
+
     <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
       <ion-icon slot="icon-only" name="save"></ion-icon> Salvar
     </ion-button>
-  </div>
 
-</ion-content>
+  </ion-toolbar>
+</ion-footer>

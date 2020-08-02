@@ -130,6 +130,15 @@ zipalign -v 4 debug/app-debug.apk release/app-sponsored-v1.apk
 
 --------------------------------------------------------------------
 
+
+
+
+ionic cordova plugin add cordova-plugin-inappbrowser --save 
+npm install --save @ionic-native/in-app-browser --save 
+
+
+
+
 npm install -g ionic@latest
 
 app com camera e upload de imagem

@@ -13,7 +13,7 @@ $qtd = $objData->qtd;
 //$foto = $objData->foto;
 $valor = $objData->valor;
 $descricao = $objData->descricao;
-//$idempresa = $objData->idempresa;
+//$cdEmpresa = $objData->cdEmpresa;
 $idusuario = $objData->idusuario;
 
 $nome = stripslashes($nome);
@@ -23,7 +23,7 @@ $codigo = stripslashes($codigo);
 $valor = stripslashes($valor);
 $descricao = stripslashes($descricao);
 //$status = stripslashes($status);
-//$idempresa = stripslashes($idempresa);
+//$cdEmpresa = stripslashes($cdEmpresa);
 $idusuario = stripslashes($idusuario);
 
 $nome = trim($nome);
@@ -32,7 +32,7 @@ $codigo = trim($codigo);
 //$foto = trim($foto);
 $valor = trim($valor);
 $descricao = trim($descricao);
-//$idempresa = trim($idempresa);
+//$cdEmpresa = trim($cdEmpresa);
 
 $dados; 
 

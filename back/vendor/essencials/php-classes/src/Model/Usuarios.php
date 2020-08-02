@@ -39,12 +39,15 @@ class Usuarios extends Model
                                       usu.no_nome, 
                                       usu.nu_cpf, 
                                       usu.tx_sobremim,
+                                      usu.dt_nascimento,
                                       usu.is_ativo, 
                                       log.is_main as is_login_main
                                  FROM acesso_emails log 
                            INNER JOIN usuario usu ON log.id_usuario = usu.id 
+                           INNER JOIN telefone tel ON usu.id = tel.id_usuario
                                 WHERE log.tx_login    = :email 
-                                  AND log.tx_password = :password ";
+                                  AND log.tx_password = :password 
+                                LIMIT 1";
 
         $sql = new Sql();
         $results = $sql->select($query, [':email' => $email, ':password' => md5($password)]);

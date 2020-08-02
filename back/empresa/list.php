@@ -22,10 +22,14 @@ try {
 
     $sql = " SELECT DISTINCT emp.id as id_empresa
                             , CASE WHEN (emp.id_usuario = {$cdUsuario} ) THEN true else false END is_diretor
+                            , emp.id_usuario
             	            , emp.no_fantasia
+                            , emp.no_razao_social
                             , emp.nu_cnpj_cpf
+                            , emp.tx_coordinates_position
                             , emp.nu_prazo_maximo
                             , emp.vl_minimo
+                            , emp.tx_inscricao
                             , emp.ds_email_xml
                          FROM empresa emp 
               LEFT OUTER JOIN  perfil_empresa_usuario peu ON emp.id = peu.id_empresa 
@@ -44,14 +48,18 @@ try {
 		if ($out != "[") {
 			$out .= ",";
 		}
-		$out .= '{"idEmpresa":"'    . $result["id_empresa"]      . '",';
+		$out .= '{"cdEmpresa":"'    . $result["id_empresa"]      . '",';
+                $out .= '"cdUsuario":"'     . $result["id_usuario"]      . '",';
 		$out .= '"isDiretor":"'     . $result["is_diretor"]      . '",';
 		$out .= '"noFantasia":"'    . $result["no_fantasia"]     . '",';
+                $out .= '"noRazaoSocial":"' . $result["no_razao_social"] . '",';
 		$out .= '"nuCnpjCpf":"'     . $result["nu_cnpj_cpf"]     . '",';
+                $out .= '"txCoordinatesPosition":"'     . $result["tx_coordinates_position"]     . '",';
 		$out .= '"nuPrazoMaximo":"' . $result["nu_prazo_maximo"] . '",';
 		$out .= '"vlMinimo":"'      . $vlMinimo                  . '",';
+                $out .= '"txInscricao":"'   . $result["tx_inscricao"]    . '",';
 		$out .= '"dsEmailXml":"'    . $result["ds_email_xml"]    . '",';
-		$out .= '"idPerfil":"'      . $result["id_perfil"]       . '",';
+		$out .= '"cdPerfil":"'      . $result["id_perfil"]       . '",';
 		$out .= '"noPerfil":"'      . $result["no_perfil"]       . '"}';
 	}
 	$out .= "]";

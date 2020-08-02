@@ -58,13 +58,15 @@ export class LoginPage implements OnInit {
 
     if (isSuccess) {
       this.urlService.exibirLoading('Verificando Login...');
-      const url: string = this.urlService.getUrl() + '/auth/usuario/login';
+      const url: string = this.urlService.getUrl() + 'auth/usuario/login';
       const params = {email: this.email, password: this.password};
       this.http.post(url, params).subscribe(
         (data: any) => {
           this.urlService.fecharLoding();
           if (data.success === true) {
             if (data.data.isAtivo) {
+
+              console.log(data);
 
               /*
                * User localStorage

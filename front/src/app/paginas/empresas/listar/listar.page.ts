@@ -37,15 +37,18 @@ export class ListarPage implements OnInit {
   public onDetalhes( cdEmpresa: number ) {
     this.empresasService.params = {};
     this.empresasService.params.cdEmpresa = cdEmpresa;
-    this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+    this.empresasService.params.cdUsuario = this.passIdService.getPassId().cdUsuario;
     this.navController.navigateRoot('empresa-tabs');
   }
 
   private getEmpresas() {
     this.empresasLength = 0;
     this.empresasService.urlService.exibirLoading('Buscando empresas...');
-    const cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
     const url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
+
+    console.info(url);
+
     this.empresasService.http.get(url).subscribe(
         (listDados: any) => {
           this.empresasService.urlService.fecharLoding();

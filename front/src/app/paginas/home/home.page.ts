@@ -54,15 +54,6 @@ export class HomePage implements OnInit {
     this.navController.navigateRoot('vitrine-loja');
   }
 
-
-  onCarrinhoCompras() {
-    this.navController.navigateRoot('carrinho-compras');
-  }
-
-  onVitrineCampanhas() {
-    this.navController.navigateRoot('vitrine-campanhas');
-  }
-
   onSalvaNoix() {
     this.navController.navigateRoot('campanhas-tabs/salva-noix');
   }
@@ -71,6 +62,10 @@ export class HomePage implements OnInit {
     this.navController.navigateRoot('campanhas-tabs/me-salva');
   }
 
+  onMeusPedidos() {
+    this.navController.navigateRoot('campanhas-tabs/meus-pedidos');
+  }
+  
   onListVlTotalStatus() {
     this.navController.navigateRoot('carteira-saldo');
   }

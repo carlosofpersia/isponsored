@@ -5,7 +5,7 @@ import { UrlService } from '../../../../provider/url.service';
 //import { Http } from '@angular/http';
 import { HttpClient } from '@angular/common/http';
 import { PassIdService } from '../../../../provider/pass-id.service';
-import { UsuariosService } from '../../usuarios.service';
+import { UsuariosService } from '../../../../provider/usuarios.service';
 
 @Component({
   selector: 'app-detalhes',
@@ -27,12 +27,19 @@ export class DetalhesPage implements OnInit {
 
     this.usuariosService.params = {
       usuario: {
+        cdUsuario: '',
+        isAtivo: false,
         nome: '',
-        email: '',
         cpf: '',
-        telefone: '',
+        email: '',
         dtNascimento: '',
         descricao: '',
+        telefone: {
+          id: '',
+          ddd: '',
+          telefone: '',
+          ramal: ''
+        },
         endereco: {
           postalCode: '',
           street: '',
@@ -40,6 +47,7 @@ export class DetalhesPage implements OnInit {
           complement: '',
           district: '',
           city: '',
+          state: '',
           country: ''
         }
       }
@@ -58,14 +66,14 @@ export class DetalhesPage implements OnInit {
     public onDetalhes( cdEmpresa : number ) {
       this.empresasService.params = {};
       this.empresasService.params.cdEmpresa = cdEmpresa;
-      this.empresasService.params.cdUsuario = this.passIdService.getPassId().idUsuario;
+      this.empresasService.params.cdUsuario = this.passIdService.getPassId().cdUsuario;
       this.navController.navigateRoot('empresa-tabs');
     }
   
     private getEmpresas() {
       this.empresasLength = 0;
       this.empresasService.urlService.exibirLoading("Buscando empresas...");
-      let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
       console.log(cdUsuario);
       let url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
       this.empresasService.http.get(url)
@@ -80,6 +88,8 @@ export class DetalhesPage implements OnInit {
   */
   public onEdit() {
     console.log('onEdit');
+
+    console.log(this.usuariosService);
     this.navController.navigateForward('usuario-editar');
   }
 

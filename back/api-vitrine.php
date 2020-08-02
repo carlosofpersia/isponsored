@@ -9,6 +9,7 @@
 use \Essencials\Model\Empresa;
 use Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
+use \Essencials\Model\Imagem;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
@@ -16,8 +17,8 @@ class ApiVitrine {
 
     public static function arrProdutos($arr) {
         return [
-            'idProduto' => (int) $arr["id_produto"],
-            'cdProduto' => (int) $arr["nu_codigo"] ? $arr["nu_codigo"]: ($arr["tx_referencia"] ? $arr["tx_referencia"] : $arr["id_produto"]),
+            'cdProduto' => (int) $arr["id_produto"],
+            'nuCodigo' => (int) $arr["nu_codigo"] ? $arr["nu_codigo"]: ($arr["tx_referencia"] ? $arr["tx_referencia"] : $arr["id_produto"]),
             'cdEmpresa' => $arr["id_empresa"],
             'cdUsuario' => $arr["id_usuario"],
             'cdPedidoFormaCompra' => $arr["id_pedido_forma_compra"],
@@ -25,9 +26,9 @@ class ApiVitrine {
             'noProduto' => $arr["no_produto"],
             'txResumo' => $arr["tx_resumo"],
             'txDescricao' => $arr["ds_produto"],
-            'vlProduto' => (float) $arr["vl_produto"] ? $arr["vl_produto"] : 0.0,
-            'vlPromocional' => (float) $arr["vl_promocional"] ? $arr["vl_promocional"] : 0.0,
-            'vlFrete' => (float) $arr["vl_frete"] ? $arr["vl_frete"] : 0.0,
+            'vlProduto' => (float) ($arr["vl_produto"] ? $arr["vl_produto"] : 0.0),
+            'vlPromocional' => (float) ($arr["vl_promocional"] ? $arr["vl_promocional"] : 0.0),
+            'vlFrete' => (float) ($arr["vl_frete"] ? $arr["vl_frete"] : 0.0),
             'nuEstoque' => $arr["nu_estoque"],
             'isDestaque' => $arr["is_destaque"],
             'isAtivo' => $arr["is_ativo"],
@@ -39,15 +40,16 @@ class ApiVitrine {
     }
     public static function arrImagens($arr) {
         return [
-            'idImagem' => (int) $arr["id_imagem"],
-            'idProduto' => (int) $arr["id_produto"],
+            'cdImagem' => (int) $arr["id_imagem"],
+            'cdProduto' => (int) $arr["id_produto"],
             'isCapa' => (int) $arr["is_capa"],
             'txPath' => $arr["tx_path"]
         ];
     }
     public static function arrCategorias($arr) {
         return [
-            'idCategoria' => (int) $arr["id_categoria"],
+            'cdProduto' => (int) $arr["id_produto"],
+            'cdCategoria' => (int) $arr["id_categoria"],
             'noCategoria' => $arr["no_categoria"]
         ];
     }
@@ -57,7 +59,7 @@ class ApiVitrine {
  * Lista as empresas que o usuário pode visualizar.
  * @link https://luzicity.com.br/app-sponsored/vitrine/combo-empresas/cd-usuario/14/pagina/2
  */
-$app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/pagina/{numPagina}'
+$app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitude}/tx-longitude/{txLongitude}/pagina/{numPagina}'
         , function($req, $res, $args) use ($app) {
     try {
 
@@ -66,6 +68,14 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/pagina/{numPagina}'
             $cdUsuario = (int) $args['cdUsuario'];
         } else {
             throw new Exception("Usuário Obrigatório!");
+        }
+        $txLatitude = '';
+        if (isset($args['txLatitude'])) {
+            $txLatitude = $args['txLatitude'];
+        }
+        $txLongitude = '';
+        if (isset($args['txLongitude'])) {
+            $txLongitude = $args['txLongitude'];
         }
 
         $numPagina = 0;
@@ -76,14 +86,29 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/pagina/{numPagina}'
         }
 
         //empresas
-        $empresas = Empresa::comboAll();
+        $empresas = Empresa::comboAllGeoLocalizacao($txLatitude, $txLongitude);
         $arrEmpresas = array_map(function($arr) {
             return [
-                'idEmpresa' => (int) $arr["id_empresa"],
+                'cdEmpresa' => (int) $arr["cd_empresa"],
                 'noEmpresa' => (strlen($arr["no_fantasia"]) >= 2) ? $arr["no_fantasia"] : $arr["no_razao_social"],
                 'nuCpf' => $arr["nu_cnpj_cpf"],
             ];
         }, $empresas);
+
+        $arrImagensEmpresa = [];
+        foreach($arrEmpresas as $keyEmpresa => $objEmpresa ) {
+            $cdEmpresa = $objEmpresa['cdEmpresa'];
+            //imagens empresas
+            $imagensEmpresas = Imagem::getImagensEmpresa($cdEmpresa);
+            $arrImagensEmpresa[$cdEmpresa] = array_map(function($arr) {
+                return [
+                    'cdImagem' => (int) $arr["id_imagem"],
+                    'isMain' => (boolean) $arr["is_main"],
+                    'txExtensao' => $arr["tx_extensao"],
+                    'txPath' => $arr["tx_path"],
+                ];
+            }, $imagensEmpresas);
+        }
 
         //pedidos
         $pedido = Pedidos::hasPedido($cdUsuario);
@@ -95,14 +120,34 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/pagina/{numPagina}'
         }
 
         //produtos
-        $produtos = Produtos::listAll($numPagina);
+        $produtos = Produtos::listByEmpresa($arrEmpresas[0]['cdEmpresa']);
         $arrProdutos = array_map(function($arr) use ($numPagina) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
+        
+        foreach( $arrProdutos as $keyProduto=>$value ) {
+            $cdProduto = $value['cdProduto'];
+            $imagens = Produtos::listByImagens($cdProduto);
+            $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrImagens($arr);
+            }, $imagens);
+            $arrProdutos[$keyProduto]['arrImagem'] = $arrImagens[$cdProduto];
+        }
+
+        foreach( $arrProdutos as $key=>$value ) {
+            $cdProduto = $value['cdProduto'];
+            $categorias = Produtos::listByProdutoCategoria($cdProduto);
+            $arrCategorias[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrCategorias($arr);
+            }, $categorias);
+            $arrProdutos[$key]['arrCategorias'] = $arrCategorias[$cdProduto];
+        }
 
         //out
         echo json_encode([
-            'empresas' => $arrEmpresas
+              'cdEmpresa' => $arrEmpresas[0]['cdEmpresa']
+            , 'empresas' => $arrEmpresas
+            , 'imagensEmpresa' => $arrImagensEmpresa
             , 'pedido' => $hasPedido
             , 'produtos' => $arrProdutos
         ]);
@@ -121,7 +166,7 @@ $app->get('/vitrine/combo-categorias/cd-empresa/{cdEmpresa}', function($request,
         $empresas = Empresa::listCategorias($cdEmpresa);
         $arrEmpresas = array_map(function($arr) use ($cdEmpresa) {
             return [
-                'idCategoria' => (int) $arr["id_categoria"],
+                'cdCategoria' => (int) $arr["id_categoria"],
                 'noCategoria' => $arr["no_categoria"]
             ];
             return $arr;
@@ -134,7 +179,7 @@ $app->get('/vitrine/combo-categorias/cd-empresa/{cdEmpresa}', function($request,
 });
 
 /**
- * https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/1
+ * https://luzicity.com.br/app-sponsored/vitrine/list-produtos/cd-empresa/2
  * 
  */
 $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $response, $params) use ($app) {
@@ -146,23 +191,22 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
         }, $produtos);
 
         foreach( $arrProdutos as $key=>$value ) {
-            $cdProduto = $value['idProduto'];
+            $cdProduto = $value['cdProduto'];
             $imagens = Produtos::listByImagens($cdProduto);
             $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
                 return ApiVitrine::arrImagens($arr);
             }, $imagens);
             $arrProdutos[$key]['arrImagem'] = $arrImagens[$cdProduto];
         }
-        
+
         foreach( $arrProdutos as $key=>$value ) {
-            $cdProduto = $value['idProduto'];
+            $cdProduto = $value['cdProduto'];
             $categorias = Produtos::listByProdutoCategoria($cdProduto);
             $arrCategorias[$cdProduto] = array_map(function($arr) use ($cdProduto) {
                 return ApiVitrine::arrCategorias($arr);
             }, $categorias);
             $arrProdutos[$key]['arrCategorias'] = $arrCategorias[$cdProduto];
         }
-        
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
@@ -180,6 +224,17 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
         $arrProdutos = array_map(function($arr) use ($cdCategoria) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
+
+        foreach( $arrProdutos as $key=>$value ) {
+            $cdProduto = $value['cdProduto'];
+            $imagens = Produtos::listByImagens($cdProduto);
+            $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrImagens($arr);
+            }, $imagens);
+            $arrProdutos[$key]['arrImagem'] = $arrImagens[$cdProduto];
+        }
+
+        
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
@@ -246,3 +301,16 @@ exit();
         echo json_encode("Exception: " . $ex->getMessage());
     }
 });
+
+
+/*
+
+SELECT *, 
+		SQRT(
+        POW((69.1 * (registro.tx_latitude - -16.2514778)) , 2 ) + POW((53 * (registro.tx_longitude - -47.917755799999995)), 2)) AS distance 
+FROM endereco registro ORDER BY distance ASC LIMIT 5
+
+/*
+SELECT *, SQRT(POW((69.1 * (locations.latitude - -25.428356)) , 2 ) + POW((53 * (locations.longitude - -49.273252          )), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
+SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 * (locations.longitude - -47.917755799999995)), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
+*/

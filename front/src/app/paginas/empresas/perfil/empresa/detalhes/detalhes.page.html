@@ -15,26 +15,21 @@
             <p>{{objEmpresa.txInscricao}}</p>
         </ion-card-content>
         <ion-item>
-            <!--ion-button style="margin: 0px;padding: 0px;" color="danger" slot="start">
-                <ion-icon name="trash"></ion-icon>
-            </ion-button>
-            <ion-button style="margin: 0px;padding: 0px;margin-left: 10%;" slot="start">
-                <ion-icon name="create"></ion-icon>
-            </ion-button>
-            <ion-button style="margin: 0px;padding: 0px;margin-left: 10%;" slot="start">
-                <ion-icon name="save"></ion-icon>
-            </ion-button-->
-            <ion-button style="margin: 0px;padding: 0px;margin-right: 25%;" (click)="onModalTelefones()" slot="end">
+            <ion-button (click)="onModalTelefones()" slot="start">
                 <ion-icon name="call"></ion-icon>
             </ion-button>
-            <ion-button style="margin: 0px;padding: 0px;" (click)="onModalEnderecos()" slot="end">
+            <ion-button (click)="onModalEnderecos()" style="margin: 0 auto;">
                 <ion-icon name="pin"></ion-icon>
+            </ion-button>
+            <ion-button slot="end" (click)="onAlterar(objEmpresa)">
+                <ion-icon name="create"></ion-icon>
             </ion-button>
         </ion-item>
         <ion-card-content>
             {{objEmpresa.dsEmailXml}}
         </ion-card-content>
     </ion-card>
+    
     <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
         <ion-fab-button (click)="onAddEmpresa()">
             <ion-icon name="add-circle"></ion-icon>

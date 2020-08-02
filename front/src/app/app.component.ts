@@ -20,27 +20,17 @@ export class AppComponent {
     {
       title: 'Carteira',
       url: '/carteira',
-      icon: 'wallet'
+      icon: 'wallet-outline'
     },
     {
-      title: 'Comprar nas Lojas',
+      title: 'Lojas / Ofertas',
       url: '/vitrine-loja',
-      icon: 'wallet-outline'
-    },
-    {
-      title: 'Ver carrinho compras',
-      url: '/carrinho-compras',
-      icon: 'cart'
-    },
-    {
-      title: 'Criar nova campanha',
-      url: '/vitrine-campanhas',
-      icon: 'wallet-outline'
-    },
-    {
-      title: 'Me Salva - Salva Nóix',
-      url: '/campanhas-tabs',
       icon: 'gift'
+    },
+    {
+      title: 'Carrinho / Pedidos',
+      url: '/campanhas-tabs',
+      icon: 'cart'
     },
     {
       title: 'Perfil',
@@ -58,7 +48,7 @@ export class AppComponent {
       icon: 'trending-up'
     },
     {
-      title: 'Contatos',
+      title: 'Contato',
       url: '/contato',
       icon: 'people'
     },

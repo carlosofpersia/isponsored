@@ -59,39 +59,38 @@ export class MeSalvaPage implements OnInit {
 
   public getPedidos() {
 
+    /*
+    */
     if (this.campanhasService.isReturnSuccess) {
       const params: any[] = this.setParams(this.campanhasService.params.listPedidos);
       this.listPedidos = params;
       this.pedidosLength = params.length;
     } else {
+
       this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-      const cdUsuario = this.passIdService.getPassId().idUsuario;
+      const cdUsuario = this.passIdService.getPassId().cdUsuario;
       const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
-      this.campanhasService.http.get(url)
-        .subscribe(
-          (listDados: any) => {
+      console.info(url);
+      this.campanhasService.http.get(url).subscribe((listDados: any) => {
 
-            this.campanhasService.urlService.fecharLoding();
-            console.log(listDados);
-            this.listPedidos = this.setParams(listDados);
-            this.pedidosLength = listDados.length;
-
-          });
+        this.campanhasService.urlService.fecharLoding();
+        console.log(listDados);
+        this.listPedidos = this.setParams(listDados);
+        this.pedidosLength = listDados.length;
+        
+      });
     }
   }
 
   public onListProdutos(pedido) {
     this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-    const cdPedido = pedido.idPedido;
-    const cdEmpresa = pedido.idEmpresa;
+    const cdPedido = pedido.cdPedido;
+    const cdEmpresa = pedido.cdEmpresa;
     const url: string = this.campanhasService.urlService.getUrl() +
     'pedidos/list-produtos.php?cdEmpresa=' +
     cdEmpresa + '&cdPedido=' + cdPedido;
 
-    this.campanhasService.http.get(url)
-
-      .subscribe(
-        (listDados: any) => {
+    this.campanhasService.http.get(url).subscribe((listDados: any) => {
 
           this.campanhasService.urlService.fecharLoding();
           this.listProdutos = listDados;
@@ -139,9 +138,9 @@ export class MeSalvaPage implements OnInit {
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
         this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
-        const cdUsuario = this.passIdService.getPassId().idUsuario;
+        const cdUsuario = this.passIdService.getPassId().cdUsuario;
         const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/recebido.php?cdUsuario=' + cdUsuario;
-        this.campanhasService.http.put(url, JSON.stringify({ idPedido: pedido.idPedido, isRecebido: pedido.isRecebido }))
+        this.campanhasService.http.put(url, JSON.stringify({ cdPedido: pedido.cdPedido, isRecebido: pedido.isRecebido }))
           .subscribe((result: any) => {
             this.campanhasService.urlService.fecharLoding();
             const success = result.json();
@@ -208,8 +207,8 @@ export class MeSalvaPage implements OnInit {
 
   private setParams(params: any[]) {
     params.map(
-      (obj) => {
-        obj.idPedido = (obj.idPedido).padStart(6, 0);
+      (obj: any) => {
+        obj.cdPedido = (obj.cdPedido).padStart(6, 0);
         obj.isRecebido = obj.isRecebido > 0 ? true : false;
       }
     );

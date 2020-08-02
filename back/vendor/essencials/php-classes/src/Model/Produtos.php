@@ -165,7 +165,7 @@ class Produtos extends Model {
                         , ':tx_resumo'              => $arrProduto['txResumo']
                         , ':ds_produto'             => $arrProduto['txDescricao']
                         , ':vl_produto'             => $arrProduto['vlProduto']
-                        , ':vl_promocional'         => $arrProduto['vlPromo']
+                        , ':vl_promocional'         => $arrProduto['vlPromocional']
                         , ':vl_frete'               => $arrProduto['vlFrete']
                         , ':nu_largura'             => 0
                         , ':nu_altura'              => 0

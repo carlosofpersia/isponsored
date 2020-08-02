@@ -12,7 +12,7 @@ $qtd = $objData->qtd;
 //$foto = $objData->foto;
 $valor = $objData->valor;
 $descricao = $objData->descricao;
-//$idempresa = $objData->idempresa;
+//$cdEmpresa = $objData->cdEmpresa;
 $idusuario = $objData->idusuario;
 
 $nome = stripslashes($nome);
@@ -21,7 +21,7 @@ $qtd = stripslashes($qtd);
 $valor = stripslashes($valor);
 $descricao = stripslashes($descricao);
 //$status = stripslashes($status);
-//$idempresa = stripslashes($idempresa);
+//$cdEmpresa = stripslashes($cdEmpresa);
 $idusuario = stripslashes($idusuario);
 
 $nome = trim($nome);
@@ -29,7 +29,7 @@ $qtd = trim($qtd);
 //$foto = trim($foto);
 $valor = trim($valor);
 $descricao = trim($descricao);
-//$idempresa = trim($idempresa);
+//$cdEmpresa = trim($cdEmpresa);
 $idusuario = trim($idusuario);
 
 $dados; 
@@ -38,7 +38,7 @@ require_once 'config.php';
 
 
 if($conexao){
-    $Sql = " insert into produto (nome_prod, quatidade_prod, foto_prod, descricao_prod, valor_prod, status_prod, empresa_idempresa, usuario_idusuario) values('".$nome."','".$qtd."','img_produtos/esgotado.jpg','".$descricao."','".$valor."', 'Ativo', '1', '".$idusuario."')";
+    $Sql = " insert into produto (nome_prod, quatidade_prod, foto_prod, descricao_prod, valor_prod, status_prod, empresa_cdEmpresa, usuario_idusuario) values('".$nome."','".$qtd."','img_produtos/esgotado.jpg','".$descricao."','".$valor."', 'Ativo', '1', '".$idusuario."')";
 
    printf($Sql);
     $query = $conexao->prepare($Sql);

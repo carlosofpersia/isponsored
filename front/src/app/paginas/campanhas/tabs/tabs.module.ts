@@ -8,6 +8,7 @@ import { IonicModule } from '@ionic/angular';
 import { TabsPage } from './tabs.page';
 import { SalvaNoixPageModule } from '../salva-noix/salva-noix.module';
 import { MeSalvaPageModule } from '../me-salva/me-salva.module';
+import { MeusPedidosPageModule } from '../meus-pedidos/meus-pedidos.module';
 
 const routes: Routes = [
   {
@@ -23,7 +24,8 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes),
     SalvaNoixPageModule,
-    MeSalvaPageModule
+    MeSalvaPageModule,
+    MeusPedidosPageModule
   ],
   declarations: [TabsPage]
 })

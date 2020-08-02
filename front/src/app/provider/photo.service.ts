@@ -8,8 +8,17 @@ import { UrlService } from './url.service';
 })
 export class PhotoService {
 
-  public arrPhoto: any = [];
   public indexPhotoCapa: any = 0;
+  public arrPhoto: any[] = []
+
+  public photo: any = {
+    photo: '',
+    cdPhoto: '',
+    isPhotoCapa: false,
+    pathFull: '',
+    idImagem: '',
+    cdProduto: ''
+  };
 
   constructor(
     private camera: Camera,
@@ -44,23 +53,26 @@ export class PhotoService {
   }
 
   private fillArrPhoto(options: any, msgLoading: string) {
-    console.log('solvedPicture');
+    console.log('fillArrPhoto');
     this.camera.getPicture(options).then((imageData) => {
       this.urlService.exibirLoading(msgLoading);
       let fileEncode = 'data:image/jpeg;base64,' + imageData;
       let cdPhoto = this.arrPhoto.length + 1;
-      let cdPhotoCapa = cdPhoto;
+      let cdPhotoCapa = 0;
       if ( this.arrPhoto.length > 0 && this.indexPhotoCapa != null) {
         cdPhotoCapa = this.arrPhoto[this.indexPhotoCapa].cdPhoto;
       } else {
         this.indexPhotoCapa = this.arrPhoto.length;
       }
-      this.arrPhoto.push({
-        'photo': fileEncode,
-        'cdPhoto': cdPhoto,
-        'isPhotoCapa': cdPhotoCapa === cdPhoto ? true : false,
-        'pathFull': ''
-      });
+      this.photo = {
+        photo: fileEncode,
+        cdPhoto: cdPhoto,
+        isPhotoCapa: cdPhotoCapa === cdPhoto ? true : false,
+        pathFull: '',
+        idImagem: '',
+        cdProduto: ''
+      }
+      this.arrPhoto.push(this.photo);
       this.urlService.fecharLoding();
     }), (error: any) => {
       this.urlService.presentAlert('Atenção!', 'Problema: ' + msgLoading);
@@ -78,9 +90,9 @@ export class PhotoService {
   async onCapaProduto(indexPhotoCapa: any)
   {
     console.log('photoService.onCapaProduto');
-    if( this.arrPhoto[this.indexPhotoCapa] != null ) {
-      this.arrPhoto[this.indexPhotoCapa].isPhotoCapa = false;
-    }
+    this.arrPhoto.forEach((element: any) => {
+      element.isPhotoCapa = false;
+    });
     this.indexPhotoCapa = indexPhotoCapa;
     this.arrPhoto[indexPhotoCapa].isPhotoCapa = true;
     console.log(this.arrPhoto);

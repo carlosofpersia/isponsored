@@ -89,8 +89,8 @@ $query = $conexao->prepare( $sql);
 		if ($out != "[") {
 			$out .= ",";
 		}
-		$out .= '{ "idPedido"        : "' . $result["id_pedido"]                 . '",';
-		$out .= '  "idEmpresa"       : "' . $result["id_empresa"]                . '",';
+		$out .= '{ "cdPedido"        : "' . $result["id_pedido"]                 . '",';
+		$out .= '  "cdEmpresa"       : "' . $result["id_empresa"]                . '",';
 		$out .= '  "idParcela"       : "' . $result["id_particularidade_opcoes"] . '",';
 		$out .= '  "noOpcao"         : "' . stripslashes ( $result["no_opcao"] )                 . '",';
 		$out .= '  "noFantasia"      : "' . $result["no_fantasia"]               . '",';

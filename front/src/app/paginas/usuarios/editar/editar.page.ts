@@ -6,6 +6,7 @@ import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { PassIdService } from '../../../provider/pass-id.service';
 
 import { map } from 'rxjs/operators';
+import { EnderecoService } from 'src/app/provider/endereco.service';
 
 @Component({
   selector: 'app-editar',
@@ -38,7 +39,8 @@ export class EditarPage implements OnInit {
     public navController: NavController,
     public urlService: UrlService,
     public passIdService: PassIdService,
-    public http: HttpClient
+    public http: HttpClient,
+    private enderecoService: EnderecoService
   ) { }
 
   ngOnInit() {
@@ -51,35 +53,24 @@ export class EditarPage implements OnInit {
 
   public onUsuario() {
     console.log('onUsuario');
-    let cdUsuario: number = this.passIdService.getPassId().idUsuario;
+    let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
     this.usuario.cdUsuario = cdUsuario;
     console.log(this.usuario);
   }
 
-  public onChangePostalCode(ev: any) {
+  public onChangePostalCode($event: any) {
     if (this.usuario.endereco.postalCode != '') {
+
       this.urlService.exibirLoading("Buscando Endereço...");
-      const postalCode = (this.usuario.endereco.postalCode).replace(/[^0-9]/, '');
-      let url: string = "https://viacep.com.br/ws/" + postalCode + "/json/";
-      this.http.get(url, {})
-        /*.pipe(map(res => res.json()))*/
-        .subscribe(
-          listDados => {
-/*
-            this.urlService.fecharLoding();
-            console.log(listDados);
-            this.usuario.endereco = {
-              postalCode: this.usuario.endereco.postalCode,
-              street: listDados.logradouro,
-              number: '',
-              complement: listDados.complemento,
-              district: listDados.bairro,
-              city: listDados.localidade,
-              state: listDados.uf,
-              country: (listDados.uf != '' ? 'Brasil' : '')
-            };
-            */
-          });
+      let numPostalCode: string = $event.target.value;
+      let enderecoPromise = this.enderecoService.onChangePostalCode(numPostalCode);
+      enderecoPromise.then((objSuccess: any) => {
+          return this.usuario.endereco = objSuccess;
+      }).catch((objError: any) => {
+        console.error(objError);
+      }).finally(() => {
+        this.urlService.fecharLoding();
+      });
     }
   }
 

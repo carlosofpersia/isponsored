@@ -8,6 +8,11 @@ import { TabsPage } from './tabs/tabs.page';
 import { TabsPageModule } from './tabs/tabs.module';
 import { SalvaNoixPage } from './salva-noix/salva-noix.page';
 import { MeSalvaPage } from './me-salva/me-salva.page';
+import { MeusPedidosPage } from './meus-pedidos/meus-pedidos.page';
+import { SalvaNoixPageModule } from './salva-noix/salva-noix.module';
+import { MeSalvaPageModule } from './me-salva/me-salva.module';
+import { BrMaskerModule } from 'br-mask';
+import { MeusPedidosPageModule } from './meus-pedidos/meus-pedidos.module';
 
 const routes: Routes = [
   {
@@ -23,6 +28,11 @@ const routes: Routes = [
         {
           path: 'salva-noix',
           component: SalvaNoixPage,
+          //loadChildren: './cliente/listar/listar.module#ListarPageModule'
+        },
+        {
+          path: 'meus-pedidos',
+          component: MeusPedidosPage,
           //loadChildren: './cliente/listar/listar.module#ListarPageModule'
         },
         {

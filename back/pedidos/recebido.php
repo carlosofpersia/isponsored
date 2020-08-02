@@ -9,7 +9,7 @@ header("Access-Control-Allow-Methods: PUT, GET, POST, OPTIONS, DELETE");
 header("Content-Type: application/json; charset=UTF-8");
 
 /*
-$ curl -H "Content-Type: application/json" -X PUT -d '{"idPedido":"21", "isRecebido":true}' https://www.luzicity.com.br/public/i-pedidos/pedido/recebido.php?cdUsuario=18
+$ curl -H "Content-Type: application/json" -X PUT -d '{"cdPedido":"21", "isRecebido":true}' https://www.luzicity.com.br/public/i-pedidos/pedido/recebido.php?cdUsuario=18
 */
 
 try {
@@ -26,7 +26,7 @@ try {
         $data = json_decode( $_PUT );
         
         //file_put_contents('./arquivo.log', json_encode($data));
-        $idPedido = (int) $data->idPedido;
+        $cdPedido = (int) $data->cdPedido;
         $isRecebido = (bool) $data->isRecebido;
 
         $dtAtual = date("Y-m-d H:i:s");
@@ -44,14 +44,14 @@ try {
     
                     $sqlPedido = " UPDATE `pedidos` SET id_usuario_recebido={$cdUsuario},
                                                 dt_recebido='{$dtAtual}'
-                                          WHERE id = {$idPedido} ";
+                                          WHERE id = {$cdPedido} ";
     
     
         if($isRecebido == false) {
 
       $sqlPedido = " UPDATE `pedidos` SET id_usuario_recebido={$cdUsuario},
                                                 dt_recebido = NULL 
-                                          WHERE id = {$idPedido} ";
+                                          WHERE id = {$cdPedido} ";
     
             
         } 
@@ -64,13 +64,13 @@ try {
 
             if( $rsPedido ) {
 if( $isRecebido ) {
-                    $idPedido = str_pad($data->idPedido, 6, 0, STR_PAD_LEFT);
-                    echo json_encode(['message'=>"Pedido [{$idPedido}] recebido com sucesso!",
+                    $cdPedido = str_pad($data->cdPedido, 6, 0, STR_PAD_LEFT);
+                    echo json_encode(['message'=>"Pedido [{$cdPedido}] recebido com sucesso!",
                                       'success'=>'true'
                                      ]);
 } else {
-                    $idPedido = str_pad($data->idPedido, 6, 0, STR_PAD_LEFT);
-                    echo json_encode(['message'=>"Pedido [{$idPedido}] desistiu de ser recebido!",
+                    $cdPedido = str_pad($data->cdPedido, 6, 0, STR_PAD_LEFT);
+                    echo json_encode(['message'=>"Pedido [{$cdPedido}] desistiu de ser recebido!",
                                       'success'=>'true'
                                      ]);
 }

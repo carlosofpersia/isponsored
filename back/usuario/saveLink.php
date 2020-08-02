@@ -103,7 +103,7 @@ echo "[{'a': $objData->nuCpf}]";
 
 $valor = $objData->valor;
 $descricao = $objData->descricao;
-//$idempresa = $objData->idempresa;
+//$cdEmpresa = $objData->cdEmpresa;
 $idusuario = $objData->idusuario;
 
 
@@ -112,7 +112,7 @@ $qtd = stripslashes($qtd);
 $valor = stripslashes($valor);
 $descricao = stripslashes($descricao);
 //$status = stripslashes($status);
-//$idempresa = stripslashes($idempresa);
+//$cdEmpresa = stripslashes($cdEmpresa);
 $idusuario = stripslashes($idusuario);
 
 $nome = trim($nome);
@@ -120,7 +120,7 @@ $qtd = trim($qtd);
 //$foto = trim($foto);
 $valor = trim($valor);
 $descricao = trim($descricao);
-//$idempresa = trim($idempresa);
+//$cdEmpresa = trim($cdEmpresa);
 $idusuario = trim($idusuario);
 
 

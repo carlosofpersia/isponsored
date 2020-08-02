@@ -35,6 +35,7 @@ try {
             	            , emp.no_fantasia
             	            , emp.no_razao_social
                             , emp.nu_cnpj_cpf
+                            , emp.tx_coordinates_position
                             , emp.nu_prazo_maximo
                             , emp.vl_minimo
                             , emp.tx_inscricao
@@ -49,9 +50,9 @@ try {
 
     $vlMinimo = ($resultDados["vl_minimo"]) ? number_format($resultDados["vl_minimo"], 2, ',', '.') : 0;
 
-	$objDados .= '{"idEmpresa":"'    . $resultDados["id_empresa"]       . '",';
+	$objDados .= '{"cdEmpresa":"'    . $resultDados["id_empresa"]       . '",';
 	$objDados .= '"isDiretor":"'     . $resultDados["is_diretor"]       . '",';
-	$objDados .= '"idUsuario":"'     . $resultDados["id_usuario"]       . '",';
+	$objDados .= '"cdUsuario":"'     . $resultDados["id_usuario"]       . '",';
 	$objDados .= '"noFantasia":"'    . $resultDados["no_fantasia"]      . '",';
 	$objDados .= '"noRazaoSocial":"' . $resultDados["no_razao_social"]  . '",';
 	$objDados .= '"nuCnpjCpf":"'     . $resultDados["nu_cnpj_cpf"]      . '",';
@@ -88,7 +89,7 @@ try {
 		$objTel .=  '"txTelefone":"' . $resultTelefones["tx_telefone"] . '",';
 		$objTel .=  '"nuRamal":"'    . $resultTelefones["nu_ramal"]    . '",';
 		$objTel .=  '"isMain":"'     . $resultTelefones["is_main"]    . '",';
-		$objTel .=  '"idEmpresa":"'  . $resultTelefones["id_empresa"]     . '"}';
+		$objTel .=  '"cdEmpresa":"'  . $resultTelefones["id_empresa"]     . '"}';
 		$countTel++;
 	}
 	$objTel .= "]";
@@ -108,7 +109,7 @@ try {
                                 endrc.tx_pais,
                                 endrc.is_envio_correios,
                                 emp.id as id_empresa,
-                				emp_end.is_main
+                                emp_end.is_main
                            FROM empresa emp 
                 LEFT OUTER JOIN empresa_endereco emp_end ON emp.id = emp_end.id_empresa
                 LEFT OUTER JOIN endereco endrc ON endrc.id = emp_end.id_endereco
@@ -139,7 +140,7 @@ try {
 		$objEnd .=  '"txUf":"'               . $resultEnd["tx_uf"]                . '",';
 		$objEnd .=  '"txPais":"'             . $resultEnd["tx_pais"]              . '",';
 		$objEnd .=  '"isEnvioCorreios":"'    . $isEnvioCorreios                   . '",';
-		$objEnd .=  '"idEmpresa":"'          . $resultEnd["id_empresa"]           . '",';
+		$objEnd .=  '"cdEmpresa":"'          . $resultEnd["id_empresa"]           . '",';
 		$objEnd .=  '"isMain":"'             . $resultEnd["is_main"]              . '"}';
 		$countTel++;
 	}
@@ -168,12 +169,12 @@ try {
 		if ( $objVendedores != "[") {
 			 $objVendedores .= ",";
 		}
-		$objVendedores .= '{"idUsuario":"'  . $resultVendedores["id_usuario"] . '",';
+		$objVendedores .= '{"cdUsuario":"'  . $resultVendedores["id_usuario"] . '",';
 		$objVendedores .=  '"idVendedor":"' . $resultVendedores["id_usuario"] . '",';
 		$objVendedores .=  '"noUsuario":"'  . $resultVendedores["no_nome"]    . '",';
 		$objVendedores .=  '"nuCpf":"'      . $resultVendedores["nu_cpf"]     . '",';
-		$objVendedores .=  '"idEmpresa":"'  . $resultVendedores["id_empresa"] . '",';
-		$objVendedores .=  '"idPerfil":"'   . $resultVendedores["id_perfil"]  . '",';
+		$objVendedores .=  '"cdEmpresa":"'  . $resultVendedores["id_empresa"] . '",';
+		$objVendedores .=  '"cdPerfil":"'   . $resultVendedores["id_perfil"]  . '",';
 		$objVendedores .=  '"noPerfil":"'   . $resultVendedores["no_perfil"]  . '"}';
 	}
 	$objVendedores .= "]";
@@ -201,12 +202,12 @@ try {
 		if ($objCliente != "[") {
 			$objCliente .= ",";
 		}
-		$objCliente .= '{"idUsuario":"' . $resultCliente["id_usuario"] . '",';
-		$objCliente .=  '"idCliente":"' . $resultCliente["id_usuario"]    . '",';
+		$objCliente .= '{"cdUsuario":"' . $resultCliente["id_usuario"] . '",';
+		$objCliente .=  '"cdCliente":"' . $resultCliente["id_usuario"]    . '",';
 		$objCliente .=  '"noUsuario":"' . $resultCliente["no_nome"]    . '",';
 		$objCliente .=  '"nuCpf":"'     . $resultCliente["nu_cpf"]     . '",';
-		$objCliente .=  '"idEmpresa":"' . $resultCliente["id_empresa"] . '",';
-		$objCliente .=  '"idPerfil":"'  . $resultCliente["id_perfil"]  . '",';
+		$objCliente .=  '"cdEmpresa":"' . $resultCliente["id_empresa"] . '",';
+		$objCliente .=  '"cdPerfil":"'  . $resultCliente["id_perfil"]  . '",';
 		$objCliente .=  '"noPerfil":"'  . $resultCliente["no_perfil"]  . '"}';
 	}
 	$objCliente .= "]";

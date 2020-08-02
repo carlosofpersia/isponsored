@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { EmpresasService } from '../../../empresas.service';
 import { map } from 'rxjs/operators';
 import { PassIdService } from '../../../../../provider/pass-id.service';
@@ -8,6 +8,9 @@ import { OverlayEventDetail } from '@ionic/core';
 import { ModalEnderecosPage } from '../modal-enderecos/modal-enderecos.page';
 
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+import { TabsPage as TabMenuEmpresas } from '../tabs/tabs.page';
+import { GoogleMap, GoogleMaps, LatLng, MarkerOptions, Marker, GoogleMapsEvent, CameraPosition } from '@ionic-native/google-maps/ngx';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Component({
   selector: 'app-detalhes',
@@ -20,16 +23,17 @@ export class DetalhesPage implements OnInit {
   public cdEmpresa: number;
 
   constructor(
-    private http: HttpClient,
     public empresasService: EmpresasService,
     public passIdService: PassIdService,
     private navController: NavController,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private tabMenuEmpresas: TabMenuEmpresas
   ) {
 
   }
 
   ngOnInit() {
+    this.tabMenuEmpresas.isBtnVoltar = true;
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
@@ -52,8 +56,9 @@ export class DetalhesPage implements OnInit {
         });
   }
 
-  public onAddEmpresa() {
-    console.log('onAddEmpresa');
+  public onAlterar(objEmpresa: any) {
+    console.log('onAlterar');
+    this.navController.navigateBack('empresa-alterar');
   }
 
   public onModalTelefones() {

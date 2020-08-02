@@ -3,92 +3,108 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>
-      Cadastrar Empresa
-    </ion-title>
+    <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+      <ion-title>
+        <ion-icon name="add-circle"></ion-icon> Empresa</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
 
-    <div #map id="map" style="height: 100%;"></div>
-
-
-    <!--ion-list lines="full" class="ion-no-margin ion-no-padding">
-
-      <ion-list-header>Novo produto</ion-list-header>
+  <ion-list lines="full" class="ion-no-margin ion-no-padding">
+    <ion-list-header>
+      <ion-label>
+        Informacoes Basicas
+      </ion-label>
+    </ion-list-header>
+    
 
     <ion-item>
-      <ion-label position="fixed">CPF</ion-label>
-      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" maxlength="14" [ngModelOptions]="{standalone: true}"
-        type="text" [brmasker]="{person: true}"></ion-input>
+      <ion-label position="floating">Nome Fantasia</ion-label>
+      <ion-input required [(ngModel)]="objEmpresa.noFantasia" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Razao Social</ion-label>
+      <ion-input required [(ngModel)]="objEmpresa.noRazaoSocial" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="fixed">CNPJ</ion-label>
+      <ion-input required clearInput placeholder="99.999.999/9999-99" [(ngModel)]="objEmpresa.nuCnpjCpf" maxlength="18" [ngModelOptions]="{standalone: true}" type="text" [brmasker]="{person: true}"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="floating">Telefone</ion-label>
-      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" [ngModelOptions]="{standalone: true}"
-        type="text" [brmasker]="{phone: true}"></ion-input>
+      <ion-input required clearInput maxlength="15" placeholder="(99) 99999-9999" [(ngModel)]="objEmpresa.nuTelefone" [ngModelOptions]="{standalone: true}" type="text" [brmasker]="{phone: true}"></ion-input>
     </ion-item>
 
     <ion-item>
-      <ion-label position="floating">Data Nascimento:</ion-label>
-      <ion-datetime displayFormat="DD/MM/YYYY" placeholder="usuario.dtNascimento" [(ngModel)]="usuario.dtNascimento" [ngModelOptions]="{standalone: true}"></ion-datetime>
+      <ion-label position="floating">Informacoes</ion-label>
+      <ion-input required [(ngModel)]="objEmpresa.txInscricao" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Observação</ion-label>
+      <ion-textarea [(ngModel)]="objEmpresa.dsEmailXml"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-checkbox [(ngModel)]="objEmpresa.isDiretor" color="tertiary" slot="end"></ion-checkbox>
+      <ion-label>Diretor?</ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="fixed">
+        <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition()">
+          <ion-icon name="navigate-outline"></ion-icon>
+        </ion-button>
+    </ion-label>
+      <ion-input clearInput placeholder="PIN Google Maps" [(ngModel)]="objEmpresa.txCurrentPosition">
+      </ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="fixed">CEP:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.postalCode" (change)="onChangePostalCode($event)" [brmasker]="{mask: '99.999-999'}"
+      <ion-input [(ngModel)]="objEmpresa.endereco.postalCode" maxlength="10" (change)="onChangePostalCode($event)" [brmasker]="{mask: '99.999-999'}"
         placeholder="99.999-999"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="stacked">Endereço:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.street" placeholder="Endereço"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.number" placeholder="Número"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.complement" placeholder="Complemento"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.street" placeholder="Endereço"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.number" placeholder="Número"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.complement" placeholder="Complemento"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="fixed">Bairro:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.district" placeholder="Bairro"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.district" placeholder="Bairro"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="fixed">Cidade UF:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.city" placeholder="Cidade"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.state" placeholder="UF"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.city" placeholder="Cidade"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.state" placeholder="UF"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="fixed">País:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.country" placeholder="País"></ion-input>
+      <ion-input [(ngModel)]="objEmpresa.endereco.country" placeholder="País"></ion-input>
     </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Observação</ion-label>
-      <ion-textarea [(ngModel)]="usuario.descricao"></ion-textarea>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Senha: </ion-label>
-      <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" [ngModelOptions]="{standalone: true}"
-        clearInput></ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Re-senha: </ion-label>
-      <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" [ngModelOptions]="{standalone: true}"
-        type="password" clearInput></ion-input>
-    </ion-item>
-  </ion-list-->
+  </ion-list>
 
 </ion-content>
 
 <ion-footer>
   <ion-toolbar>
-    <ion-item>
-      <ion-label>Label</ion-label>
-      <ion-badge color="tertiary" slot="end">R$:</ion-badge>
-    </ion-item>
+    
+    <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
+    </ion-button>
+
   </ion-toolbar>
 </ion-footer>

@@ -9,7 +9,7 @@ header("Access-Control-Allow-Methods: PUT, GET, POST, OPTIONS, DELETE");
 header("Content-Type: application/json; charset=UTF-8");
 
 /*
-curl -H "Content-Type: application/json" -X POST -d '{"empresa":{"idEmpresa":"1", "idParcela":"1","vlMinimo":"2000", "nuPrazoMaximo":5, "dsEmailXml": "<xml/>"},"cliente":{"idUsuario":"18"},"categoria":{"idCategoria":null},"produtos":[{"id":"12806","quantidade":4000},{"id":"12807","quantidade":78},{"id":"12808","quantidade":237}]}' https://www.luzicity.com.br/public/i-pedidos/pedido/save-novo.php?cdUsuario=14*/
+curl -H "Content-Type: application/json" -X POST -d '{"empresa":{"cdEmpresa":"1", "idParcela":"1","vlMinimo":"2000", "nuPrazoMaximo":5, "dsEmailXml": "<xml/>"},"cliente":{"idUsuario":"18"},"categoria":{"idCategoria":null},"produtos":[{"id":"12806","quantidade":4000},{"id":"12807","quantidade":78},{"id":"12808","quantidade":237}]}' https://www.luzicity.com.br/public/i-pedidos/pedido/save-novo.php?cdUsuario=14*/
 
 try {
     $cdUsuarioVendedor = 0;
@@ -23,7 +23,7 @@ try {
         $_PUT = file_get_contents( 'php://input' );
         $data = json_decode( $_PUT );
         $empresa = $data->empresa;
-        $idEmpresa = (int) $empresa->idEmpresa;
+        $cdEmpresa = (int) $empresa->cdEmpresa;
         $nuPrazoMaximo = (int) $empresa->nuPrazoMaximo;
         $dsEmailXml = stripslashes( $empresa->dsEmailXml );
         $cliente = $data->cliente;
@@ -47,7 +47,7 @@ try {
                                                 id_perfil_usuario_cliente, 
                                                 nu_prazo, 
                                                 ds_email_xml
-                                   ) VALUES ( {$idEmpresa},
+                                   ) VALUES ( {$cdEmpresa},
                                               {$idParticularidadeOpcoes},
                                               {$cdUsuarioVendedor}, 
                                               {$idUsuarioCliente},
@@ -136,8 +136,8 @@ try {
 		if ($out != "[") {
 			$out .= ",";
 		}
-		$out .= '{ "idPedido"       : "' . $result["id_pedido"]             . '",';
-		$out .= '  "idEmpresa"      : "' . $result["id_empresa"]           . '",';
+		$out .= '{ "cdPedido"       : "' . $result["id_pedido"]             . '",';
+		$out .= '  "cdEmpresa"      : "' . $result["id_empresa"]           . '",';
 		$out .= '  "noFantasia"     : "' . $result["no_fantasia"]           . '",';
 		$out .= '  "idParcela"      : "' . $result["id_particularidade_opcoes"]           . '",';
 		$out .= '  "noOpcao"        : "' . $result["no_opcao"]           . '",';
@@ -159,7 +159,7 @@ try {
         } else {
             throw new Exception("Problema ao conectar com o Banco de Dados! Tente novamente.");
         }
-        echo json_encode( ["message"=>"Pedido salvo com sucesso!", "success"=>true, "idPedido"=>$lastIdP, "list"=>json_decode($out)] );
+        echo json_encode( ["message"=>"Pedido salvo com sucesso!", "success"=>true, "cdPedido"=>$lastIdP, "list"=>json_decode($out)] );
     } else {
         throw new Exception("Informações não enviadas.");
 
@@ -170,7 +170,7 @@ try {
 }
 
 /*
-$statementP->bindParam(':idEmpresa'        , $idEmpresa        , PDO::PARAM_INT);
+$statementP->bindParam(':cdEmpresa'        , $cdEmpresa        , PDO::PARAM_INT);
 $statementP->bindParam(':cdUsuarioVendedor', $cdUsuarioVendedor, PDO::PARAM_INT);
 $statementP->bindParam(':cdUsuarioCliente' , $idUsuario        , PDO::PARAM_INT);
 $statementP->bindParam(':nuPrazoMaximo'    , $nuPrazoMaximo    , PDO::PARAM_INT);
