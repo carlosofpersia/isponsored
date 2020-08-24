@@ -16,6 +16,7 @@
       "es2018",
       "dom"
     ],
+    "skipLibCheck": true,
     "typeRoots": [
       "node_modules/@types"
     ]

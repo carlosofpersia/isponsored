@@ -1,20 +1,20 @@
-<ion-header style="margin: 0; padding: 0;">
+<ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Lojas / Ofertas</ion-title>
+    <ion-title>Lojas/Ofertas</ion-title>
+    <ion-badge color="secondary" slot="end" style="margin-right: 1em;">R$ {{params.carteira.vlSaldo}}</ion-badge>
   </ion-toolbar>
 
-  
-
-  <ion-toolbar style="border-top: 1px solid #7E57FE;">
+  <ion-toolbar style="border-top: 1px solid #0cd1e8;">
 
     <ion-slides>
 
       <ion-slide>
 
-        <ion-avatar style="margin: 0; padding: 0; max-height: 40px;" *ngFor="let empresa of listEmpresas" (click)="onChangeEmpresa(empresa)">
+        <ion-avatar style="margin: 0; padding: 0; max-height: 40px;" *ngFor="let empresa of listEmpresas"
+          (click)="onChangeEmpresa(empresa)">
           <img [src]="urlImagemEmpresa + empresa.imagem.txPath" class="item-avatar" />
         </ion-avatar>
 
@@ -24,60 +24,77 @@
 
   </ion-toolbar>
 
+  <ion-item *ngIf="listCategorias != null && listCategorias.length > 1">
+    <ion-label color="medium">Categorias</ion-label>
+    <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet"
+      (ionChange)="onChangeCategoria($event)" multiple="false" placeholder="Categorias">
+      <ion-select-option *ngFor="let categoria of listCategorias" [value]="categoria">
+        {{categoria.noCategoria}}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
 
-
-    <ion-item *ngIf="listCategorias != null && listCategorias.length > 1">
-      <ion-label>Categorias</ion-label>
-      <ion-select [interfaceOptions]="customActionSheetOptions" interface="action-sheet" (ionChange)="onChangeCategoria($event, null)"
-        multiple="false" placeholder="Categorias">
-        <ion-select-option *ngFor="let categoria of listCategorias" [value]="categoria">
-          {{categoria.noCategoria}}
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
-
-  
 </ion-header>
 
 <ion-content>
 
   <ion-list>
+    <ion-list-header>
+      <ion-item style="width: 100%; margin-right: 2em;">
+        <ion-avatar *ngIf="params.isPico" style="margin: 0; padding: 0; margin-right: 1em; max-height: 40px; float: left;">
+          <img [src]="urlImagemEmpresa + params.empresa.imagem.txPath" class="item-avatar" />
+        </ion-avatar>
+        <ion-label color="medium">
+          {{params.empresa.noEmpresa}}
+        </ion-label>
+      </ion-item>
+    </ion-list-header>
+
     <ion-radio-group>
 
-      <ion-card *ngFor="let produto of listProdutos" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE; margin-top: 1em;margin-bottom: 1em;">
-        <ion-card-header style="width: 100%; padding-bottom: 0px;margin-bottom: 0px;padding-left: 0px;margin-left: 0px;padding-right: 0px;margin-right: 0px;padding-top: 0px;margin-top: 0px;">
+      <ion-card *ngFor="let produto of listProdutos"
+        style="border-bottom: 1px solid #c75117; border-right: 1px solid #c75117; margin-top: 1em;margin-bottom: 1em;">
+        <ion-card-header
+          style="width: 100%; padding-bottom: 0px;margin-bottom: 0px;padding-left: 0px;margin-left: 0px;padding-right: 0px;margin-right: 0px;padding-top: 0px;margin-top: 0px;">
+
           <ion-grid>
 
-          <ion-row style="margin: 0; padding: 0;">
-            <ion-col>
-              <ion-grid>
-                <ion-row>                  
-                  <ion-text color="tertiary">
-                    <sub>{{produto.txResumo}}</sub>
+            <ion-row>
+              <ion-col size="7">
+                <ion-grid style="margin: 0; padding: 0;">
+                  <ion-row>
+                    <ion-card-title>
+                      <ion-text style="color:#c75117">
+                        <sub>{{produto.noProduto}}</sub>
+                      </ion-text>
+                    </ion-card-title>
+                  </ion-row>
+                </ion-grid>
+              </ion-col>
+              <ion-col style="text-align: right;">
+                <ion-card-title>
+                  <ion-text *ngIf="produto.vlPromocional <= 0" color="secondary">
+                    <b>R$ {{produto.vlProdutoBr}}</b>
                   </ion-text>
-                </ion-row>
-                <ion-row>                  
-                  <ion-text color="tertiary" *ngIf="produto.txResumo">
-                    {{produto.noProduto}}
+                  <ion-text *ngIf="produto.vlPromocional > 0" color="danger" style="text-decoration: line-through">
+                    <sub><i>R$ {{produto.vlProdutoBr}}</i></sub>
                   </ion-text>
-                </ion-row>
-              </ion-grid>
-            </ion-col>
-            <ion-col>
-              <ion-card-title style="text-align: right">
-                <ion-text *ngIf="produto.vlPromocional <= 0" color="secondary">
-                  R$ {{produto.vlProdutoBr}}
-                </ion-text>
-                <ion-text *ngIf="produto.vlPromocional > 0" color="primary">
-                  R$ {{produto.vlPromocionalBr}}
-                </ion-text>
-              </ion-card-title>
-              <ion-card-subtitle *ngIf="produto.vlFrete > 0" style="text-align: right">
-                Frete: R$ {{produto.vlFreteBr}}
-              </ion-card-subtitle>
-            </ion-col>
-          </ion-row>
-
+                </ion-card-title>
+                <ion-card-title *ngIf="produto.vlPromocional > 0">
+                  <ion-text  color="secondary">
+                    <b>R$ {{produto.vlPromocionalBr}}</b>
+                  </ion-text>
+                </ion-card-title>
+                <ion-card-subtitle>
+                  <ion-text color="medium">
+                    <sub>
+                      <i *ngIf="produto.vlFrete <= 0">Frete Gratis</i>
+                      <i *ngIf="produto.vlFrete > 0">Frete: R$ {{produto.vlFreteBr}}</i>
+                    </sub>
+                  </ion-text>
+                </ion-card-subtitle>
+              </ion-col>
+            </ion-row>
 
           </ion-grid>
 
@@ -85,91 +102,78 @@
 
         <ion-card-content style="width: 100%; padding: 0px;margin: 0px;">
 
-          <ion-slides [options]="slideOpts" (ionSlidesDidLoad)="slidesDidLoad(sliderImage)" #sliderImage pager="true">
+          <ion-grid style="margin: 0 auto;">
 
-            <ion-slide *ngFor="let imagemProduto of produto.arrImagem; let i = index;">
+            <ion-row>
+              <ion-col size="7">
+                <ion-slides [options]="slideOpts" (ionSlidesDidLoad)="slidesDidLoad(sliderImage)" #sliderImage
+                  pager="true">
 
-              <ion-grid>
-                <ion-row>
-                  <ion-col style="max-height: 200px !important; position: relative;">
+                  <ion-slide *ngFor="let imagemProduto of produto.arrImagem; let i = index;">
 
-                    <img [src]="urlImagemEmpresa + imagemProduto.txPath" 
-                    class="img" 
-                    (click)="openDocument(produto)" 
-                    cache="false"
-                    style="height: 100%;">
-                    
-                    <!--ion-avatar class="item-avatar">
-                    </ion-avatar-->
-                  </ion-col>
-                </ion-row>
-              </ion-grid>
+                    <ion-grid>
+                      <ion-row>
+                        <ion-col>
+
+                          <img [src]="urlImagemEmpresa + imagemProduto.txPath" class="img"
+                            (click)="onProdutoDetalhes(produto)" cache="false"
+                            style="max-height: 200px !important; width: 100%;">
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                  </ion-slide>
+                </ion-slides>
+
+              </ion-col>
+
+              <ion-col style="padding: 0;">
+
+                <ion-item>
+                  <ion-label color="medium">Comprar </ion-label>
+                  <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto)">
+                  </ion-checkbox>
+                </ion-item>
 
 
-            </ion-slide>
-            
-          </ion-slides>
+                <ion-item>
+                  <ion-text color="medium" *ngIf="produto.txResumo">
+                    <sub>{{produto.txResumo}}</sub>
+                  </ion-text>
+                </ion-item>
+                <ion-button style="text-align: center;color:#c75117;"
+                  *ngIf="produto.cdPedidoFormaCompra === 2 && !params.pedido.hasPedido" size="small"
+                  (click)="onSponsorme(produto)" color="danger" shape="round" fill="outline">Sponsor-ME!</ion-button>
+              </ion-col>
+            </ion-row>
 
-          <ion-item *ngIf="produto.vlPromocional > 0">
-            <ion-text color="danger">R$ {{produto.vlProdutoBr}}</ion-text>
-            Por <ion-text color="primary">R$ {{produto.vlPromocionalBr}}</ion-text>
-          </ion-item>
+            <ion-row>
+              <ion-item>
+                <ion-text color="medium" *ngIf="params.pedido.hasPedido">
+                  <sub>Existe uma <i>Campanha Sponsor-ME!</i> em andamento.</sub>
+                </ion-text>
+              </ion-item>
 
-          <ion-item>
-            <sub>{{produto.cdPedidoFormaCompra}}</sub> {{produto.noPedidoFormaCompra}}
-          </ion-item>
-
-          <!-- p *ngIf="params.pedido.idTipoPedido === 1"-->
-          <ion-item>
-            <ion-label>Comprar</ion-label>
-            <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto)"></ion-checkbox>
-          </ion-item>
-          <!-- p -->
-
-          <!--p *ngIf="params.pedido.idTipoPedido === 2"-->
-            <ion-item *ngIf="!params.pedido.hasPedido">
-              <ion-label>Campanha Sponsor-ME!</ion-label>
-              <ion-radio slot="start" (click)="onChangeSponsorme($event, produto)"></ion-radio>
-            </ion-item>
-
-            <ion-item *ngIf="params.pedido.hasPedido">
-              <ion-text center color="danger">Campanha Sponsor-ME!
-                <br/>
-              </ion-text>Existe uma
-              <ion-text color="secondary">
-                <i>Campanha Sponsor-ME!</i>
-              </ion-text> em andamento.
-            </ion-item>
-          <!--/p-->
-
+            </ion-row>
+          </ion-grid>
 
         </ion-card-content>
       </ion-card>
 
     </ion-radio-group>
+
   </ion-list>
-
-
-
 
 </ion-content>
 
 <ion-footer>
-  <ion-item>
-
-    <p slot="start">
-      <ion-text color="success">
-        <i>Valor da compra: R$ {{params.pedido.vlTotalProduto}}</i>
-      </ion-text>
-      <br/>
-      <sub>Frete: R$ {{params.pedido.vlTotalFrete}}</sub>
-    </p>
-
-    <ion-badge color="tertiary" slot="end">Saldo: R$ {{params.carteira.vlSaldo}}</ion-badge>
-
+  <ion-item style="border-top: 1px solid #0cd1e8 !important;">
+    <ion-text color="medium">
+      <sub><i>Valor da compra: R$ {{params.pedido.vlTotalProduto}}</i>
+        (Frete: R$ {{params.pedido.vlTotalFrete}})</sub>
+    </ion-text>
+    <ion-badge color="secondary" slot="end">[{{produtosLength}}]</ion-badge>
   </ion-item>
   <ion-toolbar>
-    <!-- {{params.pedido.idTipoPedido == 2 ? 'Sponsor-ME' : 'Compra'}}-->
     <ion-button expand="block" (click)="onClickSalvar()" type="submit">Pagar! :)
     </ion-button>
   </ion-toolbar>

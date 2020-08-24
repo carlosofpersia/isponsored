@@ -51,7 +51,7 @@ export class HomePage implements OnInit {
   }
 
   onVitrineLoja() {
-    this.navController.navigateRoot('vitrine-loja');
+    this.navController.navigateRoot('vitrine-loja/empresa/all');
   }
 
   onSalvaNoix() {

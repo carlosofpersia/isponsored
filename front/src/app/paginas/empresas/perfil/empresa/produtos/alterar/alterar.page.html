@@ -155,24 +155,32 @@
             </ion-label>
           </ion-list-header>
 
-          <ion-item>
-            <ion-label>Tipo Venda</ion-label>
-            <ion-select name="namePedidoFormaCompra" formControlName="cdPedidoFormaCompra" [(ngModel)]="produto.cdPedidoFormaCompra">
-              <ion-select-option *ngFor="let pedidoFormaCompra of listPedidoFormaCompras" [value]="pedidoFormaCompra.cdPedidoFormaCompra" title="{{pedidoFormaCompra.noPedidoFormaCompra}}">{{pedidoFormaCompra.noPedidoFormaCompra}}</ion-select-option>
-            </ion-select>
-          </ion-item>
-
-          <ion-item>  
-            <ion-label>Categoria</ion-label>
-            <ion-select multiple="true" formControlName="arrCategorias" name="fillCategorias" [(ngModel)]="arrCategoriasIds">
-              <ion-select-option *ngFor="let categoria of listCategorias; let i = index" value="{{categoria.cdCategoria}}">{{categoria.noCategoria}}</ion-select-option>
-            </ion-select>
-          </ion-item> 
-
+          
+            <ion-item>
+              <ion-label>Tipo Venda {{produto.cdPedidoFormaCompra}} </ion-label>
+              <ion-select name="namePedidoFormaCompra" formControlName="cdPedidoFormaCompra" [(ngModel)]="produto.cdPedidoFormaCompra">
+                <ion-select-option *ngFor="let pedidoFormaCompra of listPedidoFormaCompras; let i = index" [value]="pedidoFormaCompra.cdPedidoFormaCompra">
+                  {{pedidoFormaCompra.noPedidoFormaCompra}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+          
+            <ion-item>  
+              <ion-label>Categoria</ion-label>
+              <ion-select multiple="true" formControlName="arrCategorias" name="fillCategorias" [(ngModel)]="arrCategoriasIds">
+                <ion-select-option *ngFor="let categoria of listCategorias; let i = index" [value]="categoria.cdCategoria">
+                  {{categoria.noCategoria}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item> 
+          
         </ion-list>
+        
       </ion-slide>
     </ion-slides>
   </form>
+
+
 
 </ion-content>
 

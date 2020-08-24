@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Picos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div #map id="map" style="height: 100%;"></div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-item>
+      <ion-button expand="small" slot="start" (click)="onPinCurrentPosition()">
+        <ion-icon name="navigate-outline"></ion-icon>
+      </ion-button>
+      <ion-label slot="end" style="margin: 0; padding: 0; text-align: right;">Publico? </ion-label>
+      <ion-toggle [(ngModel)]="objPico.isVisibilidade" slot="end" (click)="onChangeVisibilityRemote()"></ion-toggle>
+    </ion-item>
+    <!--ion-item>
+      <ion-label position="fixed"></ion-label>
+      <ion-input clearInput readonly placeholder="PIN Google Maps" value="{{objPico.txLatitude}}, {{objPico.txLongitude}}" style="text-align: right;"></ion-input>
+    </ion-item-->
+  </ion-toolbar>
+</ion-footer>

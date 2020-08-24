@@ -24,7 +24,7 @@ export class AlterarPage implements OnInit {
   public listPedidoFormaCompras: any;
   public indexSignupSlider: any = null;
 
-  public arrCategoriasIds: any[] = [];
+  public arrCategoriasIds: string[] = [];
   private idImagemPhotoCapaAux: number = 0;
 
   public submitted = false;
@@ -39,14 +39,14 @@ export class AlterarPage implements OnInit {
               public photoService: PhotoService,
               public passIdService: PassIdService,
               public formBuilder: FormBuilder) {
-
-    this.produto = this.empresasService.objProduto;
-    this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
-    this.listCategorias = this.empresasService.params.listDados.categorias;
-    this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
-    this.produto.arrCategorias.forEach((objCat:any) => {
-      this.arrCategoriasIds.push(objCat.cdCategoria + '');
-    });
+                
+      this.produto = this.empresasService.objProduto;
+      this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
+      this.listCategorias = this.empresasService.params.listDados.categorias;
+      this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
+      this.produto.arrCategorias.forEach((objCat:any) => {
+        this.arrCategoriasIds.push(objCat.cdCategoria);
+      });
     if( this.photoService.arrPhoto.length == 0 ) {
       this.photoService.arrPhoto = [];
       this.produto.arrImagem.forEach((element: any, index: number) => {

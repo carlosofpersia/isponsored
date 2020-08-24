@@ -41,6 +41,8 @@ export class GoogleMapsService {
       this.getLocation().then((res: any) => {
         let coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
         resolve(coordinates);
+      }).catch((error: any) => {
+        reject("Ative sua localizacao para o sistema funcionar corretamente!");
       });
     });
     return promise;

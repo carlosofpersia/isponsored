@@ -25,7 +25,9 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $
         $arrProduto = $allPostPutVars['produto'];
         $arrCategorias = $arrProduto['arrCategorias'];
         unset($arrProduto['arrCategorias']);
+
         $produtos->getBegin();
+
         $cdProduto = $produtos->saveProduto($arrProduto, $cdEmpresa, $cdUsuario);
         foreach($arrCategorias as $cdCategoria) {
             $produtos->saveProdutoCategoria($cdProduto, $cdCategoria);

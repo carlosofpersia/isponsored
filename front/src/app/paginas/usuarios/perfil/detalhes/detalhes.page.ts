@@ -24,7 +24,7 @@ export class DetalhesPage implements OnInit {
     public usuariosService: UsuariosService
 
   ) {
-
+/*
     this.usuariosService.params = {
       usuario: {
         cdUsuario: '',
@@ -52,7 +52,7 @@ export class DetalhesPage implements OnInit {
         }
       }
     };
-
+*/
   }
 
   ngOnInit() {

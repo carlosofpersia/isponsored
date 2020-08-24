@@ -231,8 +231,9 @@ try {
 		if ($objCategorias != "[") {
 			$objCategorias .= ",";
 		}
-                $objCategorias .= '{"idCategoria":"' . $resultCategorias["id_categoria"] . '",';
-                $objCategorias .= '"idPai":"'        . $resultCategorias["id_pai"]       . '",';
+                $cdCategoria = (int) $resultCategorias["id_categoria"];
+                $objCategorias .= '{"cdCategoria":' . $cdCategoria . ',';
+                $objCategorias .= '"cdPai":"'        . $resultCategorias["id_pai"]       . '",';
                 $objCategorias .= '"noCategoria":"'  . $resultCategorias["no_categoria"] . '"}';
         }
         $objCategorias .= "]";
@@ -254,7 +255,8 @@ try {
 		if ($objPedidoFormaCompra != "[") {
 			$objPedidoFormaCompra .= ",";
 		}
-                $objPedidoFormaCompra .= '{"cdPedidoFormaCompra":"' . $resultPedidoFormaCompra["id_pedido_forma_compra"] . '",';
+                $cdPedidoFormaCompra = (int) $resultPedidoFormaCompra["id_pedido_forma_compra"];
+                $objPedidoFormaCompra .= '{"cdPedidoFormaCompra":' . $cdPedidoFormaCompra . ',';
                 $objPedidoFormaCompra .= '"isCombo":"'        . $resultPedidoFormaCompra["is_combo"]       . '",';
                 $objPedidoFormaCompra .= '"noPedidoFormaCompra":"'        . $resultPedidoFormaCompra["no_forma_compra"]       . '",';
                 $objPedidoFormaCompra .= '"dsPedidoFormaCompra":"'  . $resultPedidoFormaCompra["ds_forma_compra"] . '"}';

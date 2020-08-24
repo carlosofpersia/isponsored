@@ -1,0 +1,90 @@
+
+Container MYSQL - usa o volume direto na linha (-v "$PWD/data":/var/lib/mysql) para salvar os dados no meu local.
+
+https://hub.docker.com/_/mysql
+
+$ mkdir data
+$ ls -lnd data
+drwxr-xr-x 2 1000 1000 4096 Aug 27 15:54 data
+
+$ sudo docker run -v "$PWD/data":/var/lib/mysql --user 1000:1000 --name sponsorme-mysql -e MYSQL_ROOT_PASSWORD=skater -d mysql:8.0
+
+docker logs sponsorme-mysql 2>&1 | grep GENERATED
+
+//acessar o mysql pelo terminal
+sudo docker exec -it sponsorme-mysql bash
+sudo docker exec -it sponsorme-mysql mysql -uroot -p
+
+//pegar o ip da docker
+sudo docker network inspect bridge
+usuario root password skater na local.
+
+/**************************//**************************//**************************/
+
+Container PHP - lembrar de coloca o codigo no volume.
+https://hub.docker.com/repositories
+https://github.com/kreait/slim-php-docker-starter
+
+
+
+--HERE! Ver aula 13 do curso docker.
+
+
+
+
+
+
+
+
+
+
+
+/**************************//**************************//**************************/
+
+Coisas extras...
+
+---------------------------------------------------------
+
+* Comando para usar o volume independente.
+$ sudo docker volume create --driver local --opt type=none --opt device=$(pwd) --opt o=bind nome_volume_local
+$ sudo docker volume ls
+$ sudo docker volume inspect nome_volume_local
+$ sudo docker run -d --name=nginx2_with_volume -p 8081:80 -v nome_volume_local:/usr/share/nginx/html nginx
+
+---------------------------------------------------------
+Outras formas de acessar o mysql
+
+* Connectar ao workbench
+https://stackoverflow.com/questions/33827342/how-to-connect-mysql-workbench-to-running-mysql-inside-docker
+
+docker run -p 3306:3306 --name=mysql57 -d mysql/mysql-server:8.0
+docker run -p 3306:3306 -p 33060:33060 --name=mysql57 -d mysql/mysql-server:5.7
+docker logs mysql57 2>&1 | grep GENERATED
+docker exec -it mysql57 mysql -uroot -p
+update mysql.user set host = '%' where user='root';
+docker restart mysql57
+http://mysqlserverteam.com/mysql-8-0-labs-recursive-common-table-expressions-in-mysql-ctes/
+sudo docker exec -it sponsorme-mysql mysql -uroot -p
+
+/**************************//**************************//**************************/
+
+
+
+
+
+
+
+/**************************//**************************//**************************/
+
+
+
+/**************************//**************************//**************************/
+
+
+
+/**************************//**************************//**************************/
+
+
+
+
+

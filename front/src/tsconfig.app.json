@@ -11,10 +11,10 @@
     }
   },
   "files": [
-    "./main.ts",
-    "./polyfills.ts",
-    "./app/paginas/carteira/carteira.module.ts",
-    "./environments/environment.prod.ts"
+    "main.ts",
+    "polyfills.ts",
+    "app/paginas/carteira/carteira.module.ts",
+    "environments/environment.prod.ts"
   ],
   "include": [
     "./app/paginas/provider/*.ts",

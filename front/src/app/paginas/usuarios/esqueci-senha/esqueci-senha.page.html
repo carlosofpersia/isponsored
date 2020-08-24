@@ -3,16 +3,46 @@
     <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
       <ion-icon name="arrow-back"></ion-icon>
     </ion-button>
-    <ion-title>Esqueci Senha</ion-title>
+    <ion-title>Esqueci a Senha</ion-title>
   </ion-toolbar>
 </ion-header>
 <ion-content>
 
-  <ion-toolbar color="danger">
+  <!--ion-toolbar color="danger">
     <ion-title>Em Construção <ion-icon name="construct"></ion-icon></ion-title>
   </ion-toolbar>
-  <ion-img src="../../assets/icon/construcao.png"></ion-img>
-  <!--ion-toolbar color="warning">
-    <ion-title>Warning - </ion-title>
-  </ion-toolbar-->
+  <ion-img src="../../assets/icon/construcao.png"></ion-img-->
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Skateboarding SPONSOR-ME!</ion-card-subtitle>
+      <ion-card-title>
+        Back Flip (Esqueci a Senha)
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="registerForm">
+        <ion-list>
+          <ion-item>
+            <ion-label position="floating">E-mail:</ion-label>
+            <ion-input formControlName="txEmail" 
+            [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" 
+            [(ngModel)]="usuario.txEmail" type="text" clearInput></ion-input>
+            <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
+              <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>
+              <div *ngIf="usuarioForm.txEmail.errors.email">Invalido!</div>
+            </div>
+          </ion-item>
+        </ion-list>
+        <div>
+          <ion-button expand="block" (click)="onRequisicaoSenha($event)">
+            Acessar
+            <ion-icon name="log-in"></ion-icon>
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+
 </ion-content>

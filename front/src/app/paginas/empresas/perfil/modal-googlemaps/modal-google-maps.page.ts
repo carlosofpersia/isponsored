@@ -19,9 +19,9 @@ export class ModalGoogleMapsPage implements OnInit {
   @ViewChild('map') mapElement: ElementRef;
   public map: GoogleMap;
 
-  constructor(private navParams: NavParams, 
-              private geoLoc: Geolocation,
-              private modalCtrl: ModalController) {
+  constructor(private navParams: NavParams,
+    private geoLoc: Geolocation,
+    private modalCtrl: ModalController) {
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('listEnderecos'));
   }
@@ -79,7 +79,7 @@ export class ModalGoogleMapsPage implements OnInit {
           // icon: "../../assets/images/icons8-Marker-64.png",
           title: 'Our first POI'
         };
-        const marker = this.map.addMarker(markerOptions).then(( markerAux: Marker ) => {
+        const marker = this.map.addMarker(markerOptions).then((markerAux: Marker) => {
           markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {
             console.log('Clicou no icon');
             console.log(JSON.stringify(e));
@@ -89,11 +89,11 @@ export class ModalGoogleMapsPage implements OnInit {
             console.log('Clicou no info do icon');
             console.log(JSON.stringify(e));
           });
-          
+
           markerAux.showInfoWindow();
 
-          this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res) => {              
-            
+          this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res) => {
+
             this.map.clear();
             console.log('Click Map');
             console.log(JSON.stringify(res));
@@ -105,16 +105,16 @@ export class ModalGoogleMapsPage implements OnInit {
             };
 
             this.map.addMarker(markerOptions).then((marker: Marker) => {
-                console.log('Map is ready!');
-                marker.on(GoogleMapsEvent.MARKER_CLICK).subscribe(
-                    (data) => {
-                      console.log("Marker MAP");
-                      console.log(data);
-                      marker.setVisible(false);
-                      marker.hideInfoWindow();
-                    }
-                );
-              });
+              console.log('Map is ready!');
+              marker.on(GoogleMapsEvent.MARKER_CLICK).subscribe(
+                (data) => {
+                  console.log("Marker MAP");
+                  console.log(data);
+                  marker.setVisible(false);
+                  marker.hideInfoWindow();
+                }
+              );
+            });
           });
         });
       }).catch(err => {
@@ -135,34 +135,34 @@ export class ModalGoogleMapsPage implements OnInit {
 
   public onPinCurrentPosition() {
     console.info('GoogleMapsService.onPinCurrentPosition');
-    
-      this.getLocation().then((res: any) => {
 
-        this.map.clear();
-          console.log(res.coords.latitude);
-          console.log(res.coords.longitude);
+    this.getLocation().then((res: any) => {
 
-          const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
-          this.moveCamera(coordinates);
-          const position = {
-            target: coordinates,
-            zoom: 15
-          };
-          this.map.animateCamera(position);
-          const markerOptions: MarkerOptions = {
-            position: coordinates,
-            title: 'Our first POI'
-          };
-          const marker = this.map.addMarker(markerOptions).then(( markerAux: Marker ) => {
-            markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {
-              console.log('Localizacao atual');
-              console.log(JSON.stringify(e));
-              // this.navController.navigateForward('home');
-            });
-            markerAux.on(GoogleMapsEvent.INFO_CLICK).subscribe((e) => {
-              console.log('Clicou no info do icon');
-              console.log(JSON.stringify(e));
-            });
+      this.map.clear();
+      console.log(res.coords.latitude);
+      console.log(res.coords.longitude);
+
+      const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+      this.moveCamera(coordinates);
+      const position = {
+        target: coordinates,
+        zoom: 15
+      };
+      this.map.animateCamera(position);
+      const markerOptions: MarkerOptions = {
+        position: coordinates,
+        title: 'Our first POI'
+      };
+      const marker = this.map.addMarker(markerOptions).then((markerAux: Marker) => {
+        markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {
+          console.log('Localizacao atual');
+          console.log(JSON.stringify(e));
+          // this.navController.navigateForward('home');
+        });
+        markerAux.on(GoogleMapsEvent.INFO_CLICK).subscribe((e) => {
+          console.log('Clicou no info do icon');
+          console.log(JSON.stringify(e));
+        });
         markerAux.showInfoWindow();
       });
     });

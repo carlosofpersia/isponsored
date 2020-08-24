@@ -47,6 +47,36 @@
           </div>
         </ion-item>
 
+
+
+        <ion-list class="feedbackRadios">
+          <ion-list-header>
+            <ion-label color="primary">
+              Feedback Compra
+            </ion-label>
+          </ion-list-header>
+
+          <ion-radio-group>
+            <ion-item>
+              <ion-label>Prazo Entrega</ion-label>
+              <ion-radio value="1"></ion-radio>
+              <ion-radio value="2"></ion-radio>
+              <ion-radio value="3"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+
+          <ion-radio-group>
+            <ion-item>
+              <ion-label>Comprometimento</ion-label>
+              <ion-radio value="1"></ion-radio>
+              <ion-radio value="2"></ion-radio>
+              <ion-radio value="3"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </ion-list>
+
+
+
       </ion-card-content>
     </ion-card>
 
@@ -70,7 +100,7 @@
   <ion-toolbar>
     <ion-item>
       <ion-label></ion-label>
-      <ion-badge color="tertiary" slot="end">Saldo: R$ {{transfereFundos.vlSaldoLiquido}}</ion-badge>
+      <ion-badge color="primary" slot="end">Saldo: R$ {{transfereFundos.vlSaldoLiquido}}</ion-badge>
     </ion-item>
   </ion-toolbar>
 </ion-footer>

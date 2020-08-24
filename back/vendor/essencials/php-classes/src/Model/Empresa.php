@@ -80,14 +80,14 @@ class Empresa extends Model {
 
     public static function listCategorias(int $cdEmpresa) {
         $sql = new Sql();
-        $results = $sql->select("SELECT id AS id_categoria
-                                      , id_pai
-                                      , id_empresa
-                                      , no_categoria
-                                   FROM categoria
-                                  WHERE is_ativo = true
-                                    AND id_empresa = :cdEmpresa
-                                    ", [':cdEmpresa' => $cdEmpresa]);
+        $results = $sql->select(" SELECT id AS id_categoria
+                                       , id_pai
+                                       , id_empresa
+                                       , no_categoria
+                                    FROM categoria
+                                   WHERE is_ativo = true
+                                     AND id_empresa = :cdEmpresa 
+                                ORDER BY no_categoria ASC ", [':cdEmpresa' => $cdEmpresa]);
         return $results;
     }
 

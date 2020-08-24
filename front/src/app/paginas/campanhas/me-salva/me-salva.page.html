@@ -1,4 +1,3 @@
-
 <ion-content>
 
   <ion-list>
@@ -30,7 +29,7 @@
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
           <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-              <ion-icon name="nutrition-outline"></ion-icon>
+            <ion-icon name="nutrition-outline"></ion-icon>
           </ion-button>
         </ion-item>
 
@@ -53,13 +52,14 @@
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
           <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-              <ion-icon name="nutrition-outline"></ion-icon>
+            <ion-icon name="nutrition-outline"></ion-icon>
           </ion-button>
         </ion-item>
 
         <ion-item *ngIf="!pedido.isRecebido">
           <ion-label>Recebido</ion-label>
-          <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}" (click)="onRecebido(pedido)"></ion-toggle>
+          <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}"
+            (click)="onRecebido(pedido)"></ion-toggle>
           <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.cdPedido)">
             <ion-icon name="trash"></ion-icon>
           </ion-button>
@@ -74,15 +74,45 @@
           </div>
         </ion-item>
 
+
+
+        <ion-list class="feedbackRadios">
+          <ion-list-header>
+            <ion-label color="primary">
+              Feedback Compra
+            </ion-label>
+          </ion-list-header>
+
+          <ion-radio-group>
+            <ion-item>
+              <ion-label>Prazo Entrega</ion-label>
+              <ion-radio value="1"></ion-radio>
+              <ion-radio value="2"></ion-radio>
+              <ion-radio value="3"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+
+          <ion-radio-group>
+            <ion-item>
+              <ion-label>Comprometimento</ion-label>
+              <ion-radio value="1"></ion-radio>
+              <ion-radio value="2"></ion-radio>
+              <ion-radio value="3"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </ion-list>
+
+
+
       </ion-card-content>
     </ion-card>
 
   </ion-list>
 
-  <br/>
-  <br/>
-  <br/>
-  <br/>
+  <br />
+  <br />
+  <br />
+  <br />
 
   <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
       <ion-fab-button (click)="onLancarPedido()">
@@ -96,7 +126,7 @@
   <ion-toolbar>
     <ion-item>
       <ion-label></ion-label>
-      <ion-badge color="tertiary" slot="end">Saldo: R$ {{transfereFundos.vlSaldoLiquido}}</ion-badge>
+      <ion-badge color="primary" slot="end">Saldo: R$ {{transfereFundos.vlSaldoLiquido}}</ion-badge>
     </ion-item>
   </ion-toolbar>
 </ion-footer>

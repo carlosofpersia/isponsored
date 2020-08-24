@@ -222,3 +222,121 @@ $app->post('/auth/usuario/perfil',
     }
 });
 
+/**
+ * 
+ * http://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword/e-mail/carloseduardophp@gmail.com
+ */
+$app->get('/auth/usuario/forgotpassword/e-mail/{email}', function(
+        Request $request, Response $response, $args) use ($app) {
+
+    try {
+
+        $succes = true;
+        // $result = [];
+        
+/*
+        $requestParamter = $request->getParsedBody();
+        $txEmail =  $requestParamter['email'];
+        $id = $requestParamter['id'];
+ */
+        
+        $requestParamter = $request->getParsedBody();
+        $txEmail =  $args['email'];
+        
+        $dataHoraCompra = new \DateTime();
+        $id = $dataHoraCompra->getTimestamp();
+        //$id = $args['id'];
+
+        $result = sendVerificationEmail($txEmail,$id);
+
+        $message = "Ative sua nova senha atraves do link no seu e-mail";
+
+        echo json_encode([
+            'success'=>$succes,
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message'=>$message
+        ]);
+
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+/**
+ * 
+ * http://luzicity.com.br/app-sponsored/auth/usuario/resetpassword/e-mail/carloseduardophp@gmail.com
+ */
+$app->get('/auth/usuario/resetpassword/e-mail/{email}', function(
+        Request $request, Response $response, $args) use ($app) {
+
+    try {
+
+        $succes = true;
+        // $result = [];
+        
+/*
+        $requestParamter = $request->getParsedBody();
+        $txEmail =  $requestParamter['email'];
+        $id = $requestParamter['id'];
+ */
+        
+        $requestParamter = $request->getParsedBody();
+        $txEmail =  $args['email'];
+        
+        $dataHoraCompra = new \DateTime();
+        $id = $dataHoraCompra->getTimestamp();
+        //$id = $args['id'];
+
+        $result = sendVerificationEmail($txEmail,$id);
+
+        $message = "Ative sua nova senha atraves do link no seu e-mail";
+
+        echo json_encode([
+            'success'=>$succes,
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message'=>$message
+        ]);
+
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+
+function sendVerificationEmail($email, $id) {
+
+     $mail = new PHPMailer(true);
+     try {
+         
+         $nome = "Antonio Donizildo!";
+         $msg = "Bora bora!";
+         
+         $mail->isSendmail();
+         $mail->setFrom('sponsorme@luzicity.com.br', 'First Last');
+         $mail->addAddress('carloseduardophp@gmail.com', 'John Doe');
+         $mail->Subject = 'PHPMailer sendmail test';
+         $mail->msgHTML("<html>de: {$nome}<br/>email: {$email}<br/>mensagem: {$msg}</html>");
+         // $mail->msgHTML(file_get_contents('contents.html'), __DIR__);
+         $mail->AltBody = "OPA - de: {$nome}\nemail:{$email}\nmensagem: {$msg}";
+         
+         $mail->send();
+         return 'Message has been sent';
+     } catch (Exception $e) {
+         return 'Message could not be sent. Mailer Error: ' . $mail->ErrorInfo;
+     }
+
+     // ... builtdand return Slim's response
+     return $response;
+}

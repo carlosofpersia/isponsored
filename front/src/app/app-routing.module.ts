@@ -43,10 +43,6 @@ const routes: Routes = [
     path: 'esqueci-senha',
     loadChildren: () => import('./paginas/usuarios/esqueci-senha/esqueci-senha.module').then(m => m.EsqueciSenhaPageModule)
   },
-  {
-    path: 'lugares',
-    loadChildren: () => import('./paginas/lugares/lugares.module').then(m => m.LugaresPageModule)
-  },
   { path: 'empresas-listar',
     loadChildren: () => import('./paginas/empresas/listar/listar.module').then(m => m.ListarPageModule)
   },
@@ -67,7 +63,7 @@ const routes: Routes = [
     loadChildren: () => import('./paginas/contato/contato.module').then(m => m.ContatoPageModule)
   },
   {
-    path: 'vitrine-loja',
+    path: 'vitrine-loja/empresa/:cdEmpresa',
     loadChildren: () => import('./paginas/loja/comprar/comprar.module').then(m => m.ComprarPageModule)
   },
   {
@@ -77,6 +73,14 @@ const routes: Routes = [
   {
     path: 'servicos',
     loadChildren: () => import('./paginas/servicos/servicos.module').then( m => m.ServicosPageModule)
+  },
+  {
+    path: 'sponsorme',
+    loadChildren: () => import('./paginas/loja/sponsorme/sponsorme.module').then( m => m.SponsormePageModule)
+  },
+  {
+    path: 'picos',
+    loadChildren: () => import('./paginas/picos/picos.module').then( m => m.PicosPageModule)
   }
 ];
 

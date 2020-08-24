@@ -7,7 +7,7 @@
  * 
  */
 use \Essencials\Model\Empresa;
-use Essencials\Model\Produtos;
+use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
 use \Essencials\Model\Imagem;
 
@@ -19,9 +19,9 @@ class ApiVitrine {
         return [
             'cdProduto' => (int) $arr["id_produto"],
             'nuCodigo' => (int) $arr["nu_codigo"] ? $arr["nu_codigo"]: ($arr["tx_referencia"] ? $arr["tx_referencia"] : $arr["id_produto"]),
-            'cdEmpresa' => $arr["id_empresa"],
-            'cdUsuario' => $arr["id_usuario"],
-            'cdPedidoFormaCompra' => $arr["id_pedido_forma_compra"],
+            'cdEmpresa' => (int) $arr["id_empresa"],
+            'cdUsuario' => (int) $arr["id_usuario"],
+            'cdPedidoFormaCompra' => (int) $arr["id_pedido_forma_compra"],
             'noPedidoFormaCompra' => $arr["no_forma_compra"],
             'noProduto' => $arr["no_produto"],
             'txResumo' => $arr["tx_resumo"],
@@ -48,7 +48,6 @@ class ApiVitrine {
     }
     public static function arrCategorias($arr) {
         return [
-            'cdProduto' => (int) $arr["id_produto"],
             'cdCategoria' => (int) $arr["id_categoria"],
             'noCategoria' => $arr["no_categoria"]
         ];
@@ -119,8 +118,10 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
             $hasPedido['qtde'] = $qtd;
         }
 
+        $cdEmpresa = $arrEmpresas[0]['cdEmpresa'];
+        
         //produtos
-        $produtos = Produtos::listByEmpresa($arrEmpresas[0]['cdEmpresa']);
+        $produtos = Produtos::listByEmpresa($cdEmpresa);
         $arrProdutos = array_map(function($arr) use ($numPagina) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
@@ -143,9 +144,17 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
             $arrProdutos[$key]['arrCategorias'] = $arrCategorias[$cdProduto];
         }
 
+        $categorias = Empresa::listCategorias($cdEmpresa);
+        $arrEmpresas[0]['categorias'] = array_map(function($arr) use ($cdEmpresa) {
+            return [
+                'cdCategoria' => (int) $arr["id_categoria"],
+                'noCategoria' => $arr["no_categoria"]
+            ];
+        }, $categorias);
+
         //out
         echo json_encode([
-              'cdEmpresa' => $arrEmpresas[0]['cdEmpresa']
+              'empresaInicial' => $arrEmpresas[0]
             , 'empresas' => $arrEmpresas
             , 'imagensEmpresa' => $arrImagensEmpresa
             , 'pedido' => $hasPedido

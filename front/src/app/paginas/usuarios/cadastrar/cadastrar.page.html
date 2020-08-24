@@ -6,46 +6,101 @@
     <ion-title>Usuário</ion-title>
   </ion-toolbar>
 </ion-header>
-<ion-content>
-  <ion-list lines="full" class="ion-no-margin ion-no-padding">
-    <!--ion-list-header>Novo cadastro</ion-list-header-->
-    <ion-item>
-      <ion-label position="floating">Nome</ion-label>
-      <ion-input required [(ngModel)]="usuario.nome" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">E-mail</ion-label>
-      <ion-input required [(ngModel)]="usuario.email" type="email" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">CPF/CNPJ</ion-label>
-      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" [ngModelOptions]="{standalone: true}"
-        type="text" [brmasker]="{person: true}"></ion-input>
-    </ion-item>
-    <ion-item>
-      <ion-label position="floating">Telefone</ion-label>
-      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" [ngModelOptions]="{standalone: true}"
-        type="text" [brmasker]="{phone: true}"></ion-input>
-    </ion-item>
+<ion-content fullscreen class="ion-padding" scroll-y="true" scroll-x="false">
 
-    <ion-item>
-      <ion-label>Senha: </ion-label>
-      <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" [ngModelOptions]="{standalone: true}"
-        clearInput></ion-input>
-    </ion-item>
+  <form [formGroup]="registerForm">
 
-    <ion-item>
-      <ion-label>Re-senha: </ion-label>
-      <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" [ngModelOptions]="{standalone: true}"
-        type="password" clearInput></ion-input>
-    </ion-item>
+    <ion-list lines="full" class="ion-no-margin ion-no-padding">
 
-  </ion-list>
+      <!--ion-list-header>Novo cadastro</ion-list-header-->
 
-  <div class="ion-padding">
-    <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
-      <ion-icon slot="icon-only" name="save"></ion-icon> Criar conta
-    </ion-button>
-  </div>
+      <ion-item>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Nome:</ion-label>
+        <ion-input formControlName="noNome" [(ngModel)]="usuario.noNome"
+          [ngClass]="{ 'is-invalid': submitted && usuarioForm.noNome.errors }" 
+          type="text" clearInput>
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.noNome.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.noNome.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.noNome.errors.minlength">Proibido menor 3!</div>
+          <div *ngIf="usuarioForm.noNome.errors.maxlength">Proibido maior 80!</div>
+          <div *ngIf="usuarioForm.noNome.errors.pattern">Textos Simples!</div>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">E-mail:</ion-label>
+        <ion-input formControlName="txEmail" [(ngModel)]="usuario.txEmail"
+          [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" type="email" clearInput>
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.txEmail.errors.email">Invalido!</div>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Telefone:</ion-label>
+        <ion-input formControlName="txTelefoneCompleto" placeholder="(99) 99999-9999"
+          [(ngModel)]="usuario.txTelefoneCompleto" type="text" clearInput 
+          [ngClass]="{'is-invalid': submitted && usuarioForm.txTelefoneCompleto.errors}" 
+          [brmasker]="{phone: true}">
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.txTelefoneCompleto.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txTelefoneCompleto.errors.required">Obrigatorio!</div>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Data nascimento</ion-label>
+        <ion-input formControlName="dtNascimento" 
+        [ngClass]="{'is-invalid': submitted && usuarioForm.dtNascimento.errors}" 
+        [(ngModel)]="usuario.dtNascimento" type="text" clearInput
+          placeholder="31/12/1920" [brmasker]="{mask:'00/00/0000', len:10}"></ion-input>
+        <div *ngIf="submitted && usuarioForm.dtNascimento.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.dtNascimento.errors.required">Obrigatorio!</div>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Senha:</ion-label>
+        <ion-input formControlName="txSenha" placeholder="******" 
+        [ngClass]="{'is-invalid': submitted && usuarioForm.txSenha.errors}" 
+        [(ngModel)]="usuario.txSenha" type="password"
+          clearInput></ion-input>
+        <div *ngIf="submitted && usuarioForm.txSenha.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txSenha.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.txSenha.errors.minlength">Proibido menor 3!</div>
+          <div *ngIf="usuarioForm.txSenha.errors.maxlength">Proibido maior 80!</div>
+          <div *ngIf="usuarioForm.txSenha.errors.pattern">Textos Simples!</div>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Confirmar senha:</ion-label>
+        <ion-input formControlName="txResenha" placeholder="******" 
+        [ngClass]="{'is-invalid': submitted && usuarioForm.txResenha.errors}" 
+        [(ngModel)]="usuario.txResenha" type="password"
+          clearInput></ion-input>
+        <div *ngIf="submitted && usuarioForm.txResenha.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txResenha.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.txResenha.errors.inputSenhasNaoCoincidem">Senha diferente!</div>
+        </div>
+      </ion-item>
+
+
+
+    </ion-list>
+
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+        <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;Criar conta
+      </ion-button>
+    </div>
+
+  </form>
 
 </ion-content>

@@ -1,14 +1,17 @@
 
 /*
+
 ion-content {
     --background: url('/assets/templates/material-graphite.jpg') center !important; 
+    --ion-background-color: transparent !important;
+    --ion-background-size: cover;  
 }
 
-ion-content, ion-header,ion-footer {
+
+ion-content, ion-header, ion-footer {
     --ion-background-size: cover; 
     --ion-background-color: #656565;
 }
-
 
 ion-input {
     border-radius:7px;
@@ -22,3 +25,14 @@ ion-input {
     height: 54px;
 }
 */
+
+.is-invalid {
+    border-bottom: 1px solid #ea6153;
+}
+
+.invalid-feedback {
+    color: #ea6153;
+    position: relative;
+    float:left;
+    width: 100%;
+}

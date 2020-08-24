@@ -24,7 +24,7 @@ export class AppComponent {
     },
     {
       title: 'Lojas / Ofertas',
-      url: '/vitrine-loja',
+      url: '/vitrine-loja/empresa/all',
       icon: 'gift'
     },
     {
@@ -33,14 +33,14 @@ export class AppComponent {
       icon: 'cart'
     },
     {
+      title: 'Picos',
+      url: '/picos',
+      icon: 'pin'
+    },
+    {
       title: 'Perfil',
       url: '/usuario-tabs',
       icon: 'person'
-    },
-    {
-      title: 'Picos',
-      url: '/lugares',
-      icon: 'pin'
     },
     {
       title: 'Empresas',

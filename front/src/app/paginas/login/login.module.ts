@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
 
 import { IonicModule } from '@ionic/angular';
 
 import { LoginPage } from './login.page';
 import { HttpClientModule } from '@angular/common/http';
+import { IonicStorageModule } from '@ionic/storage';
 
 const routes: Routes = [
   {
@@ -20,9 +21,16 @@ const routes: Routes = [
     HttpClientModule,
     CommonModule,
     FormsModule,
+    ReactiveFormsModule.withConfig({ warnOnNgModelWithFormControl: 'never' }),
     IonicModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    IonicStorageModule.forRoot()
   ],
-  declarations: [LoginPage]
+  providers: [
+  ],
+  declarations: [LoginPage],
+  exports: [
+    FormsModule,
+    ReactiveFormsModule]
 })
-export class LoginPageModule {}
+export class LoginPageModule { }

@@ -6,9 +6,6 @@ use \Essencials\DB\Sql;
 use \Essencials\Model;
 
 class Produtos extends Model {
-    /*
-      INSERT INTO produto(id, id_empresa, id_usuario, id_imagem, nu_codigo, no_produto, nu_ncm, nu_codigo_barras, tx_referencia, tx_resumo, ds_produto, vl_produto, vl_promocional, vl_frete, largura, altura, comprimento, nu_peso, is_destaque, is_estoque, is_ativo, dt_datetime) VALUES ([value-1],[value-2],[value-3],[value-4],[value-5],[value-6],[value-7],[value-8],[value-9],[value-10],[value-11],[value-12],[value-13],[value-14],[value-15],[value-16],[value-17],[value-18],[value-19],[value-20],[value-21],[value-22])
-     */
 
     const SUCCESS = "ORDER-SUCCESS";
     const ERROR = "ORDER-ERROR";
@@ -156,7 +153,7 @@ class Produtos extends Model {
             $id = $this->_sql->insert($query, [
                           ':id_empresa'             => (int) $cdEmpresa
                         , ':id_usuario'             => (int) $cdUsuario
-                        , ':id_pedido_forma_compra' => $arrProduto['cdPedidoFormaCompra']
+                        , ':id_pedido_forma_compra' => (int) $arrProduto['cdPedidoFormaCompra']
                         , ':nu_codigo'              => $arrProduto['cdProduto']
                         , ':no_produto'             => $arrProduto['noProduto']
                         , ':nu_ncm'                 => ''

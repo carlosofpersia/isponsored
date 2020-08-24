@@ -140,7 +140,7 @@ export class AlterarPage implements OnInit {
 */
   }
 
-  async presentModalGoogleMaps(objEmpresa) {
+  async presentModalGoogleMaps(objEmpresa: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalGoogleMapsPage,
       componentProps: {}

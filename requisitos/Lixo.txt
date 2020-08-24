@@ -4,6 +4,196 @@
 
 
 
+
+
+https://www.leonelngande.com/directive-to-render-google-maps-direction-route-in-angular/
+
+https://github.com/kreait/slim-php-docker-starter
+
+
+
+
+https://medium.com/manacespereira/angular-ractiveforms-valida%C3%A7%C3%B5es-customizadas-com-formul%C3%A1rios-reativos-no-angular-6-3a3338f9add9
+
+
+
+
+https://www.npmjs.com/package/brmasker
+
+
+https://github.com/amarkes/brmasker4
+
+https://www.prestonlamb.com/blog/reactive-forms-benefits-validators
+https://stackabuse.com/angular-form-validation/
+
+https://demoiselle.gitbooks.io/documentacao-frontend/content/formularios.html
+
+https://medium.com/manacespereira/angular-ractiveforms-valida%C3%A7%C3%B5es-customizadas-com-formul%C3%A1rios-reativos-no-angular-6-3a3338f9add9
+
+
+
+?isVisibilidade=true&nome=cadu
+        
+        var_dump(file_get_contents("php://input"));
+        
+        parse_str($app->request->getBody(), $postVars); 
+        var_dump($postVars);
+        
+        
+        
+        var_dump($isVisibilidade);
+        
+        var_dump($request->put('nome'));
+
+        var_dump($app->request->put('nome'));
+
+
+
+
+
+
+
+
+
+
+
+
+/***********************************************************/
+
+
+
+      this.picosService.urlService.exibirLoading('Salvando visibilidade...');
+      this.picosService.http.put(url, params).subscribe((listDados: any) => {
+
+        console.log(listDados);
+        resolve(listDados);
+      }, (error: any) => {
+        console.warn(error);
+        reject(error);
+      });
+
+    let promise = new Promise((resolve, reject) => {
+      
+    });
+    promise.then((result: any) => {
+
+      console.log(result);
+
+      this.objPico.isVisibilidade = result.isVisibilidade;
+    }).catch((error: any) => {
+
+      console.error('Error: ' + error);
+      this.picosService.urlService.presentAlert("Error:", error);
+    }).finally(() => {
+
+      console.log("finally");
+      this.picosService.urlService.fecharLoding();
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/***********************************************************/
+
+
+
+
+
+
+      const markerOptions: MarkerOptions = {
+        // icon: coordinates.isEmpresa ? 'blue' : 'red' 'green',
+        // animation: GoogleMapsAnimation.DROP,
+        position: coordinates.coordinate,
+        icon: { url: urlImagem },
+        title: coordinates.noNome,
+        draggable: false,
+        snippet: coordinates.txDescricao,
+        cdPicoTipo: coordinates.cdPicoTipo,
+        cdPico: coordinates.cdPico,
+        noNome: coordinates.noNome,
+        descricao: coordinates.txDescricao
+      };
+
+
+
+
+
+
+
+/***********************************************************/
+
+
+   // https://luzicity.com.br/app-sponsored/picos/cd-usuario/14/tx-latitude/-16.211338/tx-longitude/-47.923605/pagina/0
+
+
+/*
+    this.objPico.txLatitude = -16.208874;
+    this.objPico.txLongitude = -47.927159;
+    let arrPicos: any = {
+    cdPico: this.objPico.cdPico,
+    coordinates: new LatLng(this.objPico.txLatitude, this.objPico.txLongitude),
+    nome: this.objPico.noNome,
+    descricao: this.objPico.txDescricao,
+    isEmpresa: this.objPico.isEmpresa
+    }
+    this.onPinMultiplePicos(arrPicos);
+
+    arrCoordinates.push(new LatLng(-16.208874, -47.927159));
+    arrCoordinates.push(new LatLng(-16.208879, -47.927378));
+    arrCoordinates.push(new LatLng(-16.212605, -47.929470));
+    arrCoordinates.push(new LatLng(-16.206165, -47.925666));
+    arrCoordinates.push(new LatLng(-16.205166, -47.924941));
+    arrCoordinates.push(new LatLng(-16.216103, -47.931704));
+    arrCoordinates.push(new LatLng(-16.223807, -47.936354));
+    arrCoordinates.push(new LatLng(-16.250330, -47.950816));
+    arrCoordinates.push(new LatLng(res.coords.latitude, res.coords.longitude));
+    this.onPinMultiplePicos(arrCoordinates);
+*/
+
+
+/***********************************************************/
+
+    <!--img [src]="imgSemFoto" *ngIf="listProdutos.arrImagem.length == 0" style="border-bottom: 1px solid #7E57FE;" class="img" *ngIf="photoService.arrPhoto.length == 0"-->
+
+
+
+<form action="http://localhost:8000" method="post" enctype="multipart/form-data">
+  <p><input type="text" name="nome" value="Tiago baitola">
+  <p><input type="file" name="suaImagem">
+  <p><button type="submit">Submit</button>
+</form>
+
+/***********************************************************/
+
+                $fileEncode = $post[' suaImagem'];
+                $namePhoto = md5(uniqid(rand(), true));
+                $extensao = 'png';
+                $fileName = $namePhoto . '.' . $extensao;
+                $binaryData = base64_decode($fileEncode, true);
+                if( !$binaryData ) {
+                    $encodeData = base64_encode(file_get_contents($fileEncode));
+                    $binaryData = base64_decode($encodeData);
+                }
+                if( is_dir($pathUpload) === false ) {
+                    mkdir($pathUpload);
+                }
+                $pathFull = $pathUpload . $fileName;
+                unlink($pathFull);
+                file_put_contents($pathFull, $binaryData);
+/***********************************************************/
+
+    
+
   customActionSheetOptions: any = {
     multiple: true,
     header: 'Colors',
@@ -206,3 +396,64 @@ this.http.put(url, JSON.stringify(data), requestOptions).subscribe((result: any)
 
 
 
+**********************************************************
+
+
+
+
+    const filePath = this.file.applicationDirectory + 'assets/pdf-pag-seguro';
+    console.log(filePath);
+    const newFilePath = this.file.applicationDirectory + 'assets/pdf-pag-seguro';
+    console.log(newFilePath);
+    
+
+
+    let options: DocumentViewerOptions = {
+      title: 'My PDF',
+      documentView:{closeLabel:''},
+      navigationView:{closeLabel:''},
+      email:{enabled:true},
+      print:{enabled:true},
+      openWith:{enabled:true},
+      bookmarks:{enabled:false},
+      search:{enabled:false},
+      autoClose:{onPause:false}
+    }
+    this.documentViewer.viewDocument(filePath + '/boleto1.pdf', 'application/pdf', options);
+
+
+    let fakeName = Date.now();
+    this.file.copyFile(filePath, 'boleto1.pdf', newFilePath, fakeName + '.pdf').then(result => {
+
+      console.log(result.nativeURL);
+      this.fileOpener.open(result.nativeURL, 'application/pdf').then((result) => {
+        console.log(despaymentlink);
+        console.log('fileOpener.success');
+        console.log(result);
+      }).catch((error: any) => {
+        console.log(despaymentlink);
+        console.log('fileOpener.error');
+        console.log(error);
+      })
+
+
+    }).catch((error: any) => {
+        console.log('copyFile.error');
+        console.log(error);
+    });
+
+
+
+
+    /*
+    this.fileOpener.open(despaymentlink, 'application/pdf').then((result) => {
+      
+      console.log(despaymentlink);
+      console.log('fileOpener.success');
+      console.log(result);
+    }).catch((error: any) => {
+      console.log(despaymentlink);
+      console.log('fileOpener.error');
+      console.log(error);
+    });
+    */

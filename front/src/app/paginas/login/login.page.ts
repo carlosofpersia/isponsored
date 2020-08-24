@@ -5,6 +5,9 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { PassIdService } from '../../provider/pass-id.service';
 import { Router } from '@angular/router';
 import { PagSeguroService } from '../../provider/pag-seguro.service';
+import { FormGroup, FormBuilder } from '@angular/forms';
+import { UsuariosService } from 'src/app/provider/usuarios.service';
+import { DataService } from 'src/app/provider/data.service';
 
 @Component({
   selector: 'app-login',
@@ -13,19 +16,34 @@ import { PagSeguroService } from '../../provider/pag-seguro.service';
 })
 export class LoginPage implements OnInit {
 
-  email: string;
-  password: string;
-  href: string;
+  private href: string;
+  public usuario: {
+    txEmail: string,
+    txSenha: string
+  } = {
+      txEmail: 'c26377573866200400986@sandbox.pagseguro.com.br',
+      txSenha: 'skater'
+    };
+
+  public submitted = false;
+  public usuarioForm: any;
+  public registerForm: FormGroup;
 
   constructor(public http: HttpClient,
-              public urlService: UrlService,
-              public navController: NavController,
-              public loading: LoadingController,
-              private passIdService: PassIdService,
-              private pagSeguroService: PagSeguroService,
-              private router: Router) {
-    this.email = 'c26377573866200400986@sandbox.pagseguro.com.br';
-    this.password = 'skater';
+    public urlService: UrlService,
+    public navController: NavController,
+    public loading: LoadingController,
+    private passIdService: PassIdService,
+    private pagSeguroService: PagSeguroService,
+    private router: Router,
+    public usuarioService: UsuariosService,
+    public formBuilder: FormBuilder,
+    public dataService: DataService) {
+
+    /*
+this.usuario.txEmail = 'c26377573866200400986@sandbox.pagseguro.com.br';
+this.usuario.txSenha = 'skater';
+*/
 
     this.href = this.router.url;
     const noRota = (this.router.url).substr(1, (this.router.url).length);
@@ -34,77 +52,68 @@ export class LoginPage implements OnInit {
     }
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.registerForm = this.formBuilder.group(this.usuarioService.validateLoginForm);
+  }
 
-  async onLogin() {
-
-    let isSuccess = true;
-    if ((this.email === undefined || this.email === '')
-      || (this.password === undefined || this.password === '')
-    ) {
-      isSuccess = false;
-      return this.urlService.presentAlert('Atenção!', 'Preencha todos os campos.');
+  async onLogin($event: any) {
+    console.log('onLogin');
+    this.submitted = true;
+    this.usuarioForm = this.registerForm.controls;
+    if (!this.registerForm.valid) {
+      return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
     }
 
-    if ( this.password.length < 6 ) {
-      isSuccess = false;
-      return this.urlService.presentAlert('Atenção!', 'Senha com problemas!');
-    }
+    this.urlService.exibirLoading('Verificando Login...');
+    const url: string = this.urlService.getUrl() + 'auth/usuario/login';
+    const params: any = { email: this.usuarioForm.txEmail.value, password: this.usuarioForm.txSenha.value };
+    this.http.post(url, params).subscribe(
+      (data: any) => {
+        if (data.success === true) {
+          this.submitted = false;
+          if (data.data.isAtivo) {
+            console.log(data);
 
-    if ((/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(this.email) === false) {
-      isSuccess = false;
-      return this.urlService.presentAlert('Atenção!', 'E-mail inválido.');
-    }
+            
 
-    if (isSuccess) {
-      this.urlService.exibirLoading('Verificando Login...');
-      const url: string = this.urlService.getUrl() + 'auth/usuario/login';
-      const params = {email: this.email, password: this.password};
-      this.http.post(url, params).subscribe(
-        (data: any) => {
-          this.urlService.fecharLoding();
-          if (data.success === true) {
-            if (data.data.isAtivo) {
+            /*
+             * User localStorage
+             * Implementar depois. e colocar a questao no
+             * AppComponents app.componentes para ele resolver no inicio, como se fosse um bootstrap.
+             * Fazendo a sessao o usuario nao precisa ficar autenticando todo tempo.
+             *
+             * if( localStorage.getItem('deslogado') === 'sim' ) {
+             * localStorage.setItem('deslogado', 'nao');
+             * location.reload();
+             * }
+             * if( localStorage.getItem('user_logado') != null) {
+             * console.log('autenticacao');
+             // this.autenticar();
+             * this.navController.navigateForward('home');
+             * }
+             *
+             *
+             localStorage.setItem('userData', data.data);
+             this.hasSessaoAtiva();
+             */
 
-              console.log(data);
-
-              /*
-               * User localStorage
-               * Implementar depois. e colocar a questao no
-               * AppComponents app.componentes para ele resolver no inicio, como se fosse um bootstrap.
-               * Fazendo a sessao o usuario nao precisa ficar autenticando todo tempo.
-               *
-               * if( localStorage.getItem('deslogado') === 'sim' ) {
-               * localStorage.setItem('deslogado', 'nao');
-               * location.reload();
-               * }
-               * if( localStorage.getItem('user_logado') != null) {
-               * console.log('autenticacao');
-               // this.autenticar();
-               * this.navController.navigateForward('home');
-               * }
-               *
-               *
-               localStorage.setItem('userData', data.data);
-               this.hasSessaoAtiva();
-               */
-
-              this.passIdService.setPassId(data.data);
-              this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
-              this.navController.navigateBack('home');
-            } else {
-              this.initDefault();
-              this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado. Resete a senha para voltar em \"Esqueci senha\"!');
-            }
+            this.passIdService.setPassId(data.data);
+            this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
+            this.navController.navigateBack('home');
           } else {
             this.initDefault();
-            this.urlService.presentAlert('Atenção!', data.message + '.');
+            this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado. Resete a senha para voltar em \"Esqueci senha\"!');
           }
-        }, (error: any) => {
+        } else {
           this.initDefault();
-          this.urlService.presentAlert('Erro FATAL!', error);
-        }, () => {});
-    }
+          this.urlService.presentAlert('Atenção!', data.message + '.');
+        }
+      }, (error: any) => {
+        this.initDefault();
+        this.urlService.presentAlert('Erro FATAL!', error);
+      }, () => {
+        this.urlService.fecharLoding();
+      });
   }
 
   /* Implementar depois a localStorage para um melhor manuseamento do tempo da sessao

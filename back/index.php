@@ -30,6 +30,7 @@ require_once("api-companies.php");
 require_once("api-vitrine.php");
 require_once("api-produtos.php");
 require_once("api-usuario.php");
+require_once("api-picos.php");
 //require_once("admin.php");
 //require_once("site.php");
 //require_once("admin-users.php");

@@ -1,7 +1,29 @@
 <ion-content>
 
   <ion-card class="welcome-card">
-    <ion-img src="/assets/icon/banner_001.png"></ion-img>
+
+
+
+    <ion-slides>
+      <ion-slide>
+        <ion-img src="/assets/templates/banner_001.png"></ion-img>
+      </ion-slide>
+      <ion-slide>
+        <ion-img src="/assets/templates/logo-luzicity.png"></ion-img>
+      </ion-slide>
+      <ion-slide>
+        <ion-img src="/assets/templates/material-graphite.jpg"></ion-img>
+      </ion-slide>
+      <ion-slide>
+        <ion-img src="/assets/templates/home.png"></ion-img>
+      </ion-slide>
+      <ion-slide>
+        <ion-img src="/assets/templates/IMG_0504.jpg"></ion-img>
+      </ion-slide>
+    </ion-slides>
+
+
+
     <ion-card-header>
       <ion-card-subtitle>Skateboarding SPONSOR-ME!</ion-card-subtitle>
       <ion-card-title>
@@ -9,22 +31,38 @@
       </ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-label position="floating">Login</ion-label>
-          <ion-input [(ngModel)]="email" type="text"></ion-input>
-        </ion-item>
-        <ion-item>
-          <ion-label position="floating">Senha</ion-label>
-          <ion-input [(ngModel)]="password" type="password"></ion-input>
-        </ion-item>
-      </ion-list>
-      <div>
-        <ion-button expand="block" (click)="onLogin()" type="submit">
-          Acessar
-          <ion-icon name="log-in"></ion-icon>
-        </ion-button>
-      </div>
+      <form [formGroup]="registerForm">
+        <ion-list>
+          <ion-item>
+            <ion-label position="floating">Login:</ion-label>
+            <ion-input formControlName="txEmail" 
+            [ngClass]="{ 'is-invalid': submitted && usuarioForm.txEmail.errors }" 
+            [(ngModel)]="usuario.txEmail" type="text"></ion-input>
+            <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
+              <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>
+              <div *ngIf="usuarioForm.txEmail.errors.email">Invalido!</div>
+            </div>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Senha:</ion-label>
+            <ion-input formControlName="txSenha" 
+            [ngClass]="{ 'is-invalid': submitted && usuarioForm.txSenha.errors }" 
+            [(ngModel)]="usuario.txSenha" type="password"></ion-input>
+            <div *ngIf="submitted && usuarioForm.txSenha.errors" class="invalid-feedback">
+              <div *ngIf="usuarioForm.txSenha.errors.required">Obrigatorio!</div>
+              <div *ngIf="usuarioForm.txSenha.errors.minlength">Proibido menor 3!</div>
+              <div *ngIf="usuarioForm.txSenha.errors.maxlength">Proibido maior 80!</div>
+              <div *ngIf="usuarioForm.txSenha.errors.pattern">Textos Simples!</div>
+            </div>
+          </ion-item>
+        </ion-list>
+        <div>
+          <ion-button expand="block" (click)="onLogin($event)">
+            Acessar
+            <ion-icon name="log-in"></ion-icon>
+          </ion-button>
+        </div>
+      </form>
     </ion-card-content>
   </ion-card>
 
@@ -55,7 +93,7 @@
 
     <ion-buttons slot="end">
       <ion-button (click)="onEsqueciSenha()" title="Esqueci Senha">
-          <ion-icon name="lock-closed"></ion-icon>
+        <ion-icon name="lock-closed"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>

@@ -160,7 +160,7 @@ export class MeusPedidosPage implements OnInit {
   }
 
   public onLancarPedido() {
-    return this.navController.navigateRoot('vitrine-loja');
+    return this.navController.navigateRoot('vitrine-loja/empresa/all');
   }
 
   async presentModalProdutos(listProdutos) {

@@ -51,7 +51,7 @@ export class EmpresasService {
     isAtivo: false,
     arrCategorias: [],
     arrImagem: [],
-    cdPedidoFormaCompra: '',
+    cdPedidoFormaCompra: 0,
     noPedidoFormaCompra: ''
   };
 
@@ -116,7 +116,7 @@ export class EmpresasService {
       this.objProduto.isAtivo = false;
       this.objProduto.arrCategorias = [];
       this.objProduto.arrImagem = [];
-      this.objProduto.cdPedidoFormaCompra = '';
+      this.objProduto.cdPedidoFormaCompra = 0;
       this.objProduto.noPedidoFormaCompra = '';
       return this.objProduto;
   }

@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
-import { AlertController, LoadingController, NavController } from '@ionic/angular';
-import { UrlService } from './url.service';
-import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
-import { PassIdService } from './pass-id.service';
+import { Validators, FormBuilder } from '@angular/forms';
+import { ValidacoesFormService } from './validacoes.form.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,18 +12,19 @@ export class UsuariosService {
     usuario: {
       cdUsuario: string,
       isAtivo: boolean,
-      nome: string,
-      cpf: string,
-      email: string,
+      noNome: string,
+      nuCpf: string,
+      txEmail: string,
       dtNascimento: string,
-      descricao: string,
-      telefone: {
+      txSobremim: string,
+      txTelefoneCompleto: any,
+      txTelefone: {
         id: string,
         ddd: string,
         telefone: string,
         ramal: string
       },
-      endereco: {
+      txEndereco: {
         postalCode: string,
         street: string,
         number: string,
@@ -34,11 +33,40 @@ export class UsuariosService {
         city: string,
         state: string,
         country: string
-      }
+      },
+      txSenha: string,
+      txResenha: string
     }
   };
 
-  public isReturnSuccess: boolean;
+  public validateUsuarioForm: any = {
+    noNome: ['', Validators.compose([Validators.required
+      , Validators.minLength(3)
+      , Validators.maxLength(80)
+      , Validators.pattern('.+')])],
+    txEmail: ['', Validators.compose([Validators.required, Validators.email])],
+    txTelefoneCompleto: ['', Validators.compose([Validators.required])],
+    dtNascimento: ['', Validators.compose([Validators.required])],
+    txSenha: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(12)])],
+    txResenha: ['', Validators.compose([Validators.required])]
+  };
 
-  constructor() {}
+  public validateLoginForm: any = {
+    txEmail: ['', Validators.compose([Validators.required, Validators.email])],
+    txSenha: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(12)])]
+  };
+
+  public validateEsqueciSenhaForm: any = {
+    txEmail: ['', Validators.compose([Validators.required, Validators.email])]
+  };
+
+  constructor() { }
+
+  public getFormBuild(formBuilder: FormBuilder): any {
+    return formBuilder.group(this.validateUsuarioForm,
+      {
+        validator: ValidacoesFormService.senhasCombinam
+      });
+  };
+
 }

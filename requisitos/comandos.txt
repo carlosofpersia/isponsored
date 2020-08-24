@@ -1,8 +1,48 @@
 
 
 
-export ANDROID_SDK_ROOT=/usr/lib/android-sdk in your ~/.bashrc or /etc/profile
+coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
 
+$ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
+
+$ ionic doctor check
+
+    $ npm uninstall --save npm
+    $ ionic config set -g doctor.issues.npm-installed-locally.ignored true (ignore this issue in the future)
+    $ ionic doctor treat npm-installed-locally (attempt to fix this issue)
+    $ ionic config set -g doctor.issues.git-not-used.ignored true
+    $ export ANDROID_SDK_ROOT=/usr/lib/android-sdk in your ~/.bashrc or /etc/profile
+    $ npm uninstall -g cordova
+    $ npm install -g cordova@latest
+    $ ionic cordova platform rm android
+    $ ionic cordova platform add android
+
+    //package.json
+    "cordova-plugin-image-picker": "1.1.3",
+    "cordova-plugin-telerik-imagepicker": "git+https://github.com/Telerik-Verified-Plugins/ImagePicker.git",
+    "de.sitewaerts.cordova.documentviewer": "^0.2.2",
+
+    cordova plugin rm cordova-plugin-telerik-imagepicker
+    cordova plugin rm de.sitewaerts.cordova.documentviewer
+
+
+
+export ANDROID_HOME=/home/carloss/Android/Sdk
+export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+/home/carloss/.nvm/versions/node/v13.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:$JAVA_HOME/bin:/snap/bin
+
+
+
+$ ionic cordova build android --release
+
+export ANDROID_HOME=/home/carloss/Android/Sdk
+export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+
+/******************************************/
+
+
+
+* verificar sobre frete: https://github.com/Deividy/frete
 
 
 carloss@Carloss MINGW64 /c/Desenvolvimento/iSponsored/front (feature/vitrine)
@@ -16,10 +56,11 @@ $ ionic  deploy add
 $ ionic deploy configure
 
 
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export PATH=$JAVA_HOME/bin:$PATH
 
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
+export ANDROID_HOME=/home/carloss/Android/Sdk
 export PATH=$ANDROID_SDK_ROOT/tools:$PATH
 
 echo $JAVA_HOME
@@ -90,6 +131,7 @@ https://dashboard.ionicframework.com/
 -- zerar tudo
 $ rm -rf node_modules/ package-lock.json plugins/ platforms/
 
+$ ionic repair
 
 --cordova install
 
@@ -218,4 +260,9 @@ http://editor.swagger.io/
 http://localhost:8100/login
 
 
-curl -H "Content-Type: application/json" -X POST -d '{"username":"xyz","password":"xyz"}' https://luzicity.com.br/app-sponsored/produtos/empresa/2/produto/salvar-cadastro
+curl -H "Content-Type: application/json" -X PUT -d '{"nome":"Carlos Eduardo","id":14}' https://luzicity.com.br/app-sponsored/picos/cd-usuario/14
+
+
+curl -H "Content-Type: application/json" -X POST -d '{"isVisibilidade":true,"cdUsuario":14, "txLatitude": "-16.2144549", "txLongitude": "-47.9317246"}' https://luzicity.com.br/app-sponsored/picos/salvar/cd-usuario/14
+
+
