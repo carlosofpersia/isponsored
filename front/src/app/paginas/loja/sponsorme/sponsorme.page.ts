@@ -28,6 +28,11 @@ export class SponsormePage implements OnInit {
     }
   }
 
+  onOpenDocument(produto: any) {
+    console.warn('onOpenDocument');
+    console.log(produto);
+  }
+
   ngOnInit() {
     this.produto = this.lojaService.params.produto;
   }

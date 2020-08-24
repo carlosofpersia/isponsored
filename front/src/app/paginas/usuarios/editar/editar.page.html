@@ -26,30 +26,30 @@
     <!--ion-list-header>Editar</ion-list-header-->
     <ion-item>
       <ion-label position="floating">Nome</ion-label>
-      <ion-input required [(ngModel)]="usuario.nome" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+      <ion-input required [(ngModel)]="usuario.nome" type="text" clearInput></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="floating">E-mail</ion-label>
-      <ion-input required [(ngModel)]="usuario.email" type="email" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+      <ion-input required [(ngModel)]="usuario.email" type="email" clearInput></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="fixed">CPF</ion-label>
-      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" maxlength="14" [ngModelOptions]="{standalone: true}"
+      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" maxlength="14" 
         type="text" [brmasker]="{person: true}"></ion-input>
     </ion-item>
 
     <ion-item>
       <ion-label position="floating">Telefone</ion-label>
-      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" [ngModelOptions]="{standalone: true}"
+      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" 
         type="text" [brmasker]="{phone: true}"></ion-input>
     </ion-item>
 
     <ion-item>
         <ion-label position="floating">Data Nascimento:</ion-label>
         <ion-datetime displayFormat="DD/MM/YYYY" placeholder="usuario.dtNascimento" [(ngModel)]="usuario.dtNascimento"
-          [ngModelOptions]="{standalone: true}"></ion-datetime>
+          ></ion-datetime>
       </ion-item>
 
     <ion-item>
@@ -87,13 +87,13 @@
 
     <!--ion-item>
         <ion-label>Senha: </ion-label>
-        <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" [ngModelOptions]="{standalone: true}"
+        <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" 
           clearInput></ion-input>
       </ion-item>
   
       <ion-item>
         <ion-label>Re-senha: </ion-label>
-        <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" [ngModelOptions]="{standalone: true}"
+        <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" 
           type="password" clearInput></ion-input>
       </ion-item-->
 

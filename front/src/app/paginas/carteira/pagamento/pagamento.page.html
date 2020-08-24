@@ -25,7 +25,7 @@
         <ion-label position="fixed">
           * Add Valor:</ion-label>
         <ion-input required clearInput placeholder="0,00" (change)="onChangeValueAfter(pagSeguro.vlTotal)" type="text" [brmasker]="{money:true}"
-          [ngModelOptions]="{standalone: true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
+          [(ngModel)]="pagSeguro.vlTotal"></ion-input>
       </ion-item>
 
       <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
@@ -56,7 +56,7 @@
   </ion-card>
 
   <div class="pagseguro" *ngIf="pagSeguro.isActive">
-    <ion-segment (ionChange)="onSegment()" color="primary" [(ngModel)]="loadings.paymentMethod" [ngModelOptions]="{standalone: true}">
+    <ion-segment (ionChange)="onSegment()" color="primary" [(ngModel)]="loadings.paymentMethod" >
 
       <ion-segment-button value="0">
         <ion-icon name="barcode"></ion-icon>
@@ -94,19 +94,19 @@
 
             <ion-item>
               <ion-label position="stacked">CPF do titular:</ion-label>
-              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.boleto.documentoCpf" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.boleto.documentoCpf" 
                 type="text" [brmasker]="{person: true}"></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="fixed">Data Nascimento:</ion-label>
               <ion-datetime displayFormat="DD/MM/YYYY" placeholder="pagSeguro.boleto.dtNascimento" [(ngModel)]="pagSeguro.boleto.dtNascimento"
-                [ngModelOptions]="{standalone: true}"></ion-datetime>
+                ></ion-datetime>
             </ion-item>
 
             <ion-item>
               <ion-label position="floating">Telefone</ion-label>
-              <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="pagSeguro.boleto.telefone" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="pagSeguro.boleto.telefone" 
                 type="text" [brmasker]="{phone: true}"></ion-input>
             </ion-item>
 
@@ -138,32 +138,32 @@
             <ion-item>
               <ion-label position="floating">Número do cartão:</ion-label>
               <ion-input required [(ngModel)]="pagSeguro.creditCard.cardNumber" (keydown)="onBandeiraCartaoCredito($event)" type="text"
-                placeholder="5127 0701 0212 7123" [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" [ngModelOptions]="{standalone: true}"
+                placeholder="5127 0701 0212 7123" [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" 
                 clearInput></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="floating">Nome impresso no cartão:</ion-label>
-              <ion-input required [(ngModel)]="pagSeguro.creditCard.nome" type="text" maxlength="60" [ngModelOptions]="{standalone: true}"
+              <ion-input required [(ngModel)]="pagSeguro.creditCard.nome" type="text" maxlength="60" 
                 clearInput></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked">CPF do titular:</ion-label>
-              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.creditCard.documentoCpf" [ngModelOptions]="{standalone: true}"
+              <ion-input required clearInput placeholder="999.999.999-99" maxlength="14" [(ngModel)]="pagSeguro.creditCard.documentoCpf" 
                 type="text" [brmasker]="{person: true}"></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="fixed">Val. Mês Ano:</ion-label>
               <ion-datetime displayFormat="MM/YYYY" [min]="loadings.dateMin" slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.dtMesAnoExp"
-                [ngModelOptions]="{standalone: true}"></ion-datetime>
+                ></ion-datetime>
             </ion-item>
 
             <ion-item>
               <ion-label position="fixed">CVV:</ion-label>
               <ion-input required placeholder="000" slot="end" [(ngModel)]="pagSeguro.creditCard.cvv" type="tel" maxlength="{{pagSeguro.creditCard.configs.brand.cvvSize ? pagSeguro.creditCard.configs.brand.cvvSize : 6}}"
-                [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+                clearInput></ion-input>
             </ion-item>
 
             <ion-item>

@@ -19,6 +19,9 @@ export class ModalGoogleMapsPage implements OnInit {
   @ViewChild('map') mapElement: ElementRef;
   public map: GoogleMap;
 
+
+  public objEmpresa: any;
+
   constructor(private navParams: NavParams,
     private geoLoc: Geolocation,
     private modalCtrl: ModalController) {

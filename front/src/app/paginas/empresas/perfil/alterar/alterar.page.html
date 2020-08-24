@@ -77,25 +77,25 @@
           <ion-item>
             <ion-label position="floating">Nome Fantasia</ion-label>
             <ion-input formControlName="noFantasia" 
-            required [(ngModel)]="objEmpresa.noFantasia" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+            required [(ngModel)]="objEmpresa.noFantasia" type="text"  clearInput></ion-input>
           </ion-item>
 
           <ion-item>
             <ion-label position="floating">Razao Social</ion-label>
             <ion-input formControlName="noRazaoSocial" 
-            required [(ngModel)]="objEmpresa.noRazaoSocial" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+            required [(ngModel)]="objEmpresa.noRazaoSocial" type="text"  clearInput></ion-input>
           </ion-item>
       
           <ion-item>
             <ion-label position="fixed">CNPJ</ion-label>
-            <ion-input formControlName="nuCnpjCpf" required clearInput placeholder="99.999.999/9999-99" [(ngModel)]="objEmpresa.nuCnpjCpf" maxlength="18" [ngModelOptions]="{standalone: true}" type="text" [brmasker]="{person: true}"></ion-input>
+            <ion-input formControlName="nuCnpjCpf" required clearInput placeholder="99.999.999/9999-99" [(ngModel)]="objEmpresa.nuCnpjCpf" maxlength="18"  type="text" [brmasker]="{person: true}"></ion-input>
           </ion-item>
 
       
           <ion-item>
             <ion-label position="floating">Informacoes</ion-label>
             <ion-input formControlName="txInscricao" 
-            required [(ngModel)]="objEmpresa.txInscricao" type="text" [ngModelOptions]="{standalone: true}" clearInput></ion-input>
+            required [(ngModel)]="objEmpresa.txInscricao" type="text"  clearInput></ion-input>
           </ion-item>
       
           <ion-item>
@@ -125,7 +125,7 @@
       <ion-item>
         <ion-label position="floating">Telefone</ion-label>
         <ion-input formControlName="nuTelefone" 
-        required clearInput maxlength="15" placeholder="(99) 99999-9999" [(ngModel)]="objEmpresa.nuTelefone" [ngModelOptions]="{standalone: true}" type="text" [brmasker]="{phone: true}"></ion-input>
+        required clearInput maxlength="15" placeholder="(99) 99999-9999" [(ngModel)]="objEmpresa.nuTelefone"  type="text" [brmasker]="{phone: true}"></ion-input>
       </ion-item>
 
     </ion-list>

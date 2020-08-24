@@ -39,7 +39,7 @@ export class AlterarPage implements OnInit {
               private enderecoService: EnderecoService,
               private navController: NavController,
               private modalController: ModalController,
-              private photoService: PhotoService,
+              public photoService: PhotoService,
               private passIdService: PassIdService,
               private googleMapsService: GoogleMapsService,
               public formBuilder: FormBuilder) {
@@ -161,6 +161,12 @@ export class AlterarPage implements OnInit {
     this.signupSlider.getActiveIndex().then((value: any) => {
       this.indexSignupSlider = value;
     });
+  }
+  
+  public onTrashPicture(i: number) {
+
+    console.warn('onTrashPicture');
+    console.log('index: ' + i);
   }
 
 }
