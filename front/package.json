@@ -4,9 +4,10 @@
   "author": "Carlos Eduardo dos Santos",
   "homepage": "https://luzicity.com.br",
   "scripts": {
+    "clean": "ionic-app-scripts clean",
     "ng": "ng",
     "start": "ng serve --proxy-config proxy.conf.json",
-    "build": "ng build",
+    "build": "ionic-app-scripts build --prod",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"
@@ -39,6 +40,7 @@
     "@types/google-maps": "^3.2.2",
     "br-mask": "0.0.7",
     "com-badrit-base64": "0.2.0",
+    "cordova": "^10.0.0",
     "cordova-androidx-build": "^1.0.3",
     "cordova-browser": "^6.0.0",
     "cordova-plugin-advanced-http": "^2.5.1",
@@ -123,9 +125,9 @@
         "PHOTO_LIBRARY_USAGE_DESCRIPTION": "your message image-picker"
       },
       "cordova-plugin-ionic": {
-        "APP_ID": "sponsored",
-        "CHANNEL_NAME": "Master",
-        "UPDATE_METHOD": "auto",
+        "APP_ID": "510a4f",
+        "CHANNEL_NAME": "feature/vitrine",
+        "UPDATE_METHOD": "background",
         "MAX_STORE": "2",
         "MIN_BACKGROUND_DURATION": "30",
         "UPDATE_API": "https://api.ionicjs.com"

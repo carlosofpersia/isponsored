@@ -8,11 +8,6 @@
 </ion-header>
 <ion-content>
 
-  <!--ion-toolbar color="danger">
-    <ion-title>Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-  </ion-toolbar>
-  <ion-img src="../../assets/icon/construcao.png"></ion-img-->
-
   <ion-card>
     <ion-card-header>
       <ion-card-subtitle>Skateboarding SPONSOR-ME!</ion-card-subtitle>
@@ -23,7 +18,23 @@
     <ion-card-content>
       <form [formGroup]="registerForm">
         <ion-list>
+          
           <ion-item>
+            <ion-label position="floating">Nome:</ion-label>
+            <ion-input formControlName="noNome" [(ngModel)]="usuario.noNome"
+            [ngClass]="{ 'is-invalid': submitted && usuarioForm.noNome.errors }" 
+            type="text" clearInput>
+          </ion-input>
+          <div *ngIf="submitted && usuarioForm.noNome.errors" class="invalid-feedback">
+            <div *ngIf="usuarioForm.noNome.errors.required">Obrigatorio!</div>
+            <div *ngIf="usuarioForm.noNome.errors.minlength">Proibido menor 3!</div>
+            <div *ngIf="usuarioForm.noNome.errors.maxlength">Proibido maior 80!</div>
+            <div *ngIf="usuarioForm.noNome.errors.pattern">Textos Simples!</div>
+          </div>
+        </ion-item>
+        
+        
+        <ion-item>
             <ion-label position="floating">E-mail:</ion-label>
             <ion-input formControlName="txEmail" 
             [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" 

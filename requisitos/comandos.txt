@@ -1,6 +1,21 @@
 
 
 
+build prod
+sudo vi /etc/environment
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
+export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
+export ANDROID_HOME=/home/carloss/Android/Sdk
+ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
+
+assinando apk
+* verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
+jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
+
+* alinha para producao
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV1.apk
+
+
 coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
 
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
@@ -27,15 +42,27 @@ $ ionic doctor check
 
 
 
+
+
 export ANDROID_HOME=/home/carloss/Android/Sdk
+export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
 /home/carloss/.nvm/versions/node/v13.13.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:$JAVA_HOME/bin:/snap/bin
 
+/*
+ * em: build.gradle mudar de 4.0.0 para 3.5.0
+ * classpath 'com.android.tools.build:gradle:4.0.0' -> classpath 'com.android.tools.build:gradle:3.5.0'
+ * Change your classpath version to 3.5.0 inside your build.gradle, project level.
+dependencies {
+        classpath 'com.android.tools.build:gradle:3.5.0'
+}
 
+*/
 
-$ ionic cordova build android --release
+$ ionic cordova build android --release --verbose
 
 export ANDROID_HOME=/home/carloss/Android/Sdk
+export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_SDK_ROOT=/usr/lib/android-sdk
 
 /******************************************/
@@ -67,6 +94,9 @@ echo $JAVA_HOME
 echo $ANDROID_SDK_ROOT
 echo $PATH
 
+sudo vi /etc/environment
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:$JAVA_HOME/bin:$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools/30.0.0-rc4"
+
 
 flow team
 
@@ -91,7 +121,7 @@ ionic cordova emulate android -lcs
 ionic cordova platform add android
 ionic cordova resources android --force
 npm i -g cordova-res
-ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsor-me --type=ionic-angular
+ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
 
 ionic cordova build android --prod --verbose --release --l
@@ -127,6 +157,14 @@ controle de build e versao IONIC
 https://dashboard.ionicframework.com/
 
 ----------------------------------------------------------------------
+
+npm cache clean -f
+npm install npm -g
+npm uninstall node
+apt-get purge npm
+apt-get install npm
+npm install node -g
+
 
 -- zerar tudo
 $ rm -rf node_modules/ package-lock.json plugins/ platforms/
@@ -266,3 +304,12 @@ curl -H "Content-Type: application/json" -X PUT -d '{"nome":"Carlos Eduardo","id
 curl -H "Content-Type: application/json" -X POST -d '{"isVisibilidade":true,"cdUsuario":14, "txLatitude": "-16.2144549", "txLongitude": "-47.9317246"}' https://luzicity.com.br/app-sponsored/picos/salvar/cd-usuario/14
 
 
+
+curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@gmail.com","timestamp":"1598314738"}' http://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
+
+//
+
+
+
+https://webdesign.tutsplus.com/pt/articles/build-an-html-email-template-from-scratch--webdesign-12770
+https://getbootstrap.com/2.0.2/components.html

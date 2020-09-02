@@ -8,6 +8,21 @@ use \Essencials\Model;
 class Usuarios extends Model
 {
 
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        if( $sql ) {
+            $this->_sql = $sql;
+        } else {
+            $this->_sql = new Sql();
+        }
+        
+    }
+
     private static $_SQL_USUARIO = "SELECT  usu.id as id_usuario
                                           , usu.no_nome
                                           , usu.nu_cpf
@@ -54,4 +69,167 @@ class Usuarios extends Model
 
         return $results;
     }
+
+    public static function getMail($email)
+    {
+        $query = " SELECT email.id as id_acesso_email
+                        , email.id_usuario
+                        , email.tx_email
+                        , email.tx_login
+                        , email.tx_password
+                        , email.is_main
+                        , usuario.no_nome
+                        , usuario.is_ativo as is_usuario_ativo
+                        , email.tx_token_timestamp
+                        , email.dt_datetime
+                     FROM usuario 
+	       INNER JOIN acesso_emails as email ON email.id_usuario = usuario.id
+                    WHERE email.tx_email = :txEmail
+                    LIMIT 1 ";
+
+        $sql = new Sql();
+        $results = $sql->select($query, [':txEmail' => $email]);
+
+        return $results;
+    }
+
+    public function salvarUsuario ($objEmail) {
+        try {
+
+            $this->getBegin();
+            $queryInsertUsu = " INSERT INTO usuario (no_nome
+                                                    , dt_nascimento
+                                                    , is_ativo
+                                                    , dt_datetime 
+                                            ) VALUES (:noNome
+                                                    , :dtNascimento
+                                                    , 0
+                                                    , CURRENT_TIMESTAMP() )";
+
+            $idUsuario = $this->_sql->insert($queryInsertUsu, [
+                ':noNome' => $objEmail->noNome
+              , ':dtNascimento' => $objEmail->dtNascimento
+            ]);
+
+            $txTelefoneCompleto = preg_replace("/[^0-9]/", "", $objEmail->txTelefoneCompleto);
+            $txDdd = substr($txTelefoneCompleto, 0, 2);
+            $txTelefone = substr($txTelefoneCompleto, 2);
+
+            $queryInsertTel = " INSERT INTO telefone (tx_ddd
+                                                    , tx_telefone
+                                                    , id_usuario
+                                                    , is_main
+                                                    , dt_datetime 
+                                                ) VALUES (
+                                                      :txDdd
+                                                    , :txTelefone
+                                                    , :idUsuario
+                                                    , 1
+                                                    , CURRENT_TIMESTAMP() )";
+
+            $idTelefone = $this->_sql->insert($queryInsertTel, [
+                ':txDdd' => $txDdd
+              , ':txTelefone' => $txTelefone
+              , ':idUsuario' => $idUsuario
+            ]);
+
+            $queryInsertEmail = " INSERT INTO acesso_emails ( id_auth_strategy_tipo
+                                                            , id_usuario
+                                                            , tx_email
+                                                            , tx_login
+                                                            , tx_password
+                                                            , tx_token_timestamp
+                                                            , is_main
+                                                            , dt_datetime
+                                                        ) VALUES ( 1
+                                                            , :idUsuario
+                                                            , :txEmail
+                                                            , :txLogin
+                                                            , :txPassword
+                                                            , :txTokenTimestamp
+                                                            , 1
+                                                            , CURRENT_TIMESTAMP() )";
+
+            $idEmail = $this->_sql->insert($queryInsertEmail, [
+                      ':txEmail' => $objEmail->txEmail
+                    , ':txLogin' => $objEmail->txEmail
+                    , ':txPassword' => md5($objEmail->txSenha)
+                    , ':idUsuario' => $idUsuario
+                    , ':txTokenTimestamp' => $objEmail->txTokenTimestamp
+            ]);
+
+            $this->getCommit();
+            return $idUsuario;
+        } catch (\Exception $ex) {
+
+            $this->getRollback();
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public function resalvarUsuario ($objEmail) {
+        try {
+            $this->getBegin();
+            $queryUpdate = " UPDATE acesso_emails set 
+                                    tx_token_timestamp = :txTokenTimestamp
+                                  , dt_datetime = CURRENT_TIMESTAMP()
+                              WHERE tx_email = :txEmail ";
+
+            $this->_sql->query($queryUpdate, [':txEmail' => $objEmail->txEmail
+                    , ':txTokenTimestamp' => $objEmail->txTokenTimestamp]);
+
+            $this->getCommit();
+        } catch (\Exception $ex) {
+
+            $this->getRollback();
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public function ativarUsuario ($objEmail) {
+        try {
+            $this->getBegin();
+            
+            $queryUsuario = " UPDATE usuario set 
+                                    is_ativo = 1
+                                  , dt_datetime = CURRENT_TIMESTAMP()
+                              WHERE id = :idUsuario ";
+            
+            $this->_sql->query($queryUsuario, [':idUsuario' => $objEmail->idUsuario]);
+
+            $queryEmail = " UPDATE acesso_emails set 
+                                    tx_token_timestamp = :txTokenTimestamp
+                                  , is_main = 1
+                                  , dt_datetime = CURRENT_TIMESTAMP()
+                              WHERE id = :idAcessoEmail ";
+
+            $this->_sql->query($queryEmail, [
+                      ':idAcessoEmail' => $objEmail->idAcessoEmail
+                    , ':txTokenTimestamp' => $objEmail->txTokenTimestamp]);
+
+            $this->getCommit();
+        } catch (\Exception $ex) {
+
+            $this->getRollback();
+            throw new \Exception($ex->getMessage());
+        }
+    }
+    
+    
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
+    }
+    
+
 }

@@ -56,36 +56,33 @@ export class CadastrarPage implements OnInit {
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
 
-    console.log(this.usuarioForm);
-
     if( !this.registerForm.valid ) {
       return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
     }
-
+    
     let data = this.usuario;
-    console.log(data);
+    data.noNome = this.usuarioForm.noNome.value;
+    data.txEmail = this.usuarioForm.txEmail.value;
+    data.txTelefoneCompleto = this.usuarioForm.txTelefoneCompleto.value;
+    data.dtNascimento = this.usuarioForm.dtNascimento.value;
+    data.txSenha = this.usuarioForm.txSenha.value;
+    data.txResenha = this.usuarioForm.txResenha.value;
 
-    //curl -H "Content-Type: application/json" -X POST -d '{"nome":"Sr. Donizildo", "telefone":"61996711594", "cpf":"97714267100","email":"carloseduardophp@gmail.com", "senha": "senha", "resenha":"senha"}' https://www.luzicity.com.br/public/i-pedidos/usuario/save-novo.php
-
-
-/*
-
-    const url: string = this.urlService.getUrl() + 'usuario/save-novo.php';
-    this.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
+    const url: string = this.urlService.getUrl() + 'auth/usuario/novo';
+    console.log(url);
+    this.http.post(url, data).subscribe((result: any) => {
       const success = result;
       if( success.success ) {
         this.urlService.presentAlert('Sucesso!', success.message);
-        return this.navController.navigateRoot('home');
+        // return this.navController.navigateRoot('home');
       } else {
-        this.urlService.presentAlert('Problema!', success.message);
+        this.urlService.presentAlert('Atencao!', success.message);
       }
     }, (error: any) => {
         console.log('error!');
         const success = error;
         this.urlService.presentAlert('Error!', success.message);
       });
-
-*/
   }
 
 

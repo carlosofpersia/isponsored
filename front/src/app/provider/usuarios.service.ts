@@ -57,6 +57,10 @@ export class UsuariosService {
   };
 
   public validateEsqueciSenhaForm: any = {
+    noNome: ['', Validators.compose([Validators.required
+      , Validators.minLength(3)
+      , Validators.maxLength(80)
+      , Validators.pattern('.+')])],
     txEmail: ['', Validators.compose([Validators.required, Validators.email])]
   };
 

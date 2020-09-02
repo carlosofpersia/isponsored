@@ -38,6 +38,7 @@ export class EsqueciSenhaPage implements OnInit {
 
   public onRequisicaoSenha($event: any) {
     console.log('onRequisicaoSenha');
+    // console.log($event.target.value);
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
     if (!this.registerForm.valid) {
@@ -45,6 +46,7 @@ export class EsqueciSenhaPage implements OnInit {
     }
 
     console.log(this.usuarioForm.txEmail.value);
+    console.log(this.usuarioForm.noNome.value);
 
 
 
