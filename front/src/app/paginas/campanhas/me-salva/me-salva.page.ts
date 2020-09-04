@@ -83,6 +83,8 @@ export class MeSalvaPage implements OnInit {
   }
 
   public onListProdutos(pedido) {
+    console.log('onListProdutos');
+    console.log(pedido);
     this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
     const cdPedido = pedido.cdPedido;
     const cdEmpresa = pedido.cdEmpresa;

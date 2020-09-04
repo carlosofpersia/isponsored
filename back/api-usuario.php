@@ -90,9 +90,9 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
             $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
             $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
             $result['vlSaldo'] = [
-                'vlCreditoPago' => $vlCreditoPago,
-                'vlGastoCarteira' => $vlGastoCarteira,
-                'vlSaldoLiquido' => $vlSaldoLiquido,
+                'vlCreditoPago' => $vlCreditoPago ? $vlCreditoPago : 0,
+                'vlGastoCarteira' => $vlGastoCarteira ? $vlGastoCarteira: 0,
+                'vlSaldoLiquido' => $vlSaldoLiquido ? $vlSaldoLiquido : 0,
             ];
             $succes = true;
             $message = 'Logado com sucesso!';
@@ -156,7 +156,6 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                     'isMain' => $telefone['is_main']
                 ];
             }
-
             $rsEndereco = Enderecos::getCdUsuario($cdUsuario);
             foreach ($rsEndereco as $key => $endereco) {
                 $result['endereco'][$key] = [
@@ -175,7 +174,6 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                     'isMain' => $endereco['is_main']
                 ];
             }
-
             $rsImagens = Imagem::getImagensUsuario($cdUsuario);
             foreach ($rsImagens as $key => $imagem) {
                 $result['imagens'][$key] = [
@@ -184,7 +182,6 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                     'txPath' => $imagem['tx_path']
                 ];
             }
-
             $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
             $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
             $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
@@ -197,12 +194,10 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $succes = true;
             $message = 'Usuario OK!';
         } else {
-
             $result = [];
             $succes = false;
             $message = 'Usuario ou Senha invalidos!';
         }
-
         echo json_encode([
             'success' => $succes,
             'data' => $result,
@@ -222,18 +217,14 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
  * 
  * https://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
  * 
- * curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@gmail.com","timestamp":"1598314738"}' http://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
+ * curl -H "Content-Type: application/json" -X POST -d '{"txEmail":"carloseduardophp@gmail.com"}' https://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
  * 
  */
 $app->post('/auth/usuario/forgotpassword', function(
         Request $request, Response $response, $args) use ($app) {
-
     try {
-
         $requestParamter = $request->getParsedBody();
-        $txNome = $requestParamter['noNome'];
         $txEmail = $requestParamter['txEmail'];
-
         $rsEmail = Usuarios::getMail($txEmail);
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
@@ -242,21 +233,21 @@ $app->post('/auth/usuario/forgotpassword', function(
                 $timestampNow = $dataNow->getTimestamp();
                 $data = date("d/m/Y H:i:s", $timestampNow);
                 $succes = true;
-
                 $uniqueId = md5(uniqid(rand(), true));
                 $timestampUnique = $uniqueId . '_' . $timestampNow;
-
-// salvar novo token
-
-                $result = sendVerificationEmail($txNome, $txEmail, './template-frontend/template-email-forgot.html', 'Resetar senha APP Sponsor-ME Sports - COD: ', $timestampUnique);
-                $message = "Cadastre sua nova senha atraves do link no seu e-mail";
+                $objEmail = new stdClass();
+                $objEmail->txEmail = $rsEmail['tx_email'];
+                $objEmail->txTokenTimestamp = $timestampUnique;
+                $usuario = new Usuarios();
+                $usuario->reToken($objEmail);
+                $result = sendVerificationEmail($data, $txEmail, './template-frontend/template-email-forgot.html', 'Resetar senha APP Sponsor-ME Sports - COD: ', $timestampUnique);
+                $message = "Cadastre sua nova senha atraves do link enviado ao seu e-mail";
             } else {
-                throw new Exception("Usuario deve ativar a senha, caso expirada, refaca o cadastro.");
+                throw new Exception("Usuario deve ativar a senha enviada ao e-mail, caso expirada, refaca seu cadastro.");
             }
         } else {
             throw new Exception("Usuario nao existe, faca seu cadastro.");
         }
-
         echo json_encode([
             'success' => $succes,
             'data' => $result,
@@ -273,67 +264,99 @@ $app->post('/auth/usuario/forgotpassword', function(
 });
 
 /**
- * https://luzicity.com.br/app-sponsored/auth/usuario/resetpassword/e-mail/carloseduardophp@gmail.com
+ * https://luzicity.com.br/app-sponsored/auth/usuario/resetpassword
  */
-$app->get('/auth/usuario/resetpassword/e-mail/{email}', function(
+$app->post('/auth/usuario/resetpassword', function(
         Request $request, Response $response, $args) use ($app) {
+
+    $requestParamter = $request->getParsedBody();
+    $txEmail = $requestParamter['txEmail'];
+    $txHash = $requestParamter['txHash'];
+    $txSenha = $requestParamter['txSenha'];
+    $txResenha = $requestParamter['txResenha'];
+    $dataNow = new \DateTime();
 
     try {
 
-        $requestParamter = $request->getParsedBody();
-        $txEmail = $requestParamter['email'];
+        if (empty($txHash)) {
+            throw new Exception('Token obrigatorio!');
+        }
+        if (empty($txEmail)) {
+            throw new Exception('E-mail obrigatorio!');
+        }
+        if (empty($txSenha)) {
+            throw new Exception('Senha obrigatoria!');
+        }
+        if (empty($txResenha)) {
+            throw new Exception('Confirmacao obrigatoria!');
+        }
+        if ($txSenha != $txResenha) {
+            throw new Exception('Senha nao confirmada');
+        }
+        if (strlen($txSenha) < 6) {
+            throw new Exception('Proibido senha menor que 6 caracteres');
+        }
 
-        $dataNow = new \DateTime();
-        $timestampNow = $dataNow->getTimestamp();
-        $data = date("d/m/Y H:i:s", $timestampNow);
+        $succes = false;
+        $rsEmail = Usuarios::getMail($txEmail);
+        if (array_key_exists(0, $rsEmail)) {
+            $rsEmail = $rsEmail[0];
+            if ($rsEmail['is_usuario_ativo'] === '1') {
+
+                if ($rsEmail['tx_token_timestamp'] === $txHash) {
+                    $timestampToken = preg_replace("/^.*_([^0-9]*)/", "${1}", $txHash);
+                    $arrData = explode("-", date("Y-m-d", $timestampToken));
+                    $arrHora = explode(":", date("H:i:s", $timestampToken));
+                    $datatimeTokenFim = mktime($arrHora[0], $arrHora[1], $arrHora[2], $arrData[1], $arrData[2] + 20, $arrData[0]);
+                    $timestampNow = $dataNow->getTimestamp();
+                    if ($timestampNow <= $datatimeTokenFim) {
+                        $succes = true;
+                        $objEmail = new stdClass();
+                        $objEmail->idAcessoEmail = $rsEmail['id_acesso_email'];
+                        $objEmail->idUsuario = $rsEmail['id_usuario'];
+                        $objEmail->txEmail = $rsEmail['tx_email'];
+                        $objEmail->txTokenTimestamp = $txHash;
+                        $objEmail->txSenha = $txSenha;
+                        $usuario = new Usuarios();
+                        $usuario->resetarSenha($objEmail);
+                    } else {
+                        throw new Exception('Token invalido, refaca o cadastro.');
+                    }
+                } else {
+                    throw new Exception('Token invalido, refaca o cadastro.');
+                }
+            }
+        }
 
         /*
-          <form action="/action_page.php" method="get">
-          <label for="fname">First name:</label>
-          <input type="text" id="fname" name="fname"><br><br>
-          <label for="lname">Last name:</label>
-          <input type="text" id="lname" name="lname"><br><br>
-          <input type="submit" value="Submit">
-          </form>
+          $response->getBody()->write(
+          file_get_contents(
+          './template-frontend/template-form-reset.html'), __DIR__);
          */
 
-        $response->getBody()->write(file_get_contents('./template-frontend/template-form-reset.html'), __DIR__);
-
-        return $response;
+        $message = 'Senha salva com sucesso!';
+        return $message;
     } catch (\Exception $ex) {
         return $ex->getMessage();
     }
 });
 
 /**
- * curl -H "Content-Type: application/json" -X POST -d '{
- * "noNome": "Carlos Eduardo dos Santos", "txEmail": "carlosofpersia@hotmail.com"
- * , "txTelefoneCompleto": "(61) 99671-1594", "dtNascimento": "07/12/1983"
- * , "txSenha": "skater", "txResenha": "skater"
- * }' https://luzicity.com.br/app-sponsored/auth/usuario/novo
+ * https://luzicity.com.br/app-sponsored/auth/usuario/novo
  */
 $app->post('/auth/usuario/novo', function(Request $request, Response $response, $args)
         use ($app) {
-
     try {
-
         $allPostPutVars = $request->getParsedBody();
         $objData = (object) $allPostPutVars;
         if ($objData->txSenha != $objData->txResenha) {
-
             throw new Exception("Senha nao confirma.");
         }
-
-// file_put_contents('./arquivo.log', json_encode($objData));
-
         $rsEmail = Usuarios::getMail($objData->txEmail);
         $dataNow = new \DateTime();
         $timestampNow = $dataNow->getTimestamp();
-
         $uniqueId = md5(uniqid(rand(), true));
         $timestampUnique = $uniqueId . '_' . $timestampNow;
-        // $data = date("d/m/Y H:i:s", $timestampNow);
-
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
             if ($rsEmail['is_usuario_ativo'] === '1') {
@@ -343,14 +366,12 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
             $objEmail = new stdClass();
             $objEmail->txEmail = $rsEmail['tx_email'];
             $objEmail->txTokenTimestamp = $timestampUnique;
-
             $usuario = new Usuarios();
-            $usuario->resalvarUsuario($objEmail);
+            $usuario->reToken($objEmail);
             $result = sendVerificationEmail($rsEmail['no_nome'], $objEmail->txEmail, './template-frontend/template-email-active.html', 'E-mail de ativacao APP Sponsor-ME Sports - COD: ', $timestampUnique);
             $succes = true;
             $message = 'Usuario tem um pre-cadastro, ative-o pelo seu e-mail na caixa de entrada.';
         } else {
-
             $objEmail = new stdClass();
             $objEmail->noNome = $objData->noNome;
             $objEmail->txEmail = $objData->txEmail;
@@ -367,7 +388,6 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
             $succes = true;
             $message = 'Usuario salvo com sucesso, ative-o pelo seu e-mail na caixa de entrada.';
         }
-
         echo json_encode([
             'success' => $succes,
             'data' => $result,
@@ -383,54 +403,41 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
     }
 });
 
-
 /**
- * https://luzicity.com.br/app-sponsored/auth/usuario/active/hash/{hash}
+ * https://luzicity.com.br/app-sponsored/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}
  */
 $app->get('/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}', function(Request $request, Response $response, $args) use ($app) {
 
-    $requestParamter = $request->getParsedBody();
     $dataNow = new \DateTime();
     $txHash = $args['txHash'];
     $txEmail = $args['txEmail'];
-
     try {
 
-        if( empty($txHash) ) {
+        if (empty($txHash)) {
             throw new Exception('Token obrigatorio!');
         }
-
-        if( empty($txEmail) ) {
+        if (empty($txEmail)) {
             throw new Exception('E-mail obrigatorio!');
         }
-
         $succes = false;
         $rsEmail = Usuarios::getMail($txEmail);
-
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
-
             if ($rsEmail['is_usuario_ativo'] === '1') {
                 throw new Exception('Usuario ativo!');
             } else {
-
                 if ($rsEmail['tx_token_timestamp'] === $txHash) {
-
                     $timestampToken = preg_replace("/^.*_([^0-9]*)/", "${1}", $txHash);
                     $arrData = explode("-", date("Y-m-d", $timestampToken));
                     $arrHora = explode(":", date("H:i:s", $timestampToken));
                     $datatimeTokenFim = mktime($arrHora[0], $arrHora[1], $arrHora[2], $arrData[1], $arrData[2] + 20, $arrData[0]);
-
                     $timestampNow = $dataNow->getTimestamp();
-
                     if ($timestampNow <= $datatimeTokenFim) {
-
                         $succes = true;
                         $objEmail = new stdClass();
                         $objEmail->idAcessoEmail = $rsEmail['id_acesso_email'];
                         $objEmail->idUsuario = $rsEmail['id_usuario'];
                         $objEmail->txTokenTimestamp = '-';
-
                         $usuario = new Usuarios();
                         $usuario->ativarUsuario($objEmail);
                     } else {
@@ -441,7 +448,6 @@ $app->get('/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}', function(Reques
                 }
             }
         }
-
         $response->getBody()->write('<html>');
         $response->getBody()->write('<head></head>');
         $response->getBody()->write('<body>');
@@ -459,10 +465,8 @@ $app->get('/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}', function(Reques
         $response->getBody()->write('</p>');
         $response->getBody()->write('</body>');
         $response->getBody()->write('</html>');
-
         return $response;
     } catch (\Exception $ex) {
-
         $response->getBody()->write('<html>');
         $response->getBody()->write('<head></head>');
         $response->getBody()->write('<body>');

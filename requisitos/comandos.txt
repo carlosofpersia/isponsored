@@ -1,6 +1,15 @@
 
 
 
+
+
+
+
+
+
+-----------------------------------------------------
+
+
 build prod
 sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
@@ -8,18 +17,29 @@ export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
+
+
+
+-----------------------------------------------------
+
+
+
+coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
+$ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
+
 assinando apk
+$ no diretorio java...
 * verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
 
 * alinha para producao
+$ /Android/Sdk/build-tools/30.0.0-rc4
 zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV1.apk
 
 
-coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
+---------------------------------------------
 
-$ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
-
+// se der pau no keytool tentar consertar o ionic:
 $ ionic doctor check
 
     $ npm uninstall --save npm
@@ -40,7 +60,7 @@ $ ionic doctor check
     cordova plugin rm cordova-plugin-telerik-imagepicker
     cordova plugin rm de.sitewaerts.cordova.documentviewer
 
-
+---------------------------------------------
 
 
 

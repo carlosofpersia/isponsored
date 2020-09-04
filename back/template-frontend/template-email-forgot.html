@@ -5,30 +5,24 @@
         <title>Sponsor-me esqueci senha</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-
         <style type="text/css">
-
-
             .button {
                 border-radius: 2px;
-
             }
-
-            .button a {
+            input.button {
                 padding: 8px 12px;
                 border: 1px solid #ED2939;
                 border-radius: 2px;
                 text-align: center;
-                font-family: Helvetica, Arial, sans-serif;
                 font-size: 14px;
                 color: #ffffff; 
                 background-color: #ED2939;
                 text-decoration: none;
                 font-weight: bold;
                 display: inline-block;
-                width: 25%;
-            }               
-
+                width: 75%;
+                cursor: pointer;
+            }
         </style>
 
     </head>
@@ -54,33 +48,65 @@
                         </tr>
                         <tr>
                             <td style="padding: 20px 1em 30px 1em;">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. In tempus adipiscing felis, sit amet blandit ipsum volutpat sed. Morbi porttitor, eget accumsan dictum, nisi libero ultricies ipsum, in posuere mauris neque at erat.
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. In tempus adipiscing felis, sit amet blandit ipsum volutpat sed. 
+                                <br/>
+                                Morbi porttitor, eget accumsan dictum, nisi libero ultricies ipsum, in posuere mauris neque at erat.
                                 <p>
-                                    Olá! :noNome - :txEmail.
+                                    Data do envio: :noNome
                                 </p>
-                                <p class="button">
 
-                                    <a href="https://luzicity.com.br/app-sponsored/auth/usuario/active/hash/:txTimestampUnique/e-mail/:txEmail" 
-                                       target="_blank">Ativar!</a>
-                                </p>
+<form action="https://luzicity.com.br/app-sponsored/auth/usuario/resetpassword" method="post">
+    <input type="hidden" id="txHash" name="txHash" value=":txTimestampUnique"/>
+    <input type="hidden" id="txEmail" name="txEmail" value=":txEmail"/>
+
+    <table>
+
+        <tr>
+            <td>
+                <label for="txSenha">Nova senha:</label>
+            </td>
+            <td>
+                <input type="password" id="txSenha" name="txSenha"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="txResenha">Confirmar nova senha:</label>
+            </td>
+            <td>
+                <input type="password" id="txResenha" name="txResenha"/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">&nbsp;</td>
+        </tr>
+        <tr>
+            <td colspan="2" align="right">
+                <input class="button" type="submit" value="Salvar nova senha"/>
+            </td>
+        </tr>
+        
+
+    </table>
+
+    
+</form>
 
                             </td>
                         </tr>
-
-
 
                         <tr>
                             <td>
 
                                 <table border="1" cellpadding="0" cellspacing="0" width="100%">
                                     <tr>
-                                        <td width="260" valign="top">
+                                        <td width="40%" valign="top">
                                             Coluna 1
                                         </td>
                                         <td style="font-size: 0; line-height: 0;" width="20">
                                             &nbsp;
                                         </td>
-                                        <td width="260" valign="top">
+                                        <td width="40%" valign="top">
                                             Coluna 2
                                         </td>
                                     </tr>

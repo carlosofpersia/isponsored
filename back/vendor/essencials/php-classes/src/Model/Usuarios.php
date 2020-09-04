@@ -167,20 +167,43 @@ class Usuarios extends Model
         }
     }
 
-    public function resalvarUsuario ($objEmail) {
+
+    public function resetarSenha ($objEmail) {
+        try {
+
+            $this->getBegin();
+
+            $queryUpdateEmail = " UPDATE acesso_emails SET 
+                                         tx_password = :txPassword
+                                       , tx_token_timestamp = '-'
+                                       , is_main = 1
+                                       , dt_datetime = CURRENT_TIMESTAMP()
+                                   WHERE id = :idAcessoEmail
+                                     AND tx_token_timestamp = :txTokenTimestamp ";
+
+            $this->_sql->query($queryUpdateEmail, [
+                      ':txPassword' => md5($objEmail->txSenha)
+                    , ':idAcessoEmail' => $objEmail->idAcessoEmail
+                    , ':txTokenTimestamp' => $objEmail->txTokenTimestamp
+            ]);
+            $this->getCommit();
+        } catch (\Exception $ex) {
+            $this->getRollback();
+            throw new \Exception($ex->getMessage());
+        }
+    }
+    
+    public function reToken ($objEmail) {
         try {
             $this->getBegin();
             $queryUpdate = " UPDATE acesso_emails set 
                                     tx_token_timestamp = :txTokenTimestamp
                                   , dt_datetime = CURRENT_TIMESTAMP()
                               WHERE tx_email = :txEmail ";
-
             $this->_sql->query($queryUpdate, [':txEmail' => $objEmail->txEmail
                     , ':txTokenTimestamp' => $objEmail->txTokenTimestamp]);
-
             $this->getCommit();
         } catch (\Exception $ex) {
-
             $this->getRollback();
             throw new \Exception($ex->getMessage());
         }
@@ -194,7 +217,7 @@ class Usuarios extends Model
                                     is_ativo = 1
                                   , dt_datetime = CURRENT_TIMESTAMP()
                               WHERE id = :idUsuario ";
-            
+
             $this->_sql->query($queryUsuario, [':idUsuario' => $objEmail->idUsuario]);
 
             $queryEmail = " UPDATE acesso_emails set 

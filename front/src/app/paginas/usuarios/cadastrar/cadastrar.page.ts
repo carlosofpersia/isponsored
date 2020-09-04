@@ -50,7 +50,6 @@ export class CadastrarPage implements OnInit {
   }
 
   public onSave($event: any) {
-
     console.log('onSave');
 
     this.submitted = true;

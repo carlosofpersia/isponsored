@@ -72,6 +72,9 @@ export class PicosPage implements OnInit {
 
     this.map.one(GoogleMapsEvent.MAP_READY).then((data: any) => {
       this.getLocation().then(res => {
+
+        console.log(res.coords);
+
         const url: string = this.picosService.urlService.getUrl()
           + 'picos/cd-usuario/' + this.cdUsuario
           + '/tx-latitude/' + res.coords.latitude
@@ -162,7 +165,7 @@ export class PicosPage implements OnInit {
       draggable: false
     };
     this.map.addMarker(markerOptions).then((markerAux: Marker) => {
-      if (this.hasUsuarioLocal(coordinates.cdPicoTipo, coordinates.cdPico) == true) {
+      if (this.hasUsuarioLocal(coordinates.cdPicoTipo, coordinates.cdPico) === true) {
         this.myMarker = markerAux;
       }
       const navCtlr = this.picosService.navController;
@@ -203,8 +206,10 @@ export class PicosPage implements OnInit {
   public onPinCurrentPosition() {
     console.log('onPinCurrentPosition');
 
-    this.myMarker.hideInfoWindow();
-    this.myMarker.setVisible(false);
+    if( this.myMarker != undefined ) {
+      this.myMarker.hideInfoWindow();
+      this.myMarker.setVisible(false);
+    }
 
     this.getLocation().then((res: any) => {
       // this.map.clear();

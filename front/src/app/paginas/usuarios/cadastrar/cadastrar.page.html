@@ -9,7 +9,7 @@
 <ion-content>
 
   <ion-card>
-    <ion-card-header>
+    <ion-card-header style="margin-bottom: 0px; padding-bottom: 0px;">
       <ion-card-subtitle>Skateboarding SPONSOR-ME!</ion-card-subtitle>
       <ion-card-title>
         Ollie (Cadastrar)
@@ -99,11 +99,6 @@
 
     </ion-list>
 
-    <div class="ion-padding">
-      <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
-        <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;Criar conta
-      </ion-button>
-    </div>
 
   </form>
   
@@ -111,3 +106,17 @@
 </ion-card>
 
 </ion-content>
+
+
+<ion-footer>
+  <ion-toolbar>
+
+    <div class="ion-padding">
+
+      <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+        <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;Criar conta
+      </ion-button>
+    </div>
+
+  </ion-toolbar>
+</ion-footer>

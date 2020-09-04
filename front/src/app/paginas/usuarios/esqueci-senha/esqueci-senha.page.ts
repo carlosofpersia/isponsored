@@ -36,8 +36,8 @@ export class EsqueciSenhaPage implements OnInit {
     this.registerForm = this.formBuilder.group(this.usuarioService.validateEsqueciSenhaForm);
   }
 
-  public onRequisicaoSenha($event: any) {
-    console.log('onRequisicaoSenha');
+  public onResetaSenha($event: any) {
+    console.log('onResetaSenha');
     // console.log($event.target.value);
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
@@ -46,37 +46,34 @@ export class EsqueciSenhaPage implements OnInit {
     }
 
     console.log(this.usuarioForm.txEmail.value);
-    console.log(this.usuarioForm.noNome.value);
 
+    // curl -H "Content-Type: application/json" -X POST -d '{"txEmail":"carloseduardophp@gmail.com"}' https://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
 
-
-
-    //curl -H "Content-Type: application/json" -X POST -d '{"nome":"Sr. Donizildo", "telefone":"61996711594", "cpf":"97714267100","email":"carloseduardophp@gmail.com", "senha": "senha", "resenha":"senha"}' https://www.luzicity.com.br/public/i-pedidos/usuario/save-novo.php
-
-/*
-    const url: string = this.urlService.getUrl() + 'usuario/save-novo.php';
-    this.http.post(url, JSON.stringify(data)).pipe().subscribe((result: any) => {
+    let data = this.usuario;
+    data.txEmail = this.usuarioForm.txEmail.value;
+    const url: string = this.urlService.getUrl() + 'auth/usuario/forgotpassword';
+    console.log(url);
+    console.log(data);
+    this.http.post(url, data).subscribe((result: any) => {
       const success = result;
-
-      if( result.status == 200 ) {
-        
-      }
-
-      
-      if( success.success ) {
+      if (success.success) {
         this.urlService.presentAlert('Sucesso!', success.message);
-        return this.navController.navigateRoot('home');
+        // return this.navController.navigateRoot('home');
       } else {
-        this.urlService.presentAlert('Problema!', success.message);
+        this.urlService.presentAlert('Atencao!', success.message);
+
+        // return this.navController.navigateRoot('home');
       }
     }, (error: any) => {
-        console.log('error!');
-        const success = error;
-        this.urlService.presentAlert('Error!', success.message);
-      });
+      console.log('error!');
+      const success = error;
+      this.urlService.presentAlert('Error!', success.message);
+    });
+  }
 
-*/
 
+  public onCriarConta() {
+    this.navController.navigateRoot('usuario-cadastrar');
   }
 
   public onVoltar() {
