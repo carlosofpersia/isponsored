@@ -10,6 +10,7 @@ import { FotosPage } from './fotos/fotos.page';
 
 import { TabsPage } from './tabs/tabs.page';
 import { TabsPageModule } from './tabs/tabs.module';
+import { OthersPage } from '../others/others.page';
 
 const routes: Routes = [
   {
@@ -18,7 +19,7 @@ const routes: Routes = [
     children:
       [
         {
-          path: 'detalhes',
+          path: 'detalhes/usuario/:cdUsuario',
           component: DetalhesPage,
           //loadChildren: './listar/listar.module#ListarPageModule'
         },
@@ -34,14 +35,14 @@ const routes: Routes = [
         },
         {
           path: '',
-          redirectTo: '/usuario-tabs/detalhes',
+          redirectTo: '/usuario-others',/*others foi uma correcao paleativa para um bug com acesso a tela perfil: usuario e outros perfis*/
           pathMatch: 'full'
         }
       ]
-  },
-  { path: 'detalhes', loadChildren: './detalhes/detalhes.module#DetalhesPageModule' },
-  { path: 'videos', loadChildren: './videos/videos.module#VideosPageModule' },
-  { path: 'fotos', loadChildren: './fotos/fotos.module#FotosPageModule' }
+  }
+  /*{ path: 'detalhes/usuario/:cdUsuario', loadChildren: './detalhes/detalhes.module#DetalhesPageModule' },
+  { path: 'videos/usuario/:cdUsuario', loadChildren: './videos/videos.module#VideosPageModule' },
+  { path: 'fotos/usuario/:cdUsuario', loadChildren: './fotos/fotos.module#FotosPageModule' }*/
 
 ];
 
@@ -58,4 +59,4 @@ const routes: Routes = [
     ]
 })
 
-export class TabsPageRoutingModule {}
+export class TabsPageRoutingModule { }

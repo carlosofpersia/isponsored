@@ -3,6 +3,7 @@ import { NavController } from '@ionic/angular';
 import { PassIdService } from '../../provider/pass-id.service';
 import { PagSeguroService } from '../../provider/pag-seguro.service';
 import { UtilsService } from '../../provider/utils.service';
+import { UrlService } from 'src/app/provider/url.service';
 
 @Component({
   selector: 'app-home',
@@ -11,9 +12,14 @@ import { UtilsService } from '../../provider/utils.service';
 })
 export class HomePage implements OnInit {
 
+  public urlFull: any = this.urlService.getUrl();
+
   public usuario: {
     noNome: string,
     txSobremim: string
+  } = {
+    noNome: '',
+    txSobremim: ''
   };
 
   public pagSeguro: {
@@ -23,12 +29,9 @@ export class HomePage implements OnInit {
   constructor(
     public navController: NavController,
     private passIdService: PassIdService,
+    private urlService: UrlService,
     private pagSeguroService: PagSeguroService
   ) {
-    this.usuario = {
-      noNome: '',
-      txSobremim: ''
-    };
     this.pagSeguro = {
       vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
     };

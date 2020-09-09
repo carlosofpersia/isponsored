@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LojaService } from '../loja.service';
 import { IonSlides } from '@ionic/angular';
 
@@ -14,6 +14,7 @@ export class SponsormePage implements OnInit {
 
   public urlImagemEmpresa = this.lojaService.urlService.getUrl();
 
+  @ViewChild('sliderImage', {static: true}) sliderImage: any;
   public slideOpts = {
     initialSlide: 1,
     speed: 400

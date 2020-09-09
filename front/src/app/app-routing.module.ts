@@ -40,6 +40,10 @@ const routes: Routes = [
     loadChildren: () => import('./paginas/usuarios/editar/editar.module').then(m => m.EditarPageModule)
   },
   {
+    path: 'usuario-others',
+    loadChildren: () => import('./paginas/usuarios/others/others.module').then(m => m.OthersPageModule)
+  },
+  {
     path: 'esqueci-senha',
     loadChildren: () => import('./paginas/usuarios/esqueci-senha/esqueci-senha.module').then(m => m.EsqueciSenhaPageModule)
   },

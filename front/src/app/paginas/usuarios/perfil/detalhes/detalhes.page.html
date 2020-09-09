@@ -9,58 +9,45 @@
   <ion-img src="../../assets/icon/construcao.png"></ion-img-->
 
   <ion-card>
-    <ion-img src="../../assets/templates/madison.jpg" ></ion-img>
+    <!--ion-img src="../../assets/templates/madison.jpg" ></ion-img-->
     <ion-card-header>
-      <ion-card-subtitle>Destination</ion-card-subtitle>
-      <ion-card-title>Madison, WI</ion-card-title>
+      <ion-item>
+        <ion-icon name="person-circle-outline" slot="end"></ion-icon>
+        <ion-card-subtitle>Frontside Flip - Atleta</ion-card-subtitle>
+      </ion-item>
+        <br/>
+        <ion-card-title>{{objUsuario.noNome}}</ion-card-title>
+
     </ion-card-header>
     <ion-card-content>
-      Founded in 1829 on an isthmus between Lake Monona and Lake Mendota, Madison was named the capital of the Wisconsin Territory
-      in 1836.
+      {{objUsuario.txSobremim}}
     </ion-card-content>
   </ion-card>
 
-
-
   <ion-card>
-    <ion-item>
-      <ion-icon name="pin" slot="start"></ion-icon>
-      <ion-label>ion-item in a card, icon left, button right</ion-label>
-      <ion-button fill="outline" slot="end">View</ion-button>
-    </ion-item>
-
+    <ion-card-header>
+      <ion-item>
+        <ion-icon name="shirt-outline" slot="end"></ion-icon>
+        <ion-label>Informacoes basicas:</ion-label>
+      </ion-item>
+    </ion-card-header>
     <ion-card-content>
-      This is content, without any paragraph or header tags, within an ion-card-content element.
+      Idade: {{objUsuario.nuIdade}}
+      <br/>
+      {{objUsuario.txEmail}}
+      <br/><br/>
+      {{objUsuario.txDescricao}}
     </ion-card-content>
   </ion-card>
 
-  <ion-card>
+  <!--ion-card>
     <ion-item href="#" class="activated">
-      <ion-icon name="wifi" slot="start"></ion-icon>
+      <ion-icon name="pin" slot="start"></ion-icon>
       <ion-label>Card Link Item 1 .activated</ion-label>
     </ion-item>
+  </ion-card-->
 
-    <ion-item href="#">
-      <ion-icon name="wine" slot="start"></ion-icon>
-      <ion-label>Card Link Item 2</ion-label>
-    </ion-item>
-
-    <ion-item class="activated">
-      <ion-icon name="warning" slot="start"></ion-icon>
-      <ion-label>Card Button Item 1 .activated</ion-label>
-    </ion-item>
-
-    <ion-item>
-      <ion-icon name="walk" slot="start"></ion-icon>
-      <ion-label>Card Button Item 2</ion-label>
-    </ion-item>
-  </ion-card>
-
-
-
-
-
-  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab *ngIf="isUsuarioPerfil" vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button (click)="onEdit()">
       <ion-icon name="create"></ion-icon>
     </ion-fab-button>

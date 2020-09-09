@@ -15,6 +15,11 @@ docker logs sponsorme-mysql 2>&1 | grep GENERATED
 sudo docker exec -it sponsorme-mysql bash
 sudo docker exec -it sponsorme-mysql mysql -uroot -p
 
+
+ligar ou desligar.
+sudo docker stop 476b35915fe1
+sudo docker start 476b35915fe1
+
 //pegar o ip da docker
 sudo docker network inspect bridge
 usuario root password skater na local.

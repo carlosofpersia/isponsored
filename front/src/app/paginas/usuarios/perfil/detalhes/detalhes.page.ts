@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, Output } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../../provider/url.service';
@@ -6,6 +6,8 @@ import { UrlService } from '../../../../provider/url.service';
 import { HttpClient } from '@angular/common/http';
 import { PassIdService } from '../../../../provider/pass-id.service';
 import { UsuariosService } from '../../../../provider/usuarios.service';
+import { ActivatedRoute } from '@angular/router';
+import { EventEmitter } from 'events';
 
 @Component({
   selector: 'app-detalhes',
@@ -14,83 +16,66 @@ import { UsuariosService } from '../../../../provider/usuarios.service';
 })
 export class DetalhesPage implements OnInit {
 
-  publicusuario: any;
+  public objUsuario: any = {
+    cdUsuario: Number
+  };
+
+  public isUsuarioPerfil: boolean = false;
 
   constructor(
     public navController: NavController,
     public urlService: UrlService,
-    public http: HttpClient,
     public passIdService: PassIdService,
+    private route: ActivatedRoute,
     public usuariosService: UsuariosService
-
   ) {
-/*
-    this.usuariosService.params = {
-      usuario: {
-        cdUsuario: '',
-        isAtivo: false,
-        nome: '',
-        cpf: '',
-        email: '',
-        dtNascimento: '',
-        descricao: '',
-        telefone: {
-          id: '',
-          ddd: '',
-          telefone: '',
-          ramal: ''
-        },
-        endereco: {
-          postalCode: '',
-          street: '',
-          number: '',
-          complement: '',
-          district: '',
-          city: '',
-          state: '',
-          country: ''
-        }
-      }
-    };
-*/
+    console.log('DetalhesPage.constructor');
   }
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    console.log('DetalhesPage.ngOnInit');
+
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
-      //this.onDetalhes();
+
+      const cdUsuario = parseInt(this.passIdService.getPassId().cdUsuario, 10);
+      let paramCdUsuario: any = this.route.snapshot.paramMap.get('cdUsuario');
+      paramCdUsuario = parseInt(paramCdUsuario, 10);
+      this.isUsuarioPerfil = false;
+      if (paramCdUsuario === cdUsuario) {
+        this.isUsuarioPerfil = true;
+      }
+      this.onDetalhes(paramCdUsuario);
     }
   }
-  /*
-    public onDetalhes( cdEmpresa : number ) {
-      this.empresasService.params = {};
-      this.empresasService.params.cdEmpresa = cdEmpresa;
-      this.empresasService.params.cdUsuario = this.passIdService.getPassId().cdUsuario;
-      this.navController.navigateRoot('empresa-tabs');
+
+  private onDetalhes(cdUsuario: number) {
+    console.log('onDetalhes');
+    this.urlService.exibirLoading("Buscando usuario...");
+    let data: any = {
+      cdUsuario: cdUsuario
     }
-  
-    private getEmpresas() {
-      this.empresasLength = 0;
-      this.empresasService.urlService.exibirLoading("Buscando empresas...");
-      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
-      console.log(cdUsuario);
-      let url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
-      this.empresasService.http.get(url)
-        .pipe(map(res => res.json()))
-        .subscribe(
-          listDados => {
-            this.empresasService.urlService.fecharLoding();
-            this.empresasList = listDados;
-            this.empresasLength = listDados.length;
-          });
-    }
-  */
+    let url: string = this.urlService.getUrl() + 'auth/usuario/perfil';
+    this.usuariosService.http.post(url, data).subscribe((listDados: any) => {
+      this.objUsuario = listDados.data;
+      this.usuariosService.params = this.objUsuario;
+      this.urlService.fecharLoding();
+    });
+  }
+
   public onEdit() {
     console.log('onEdit');
 
     console.log(this.usuariosService);
     this.navController.navigateForward('usuario-editar');
+  }
+
+
+  ngOnDestroy() {
+    console.log('5. ngOnDestroy');
+    // this.usuariosService.params = null;
+
   }
 
 }

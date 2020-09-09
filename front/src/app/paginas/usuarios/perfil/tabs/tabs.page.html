@@ -7,17 +7,18 @@
   </ion-toolbar>
 </ion-header>
 <ion-content>
-  <ion-tabs>
+  <ion-tabs (ionTabsWillChange)="tabChange($event)" #eventTabs>
     <ion-tab-bar slot="bottom" color="primary">
 
       <ion-tab-button tab="detalhes">
         <ion-icon name="person"></ion-icon>
         <ion-label>Detalhes</ion-label>
       </ion-tab-button>
-      
+
       <ion-tab-button tab="fotos">
         <ion-icon name="camera"></ion-icon>
         <ion-label>Fotos</ion-label>
+        <ion-badge>6</ion-badge>
       </ion-tab-button>
 
       <ion-tab-button tab="videos">

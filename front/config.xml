@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.ionic.sponsorme" version="2.0.1" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="io.ionic.sponsorme" version="2.0.2" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>SponsorMe</name>
     <description>SponsorME for FUN Sk8board!.</description>
     <author email="carloseduardophp@gmail.com" href="http://luzicity.com.br/">Carlos Eduardo dos Santos</author>
@@ -21,6 +21,8 @@
     <preference name="SplashScreenDelay" value="3000" />
     <preference name="AndroidPersistentFileLocation" value="Internal" />
     <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4" />
+    <preference name="loadUrlTimeoutValue" value="70000" />
+    <preference name="AutoHideSplashScreen" value="false" />
     <platform name="android">
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application" xmlns:android="http://schemas.android.com/apk/res/android">
             <application android:networkSecurityConfig="@xml/network_security_config" />

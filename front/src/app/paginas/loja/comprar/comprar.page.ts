@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 
 import { map } from 'rxjs/operators';
 import { UrlService } from '../../../provider/url.service';
@@ -44,6 +44,7 @@ export class ComprarPage implements OnInit {
 
   public urlImagemEmpresa = this.lojaService.urlService.getUrl();
 
+  @ViewChild('sliderImage', {static: true}) sliderImage: any;
   public slideOpts = {
     initialSlide: 1,
     speed: 400

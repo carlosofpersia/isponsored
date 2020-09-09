@@ -30,6 +30,24 @@ export class SaldoPage implements OnInit {
     vlSaldoLiquido: any
   };
 
+  private optionsPDF: InAppBrowserOptions = {
+    location : 'yes',//Or 'no' 
+    hidden : 'no', //Or  'yes'
+    clearcache : 'yes',
+    clearsessioncache : 'yes',
+    zoom : 'yes',//Android only ,shows browser zoom controls 
+    hardwareback : 'yes',
+    mediaPlaybackRequiresUserAction : 'no',
+    shouldPauseOnSuspend : 'no', //Android only 
+    closebuttoncaption : 'Close', //iOS only
+    disallowoverscroll : 'no', //iOS only 
+    toolbar : 'yes', //iOS only 
+    enableViewportScale : 'no', //iOS only 
+    allowInlineMediaPlayback : 'no',//iOS only 
+    presentationstyle : 'pagesheet',//iOS only 
+    fullscreen : 'yes',//Windows only    
+};
+
   constructor(
     private http: HttpClient,
     private navController: NavController,
@@ -94,27 +112,19 @@ export class SaldoPage implements OnInit {
     this.navController.navigateRoot('carteira');
   }
 
-  openUrlExterna(idPagseguroValor: number, despaymentlink : string){
-
-    let options : InAppBrowserOptions = {
-      location : 'yes',//Or 'no'
-      hidden : 'no', //Or  'yes'
-      clearcache : 'yes',
-      clearsessioncache : 'yes',
-      zoom : 'yes',//Android only ,shows browser zoom controls
-      hardwareback : 'yes',
-      mediaPlaybackRequiresUserAction : 'no',
-      shouldPauseOnSuspend : 'no', //Android only
-      closebuttoncaption : 'Close', //iOS only
-      disallowoverscroll : 'no', //iOS only
-      toolbar : 'yes', //iOS only
-      enableViewportScale : 'no', //iOS only
-      allowInlineMediaPlayback : 'no',//iOS only
-      presentationstyle : 'pagesheet',//iOS only
-      fullscreen : 'yes',//Windows only    
-    };
+  public openWithInAppBrowser(idPagseguroValor: number, despaymentlink : string){
     let target = "_blank";
-    this.theInAppBrowser.create(despaymentlink,target,options);
+    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
+  }
+
+  public openWithSystemBrowser(idPagseguroValor: number, despaymentlink : string){
+    let target = "_system";
+    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
+  }
+
+  public openWithCordovaBrowser(idPagseguroValor: number, despaymentlink : string){
+    let target = "_self";
+    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
   }
 
   onIsButtonPdf(message: string): boolean {

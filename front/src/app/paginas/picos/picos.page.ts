@@ -131,7 +131,9 @@ export class PicosPage implements OnInit {
       }).catch(err => {
         console.log(err);
       });
-    });
+    }).catch((objError: any) => {
+      this.picosService.urlService.presentAlert('Atencao!', objError);
+    }).finally(() => {});
   }
 
   private onPinMultiplePicos(coordinates: any): void {
@@ -184,18 +186,16 @@ export class PicosPage implements OnInit {
       markerAux.on(GoogleMapsEvent.INFO_CLICK).subscribe((e: any) => {
         console.log('Clicou no info do icon');
         // console.log(JSON.stringify(e));
+        let cdPico = markerAux.get('cdPico');
         switch (markerAux.get('cdPicoTipo')) {
-          case 1:
-            let cdPico = markerAux.get('cdPico');
-            navCtlr.navigateForward('vitrine-loja/empresa/' + cdPico);
+          case 1: navCtlr.navigateForward('vitrine-loja/empresa/' + cdPico);
             break;
           case 2: this.picosService.urlService.presentAlert(markerAux.get('title'), markerAux.get('snippet'));
             break;
-          case 3: navCtlr.navigateForward('usuario-tabs');
+          case 3: navCtlr.navigateForward('usuario-tabs/detalhes/usuario/' + cdPico);
             break;
           case 4: this.picosService.urlService.presentAlert('Opa!', 'Sou eu !');
             break;
-
         }
       });
 
@@ -229,7 +229,7 @@ export class PicosPage implements OnInit {
         });
       });
       promise.then((result: any) => {
-        this.picosService.urlService.presentAlert("Sucesso!", result.message);
+        // this.picosService.urlService.presentAlert("Sucesso!", result.message);
         const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
         this.moveCamera(coordinates);
         const position = {
@@ -293,7 +293,7 @@ export class PicosPage implements OnInit {
     };
     const url: string = this.picosService.urlService.getUrl() + 'picos/cd-usuario/' + this.cdUsuario;
     this.picosService.http.put(url, params).subscribe((listDados: any) => {
-      this.picosService.urlService.presentAlert("Sucesso!", listDados.message);
+      // this.picosService.urlService.presentAlert("Sucesso!", listDados.message);
     }, (error: any) => {
       this.picosService.urlService.presentAlert("Problema!", error.message);
     });

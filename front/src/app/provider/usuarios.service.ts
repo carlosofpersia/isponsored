@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Validators, FormBuilder } from '@angular/forms';
 import { ValidacoesFormService } from './validacoes.form.service';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -9,14 +10,14 @@ import { ValidacoesFormService } from './validacoes.form.service';
 export class UsuariosService {
 
   public params: {
-    usuario: {
-      cdUsuario: string,
+      cdUsuario: Number,
       isAtivo: boolean,
       noNome: string,
       nuCpf: string,
       txEmail: string,
       dtNascimento: string,
       txSobremim: string,
+      arrImagens: [],
       txTelefoneCompleto: any,
       txTelefone: {
         id: string,
@@ -36,7 +37,34 @@ export class UsuariosService {
       },
       txSenha: string,
       txResenha: string
-    }
+  } = {
+    cdUsuario: null,
+    isAtivo: false,
+    noNome: '',
+    nuCpf: '',
+    txEmail: '',
+    dtNascimento: '',
+    txSobremim: '',
+    arrImagens: [],
+    txTelefoneCompleto: '',
+    txTelefone: {
+      id: null,
+      ddd: '',
+      telefone: '',
+      ramal: ''
+    },
+    txEndereco: {
+      postalCode: '',
+      street: '',
+      number: '',
+      complement: '',
+      district: '',
+      city: '',
+      state: '',
+      country: ''
+    },
+    txSenha: '',
+    txResenha: ''
   };
 
   public validateUsuarioForm: any = {
@@ -64,7 +92,7 @@ export class UsuariosService {
     txEmail: ['', Validators.compose([Validators.required, Validators.email])]
   };
 
-  constructor() { }
+  constructor(public http: HttpClient) { }
 
   public getFormBuild(formBuilder: FormBuilder): any {
     return formBuilder.group(this.validateUsuarioForm,

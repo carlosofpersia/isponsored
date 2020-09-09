@@ -28,9 +28,8 @@
               {{dataStatus.idPagseguroOrder}}. {{dataStatus.noStatus}} 
           </ion-label>
           <ion-button  *ngIf="onIsButtonPdf(dataStatus.despaymentlink)" 
-                        style="cursor: pointer;" 
-                        (click)="openUrlExterna(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">
-            <ion-icon name="cloud-download"></ion-icon>
+            (click)="openWithSystemBrowser(dataStatus.idPagseguroValor, dataStatus.despaymentlink)">
+                        <ion-icon name="cloud-download"></ion-icon>
           </ion-button>
         <ion-badge color="{{dataStatus.cdStatus == 3 ? 'success': 'warning'}}" slot="end">R$ {{dataStatus.vlgrossamount}}</ion-badge>
       </ion-item>

@@ -1,22 +1,31 @@
-<ion-header>
-    <ion-toolbar>
-      <ion-title>Fotos</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  
-  <ion-content>
-    
-  
-  
-      <ion-toolbar color="danger">
-          <ion-title>Fotos - Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-        </ion-toolbar>
-        <ion-img src="../../assets/icon/construcao.png"></ion-img>
-        <!--ion-toolbar color="warning">
-          <ion-title>Warning - </ion-title>
-        </ion-toolbar-->
-  </ion-content>
-  
+<ion-content>
+
+  <ion-card>
+    <ion-card-header>
+
+    </ion-card-header>
+    <ion-card-content>
+      <!--ion-item *ngIf="arrImagens.length === 0">
+        Nenhuma imagem.
+      </ion-item-->
+      <ion-slides [options]="slideOpts" (ionSlidesDidLoad)="slidesDidLoad(sliderImage)" #sliderImage pager="true">
+        <ion-slide *ngFor="let image of arrImagens; let i = index;">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <img [src]="urlFull + image.txPath" class="img" style="border-bottom: 1px solid #7E57FE;">
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+        </ion-slide>
+      </ion-slides>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
 
 <ion-footer>
-  </ion-footer>
+</ion-footer>

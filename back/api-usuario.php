@@ -8,6 +8,7 @@ use \Essencials\Model\Telefones;
 use \Essencials\Model\Enderecos;
 use \Essencials\Model\Usuarios;
 use \Essencials\Model\Imagem;
+use \Essencials\Utils;
 
 define('SECONDS_PER_DAY', 86400);
 
@@ -118,7 +119,9 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
     }
 });
 
-
+/**
+ * curl -H "Content-Type: application/json" -X POST -d '{ "cdUsuario":"14" }' https://luzicity.com.br/app-sponsored/auth/usuario/perfil
+ */
 $app->post('/auth/usuario/perfil', function(Request $request, Response $response, $args)
         use ($app) {
 
@@ -143,12 +146,14 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $result['noNome'] = $objUsuario["no_nome"];
             $result['nuCpf'] = $objUsuario["nu_cpf"];
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
-            $result['txEmail'] = $objUsuario["tx_email"];
+            $result['txDescricao'] = $objUsuario["tx_descricao"];
+            $result['txEmail'] = $objUsuario["email_principal"];
             $result['dtNascimento'] = $objUsuario["dt_nascimento"];
+            $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
 
             $rsTelefones = Telefones::getCdUsuario($cdUsuario);
             foreach ($rsTelefones as $key => $telefone) {
-                $result['telefone'][$key] = [
+                $result['txTelefone'][$key] = [
                     'cdTelefone' => $telefone['id_telefone'],
                     'txDdd' => $telefone['tx_ddd'],
                     'txTelefone' => $telefone['tx_telefone'],
@@ -158,7 +163,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             }
             $rsEndereco = Enderecos::getCdUsuario($cdUsuario);
             foreach ($rsEndereco as $key => $endereco) {
-                $result['endereco'][$key] = [
+                $result['txEndereco'][$key] = [
                     'txLocalizacaoMapa' => $endereco["tx_localizacao_mapa"],
                     'cdEndereco' => $endereco['id_endereco'],
                     'postalCode' => $endereco['nu_cep'],
@@ -176,7 +181,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             }
             $rsImagens = Imagem::getImagensUsuario($cdUsuario);
             foreach ($rsImagens as $key => $imagem) {
-                $result['imagens'][$key] = [
+                $result['arrImagens'][$key] = [
                     'id_imagem' => $imagem['id_imagem'],
                     'txExtensao' => $imagem['tx_extensao'],
                     'txPath' => $imagem['tx_path']
@@ -196,7 +201,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
         } else {
             $result = [];
             $succes = false;
-            $message = 'Usuario ou Senha invalidos!';
+            $message = 'Perfil nao encontrado!';
         }
         echo json_encode([
             'success' => $succes,

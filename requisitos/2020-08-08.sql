@@ -1,6 +1,10 @@
 
 
 
+
+
+
+
 WITH RECURSIVE sponsorme AS (
 
 ( SELECT id as id_pico
@@ -38,7 +42,69 @@ ORDER BY distance ASC;
 
 
 
+-------------------------------------------------------
 
+SELECT * FROM u573575673_ispon.empresa;
+
+SELECT * FROM u573575673_ispon.empresa_endereco;
+
+SELECT * FROM u573575673_ispon.endereco;
+
+
+select * from u573575673_ispon.picos_usuarios;
+
+update u573575673_ispon.picos_usuarios set tx_latitude = '-16.109577', tx_longitude = '-47.941934' where id = 1
+
+
+
+
+			WITH RECURSIVE sponsorme AS (  (
+                    SELECT empresa.id as id
+                         , 1 as id_pico_tipo
+                         , empresa.no_razao_social as no_nome
+                         , empresa.tx_inscricao as tx_descricao
+                         , endereco.tx_latitude
+                         , endereco.tx_longitude
+                         , empresa.dt_datetime 
+                         , SQRT(POW((69.1 * (endereco.tx_latitude - 0)) , 2 ) + POW((53 * (endereco.tx_longitude - 0)), 2)) AS distance 
+                      FROM empresa 
+                INNER JOIN empresa_endereco emp_end ON (emp_end.id_empresa = empresa.id AND emp_end.is_main = true)
+                INNER JOIN endereco ON endereco.id = emp_end.id_endereco
+
+                ) UNION ( 
+
+                    SELECT id
+                         , 2 as id_pico_tipo
+                         , no_nome
+                         , tx_descricao
+                         , tx_latitude
+                         , tx_longitude
+                         , dt_datetime 
+                         , SQRT(POW((69.1 * (tx_latitude - 0)) , 2 ) + POW((53 * (tx_longitude - 0)), 2)) AS distance 
+                      FROM picos 
+
+              ) UNION ( 
+
+                    SELECT pi.id_usuario as id
+                         , 3 as id_pico_tipo
+                         , usuario.no_nome
+                         , null as tx_descricao
+                         , pi.tx_latitude
+                         , pi.tx_longitude
+                         , pi.dt_datetime
+                         , SQRT(POW((69.1 * (pi.tx_latitude - 0)) , 2 ) + POW((53 * (pi.tx_longitude - 0)), 2)) AS distance 
+                      FROM picos_usuarios pi
+                INNER JOIN usuario ON usuario.id = pi.id_usuario 
+                
+				)
+
+            ) SELECT * FROM sponsorme ORDER BY distance ASC;
+
+
+
+
+
+------------------------------------------
 
 
 insert into u573575673_ispon.picos (id_usuario, no_nome, tx_descricao, tx_latitude, tx_longitude, id_empresa) values (14, 'Mini Ramp 1', 'Desc 1', '-16.211338', '-47.923605', 2);
@@ -156,9 +222,83 @@ UNION
 
 
 
+-----------------------------------------------------------
+
+
+		WITH RECURSIVE sponsorme AS ( 
+
+        ( 	select empresa.id as id
+                 , 1 as id_pico_tipo /*tipo empresa*/
+                 , empresa.no_razao_social as no_nome
+                 , empresa.tx_inscricao as tx_descricao
+                 , endereco.tx_latitude
+                 , endereco.tx_longitude
+                 , empresa.dt_datetime 
+                 , SQRT(POW((69.1 * (endereco.tx_latitude - 0)) , 2 ) + POW((53 * (endereco.tx_longitude - 0)), 2)) AS distance 
+              from empresa 
+        inner join empresa_endereco emp_end on (emp_end.id_empresa = empresa.id and emp_end.is_main = true)
+        inner join endereco on (endereco.id = emp_end.id_endereco)
+
+                ) UNION ( 
+
+            SELECT id
+				 , 2 as id_pico_tipo /*tipo picos*/
+                 , no_nome
+                 , tx_descricao
+                 , tx_latitude
+                 , tx_longitude
+                 , dt_datetime 
+                 , SQRT(POW((69.1 * (tx_latitude - 0)) , 2 ) + POW((53 * (tx_longitude - 0)), 2)) AS distance 
+              FROM picos 
+              
+              ) UNION ( 
+              
+            SELECT pi.id_usuario as id
+                 , 3 as id_pico_tipo /*tipo usuario*/
+				 , usuario.no_nome
+                 , null as tx_descricao
+                 , pi.tx_latitude
+                 , pi.tx_longitude
+                 , pi.dt_datetime
+                 , SQRT(POW((69.1 * (pi.tx_latitude - 0)) , 2 ) + POW((53 * (pi.tx_longitude - 0)), 2)) AS distance 
+              FROM picos_usuarios pi
+        INNER JOIN usuario ON usuario.id = pi.id_usuario )
+
+) SELECT * FROM sponsorme ORDER BY distance ASC;
+
+
+-------------------------------------------------------------
+
+
+select empresa.id as id
+                 , 1 as id_pico_tipo
+                 , empresa.no_razao_social as no_nome
+                 , empresa.tx_inscricao as tx_descricao
+                 , endereco.tx_latitude
+                 , endereco.tx_longitude
+                 , empresa.dt_datetime 
+                 , SQRT(POW((69.1 * (endereco.tx_latitude - 0)) , 2 ) + POW((53 * (endereco.tx_longitude - 0)), 2)) AS distance 
+              from empresa 
+        inner join empresa_endereco emp_end on emp_end.id_empresa = empresa.id
+        inner join endereco on endereco.id = emp_end.id_endereco;
+        
+        
+			select * 
+			  from empresa 
+        inner join empresa_endereco emp_end on emp_end.id_empresa = empresa.id
+        inner join endereco on (endereco.id = emp_end.id_endereco and endereco.is_main = 1);
 
 
 
+/*
+                select empresa.id as id
+                , 1 as id_pico_tipo, empresa.no_razao_social as no_nome, empresa.tx_inscricao as tx_descricao, endereco.tx_latitude, endereco.tx_longitude, empresa.dt_datetime 
+                
+                from empresa 
+                inner join empresa_endereco emp_end on emp_end.id_empresa = empresa.id
+                inner join endereco on endereco.id = emp_end.id_endereco;
+        
+        */
 
 /*****************************************************************/
 

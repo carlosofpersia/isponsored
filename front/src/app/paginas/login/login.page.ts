@@ -16,6 +16,8 @@ import { DataService } from 'src/app/provider/data.service';
 })
 export class LoginPage implements OnInit {
 
+  public urlFull: any = this.urlService.getUrl();
+
   private href: string;
   public usuario: {
     txEmail: string,

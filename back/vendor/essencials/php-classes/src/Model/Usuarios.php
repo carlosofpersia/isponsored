@@ -26,8 +26,13 @@ class Usuarios extends Model
     private static $_SQL_USUARIO = "SELECT  usu.id as id_usuario
                                           , usu.no_nome
                                           , usu.nu_cpf
+                                          , usu.tx_sobremim
+                                          , usu.tx_descricao
                                           , usu.dt_nascimento
-                                          , (select tx_email from acesso_emails where id_usuario = id_usuario and is_main = true order by dt_datetime desc limit 1) as email_principal
+                                          , ( SELECT acesso_emails.tx_email FROM acesso_emails 
+                                               WHERE acesso_emails.id_usuario = usu.id 
+                                                 AND is_main = true ORDER BY dt_datetime DESC 
+                                               LIMIT 1) AS email_principal
                                        FROM usuario usu ";
 
     public static function getFindById($id)

@@ -1,9 +1,9 @@
 
 
 
+https://www.techiediaries.com/inappbrowser-ionic-v3/
 
-
-
+https://app.diagrams.net/
 
 
 
@@ -16,8 +16,6 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
-
-
 
 
 -----------------------------------------------------
@@ -33,7 +31,7 @@ $ no diretorio java...
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
 
 * alinha para producao
-$ /Android/Sdk/build-tools/30.0.0-rc4
+cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
 zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV1.apk
 
 

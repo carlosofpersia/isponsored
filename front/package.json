@@ -20,6 +20,7 @@
     "@angular/platform-browser": "^9.1.2",
     "@angular/platform-browser-dynamic": "^9.1.2",
     "@angular/router": "^9.1.2",
+    "@ionic-native/app-center-crashes": "^4.20.0",
     "@ionic-native/base64": "^5.8.0",
     "@ionic-native/camera": "^5.26.0",
     "@ionic-native/core": "^5.0.0",
@@ -84,6 +85,8 @@
     "@types/node": "^13.13.11",
     "codelyzer": "^5.2.2",
     "cordova-android": "^9.0.0",
+    "cordova-plugin-appcenter-crashes": "^0.5.1",
+    "cordova-plugin-appcenter-shared": "^0.5.1",
     "cordova-plugin-device": "^2.0.2",
     "cordova-plugin-ionic-keyboard": "^2.1.3",
     "cordova-plugin-ionic-webview": "^4.0.0",
@@ -135,7 +138,8 @@
       "cordova-plugin-googlemaps": {
         "API_KEY_FOR_ANDROID": "AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4"
       },
-      "cordova-plugin-inappbrowser": {}
+      "cordova-plugin-inappbrowser": {},
+      "cordova-plugin-appcenter-crashes": {}
     },
     "platforms": [
       "browser",
