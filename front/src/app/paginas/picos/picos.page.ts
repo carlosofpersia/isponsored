@@ -10,6 +10,8 @@ import { rejects } from 'assert';
 import { resolve } from 'path';
 import { cordovaInstance } from '@ionic-native/core';
 import { finalize } from 'rxjs/operators';
+import { count } from 'console';
+import { GoogleMapsService } from 'src/app/provider/google.maps.service';
 
 @Component({
   selector: 'app-picos',
@@ -36,6 +38,7 @@ export class PicosPage implements OnInit {
   };
 
   constructor(private geoLoc: Geolocation,
+    private googleMapsService: GoogleMapsService,
     private picosService: PicosService) {
 
   }
@@ -49,6 +52,7 @@ export class PicosPage implements OnInit {
   }
 
   initMap() {
+    console.log('initMap');
     const element = this.mapElement.nativeElement;
     this.map = GoogleMaps.create(element);
   }
@@ -57,13 +61,14 @@ export class PicosPage implements OnInit {
     return this.geoLoc.getCurrentPosition();
   }
 
-  private moveCamera(loc: LatLng) {
+  private moveCamera(coordinates: LatLng, zoom: number = 15 ) {
     const options: CameraPosition<any> = {
-      target: loc,
-      zoom: 15,
+      target: coordinates,
+      zoom: zoom,
       tilt: 10
     };
-    this.map.moveCamera(options);
+    // this.map.moveCamera(options);
+    this.map.animateCamera(options);
   }
 
   ionViewDidEnter() {
@@ -120,8 +125,10 @@ export class PicosPage implements OnInit {
             arrCoordinates.push(objEu);
           }
           this.objPico.isVisibilidade = isVisibilidadeLocal;
+          let countAux = 1;
           arrCoordinates.forEach((coordinates: any) => {
-            this.onPinMultiplePicos(coordinates);
+            this.onPinMultiplePicos(coordinates, countAux === arrCoordinates.length? true:false );
+            countAux++;
           });
         }).catch((error: any) => {
           console.log("Error:" + error);
@@ -136,7 +143,7 @@ export class PicosPage implements OnInit {
     }).finally(() => {});
   }
 
-  private onPinMultiplePicos(coordinates: any): void {
+  private onPinMultiplePicos(coordinates: any, isUltimo: boolean): void {
     console.log('onPinMultiplePicos');
     let urlImagem: string = '';
     /* 1 => empresa, 2 => picos , 3 => usuarios, 4 => EU */
@@ -150,13 +157,6 @@ export class PicosPage implements OnInit {
       default: urlImagem = "";
         break;
     }
-    this.moveCamera(coordinates.coordinate);
-    const position = {
-      target: coordinates.coordinate,
-      zoom: 14,
-      tilt: 30
-    };
-    this.map.animateCamera(position);
     const markerOptions: MarkerOptions = {
       cdPico: coordinates.cdPico,
       cdPicoTipo: coordinates.cdPicoTipo,
@@ -198,7 +198,9 @@ export class PicosPage implements OnInit {
             break;
         }
       });
-
+      if( isUltimo === true ) {
+        this.moveCamera(coordinates.coordinate);
+      }
       // markerAux.showInfoWindow();
     });
   }
@@ -231,12 +233,7 @@ export class PicosPage implements OnInit {
       promise.then((result: any) => {
         // this.picosService.urlService.presentAlert("Sucesso!", result.message);
         const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
-        this.moveCamera(coordinates);
-        const position = {
-          target: coordinates,
-          zoom: 15
-        };
-        this.map.animateCamera(position);
+        this.moveCamera(coordinates, 20);
         const markerOptions: MarkerOptions = {
           position: coordinates,
           title: this.picosService.passIdService.getPassId().noNome,

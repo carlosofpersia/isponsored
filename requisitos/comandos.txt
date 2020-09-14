@@ -1,14 +1,27 @@
 
 
 
+        cdLogin: null
+  cdUsuario: 16
+  dtNascimento: "1988-09-23"
+  imagens: [{…}]
+  isAtivo: false
+  isLoginMain: false
+  noNome: "Brenna Lídia"
+  nuCpf: "02505646104"
+  txEmail: null
+  : null
+
+
+
+
+
+
 https://www.techiediaries.com/inappbrowser-ionic-v3/
 
 https://app.diagrams.net/
 
-
-
 -----------------------------------------------------
-
 
 build prod
 sudo vi /etc/environment
@@ -17,10 +30,7 @@ export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
-
 -----------------------------------------------------
-
-
 
 coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
@@ -32,7 +42,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 * alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV1.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.10.apk
 
 
 ---------------------------------------------
@@ -152,6 +162,8 @@ ionic cordova build android --verbose
 --Se necessario Check your ANDROID_SDK_ROOT / JAVA_HOME / PATH environment variables.
 
 ----------------------------------------------------------------------
+
+https://github.com/mapsplugin/cordova-plugin-googlemaps#multiple_maps
 
 https://maps.google.com/maps/api/js?key=AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4
 
@@ -331,3 +343,15 @@ curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@
 
 https://webdesign.tutsplus.com/pt/articles/build-an-html-email-template-from-scratch--webdesign-12770
 https://getbootstrap.com/2.0.2/components.html
+
+
+
+
+--------------------------------------------------------------------
+
+https://medium.com/manacespereira/angular-ractiveforms-valida%C3%A7%C3%B5es-customizadas-com-formul%C3%A1rios-reativos-no-angular-6-3a3338f9add9
+https://medium.com/@danilodev.silva/angular-5-eventemitter-aprendendo-a-usar-input-e-output-property-56df9158de6b
+https://www.9lessons.info/2020/03/event-emitters-component-interactions.html
+https://www.damirscorner.com/blog/posts/20170505-PassingDataBetweenTabsInIonic2.html
+
+

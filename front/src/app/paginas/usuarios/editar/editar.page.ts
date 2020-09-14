@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { NgForm, FormBuilder, FormGroup } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../provider/url.service';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
@@ -7,6 +7,7 @@ import { PassIdService } from '../../../provider/pass-id.service';
 
 import { map } from 'rxjs/operators';
 import { EnderecoService } from 'src/app/provider/endereco.service';
+import { UsuariosService } from 'src/app/provider/usuarios.service';
 
 @Component({
   selector: 'app-editar',
@@ -15,33 +16,22 @@ import { EnderecoService } from 'src/app/provider/endereco.service';
 })
 export class EditarPage implements OnInit {
 
-  public usuario: any = {
-    cdUsuario: 0,
-    nome: '',
-    email: '',
-    cpf: '',
-    telefone: '',
-    dtNascimento: (new Date()).toISOString(),
-    descricao: '',
-    endereco: {
-      postalCode: '',
-      street: '',
-      number: '',
-      complement: '',
-      district: '',
-      city: '',
-      state: '',
-      country: '',
-    }
-  };
+  public submitted = false;
+  public usuarioForm: any;
+  public registerForm: FormGroup;
+
+  public objUsuario: any = {};
 
   constructor(
     public navController: NavController,
     public urlService: UrlService,
     public passIdService: PassIdService,
-    public http: HttpClient,
-    private enderecoService: EnderecoService
-  ) { }
+    public usuarioService: UsuariosService,
+    private enderecoService: EnderecoService,
+    public formBuilder: FormBuilder
+  ) {
+    this.registerForm = this.usuarioService.getFormBuildUpdate(this.formBuilder);
+  }
 
   ngOnInit() {
     if (this.passIdService.isLogin() == false) {
@@ -53,19 +43,24 @@ export class EditarPage implements OnInit {
 
   public onUsuario() {
     console.log('onUsuario');
-    let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
-    this.usuario.cdUsuario = cdUsuario;
-    console.log(this.usuario);
+    // let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+    this.objUsuario = this.usuarioService.params;
+
+    // this.usuarioService.params.txEndereco.postalCode
+
+    this.objUsuario.txEndereco = {};
+    this.objUsuario.txEndereco.postalCode = '';
+
+    console.log(this.objUsuario);
   }
 
   public onChangePostalCode($event: any) {
-    if (this.usuario.endereco.postalCode != '') {
-
+    if (this.objUsuario.txEndereco.postalCode != '') {
       this.urlService.exibirLoading("Buscando Endereço...");
       let numPostalCode: string = $event.target.value;
       let enderecoPromise = this.enderecoService.onChangePostalCode(numPostalCode);
       enderecoPromise.then((objSuccess: any) => {
-          return this.usuario.endereco = objSuccess;
+        return this.objUsuario.txEndereco = objSuccess;
       }).catch((objError: any) => {
         console.error(objError);
       }).finally(() => {
@@ -78,13 +73,31 @@ export class EditarPage implements OnInit {
     console.log('onSave');
     console.log(ev);
 
-    let data = this.usuario;
+    
+    this.submitted = true;
+    this.usuarioForm = this.registerForm.controls;
+    
+    console.log(this.usuarioForm);
+    
+    if (!this.registerForm.valid) {
+      return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
+    }
+    
+    let data = this.objUsuario;
+    data.noNome = this.usuarioForm.noNome.value;
+    data.nuCpf = this.usuarioForm.nuCpf.value;
+    data.txEmail = this.usuarioForm.txEmail.value;
+    data.txTelefoneCompleto = this.usuarioForm.txTelefoneCompleto.value;
+    data.dtNascimento = this.usuarioForm.dtNascimento.value;
     console.log(data);
+    
+    const url: string = this.urlService.getUrl() + 'auth/usuario/alterar';
+    console.log(url);
 
     //curl -H "Content-Type: application/json" -X POST -d '{"nome":"Sr. Donizildo", "telefone":"61996711594", "cpf":"97714267100","email":"carloseduardophp@gmail.com", "senha": "senha", "resenha":"senha"}' https://www.luzicity.com.br/public/i-pedidos/usuario/save-novo.php
     /*
         const url: string = this.urlService.getUrl() + 'usuario/save-edit.php';
-        this.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
+        this.usuarioService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
           const success = result.json();
           if (success.success) {
             this.urlService.presentAlert('Sucesso!', success.message);

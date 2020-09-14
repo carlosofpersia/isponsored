@@ -10,62 +10,75 @@ import { HttpClient } from '@angular/common/http';
 export class UsuariosService {
 
   public params: {
-      cdUsuario: Number,
-      isAtivo: boolean,
-      noNome: string,
-      nuCpf: string,
-      txEmail: string,
-      dtNascimento: string,
-      txSobremim: string,
-      arrImagens: [],
-      txTelefoneCompleto: any,
-      txTelefone: {
-        id: string,
-        ddd: string,
-        telefone: string,
-        ramal: string
-      },
-      txEndereco: {
-        postalCode: string,
-        street: string,
-        number: string,
-        complement: string,
-        district: string,
-        city: string,
-        state: string,
-        country: string
-      },
-      txSenha: string,
-      txResenha: string
-  } = {
-    cdUsuario: null,
-    isAtivo: false,
-    noNome: '',
-    nuCpf: '',
-    txEmail: '',
-    dtNascimento: '',
-    txSobremim: '',
+    cdUsuario: Number,
+    isAtivo: boolean,
+    noNome: string,
+    nuCpf: string,
+    txEmail: string,
+    dtNascimento: string,
+    txSobremim: string,
+    txDescricao: string,
     arrImagens: [],
-    txTelefoneCompleto: '',
+    txTelefoneCompleto: any,
     txTelefone: {
-      id: null,
-      ddd: '',
-      telefone: '',
-      ramal: ''
+      id: string,
+      ddd: string,
+      telefone: string,
+      ramal: string
     },
     txEndereco: {
-      postalCode: '',
-      street: '',
-      number: '',
-      complement: '',
-      district: '',
-      city: '',
-      state: '',
-      country: ''
+      postalCode: string,
+      street: string,
+      number: string,
+      complement: string,
+      district: string,
+      city: string,
+      state: string,
+      country: string
     },
-    txSenha: '',
-    txResenha: ''
-  };
+    txSenha: string,
+    txResenha: string
+  } = {
+      cdUsuario: null,
+      isAtivo: false,
+      noNome: '',
+      nuCpf: '',
+      txEmail: '',
+      dtNascimento: (new Date()).toISOString(),
+      txSobremim: '',
+      txDescricao: '',
+      arrImagens: [],
+      txTelefoneCompleto: '',
+      txTelefone: {
+        id: null,
+        ddd: '',
+        telefone: '',
+        ramal: ''
+      },
+      txEndereco: {
+        postalCode: '',
+        street: '',
+        number: '',
+        complement: '',
+        district: '',
+        city: '',
+        state: '',
+        country: ''
+      },
+      txSenha: '',
+      txResenha: ''
+    };
+
+    public validateUsuarioCadastroForm: any = {
+      noNome: ['', Validators.compose([Validators.required
+        , Validators.minLength(3)
+        , Validators.maxLength(80)
+        , Validators.pattern('.+')])],
+      txEmail: ['', Validators.compose([Validators.required, Validators.email])],
+      nuCpf: ['', Validators.compose([Validators.required,])],
+      txTelefoneCompleto: ['', Validators.compose([Validators.required])],
+      dtNascimento: ['', Validators.compose([Validators.required])],
+    };
 
   public validateUsuarioForm: any = {
     noNome: ['', Validators.compose([Validators.required
@@ -73,11 +86,13 @@ export class UsuariosService {
       , Validators.maxLength(80)
       , Validators.pattern('.+')])],
     txEmail: ['', Validators.compose([Validators.required, Validators.email])],
+    nuCpf: ['', Validators.compose([Validators.required,])],
     txTelefoneCompleto: ['', Validators.compose([Validators.required])],
     dtNascimento: ['', Validators.compose([Validators.required])],
     txSenha: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(12)])],
     txResenha: ['', Validators.compose([Validators.required])]
   };
+  //, Validators.pattern(/^(\d{3}\.){2}\d{3}\-\d{2}$/)
 
   public validateLoginForm: any = {
     txEmail: ['', Validators.compose([Validators.required, Validators.email])],
@@ -94,7 +109,16 @@ export class UsuariosService {
 
   constructor(public http: HttpClient) { }
 
-  public getFormBuild(formBuilder: FormBuilder): any {
+
+  public getFormBuildUpdate(formBuilder: FormBuilder): any {
+    return formBuilder.group(this.validateUsuarioCadastroForm,
+      {
+        validator: ValidacoesFormService.validCpf
+      });
+  };
+
+
+  public getFormBuildNew(formBuilder: FormBuilder): any {
     return formBuilder.group(this.validateUsuarioForm,
       {
         validator: ValidacoesFormService.senhasCombinam

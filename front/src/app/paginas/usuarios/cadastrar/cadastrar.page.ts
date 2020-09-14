@@ -42,7 +42,7 @@ export class CadastrarPage implements OnInit {
     public formBuilder: FormBuilder
   ) {
 
-    this.registerForm = this.usuarioService.getFormBuild(this.formBuilder);
+    this.registerForm = this.usuarioService.getFormBuildNew(this.formBuilder);
   }
 
   ngOnInit() {

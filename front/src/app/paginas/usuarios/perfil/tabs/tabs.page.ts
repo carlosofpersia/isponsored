@@ -12,27 +12,50 @@ import { PassIdService } from 'src/app/provider/pass-id.service';
 
 export class TabsPage {
 
-  @ViewChild('eventTabs', { static: true }) eventTabs: any;
+  @ViewChild('eventTabs', {}) eventTabs: any;
 
   public selectedIndex: Number = 0;
+  public arrImagensLength: any = [];
 
-  constructor() { }
+  constructor(
+    private usuariosService: UsuariosService
+  ) {
+    console.log('TabsPage.constructor');
+  }
 
-  ngOnInit() { }
+  ngOnInit() {
+    console.log('TabsPage.ngOnInit');
+  }
 
-  ionViewDidEnter() { }
+  ionViewDidEnter() {
+    console.log('TabsPage.ionViewDidEnter');
+    this.arrImagensLength = this.usuariosService.params.arrImagens != null ? this.usuariosService.params.arrImagens.length : 0;
+  }
 
-  ionViewWillEnter() { }
+  ionViewWillEnter() {
+    console.log('TabsPage.ionViewWillEnter');
+    // this.eventTabs.select('detalhes');
+  }
 
-  ionViewWillLeave() { }
+  ionViewWillLeave() {
+    console.log('TabsPage.ionViewWillLeave');
+  }
 
-  ionViewDidLeave() { }
+  ionViewDidLeave() {
+    console.log('TabsPage.ionViewDidLeave');
+    this.arrImagensLength = 0;
+  }
 
-  ngOnDestroy() { }
+  ngOnDestroy() {
+    console.log('TabsPage.ngOnDestroy');
+    this.arrImagensLength = 0;
+  }
 
   public tabChange(ev: any) {
-    console.log('tabChange');
+    console.log('TabsPage.tabChange');
     console.log(ev);
+
+    this.arrImagensLength = this.usuariosService.params.arrImagens != null ? this.usuariosService.params.arrImagens.length : 0;
   }
 
 }

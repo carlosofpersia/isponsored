@@ -6,7 +6,9 @@
     <ion-button (click)="onVoltar()" slot="end" fill="outline" style="margin-right: 1em">
       <ion-icon name="arrow-back"></ion-icon>
     </ion-button>
-    <ion-title><ion-icon name="create"></ion-icon> Editar</ion-title>
+    <ion-title>
+      <ion-icon name="create"></ion-icon> Editar
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -22,83 +24,118 @@
     <ion-title>Warning - </ion-title>
   </ion-toolbar-->
 
-  <ion-list lines="full" class="ion-no-margin ion-no-padding">
-    <!--ion-list-header>Editar</ion-list-header-->
-    <ion-item>
-      <ion-label position="floating">Nome</ion-label>
-      <ion-input required [(ngModel)]="usuario.nome" type="text" clearInput></ion-input>
-    </ion-item>
+  <form [formGroup]="registerForm" style="padding: 0px; margin: 0px;">
 
-    <ion-item>
-      <ion-label position="floating">E-mail</ion-label>
-      <ion-input required [(ngModel)]="usuario.email" type="email" clearInput></ion-input>
-    </ion-item>
+    <ion-list class="ion-no-margin ion-no-padding">
+      <!--ion-list-header>Editar</ion-list-header-->
 
-    <ion-item>
-      <ion-label position="fixed">CPF</ion-label>
-      <ion-input required clearInput placeholder="999.999.999-99" [(ngModel)]="usuario.cpf" maxlength="14" 
-        type="text" [brmasker]="{person: true}"></ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="floating">Telefone</ion-label>
-      <ion-input required clearInput placeholder="(99)99999-9999" [(ngModel)]="usuario.telefone" 
-        type="text" [brmasker]="{phone: true}"></ion-input>
-    </ion-item>
-
-    <ion-item>
-        <ion-label position="floating">Data Nascimento:</ion-label>
-        <ion-datetime displayFormat="DD/MM/YYYY" placeholder="usuario.dtNascimento" [(ngModel)]="usuario.dtNascimento"
-          ></ion-datetime>
+      <ion-item>
+        <ion-label position="floating">Nome:</ion-label>
+        <ion-input formControlName="noNome" [(ngModel)]="objUsuario.noNome"
+          [ngClass]="{ 'is-invalid': submitted && usuarioForm.noNome.errors }" type="text" clearInput>
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.noNome.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.noNome.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.noNome.errors.minlength">Proibido menor 3!</div>
+          <div *ngIf="usuarioForm.noNome.errors.maxlength">Proibido maior 80!</div>
+          <div *ngIf="usuarioForm.noNome.errors.pattern">Textos Simples!</div>
+        </div>
       </ion-item>
 
-    <ion-item>
-      <ion-label position="fixed">CEP:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.postalCode" (change)="onChangePostalCode($event)" maxlength="10" [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999"></ion-input>
-    </ion-item>
-    
-    <ion-item>
-      <ion-label position="stacked">Endereço:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.street" placeholder="Endereço"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.number" placeholder="Número"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.complement" placeholder="Complemento"></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-label position="floating">CPF</ion-label>
+        <ion-input formControlName="nuCpf" clearInput placeholder="999.999.999-99"
+          [ngClass]="{'is-invalid': submitted && usuarioForm.nuCpf.errors}" 
+          [(ngModel)]="objUsuario.nuCpf" required
+          maxlength="14" type="text" [brmasker]="{person: true}"></ion-input>
+        <div *ngIf="submitted && usuarioForm.nuCpf.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.nuCpf.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.nuCpf.errors.cpfInvalido">Invalido!</div>
+        </div>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="fixed">Bairro:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.district" placeholder="Bairro"></ion-input>
-    </ion-item>
-    
-    <ion-item>
-      <ion-label position="fixed">Cidade UF:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.city" placeholder="Cidade"></ion-input>
-      <ion-input [(ngModel)]="usuario.endereco.state" placeholder="UF"></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-label position="floating">E-mail:</ion-label>
+        <ion-input formControlName="txEmail" [(ngModel)]="objUsuario.txEmail"
+          [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" type="email" clearInput>
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>
+          <div *ngIf="usuarioForm.txEmail.errors.email">Invalido!</div>
+        </div>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="fixed">País:</ion-label>
-      <ion-input [(ngModel)]="usuario.endereco.country" placeholder="País"></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Telefone:</ion-label>
+        <ion-input formControlName="txTelefoneCompleto" placeholder="(99) 99999-9999"
+          [(ngModel)]="objUsuario.txTelefoneCompleto" type="text" clearInput
+          [ngClass]="{'is-invalid': submitted && usuarioForm.txTelefoneCompleto.errors}" [brmasker]="{phone: true}">
+        </ion-input>
+        <div *ngIf="submitted && usuarioForm.txTelefoneCompleto.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.txTelefoneCompleto.errors.required">Obrigatorio!</div>
+        </div>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Observação</ion-label>
-      <ion-textarea [(ngModel)]="usuario.descricao"></ion-textarea>
-    </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Data nascimento</ion-label>
+        <ion-input formControlName="dtNascimento"
+          [ngClass]="{'is-invalid': submitted && usuarioForm.dtNascimento.errors}" [(ngModel)]="objUsuario.dtNascimento"
+          type="text" clearInput placeholder="31/12/1920" [brmasker]="{mask:'00/00/0000', len:10}"></ion-input>
+        <div *ngIf="submitted && usuarioForm.dtNascimento.errors" class="invalid-feedback">
+          <div *ngIf="usuarioForm.dtNascimento.errors.required">Obrigatorio!</div>
+        </div>
+      </ion-item>
 
-    <!--ion-item>
+
+      <!--ion-item>
+        <ion-label position="fixed">CEP:</ion-label>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.postalCode" (change)="onChangePostalCode($event)" maxlength="10"
+          [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Endereço:</ion-label>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.street" placeholder="Endereço"></ion-input>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.number" placeholder="Número"></ion-input>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.complement" placeholder="Complemento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="fixed">Bairro:</ion-label>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.district" placeholder="Bairro"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="fixed">Cidade UF:</ion-label>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.city" placeholder="Cidade"></ion-input>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.state" placeholder="UF"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="fixed">País:</ion-label>
+        <ion-input [(ngModel)]="objUsuario.txEndereco.country" placeholder="País"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Observação</ion-label>
+        <ion-textarea [(ngModel)]="objUsuario.descricao"></ion-textarea>
+      </ion-item>
+
+      <!--ion-item>
         <ion-label>Senha: </ion-label>
-        <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="usuario.senha" type="password" 
+        <ion-input position="fixed" required placeholder="xxxxxx" [(ngModel)]="objUsuario.senha" type="password" 
           clearInput></ion-input>
       </ion-item>
   
       <ion-item>
         <ion-label>Re-senha: </ion-label>
-        <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="usuario.resenha" 
+        <ion-input position="stacked" required placeholder="xxxxxx" [(ngModel)]="objUsuario.resenha" 
           type="password" clearInput></ion-input>
       </ion-item-->
 
-  </ion-list>
-  
+    </ion-list>
+  </form>
+
 </ion-content>
 
 <ion-footer>
