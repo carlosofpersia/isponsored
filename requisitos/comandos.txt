@@ -1,46 +1,26 @@
 
 
 
-        cdLogin: null
-  cdUsuario: 16
-  dtNascimento: "1988-09-23"
-  imagens: [{…}]
-  isAtivo: false
-  isLoginMain: false
-  noNome: "Brenna Lídia"
-  nuCpf: "02505646104"
-  txEmail: null
-  : null
-
-
-
-
-
-
-https://www.techiediaries.com/inappbrowser-ionic-v3/
-
 https://app.diagrams.net/
 
 -----------------------------------------------------
 
-build prod
+1. build prod - apontar as variaveis de ambiente
 sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
------------------------------------------------------
 
-coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
+1. coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
 
-assinando apk
+2. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 $ no diretorio java...
-* verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
 
-* alinha para producao
+3. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
 zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.10.apk
 
@@ -94,8 +74,6 @@ export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_SDK_ROOT=/usr/lib/android-sdk
 
 /******************************************/
-
-
 
 * verificar sobre frete: https://github.com/Deividy/frete
 
@@ -195,7 +173,6 @@ apt-get purge npm
 apt-get install npm
 npm install node -g
 
-
 -- zerar tudo
 $ rm -rf node_modules/ package-lock.json plugins/ platforms/
 
@@ -215,12 +192,10 @@ $ ionic integrations enable cordova --add
 			 <preference name="AndroidPersistentFileLocation" value="Compatibility" />
 $ cordova prepare --no-build
 
-
 ----------------------------------------------------------------------
 
 Diretorio da apk do sistema:
 C:\Users\carloss\AndroidStudioProjects\appBatata\app\build\outputs\apk\debug
-
 
 ----------------------------------------------------------------------
 
@@ -240,14 +215,8 @@ zipalign -v 4 debug/app-debug.apk release/app-sponsored-v1.apk
 
 --------------------------------------------------------------------
 
-
-
-
 ionic cordova plugin add cordova-plugin-inappbrowser --save 
 npm install --save @ionic-native/in-app-browser --save 
-
-
-
 
 npm install -g ionic@latest
 
@@ -259,12 +228,7 @@ ionic cordova plugin add cordova-plugin-file-opener2 --save
 ionic cordova plugin add cordova-plugin-file-transfer --save
 ionic cordova plugin add cordova-plugin-document-viewer --save
 
-
-
 se quiser para web
-
-
-
 
 npm install @ionic-native/crop@beta --save
 npm install @ionic-native/camera@beta --save
@@ -277,7 +241,6 @@ storage sqlite - offline
 ionic cordova plugin add cordova-sqlite-storage
 npm install --save @ionic/storage
 
-
 --------------------------------------------------------------------
 
 "start": "ng serve --proxy-config proxy.conf.json"
@@ -288,7 +251,6 @@ ssh hostinger
 ssh -p 65002 u573575673@177.234.153.29
 ssh -p 65002 u573575673@177.234.153.29
 
-
 --------------------------------------------------------------------
 
 
@@ -297,7 +259,6 @@ teste sandnbox
     //Bandeira: VISA
     //Validade: 12/2030
     //CVV: 123
-
 
 //Referencia: https://dev.pagseguro.uol.com.br/v3.1/reference#getinstallments
 
@@ -327,13 +288,15 @@ http://editor.swagger.io/
   }
 http://localhost:8100/login
 
+-------------
 
 curl -H "Content-Type: application/json" -X PUT -d '{"nome":"Carlos Eduardo","id":14}' https://luzicity.com.br/app-sponsored/picos/cd-usuario/14
 
+-------------
 
 curl -H "Content-Type: application/json" -X POST -d '{"isVisibilidade":true,"cdUsuario":14, "txLatitude": "-16.2144549", "txLongitude": "-47.9317246"}' https://luzicity.com.br/app-sponsored/picos/salvar/cd-usuario/14
 
-
+-------------
 
 curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@gmail.com","timestamp":"1598314738"}' http://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
 
@@ -341,8 +304,7 @@ curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@
 
 
 
-https://webdesign.tutsplus.com/pt/articles/build-an-html-email-template-from-scratch--webdesign-12770
-https://getbootstrap.com/2.0.2/components.html
+
 
 
 
@@ -350,8 +312,11 @@ https://getbootstrap.com/2.0.2/components.html
 --------------------------------------------------------------------
 
 https://medium.com/manacespereira/angular-ractiveforms-valida%C3%A7%C3%B5es-customizadas-com-formul%C3%A1rios-reativos-no-angular-6-3a3338f9add9
+https://webdesign.tutsplus.com/pt/articles/build-an-html-email-template-from-scratch--webdesign-12770
+https://getbootstrap.com/2.0.2/components.html
 https://medium.com/@danilodev.silva/angular-5-eventemitter-aprendendo-a-usar-input-e-output-property-56df9158de6b
 https://www.9lessons.info/2020/03/event-emitters-component-interactions.html
 https://www.damirscorner.com/blog/posts/20170505-PassingDataBetweenTabsInIonic2.html
+https://www.techiediaries.com/inappbrowser-ionic-v3/
 
 
