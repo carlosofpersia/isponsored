@@ -12,3 +12,16 @@
     float:left;
     width: 100%;
 }
+
+.invalid-feedback {
+    color: #ea6153;
+    position: relative;
+    float:left;
+    width: 100%;
+}
+
+ion-slides {
+    height: 100%;
+    --bullet-background: radial-gradient(circle, transparent 30%, red 40%);
+    --bullet-background-active: radial-gradient(circle, transparent 30%, rebeccapurple 40%);    
+}

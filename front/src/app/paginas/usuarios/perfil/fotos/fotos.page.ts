@@ -4,6 +4,7 @@ import { UrlService } from 'src/app/provider/url.service';
 import { IonSlides } from '@ionic/angular';
 import { TabsPage } from '../tabs/tabs.page';
 import { EventEmitter } from 'events';
+import { PhotoService } from 'src/app/provider/photo.service';
 
 @Component({
   selector: 'app-fotos',
@@ -14,6 +15,8 @@ export class FotosPage implements OnInit {
 
   public urlFull: string = this.urlService.getUrl();
   public arrImagens: [] = [];
+
+  public isUsuarioPerfil: boolean = false;
 
   @ViewChild('sliderImage', {static: true}) sliderImage: any;
   public slideOpts = {
@@ -34,6 +37,16 @@ export class FotosPage implements OnInit {
     if (this.usuariosService.params
       && this.usuariosService.params.arrImagens
       && (this.usuariosService.params.arrImagens).length > 0) {
+
+/*
+        const cdUsuario = parseInt(this.passIdService.getPassId().cdUsuario, 10);
+        let paramCdUsuario: any = this.route.snapshot.paramMap.get('cdUsuario');
+        paramCdUsuario = parseInt(paramCdUsuario, 10);
+        this.isUsuarioPerfil = false;
+        if (paramCdUsuario === cdUsuario) {
+          this.isUsuarioPerfil = true;
+        }
+*/
       this.arrImagens = this.usuariosService.params.arrImagens;
     } else {
       this.arrImagens = [];

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NgForm, FormBuilder, FormGroup } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../provider/url.service';
@@ -16,7 +16,16 @@ import { UsuariosService } from 'src/app/provider/usuarios.service';
 })
 export class EditarPage implements OnInit {
 
+  @ViewChild('signupSlider') signupSlider: any;
+
   public submitted = false;
+  public indexSignupSlider: any = null;
+
+  public slideOpts = {
+    initialSlide: 1,
+    speed: 400
+  };
+
   public usuarioForm: any;
   public registerForm: FormGroup;
 
@@ -44,12 +53,8 @@ export class EditarPage implements OnInit {
   public onUsuario() {
     console.log('onUsuario');
     // let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+
     this.objUsuario = this.usuarioService.params;
-
-    // this.usuarioService.params.txEndereco.postalCode
-
-    this.objUsuario.txEndereco = {};
-    this.objUsuario.txEndereco.postalCode = '';
 
     console.log(this.objUsuario);
   }
@@ -73,16 +78,16 @@ export class EditarPage implements OnInit {
     console.log('onSave');
     console.log(ev);
 
-    
+
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
-    
+
     console.log(this.usuarioForm);
-    
+
     if (!this.registerForm.valid) {
-      return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
+      return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos. Navegue pelas abas abaixo.');
     }
-    
+
     let data = this.objUsuario;
     data.noNome = this.usuarioForm.noNome.value;
     data.nuCpf = this.usuarioForm.nuCpf.value;
@@ -90,7 +95,7 @@ export class EditarPage implements OnInit {
     data.txTelefoneCompleto = this.usuarioForm.txTelefoneCompleto.value;
     data.dtNascimento = this.usuarioForm.dtNascimento.value;
     console.log(data);
-    
+
     const url: string = this.urlService.getUrl() + 'auth/usuario/alterar';
     console.log(url);
 
@@ -115,6 +120,22 @@ export class EditarPage implements OnInit {
     
           */
   }
+
+
+  onSignupSliderNext() {
+    this.signupSlider.slideNext();
+    this.signupSlider.getActiveIndex().then((value: any) => {
+      this.indexSignupSlider = value;
+    });
+  }
+
+  onSignupSliderPrev() {
+    this.signupSlider.slidePrev();
+    this.signupSlider.getActiveIndex().then((value: any) => {
+      this.indexSignupSlider = value;
+    });
+  }
+
 
   onVoltar() {
     console.log('onVoltar');

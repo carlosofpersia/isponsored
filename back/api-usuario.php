@@ -44,24 +44,50 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
             $result['noNome'] = $objUsuario["no_nome"];
             $result['nuCpf'] = $objUsuario["nu_cpf"];
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
-            $result['txEmail'] = $objUsuario["tx_email"];
-            $result['dtNascimento'] = $objUsuario["dt_nascimento"];
+            $result['txDescricao'] = $objUsuario["tx_descricao"];
+            $result['txEmail'] = $objUsuario["email_principal"];
+            $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
+            $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
 
-            $rsTelefones = Telefones::getCdUsuario($cdUsuario);
-            foreach ($rsTelefones as $key => $telefone) {
-                $result['telefone'][$key] = [
+            $result['txTelefone'] = [];
+            $rsTelefones = Telefones::getIsMainByCdUsuario($cdUsuario);
+            $result['txTelefoneCompleto'] = '';
+            if(array_key_exists(0, $rsTelefones) 
+                    && $rsTelefones[0][is_main] == true) {
+                $telefone = $rsTelefones[0];
+                $result['txTelefone'] = [
                     'cdTelefone' => $telefone['id_telefone'],
                     'txDdd' => $telefone['tx_ddd'],
                     'txTelefone' => $telefone['tx_telefone'],
                     'nuRamal' => $telefone['nu_ramal'],
                     'isMain' => $telefone['is_main']
                 ];
+                $result['txTelefoneCompleto'] = $telefone['tx_ddd'] . $telefone['tx_telefone'];
             }
 
-            $rsEndereco = Enderecos::getCdUsuario($cdUsuario);
-            foreach ($rsEndereco as $key => $endereco) {
-                $result['endereco'][$key] = [
-                    'txLocalizacaoMapa' => $endereco["tx_localizacao_mapa"],
+            $rsEndereco = Enderecos::getIsMainByCdUsuario($cdUsuario);
+            $result['txEndereco'] = [
+                    'txLatitude' => '',
+                    'txLongitude' => '',
+                    'cdEndereco' => '',
+                    'postalCode' => '',
+                    'street' => '',
+                    'streetResume' => '',
+                    'number' => '',
+                    'complement' => '',
+                    'district' => '',
+                    'city' => '',
+                    'state' => '',
+                    'country' => '',
+                    'isEnvioCorreios' => '',
+                    'isMain' => '',
+                ];
+            if(array_key_exists(0, $rsEndereco) 
+                    && $rsEndereco[0]['is_main'] == true ) {
+                $endereco = $rsEndereco[0];
+                $result['txEndereco'] = [
+                    'txLatitude' => $endereco["tx_latitude"],
+                    'txLongitude' => $endereco["tx_longitude"],
                     'cdEndereco' => $endereco['id_endereco'],
                     'postalCode' => $endereco['nu_cep'],
                     'street' => $endereco['tx_endereco'],
@@ -76,27 +102,28 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
                     'isMain' => $endereco['is_main']
                 ];
             }
-
             $rsImagens = Imagem::getImagensUsuario($cdUsuario);
+            $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
-                $result['imagens'][$key] = [
+                
+                $result['arrImagens'][$key] = [
                     'id_imagem' => $imagem['id_imagem'],
                     'txExtensao' => $imagem['tx_extensao'],
                     'txPath' => $imagem['tx_path']
                 ];
             }
-
             $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
             $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
             $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
             $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
             $result['vlSaldo'] = [
-                'vlCreditoPago' => $vlCreditoPago ? $vlCreditoPago : 0,
-                'vlGastoCarteira' => $vlGastoCarteira ? $vlGastoCarteira: 0,
-                'vlSaldoLiquido' => $vlSaldoLiquido ? $vlSaldoLiquido : 0,
+                'vlCreditoPago' => $vlCreditoPago,
+                'vlGastoCarteira' => $vlGastoCarteira,
+                'vlSaldoLiquido' => $vlSaldoLiquido,
             ];
             $succes = true;
-            $message = 'Logado com sucesso!';
+            $message = 'Usuario OK!';            
+            
         } else {
 
             $result = [];
@@ -131,7 +158,6 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
         $objData = (object) $allPostPutVars;
 
         $rsUsuario = Usuarios::getFindById($objData->cdUsuario);
-
         if (isset($rsUsuario) && isset($rsUsuario[0])) {
             $objUsuario = $rsUsuario[0];
 
@@ -148,23 +174,48 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
             $result['txDescricao'] = $objUsuario["tx_descricao"];
             $result['txEmail'] = $objUsuario["email_principal"];
-            $result['dtNascimento'] = $objUsuario["dt_nascimento"];
+            $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
             $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
 
-            $rsTelefones = Telefones::getCdUsuario($cdUsuario);
-            foreach ($rsTelefones as $key => $telefone) {
-                $result['txTelefone'][$key] = [
+            $result['txTelefone'] = [];
+            $rsTelefones = Telefones::getIsMainByCdUsuario($cdUsuario);
+            $result['txTelefoneCompleto'] = '';
+            if(array_key_exists(0, $rsTelefones) 
+                    && $rsTelefones[0][is_main] == true) {
+                $telefone = $rsTelefones[0];
+                $result['txTelefone'] = [
                     'cdTelefone' => $telefone['id_telefone'],
                     'txDdd' => $telefone['tx_ddd'],
                     'txTelefone' => $telefone['tx_telefone'],
                     'nuRamal' => $telefone['nu_ramal'],
                     'isMain' => $telefone['is_main']
                 ];
+                $result['txTelefoneCompleto'] = $telefone['tx_ddd'] . $telefone['tx_telefone'];
             }
-            $rsEndereco = Enderecos::getCdUsuario($cdUsuario);
-            foreach ($rsEndereco as $key => $endereco) {
-                $result['txEndereco'][$key] = [
-                    'txLocalizacaoMapa' => $endereco["tx_localizacao_mapa"],
+
+            $rsEndereco = Enderecos::getIsMainByCdUsuario($cdUsuario);
+            $result['txEndereco'] = [
+                    'txLatitude' => '',
+                    'txLongitude' => '',
+                    'cdEndereco' => '',
+                    'postalCode' => '',
+                    'street' => '',
+                    'streetResume' => '',
+                    'number' => '',
+                    'complement' => '',
+                    'district' => '',
+                    'city' => '',
+                    'state' => '',
+                    'country' => '',
+                    'isEnvioCorreios' => '',
+                    'isMain' => '',
+                ];
+            if(array_key_exists(0, $rsEndereco) 
+                    && $rsEndereco[0]['is_main'] == true ) {
+                $endereco = $rsEndereco[0];
+                $result['txEndereco'] = [
+                    'txLatitude' => $endereco["tx_latitude"],
+                    'txLongitude' => $endereco["tx_longitude"],
                     'cdEndereco' => $endereco['id_endereco'],
                     'postalCode' => $endereco['nu_cep'],
                     'street' => $endereco['tx_endereco'],
@@ -180,6 +231,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                 ];
             }
             $rsImagens = Imagem::getImagensUsuario($cdUsuario);
+            $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
                 $result['arrImagens'][$key] = [
                     'id_imagem' => $imagem['id_imagem'],

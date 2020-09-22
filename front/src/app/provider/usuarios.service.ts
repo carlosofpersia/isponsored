@@ -69,16 +69,27 @@ export class UsuariosService {
       txResenha: ''
     };
 
-    public validateUsuarioCadastroForm: any = {
-      noNome: ['', Validators.compose([Validators.required
-        , Validators.minLength(3)
-        , Validators.maxLength(80)
-        , Validators.pattern('.+')])],
-      txEmail: ['', Validators.compose([Validators.required, Validators.email])],
-      nuCpf: ['', Validators.compose([Validators.required,])],
-      txTelefoneCompleto: ['', Validators.compose([Validators.required])],
-      dtNascimento: ['', Validators.compose([Validators.required])],
-    };
+  public validateUsuarioCadastroForm: any = {
+    noNome: ['', Validators.compose([Validators.required
+      , Validators.minLength(3)
+      , Validators.maxLength(80)
+      , Validators.pattern('.+')])],
+    nuCpf: ['', Validators.compose([Validators.required,])],
+    txEmail: ['', Validators.compose([Validators.required, Validators.email])],
+    txTelefoneCompleto: ['', Validators.compose([Validators.required])],
+    dtNascimento: ['', Validators.compose([Validators.required,])],
+    txSobremim: ['', Validators.compose([Validators.required])],
+    txDescricao: ['', Validators.compose([Validators.required])],
+    postalCode: [''],
+    street: [''],
+    number: [''],
+    complement: [''],
+    streetResume: [''],
+    district: [''],
+    city: [''],
+    state: [''],
+    country: [''],
+  };
 
   public validateUsuarioForm: any = {
     noNome: ['', Validators.compose([Validators.required

@@ -30,7 +30,10 @@ class Telefones extends Model {
 
     public static function getIsMainByCdUsuario($cdUsuario) {
         $query = self::$_SQL_ENDERECO;
-        $query .= " WHERE tel.id_usuario = :cdUsuario AND tel.is_main = true ORDER BY tel.dt_datetime DESC LIMIT 1";
+        $query .= "    WHERE tel.id_usuario = :cdUsuario "
+                . "      AND tel.is_main = true "
+                . " ORDER BY tel.dt_datetime DESC "
+                . "    LIMIT 1 ";
         $sql = new Sql();
         $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
 

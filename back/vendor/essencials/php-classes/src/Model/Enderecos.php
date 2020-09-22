@@ -21,7 +21,8 @@ class Enderecos extends Model {
 
     private static $_SQL_ENDERECO = "SELECT  end.id as id_endereco
                                            , end.id_usuario
-                                           , end.tx_localizacao_mapa
+                                           , end.tx_latitude
+                                           , end.tx_longitude
                                            , end.nu_cep
                                            , end.tx_endereco
                                            , end.tx_endereco_resumido
@@ -52,7 +53,7 @@ class Enderecos extends Model {
 
     public static function getCdUsuario($cdUsuario) {
         $query = self::$_SQL_ENDERECO;
-        $query .= " WHERE end.id_usuario = :cdUsuario";
+        $query .= " WHERE end.id_usuario = :cdUsuario ";
         $sql = new Sql();
         $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
         return $results;

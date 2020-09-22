@@ -4,6 +4,7 @@ import { UsuariosService } from 'src/app/provider/usuarios.service';
 import { FotosPage } from '../fotos/fotos.page';
 import { EventEmitter } from 'events';
 import { PassIdService } from 'src/app/provider/pass-id.service';
+import { PhotoService } from 'src/app/provider/photo.service';
 
 @Component({
   selector: 'app-tabs-usuario',
@@ -14,11 +15,15 @@ export class TabsPage {
 
   @ViewChild('eventTabs', {}) eventTabs: any;
 
-  public selectedIndex: Number = 0;
   public arrImagensLength: any = [];
 
+  public selectedIndex: Number = 0;
+  public isUsuarioLogin: any = false;
+
   constructor(
-    private usuariosService: UsuariosService
+    private usuariosService: UsuariosService,
+    private passIdService: PassIdService,
+    public photoService: PhotoService
   ) {
     console.log('TabsPage.constructor');
   }
@@ -50,10 +55,18 @@ export class TabsPage {
     console.log('TabsPage.ngOnDestroy');
     this.arrImagensLength = 0;
   }
+  
 
   public tabChange(ev: any) {
     console.log('TabsPage.tabChange');
     console.log(ev);
+
+    let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+    if( ev.tab == 'fotos' && cdUsuario ==  this.usuariosService.params.cdUsuario) {
+      this.isUsuarioLogin = true;
+    } else {
+      this.isUsuarioLogin = false;
+    }
 
     this.arrImagensLength = this.usuariosService.params.arrImagens != null ? this.usuariosService.params.arrImagens.length : 0;
   }
