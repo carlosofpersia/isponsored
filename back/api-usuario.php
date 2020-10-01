@@ -45,6 +45,8 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
             $result['nuCpf'] = $objUsuario["nu_cpf"];
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
             $result['txDescricao'] = $objUsuario["tx_descricao"];
+            $result['isAtivo'] = $objUsuario["is_ativo"];
+            $result['isNewsletter'] = $objUsuario["is_newsletter"];
             $result['txEmail'] = $objUsuario["email_principal"];
             $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
             $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
@@ -105,9 +107,8 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
             $rsImagens = Imagem::getImagensUsuario($cdUsuario);
             $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
-                
                 $result['arrImagens'][$key] = [
-                    'id_imagem' => $imagem['id_imagem'],
+                    'cdImagem' => $imagem['id_imagem'],
                     'txExtensao' => $imagem['tx_extensao'],
                     'txPath' => $imagem['tx_path']
                 ];
@@ -174,6 +175,8 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
             $result['txDescricao'] = $objUsuario["tx_descricao"];
             $result['txEmail'] = $objUsuario["email_principal"];
+            $result['isAtivo'] = $objUsuario["is_ativo"];
+            $result['isNewsletter'] = $objUsuario["is_newsletter"];
             $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
             $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
 
@@ -234,7 +237,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
                 $result['arrImagens'][$key] = [
-                    'id_imagem' => $imagem['id_imagem'],
+                    'cdImagem' => $imagem['id_imagem'],
                     'txExtensao' => $imagem['tx_extensao'],
                     'txPath' => $imagem['tx_path']
                 ];
@@ -459,6 +462,174 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
         ]);
     }
 });
+
+/**
+ * Salvar Multiplas Imagens no Servidor.
+ * @link https://luzicity.com.br/app-sponsored/usuario/upload/save
+ */
+$app->post('/auth/usuario/{cdUsuario}/upload/save', function(Request $request, Response $response, $args) use ($app) {
+    
+    $allPostPutVars = $request->getParsedBody();
+    $objData = (object) $allPostPutVars;
+
+    $usuario = new Usuarios();
+
+    Imagem::$ARR_FULL_PATH = [];
+
+    try {
+
+        $cdUsuario = $args['cdUsuario'];
+        $cdUsuarioAux = $objData->cdUsuario;
+        if( $cdUsuario != $cdUsuarioAux ) {
+            throw new Exception('Usuario invalido.');
+        }
+        $arrPhotos = $objData->arrPhotos;
+        $usuario->getBegin();
+
+        foreach($arrPhotos as $key=>$photos ) {
+            $pathUpload = "./assets/usuarios/{$cdUsuario}/";
+            $extensao = 'png';
+            $pathFull = Imagem::saveImageUsuario($cdUsuario, $photos, $pathUpload, $extensao);
+            $cdImagem = $usuario->saveImagemUsuario($cdUsuario, $extensao, $pathFull);
+            Imagem::$ARR_FULL_PATH[$cdImagem] = $pathFull;
+        }
+
+// file_put_contents('./arquivo.log', Imagem::$ARR_FULL_PATH);
+
+        $usuario->getCommit();
+
+        echo json_encode([
+            'success' => true,
+            'data' => Imagem::$ARR_FULL_PATH,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Salvo com sucesso.'
+        ]);
+    } catch (\Exception $ex) {
+        $usuario->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+
+/**
+ * Salvar Multiplas Imagens no Servidor.
+ * @link https://luzicity.com.br/app-sponsored/usuario/14/upload/excluir
+ */
+$app->post('/auth/usuario/{cdUsuario}/upload/excluir', function(Request $request, Response $response, $args) use ($app) {
+    
+    $allPostPutVars = $request->getParsedBody();
+    $objData = (object) $allPostPutVars;
+
+    $usuario = new Usuarios();
+
+    Imagem::$ARR_FULL_PATH = [];
+
+    try {
+
+        $cdUsuario = $args['cdUsuario'];
+        $cdUsuarioAux = $objData->cdUsuario;
+        if( $cdUsuario != $cdUsuarioAux ) {
+            throw new Exception('Usuario invalido.');
+        }
+
+        $usuario->getBegin();
+
+        $usuario->exlcuirImagemUsuario($cdUsuarioAux, $objData->cdImagem);
+        unlink($objData->txPath);
+
+// file_put_contents('./arquivo.log', Imagem::$ARR_FULL_PATH);
+
+        $usuario->getCommit();
+
+        echo json_encode([
+            'success' => true,
+            'data' => Imagem::$ARR_FULL_PATH,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Salvo com sucesso.'
+        ]);
+    } catch (\Exception $ex) {
+        $usuario->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+
+/**
+ * https://luzicity.com.br/app-sponsored/auth/usuario/update/save
+ */
+$app->put('/auth/usuario/update/save', function(Request $request, Response $response, $args) use ($app) {
+
+    $allPostPutVars = $request->getParsedBody();
+    $objData = (object) $allPostPutVars;
+    try {
+
+        $objUsuario = new stdClass();
+        $objUsuario->cdUsuario = $objData->cdUsuario;
+        $objUsuario->noNome = $objData->noNome;
+        $objUsuario->nuCpf = preg_replace('/[^0-9]/', '', $objData->nuCpf);
+        $objUsuario->txSobremim = $objData->txSobremim;
+        $objUsuario->txDescricao = $objData->txDescricao;
+        $objUsuario->isNewsletter = $objData->isNewsletter ? 1 : 0;
+        $objUsuario->isAtivo = $objData->isAtivo ? 1 : 0;
+        $arrDtNascimento = explode('/', $objData->dtNascimento);
+        $data = mktime(0, 0, 0, $arrDtNascimento[1], $arrDtNascimento[0], $arrDtNascimento[2]);
+        $objUsuario->dtNascimento = date('Y-m-d', $data);
+
+        $objTelefone = new stdClass();
+        $objTelefone->cdUsuario = $objData->cdUsuario;
+        $txTelefoneCompleto = preg_replace('/[^0-9]/', '', $objData->txTelefoneCompleto);
+        $objTelefone->txDdd = substr($txTelefoneCompleto, 0, 2);
+        $objTelefone->txTelefone = substr($txTelefoneCompleto, 2);
+
+        $objEndereco = new stdClass();
+        $objEndereco->cdUsuario = $objData->cdUsuario;
+        $objEndereco->city = $objData->txEndereco['city'];
+        $objEndereco->complement = $objData->txEndereco['complement'];
+        $objEndereco->country = $objData->txEndereco['country'];
+        $objEndereco->district = $objData->txEndereco['district'];
+        $objEndereco->state = $objData->txEndereco['state'];
+        $objEndereco->number = $objData->txEndereco['number'];
+        $objEndereco->postalCode = preg_replace('/[^0-9]/', '', $objData->txEndereco['postalCode']);
+        $objEndereco->street = $objData->txEndereco['street'];
+        $objEndereco->streetResume = $objData->txEndereco['streetResume'];
+        $objEndereco->txLatitude = $objData->txEndereco['txLatitude'];
+        $objEndereco->txLongitude = $objData->txEndereco['txLongitude'];
+
+        $usuario = new Usuarios();
+        $usuario->updateUsuario($objUsuario, $objTelefone, $objEndereco);
+
+        // file_put_contents('./arquivo.log', $objData->txEndereco['txLatitude']);
+
+        // throw new Exception('Token obrigatorio!');
+        $succes = true;
+        $message = "Alterado com sucesso!";
+
+        echo json_encode([
+            'success' => $succes,
+            'data' => [],
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
 
 /**
  * https://luzicity.com.br/app-sponsored/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}

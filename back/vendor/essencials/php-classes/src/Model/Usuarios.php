@@ -20,7 +20,6 @@ class Usuarios extends Model
         } else {
             $this->_sql = new Sql();
         }
-        
     }
 
     private static $_SQL_USUARIO = "SELECT  usu.id as id_usuario
@@ -29,6 +28,8 @@ class Usuarios extends Model
                                           , usu.tx_sobremim
                                           , usu.tx_descricao
                                           , usu.dt_nascimento
+                                          , usu.is_ativo
+                                          , usu.is_newsletter
                                           , ( SELECT acesso_emails.tx_email FROM acesso_emails 
                                                WHERE acesso_emails.id_usuario = usu.id 
                                                  AND is_main = true ORDER BY dt_datetime DESC 
@@ -59,8 +60,10 @@ class Usuarios extends Model
                                       usu.no_nome, 
                                       usu.nu_cpf, 
                                       usu.tx_sobremim,
+                                      usu.tx_descricao,
                                       usu.dt_nascimento,
                                       usu.is_ativo, 
+                                      usu.is_newsletter, 
                                       log.is_main as is_login_main
                                  FROM acesso_emails log 
                            INNER JOIN usuario usu ON log.id_usuario = usu.id 
@@ -163,6 +166,17 @@ class Usuarios extends Model
                     , ':txTokenTimestamp' => $objEmail->txTokenTimestamp
             ]);
 
+            $queryInsertEndereco = " INSERT INTO endereco ( id_usuario
+                                                          , is_main
+                                                          , dt_datetime
+                                                 ) VALUES ( :cdUsuario
+                                                          , 1
+                                                          , CURRENT_TIMESTAMP()) ";
+
+            $idEndereco = $this->_sql->insert($queryInsertEndereco, [
+                ':cdUsuario' => $idUsuario
+            ]);
+
             $this->getCommit();
             return $idUsuario;
         } catch (\Exception $ex) {
@@ -172,6 +186,81 @@ class Usuarios extends Model
         }
     }
 
+    public function updateUsuario ($objUsuario, $objTelefone, $objEndereco) {
+        try {
+
+            $this->getBegin();
+            $queryUpdateUsu = " UPDATE usuario SET no_nome = :noNome
+                                                 , nu_cpf = :nuCpf
+                                                 , dt_nascimento = :dtNascimento
+                                                 , tx_sobremim = :txSobremim
+                                                 , tx_descricao = :txDescricao
+                                                 , is_newsletter = :isNewsletter
+                                                 , is_ativo = :isAtivo
+                                                 , dt_datetime = CURRENT_TIMESTAMP()
+                                             WHERE id = :cdUsuario ";
+
+            $this->_sql->query($queryUpdateUsu, [
+                ':cdUsuario'    => $objUsuario->cdUsuario
+              , ':noNome'       => $objUsuario->noNome
+              , ':nuCpf'        => $objUsuario->nuCpf
+              , ':dtNascimento' => $objUsuario->dtNascimento
+              , ':txSobremim'   => $objUsuario->txSobremim
+              , ':txDescricao'  => $objUsuario->txDescricao
+              , ':isNewsletter' => $objUsuario->isNewsletter ? 1 : 0
+              , ':isAtivo'      => $objUsuario->isAtivo ? 1 : 0
+            ]);
+
+            $queryUpdateTel = " UPDATE telefone SET tx_ddd = :txDdd
+                                                  , tx_telefone = :txTelefone
+                                                  , is_main = 1
+                                                  , nu_ramal = null
+                                                  , dt_datetime = CURRENT_TIMESTAMP()
+                                              WHERE id_usuario = :cdUsuario ";
+
+            $this->_sql->query($queryUpdateTel, [
+                ':txDdd'      => $objTelefone->txDdd
+              , ':txTelefone' => $objTelefone->txTelefone
+              , ':cdUsuario'  => $objTelefone->cdUsuario
+            ]);
+
+            $queryUpdateEndereco = " UPDATE endereco SET nu_cep = :nuCep
+                                                       , tx_endereco = :txEndereco
+                                                       , tx_endereco_resumido = :txEnderecoResumido
+                                                       , tx_numero = :txNumero
+                                                       , tx_complemento = :txComplemento
+                                                       , tx_bairro = :txBairro
+                                                       , tx_cidade = :txCidade
+                                                       , tx_uf = :txUf
+                                                       , tx_pais = :txPais
+                                                       , is_envio_correios = 1
+                                                       , is_main = 1
+                                                       , tx_latitude = :txLatitude
+                                                       , tx_longitude = :txLongitude
+                                                       , dt_datetime = CURRENT_TIMESTAMP()
+                                                   WHERE id_usuario = :cdUsuario ";
+
+            $this->_sql->query($queryUpdateEndereco, [
+                ':cdUsuario'          => $objEndereco->cdUsuario,
+                ':txEndereco'         => $objEndereco->street,
+                ':txNumero'           => $objEndereco->number,
+                ':txUf'               => $objEndereco->state,
+                ':txComplemento'      => $objEndereco->complement,
+                ':txBairro'           => $objEndereco->district,
+                ':txCidade'           => $objEndereco->city,
+                ':txPais'             => $objEndereco->country,
+                ':nuCep'              => $objEndereco->postalCode,
+                ':txEnderecoResumido' => $objEndereco->streetResume,
+                ':txLatitude'         => $objEndereco->txLatitude,
+                ':txLongitude'        => $objEndereco->txLongitude
+            ]);
+
+            $this->getCommit();
+        } catch (\Exception $ex) {
+            $this->getRollback();
+            throw new \Exception($ex->getMessage());
+        }
+    }
 
     public function resetarSenha ($objEmail) {
         try {
@@ -242,8 +331,40 @@ class Usuarios extends Model
             throw new \Exception($ex->getMessage());
         }
     }
-    
-    
+
+    public function saveImagemUsuario ($cdUsuario, $extensao, $pathFull) {
+        try {
+            $imagem = new Imagem($this->_sql);
+            $cdImagem = $imagem->saveImage($extensao, $pathFull);
+            $query = " INSERT INTO usuario_imagem (id_usuario, id_imagem) VALUES (:cdProduto, :cdImagem) ";
+            $this->_sql->insert($query, [
+                          ':cdProduto'   => (int) $cdUsuario
+                        , ':cdImagem' => (int) $cdImagem
+            ]);
+            return $cdImagem;
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }        
+    }
+
+    public function exlcuirImagemUsuario ($cdUsuario, $cdImagem) {
+        try {
+
+            $query = " DELETE FROM usuario_imagem
+                             WHERE id_imagem = :cdImagem ";
+
+            $this->_sql->query($query, [
+                          ':cdImagem'   => (int) $cdImagem
+            ]);
+
+            $imagem = new Imagem($this->_sql);
+            $imagem->excluirImage( $cdImagem );
+
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }        
+    }
+
     public function getBegin()
     {
         return $this->_sql->transactionBegin();

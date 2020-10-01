@@ -10,8 +10,9 @@ import { HttpClient } from '@angular/common/http';
 export class UsuariosService {
 
   public params: {
-    cdUsuario: Number,
+    cdUsuario: number,
     isAtivo: boolean,
+    isNewsletter: boolean,
     noNome: string,
     nuCpf: string,
     txEmail: string,
@@ -21,12 +22,13 @@ export class UsuariosService {
     arrImagens: [],
     txTelefoneCompleto: any,
     txTelefone: {
-      id: string,
+      cdTelefone: number,
       ddd: string,
       telefone: string,
       ramal: string
     },
     txEndereco: {
+      cdEndereco: number,
       postalCode: string,
       street: string,
       number: string,
@@ -41,6 +43,7 @@ export class UsuariosService {
   } = {
       cdUsuario: null,
       isAtivo: false,
+      isNewsletter: false,
       noNome: '',
       nuCpf: '',
       txEmail: '',
@@ -50,12 +53,13 @@ export class UsuariosService {
       arrImagens: [],
       txTelefoneCompleto: '',
       txTelefone: {
-        id: null,
+        cdTelefone: null,
         ddd: '',
         telefone: '',
         ramal: ''
       },
       txEndereco: {
+        cdEndereco: null,
         postalCode: '',
         street: '',
         number: '',
@@ -89,6 +93,8 @@ export class UsuariosService {
     city: [''],
     state: [''],
     country: [''],
+    isAtivo: [''],
+    isNewsletter: [''],
   };
 
   public validateUsuarioForm: any = {
@@ -119,7 +125,6 @@ export class UsuariosService {
   };
 
   constructor(public http: HttpClient) { }
-
 
   public getFormBuildUpdate(formBuilder: FormBuilder): any {
     return formBuilder.group(this.validateUsuarioCadastroForm,

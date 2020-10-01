@@ -5,6 +5,8 @@ import { IonSlides } from '@ionic/angular';
 import { TabsPage } from '../tabs/tabs.page';
 import { EventEmitter } from 'events';
 import { PhotoService } from 'src/app/provider/photo.service';
+import { PassIdService } from 'src/app/provider/pass-id.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-fotos',
@@ -14,18 +16,21 @@ import { PhotoService } from 'src/app/provider/photo.service';
 export class FotosPage implements OnInit {
 
   public urlFull: string = this.urlService.getUrl();
-  public arrImagens: [] = [];
+  public arrImagens: any = [];
 
   public isUsuarioPerfil: boolean = false;
 
-  @ViewChild('sliderImage', {static: true}) sliderImage: any;
+  @ViewChild('sliderImage', { static: true }) sliderImage: any;
   public slideOpts = {
     initialSlide: 1,
     speed: 400
   };
 
-  constructor(public usuariosService: UsuariosService,
-    public urlService: UrlService
+  constructor(private usuariosService: UsuariosService,
+    private photoService: PhotoService,
+    private passIdService: PassIdService,
+    private http: HttpClient,
+    private urlService: UrlService
   ) {
     console.log('FotosPage.constructor');
 
@@ -38,22 +43,91 @@ export class FotosPage implements OnInit {
       && this.usuariosService.params.arrImagens
       && (this.usuariosService.params.arrImagens).length > 0) {
 
-/*
-        const cdUsuario = parseInt(this.passIdService.getPassId().cdUsuario, 10);
-        let paramCdUsuario: any = this.route.snapshot.paramMap.get('cdUsuario');
-        paramCdUsuario = parseInt(paramCdUsuario, 10);
-        this.isUsuarioPerfil = false;
-        if (paramCdUsuario === cdUsuario) {
-          this.isUsuarioPerfil = true;
-        }
-*/
       this.arrImagens = this.usuariosService.params.arrImagens;
     } else {
       this.arrImagens = [];
     }
+
+    let cdUsuario: any = this.passIdService.getPassId().cdUsuario;
+    if (this.usuariosService.params.cdUsuario === cdUsuario) {
+      this.isUsuarioPerfil = true;
+    }
+
+    console.log(this.arrImagens);
+    console.log(this.usuariosService.params.cdUsuario + ' * ' + cdUsuario);
   }
 
   slidesDidLoad(slides: IonSlides) {
     slides.startAutoplay();
   }
+
+  onSave(event: Event) {
+    console.log('onSave');
+
+    console.log(this.photoService);
+
+    if (this.photoService.arrPhoto.length === 0) {
+      return this.urlService.presentAlert('Atencao!', 'Adicione pelo menos uma imagem.');
+    }
+
+    this.onUploadPicture(event);
+  }
+
+  onUploadPicture(event: Event) {
+    console.log('onUploadPicture');
+    let data: any = {
+      cdUsuario: this.passIdService.getPassId().cdUsuario,
+      arrPhotos: this.photoService.arrPhoto
+    }
+    const url: string = this.urlService.getUrl() + 'auth/usuario/' + data.cdUsuario + '/upload/save';
+    this.http.post(url, data).subscribe((result: any) => {
+      console.info(result);
+      if (result.success === true) {
+        this.photoService.arrPhoto = [];
+        let fullPath = result.data;
+        for (let i in fullPath) {
+          this.arrImagens.push({ txPath: fullPath[i] });
+        }
+        this.urlService.presentAlert('Sucesso!', result.message);
+      } else {
+        this.urlService.presentAlert('Atencao!', result.message);
+      }
+    },
+      (error: any) => {
+        console.log(error);
+        this.urlService.presentAlert('Error!', error.message);
+      }, () => {
+        console.log('fim!');
+      });
+  }
+
+  async onTrashPicture(image: any, index: any) {
+
+    console.log('onTrashPicture');
+    const alertResult = await this.urlService.presentAlertConfirm('Deseja remover a imagem?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data: any) => {
+
+      if (data.data === true) {
+
+        let dataPhoto: any = image;
+        dataPhoto.cdUsuario = this.passIdService.getPassId().cdUsuario;
+        console.log(dataPhoto);
+        this.urlService.exibirLoading('Removendo Imagem...');
+        const url: string = this.urlService.getUrl() + 'auth/usuario/' + dataPhoto.cdUsuario + '/upload/excluir';
+        console.log(url);
+        this.http.post(url, dataPhoto).subscribe((result: any) => {
+          this.photoService.onTrashPicture(index);
+
+          this.arrImagens.splice(index, 1);
+
+        }, (error: any) => {
+          this.urlService.presentAlert('Atencao!', error);
+        }, () => {
+          this.urlService.fecharLoding();
+        });
+      };
+    });
+  }
+
 }

@@ -1,0 +1,146 @@
+
+
+
+
+
+1. PITCH *****************************************************************************************
+
+Problema: 
+
+Vender produtos esportivos para usuarios com pouca ou sem nenhuma remuneracao.
+
+Senta que la vem Historia: 
+
+Muitos skatistas entre 13 e 17 anos ainda não possuem fonte de renda, nessa fase o jovem quer mais adrenalina, talvez devido as mudancas hormonais, com toda essa energia eles estragam muitos equipamentos, tais como: shape, rolamentos, tenis.
+
+Quando isso acontece, muitos não conseguem repor imediatamente, geralmente o que ocorre é: um skatista com renda repõe uma peça e dá a velha para um com menos condições, isso é claro quando a peça não esta quebrada, e todos ficam felizes e contentes. 
+
+Esse e o caminho feliz, mas quando isso ocorre nos encontramos 2 problemas mais graves:
+
+As lojas acabam vendendo menos produtos do que esperavam e muitas vezes nao conseguem se manter.
+Por outro lado skatistas com peças velhas não evoluem da mesma forma e acabam desistindo, viram atletas casuais.
+
+Solucao: 
+
+Hoje o skate e o segundo maior esporte de vendas de produtos esportivos no Brasil, perde apenas para o futebol.
+Embutido em lojas de skate, temos lojas que vendem roupas, tenis, patins, patinetes, bicicletas.
+
+O sonho de todo atleta é ser bom no que faz e receber patrocinio de grandes empresas, no skate o atleta faz um vídeo chamado SPONSOR-ME e envia para as lojas de sua região ou ate marcas maiores. 
+
+O intuito do APP é criar esse mesmo cenário, mas de forma mais abrangente, agora não precisaremos mais esperar uma grande empresa nos encontrar, vamos poder utilizar um social-commerce onde cada atleta consegue criar uma campanha SPONSOR-ME e a própria galera vai patrocina-lo e por incrivel que pareca, vai ser legal.
+
+Sobre sua formula de sucesso, como os atletas vao poder solicitar um produto e pedir SPONSOR-ME a loja deve ter muitos produtos para os usuarios nao entrarem no sistema e nao conseguir nada, acabando sem acessar mais, pensando nisso o APP em vez de ser um sistema de vendas para uma loja, ele se tornou um social-business, isso faz com que as empresas sejam parceiras e coloquem seus produtos para aqueles que estao mais proximos a elas. agora nao faltara produtos para serem solicitados.
+
+Concorrencia: A concorrencia principal nesse meio e conseguir que os atletas facam seus cadastros e se identifiquem, outro problema e garantir o sistema com seguranca na web por ser um sistema de vendas on-line e por ultimo fazer com que as lojas simpatizem com o produto e entrem em acordo com nossos contratos de servico.
+
+Beneficios da solucao:
+
+O primeiro beneficio e conseguir vender os produtos das lojas para os atletas, pois muitas vezes um produto fica parado por muito tempo nas prateleiras, Segundo beneficio, ser um canal em todo Brasil dos skatistas, com um APP que com mecanismos de fidelizacao integra as noticias do esporte, os melhores pontos da cidades para praticar, as melhores lojas e todos os atletas, tambem quero colocar os campeonatos e games de skate nos eventos.
+
+O APP inicialmente seria um MVP para conseguir vender os produtos, mas a solucao se tornou algo mais que um sistema de vendas, ela virou um canal para os atletas, digo isso com propriedade, pois como sou skatista desde os anos 90 conheco bem o mercado e a historia que contei no inicio foi minha experiencia, eu era o garoto sem condicoes que ganhava pecas dos amigos.
+
+Como ganhar dinheiro:
+
+* Venda de produtos das lojas no Brasil inteiro, recebendo porcentagem pela venda dos produtos e cobrando uma taxa mensal pela manutencao do servico do APP;
+* Vender anuncios das marcas;
+* Vender nossos proprios produtos;
+* Criar espaco para videos no youtube, para apresentacao das campanhas;
+
+
+Equipe:
+Na equipe somos 
+Eu -> Criador da Ideia e Desenvolvedor do APP;
+Jefferson -> Sera responsavel pelo marketing e pela criacao de Videos publicitarios;
+Nilton -> Loja Fisica de venda de skate
+Manuel -> Skatista Pro Model, para divulgar nossa marca.
+Saulo -> Responsavel pela parte dos contratos com as lojas.
+Brenna -> ouvidoria.
+
+
+
+
+
+
+
+*******************************************************************************************************************************
+
+
+
+
+2. Oportunidade - Descrição do Problema: ************************************************************************
+
+
+* Descreva, de forma objetiva, que problema(s) sua ideia pretende solucionar. 
+
+O skate hoje e o segundo esporte que mais vende equipamentos no mundo, inclusive é um esporte individual, roupas, tenis, acessórios, equipamentos... Muitos atletas não dispõem condições para manter o esporte, pois a manutenção de alguns equipamentos precisam ser substituidos periodicamente e sao caros, portanto o problema e conseguir vender produtos esportivos para todos os usuarios, inclusive com pouca ou sem nenhuma remuneracao.
+
+
+* Destaque as oportunidades que existem no mercado para a introdução de sua ideia inovadora de produto, serviço ou processo e uma estimativa de mercados que poderão ser atingidos. 
+
+Hoje existem muitas lojas de produtos esportivos dessa categoria espalhadas em todas as cidades do Pais, estas sofrem muito devido o público alvo/clientes serem pessoas muito novas e ate mesmo muito humildes, o diferencial inovativo é a forma de efetivar/finalizar uma compra.
+A ideia e conseguir vender esses produtos, inclusive para aqueles menos favorecidos atraves de suas proprias campanhas, os equipamentos estragam muito rapido. O mercado atingido abrange o de esportes radicais.
+
+* Apresente potenciais clientes e concorrentes. 
+
+Os clientes em potenciais sao os atletas de skate, longboard, patins, patinete, bicicletas e tambem as proprias lojas regionais que vendem esses produtos.
+
+* Caso tenha realizado pesquisas de validação, destaque seus resultados. 
+
+O sistema foi baseado em experiencia e uma necessidade real minha, possuo uma loja que possui poucos produtos, mas mesmo assim nao consigo vende-los. Com a euforia do APP, uma vez que o cliente faca sua campanha ele trabalhara duro para nao perder seu dinheiro e receber seu produto.
+
+* Destaque aspectos relativos à escalabilidade e potencial do negócio.
+
+O sistema deve ser feito para prestacao de servicos em lojas do Brasil inteiro, pois como teremos muitos atletas, uma loja nao vai conseguir suprir a demanda de mercado, o sistema nao pode faltar produtos em estoque para ser vendido.
+
+
+--------------------------------//--------------------------------------
+
+
+Descrição do Problema*
+Descreva, de forma objetiva, que problema(s) sua ideia pretende solucionar. Destaque as oportunidades que existem no mercado para a introdução de sua ideia inovadora de produto, serviço ou processo e uma estimativa de mercados que poderão ser atingidos. Apresente potenciais clientes e concorrentes. Caso tenha realizado pesquisas de validação, destaque seus resultados. Destaque aspectos relativos à escalabilidade e potencial do negócio.
+
+--------------------------------//--------------------------------------
+
+O Skate é um esporte individual, roupas, tenis, acessórios e equipamentos. Muitos atletas não dispõem condições de manter o esporte, pois a manutenção de alguns equipamentos precisam ser substituidos periodicamente. O projeto é um Social-commerce que une lojas/clientes e fornece aos atletas menos favorecidos uma forma alternativa, ou seja, mais flexivel de compra. O mercado atingido é principalmente de vendas de skate, que inclui acessórios e roupas para skate, patins, patinetes e bicicletas. Sobre a concorrência as lojas de produtos esportivos dessa categoria sofrem muito devido o público alvo/clientes serem pessoas mais humildes, o diferencial inovativo é a forma de efetivar/finalizar uma compra. O APP é baseado em geolocalização e traz maior visibilidade para as vendas das empresas que estão mais próximas dos clientes. Pesquisei vários atletas e o produto foi muito bem aceito. Ele deve ser uma plataforma eficiente para quem prática esse tipo de esporte. Escala Nacional.
+
+--------------------------------//--------------------------------------
+
+Problema: O skate hoje e o segundo esporte que mais vende equipamentos no mundo. Muitos atletas não dispõem condições para manter o esporte, pois a manutenção de alguns equipamentos precisam ser substituidos periodicamente e sao caros, portanto, o problema e conseguir vender esses produtos  para os usuarios com pouca ou sem nenhuma remuneracao.
+Inovacao: Hoje existem muitas lojas de produtos esportivos dessa categoria espalhadas em todas as cidades do Pais, estas sofrem muito devido o público alvo/clientes serem pessoas muito novas e ate mesmo muito humildes, o diferencial inovativo é a forma de efetivar/finalizar uma compra. 
+Os clientes em potenciais sao os atletas de skate, longboard, patins, patinete, bicicletas e tambem as proprias lojas regionais que vendem esses produtos.
+O sistema deve ser feito para prestacao de servicos em lojas do Brasil inteiro, pois como teremos muitos atletas, uma loja nao vai conseguir suprir a demanda de mercado, o sistema nao pode faltar produtos.
+
+
+
+
+
+2. Solução Proposta - Descrição da Solução* ********************************************************************
+
+
+Descreva o produto/serviço/processo/modelo de negócio inovador que está sendo idealizado e que será objeto central de negócio de seu empreendimento. Descreva sua viabilidade técnica e aponte resultados de testes caso tenham sido realizados.
+
+
+
+O sistema é um Social-commerce, que presta serviços para as empresas, vendendo diretamente seus produtos, busca os clientes mais próximos e disponibiliza feedbacks. O processo inovador é a forma de compra "SPONSOR-ME", onde um cliente  escolhe um produto e amigos/familiares/outros podem ajudar a custea-lo de forma divertida, funciona com precisão para atletas de skate.
+O sistema conta com uma estratégia de fidelização, os atletas mesmo poderao apontar os melhores PICOS (rampas, skateparques, escadões). desta forma o atleta consegue ver pelo mapa, quais sao os melhores lugares, as lojas cadastradas e até mesmo os usuários que estão andando.
+A viabilidade tecnica através do APP é conseguir vender um produto de uma empresa X para um cliente X1 que consiga efetivar a compra através de seu esforço via campanhas, com sistema de incentivos para os patrocinadores.
+Os testes realizados condizem com minha experiência como atleta (SKATE) e com pesquisas entre outros atletas. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -80,7 +80,7 @@
           <ion-item>
             <ion-label position="floating">E-mail:</ion-label>
             <ion-input formControlName="txEmail" [(ngModel)]="objUsuario.txEmail"
-              [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" type="email" clearInput>
+              [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" disabled type="email" clearInput>
             </ion-input>
             <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
               <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>
@@ -97,6 +97,19 @@
             <div *ngIf="submitted && usuarioForm.dtNascimento.errors" class="invalid-feedback">
               <div *ngIf="usuarioForm.dtNascimento.errors.required">Obrigatorio!</div>
             </div>
+          </ion-item>
+
+          <ion-item>
+            <ion-checkbox formControlName="isAtivo" [(ngModel)]="objUsuario.isAtivo" color="tertiary" slot="end">
+            </ion-checkbox>
+            <ion-label>Ativo?</ion-label>
+          </ion-item>
+
+
+          <ion-item>
+            <ion-checkbox formControlName="isNewsletter" [(ngModel)]="objUsuario.isNewsletter" color="tertiary"
+              slot="end"></ion-checkbox>
+            <ion-label>Novidades?</ion-label>
           </ion-item>
 
           <ion-item>

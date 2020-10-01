@@ -8,6 +8,7 @@ import { PassIdService } from '../../../provider/pass-id.service';
 import { map } from 'rxjs/operators';
 import { EnderecoService } from 'src/app/provider/endereco.service';
 import { UsuariosService } from 'src/app/provider/usuarios.service';
+import { GoogleMapsService } from 'src/app/provider/google.maps.service';
 
 @Component({
   selector: 'app-editar',
@@ -37,6 +38,7 @@ export class EditarPage implements OnInit {
     public passIdService: PassIdService,
     public usuarioService: UsuariosService,
     private enderecoService: EnderecoService,
+    private googleMapsService: GoogleMapsService,
     public formBuilder: FormBuilder
   ) {
     this.registerForm = this.usuarioService.getFormBuildUpdate(this.formBuilder);
@@ -76,51 +78,65 @@ export class EditarPage implements OnInit {
 
   public onSave(ev: any) {
     console.log('onSave');
-    console.log(ev);
 
+    this.urlService.exibirLoading("Buscando Endereço...");
 
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
-
-    console.log(this.usuarioForm);
 
     if (!this.registerForm.valid) {
       return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos. Navegue pelas abas abaixo.');
     }
 
     let data = this.objUsuario;
+    data.txTelefoneCompleto = this.usuarioForm.txTelefoneCompleto.value;
+    data.cdUsuario = this.passIdService.getPassId().cdUsuario;
     data.noNome = this.usuarioForm.noNome.value;
     data.nuCpf = this.usuarioForm.nuCpf.value;
     data.txEmail = this.usuarioForm.txEmail.value;
-    data.txTelefoneCompleto = this.usuarioForm.txTelefoneCompleto.value;
     data.dtNascimento = this.usuarioForm.dtNascimento.value;
+    data.txSobremim = this.usuarioForm.txSobremim.value;
+    data.txDescricao = this.usuarioForm.txDescricao.value;
+    data.txEndereco = {};
+    data.txEndereco.postalCode = this.usuarioForm.postalCode.value;
+    data.txEndereco.street = this.usuarioForm.street.value;
+    data.txEndereco.number = this.usuarioForm.number.value;
+    data.txEndereco.complement = this.usuarioForm.complement.value;
+    data.txEndereco.streetResume = this.usuarioForm.streetResume.value;
+    data.txEndereco.district = this.usuarioForm.district.value;
+    data.txEndereco.city = this.usuarioForm.city.value;
+    data.txEndereco.state = this.usuarioForm.state.value;
+    data.txEndereco.country = this.usuarioForm.country.value;
+
+    let promise = this.googleMapsService.onCoordinatesCurrentPosition();
+    promise.then((coordinates: any) => {
+      data.txEndereco.txLatitude = coordinates.lat;
+      data.txEndereco.txLongitude = coordinates.lng;
+    }).catch((objError: any) => {
+      console.error(objError);
+      this.urlService.presentAlert('Atencao!', objError.message);
+    }).finally(() => {
+      console.log('finally');
+    });
+
     console.log(data);
 
-    const url: string = this.urlService.getUrl() + 'auth/usuario/alterar';
+    const url: string = this.urlService.getUrl() + 'auth/usuario/update/save';
     console.log(url);
-
-    //curl -H "Content-Type: application/json" -X POST -d '{"nome":"Sr. Donizildo", "telefone":"61996711594", "cpf":"97714267100","email":"carloseduardophp@gmail.com", "senha": "senha", "resenha":"senha"}' https://www.luzicity.com.br/public/i-pedidos/usuario/save-novo.php
-    /*
-        const url: string = this.urlService.getUrl() + 'usuario/save-edit.php';
-        this.usuarioService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
-          const success = result.json();
-          if (success.success) {
-            this.urlService.presentAlert('Sucesso!', success.message);
-            return this.navController.navigateRoot('home');
-          } else {
-            this.urlService.presentAlert('Problema!', success.message);
-          }
-        },
-          (error) => {
-            console.log('error!');
-            console.log(error.json());
-            const success = error.json();
-            this.urlService.presentAlert('Error!', success.message);
-          });
-    
-          */
+    this.usuarioService.http.put(url, data).subscribe((result: any) => {
+      if (result.success) {
+        this.urlService.presentAlert('Sucesso!', result.message);
+        // return this.navController.navigateRoot('home');
+      } else {
+        this.urlService.presentAlert('Atencao!', result.message);
+      }
+    }, (error: any) => {
+      console.log('error!');
+      this.urlService.presentAlert('Error!', error.message);
+    }, () => {
+      this.urlService.fecharLoding();
+    });
   }
-
 
   onSignupSliderNext() {
     this.signupSlider.slideNext();

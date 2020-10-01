@@ -1,7 +1,5 @@
 <ion-content>
 
-
-
   <ion-card>
     <ion-card-header>
 
@@ -16,10 +14,14 @@
             <ion-row>
               <ion-col>
                 <img [src]="urlFull + image.txPath" class="img" style="border-bottom: 1px solid #7E57FE;">
+                <ion-item *ngIf="isUsuarioPerfil">
+                  <ion-button (click)="onTrashPicture(image, i)" fill="outline" slot="end">
+                    <ion-icon name="trash"></ion-icon>
+                  </ion-button>
+                </ion-item>
               </ion-col>
             </ion-row>
           </ion-grid>
-
         </ion-slide>
       </ion-slides>
 
@@ -28,3 +30,13 @@
   </ion-card>
 
 </ion-content>
+
+<ion-footer *ngIf="isUsuarioPerfil">
+  <ion-toolbar>
+
+    <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+      <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
+    </ion-button>
+
+  </ion-toolbar>
+</ion-footer>
