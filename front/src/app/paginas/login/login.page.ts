@@ -112,7 +112,8 @@ this.usuario.txSenha = 'skater';
         }
       }, (error: any) => {
         this.initDefault();
-        this.urlService.presentAlert('Erro FATAL!', error);
+        this.urlService.presentAlert('Erro FATAL!', error.message);
+        this.urlService.fecharLoding();
       }, () => {
         this.urlService.fecharLoding();
       });

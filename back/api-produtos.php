@@ -5,8 +5,12 @@
  * 
  * 
  */
+use \Essencials\PagSeguro\Config;
 use \Essencials\Model\Produtos;
 use \Essencials\Model\Imagem;
+
+use \Slim\Http\Request as Request;
+use \Slim\Http\Response as Response;
 
 /**
  * Salvar Multiplas Imagens no Servidor.
@@ -33,54 +37,124 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $
             $produtos->saveProdutoCategoria($cdProduto, $cdCategoria);
         }
         foreach($arrPhotos as $key=>$photos ) {
-            $pathUpload = "./assets/empresa{$cdEmpresa}ProdutoImg/";
+            $pathUpload = "./assets/empresas/{$cdEmpresa}/produtos/";
             $extensao = 'png';
             $isPhotoCapa = $photos['isPhotoCapa'];
             $pathFull = Imagem::saveImageEmpresaProduto($photos, $cdEmpresa, $pathUpload, $extensao);
-            $cdProdutoImagem = $produtos->saveProdutoImagem($cdProduto, $cdEmpresa, $extensao, $pathFull, $isPhotoCapa);
-            $arrFullPath[$cdProdutoImagem] = $pathFull;
+            $cdProdutoImagem = $produtos->saveProdutoImagem($cdProduto, $extensao, $pathFull, $isPhotoCapa);
+            $arrFullPath[$cdProdutoImagem] = [
+                'pathFull' => $pathFull,
+                'cdImagem' => $cdProdutoImagem,
+                'cdPhoto' => $photos['cdPhoto']
+            ];
         }
 
-        /*
+        
+        $message = 'Alterado com sucesso!';
+        
+        $produtos->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $arrFullPath,
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
+        $produtos->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+    
+    
+});
 
-        foreach($arrPhotos as $key=>$photos ) {
-            $fileEncode = $photos['photo'];
-            $cdPhoto = $photos['cdPhoto'];
+/**
+ * Salvar Multiplas Imagens no Servidor.
+ * @link https://luzicity.com.br/app-sponsored/produtos/empresa/2/update
+ */
+$app->put('/produtos/empresa/{cdEmpresa}/update', 
+        function(Request $request, Response $response, $args) use ($app) {
+
+    $arrFullPath = [];
+    $allPostPutVars = $request->getParsedBody();
+    $objData = (object) $allPostPutVars;
+
+    $produtos = new Produtos();
+
+    try {
+
+        $cdProduto = (int) $objData->produto['cdProduto'];
+        $cdEmpresa = (int) $objData->cdEmpresa;
+
+        $objProduto = new stdClass();
+        $objProduto->cdUsuario = $objData->cdUsuario;
+        $objProduto->cdEmpresa = $cdEmpresa;
+        $objProduto->cdProduto = $cdProduto;
+        $objProduto->cdPedidoFormaCompra = $objData->produto['cdPedidoFormaCompra'];
+        $objProduto->isAtivo = $objData->produto['isAtivo'] ? 1 : 0;
+        $objProduto->isDestaque = $objData->produto['isDestaque'] ? 1 : 0;
+        $objProduto->noProduto = $objData->produto['noProduto'];
+        $objProduto->nuAltura = $objData->produto['nuAltura'];
+        $objProduto->nuCodigo = $objData->produto['nuCodigo'];
+        $objProduto->nuComprimento = $objData->produto['nuComprimento'];
+        $objProduto->nuEstoque = $objData->produto['nuEstoque'];
+        $objProduto->nuLargura = $objData->produto['nuLargura'];
+        $objProduto->nuPeso = $objData->produto['nuPeso'];
+        $objProduto->txDescricao = $objData->produto['txDescricao'];
+        $objProduto->txResumo = $objData->produto['txResumo'];
+        $objProduto->vlProduto = $objData->produto['vlProduto']['key'];
+        $objProduto->vlPromocional = $objData->produto['vlPromocional']['key'];
+        $objProduto->vlFrete = $objData->produto['vlFrete']['key'];
+
+        $produtos->getBegin();
+
+        //
+        $produtos->updateProduto( $objProduto );
+
+        //
+        $produtos->deleteProdutoCategoria($cdProduto);
+        $arrCategorias = $objData->produto['arrCategorias'];
+        foreach($arrCategorias as $cdCategoria) {
+            $produtos->saveProdutoCategoria($cdProduto, $cdCategoria);
+        }
+
+        //
+        $cdImagemPhotoCapa = $objData->produto['cdImagemPhotoCapa'];
+        if( $cdImagemPhotoCapa > 0 ) {
+            $produtos->updateImagemPhotoCapa($cdProduto, $cdImagemPhotoCapa);
+        }
+
+        //
+        $arrPhotos = $objData->produto['arrImagem'];
+        foreach($arrPhotos as $photos ) {
+            $pathUpload = "./assets/empresas/{$cdEmpresa}/produtos/";
+            $extensao = 'png';
             $isPhotoCapa = $photos['isPhotoCapa'];
-            if( $fileEncode ) {
-                $namePhoto = md5(uniqid(rand(), true));
-                $extensao = 'png';
-                $fileName = 'cdEmpresa' . $cdEmpresa . '_' . $namePhoto . '.' . $extensao;
-                $binaryData = base64_decode($fileEncode, true);
-                if( !$binaryData ) {
-                    $encodeData = base64_encode(file_get_contents($fileEncode));
-                    $binaryData = base64_decode($encodeData);
-                }
-                
-                if( is_dir($pathUpload) === false ) {
-                    mkdir($pathUpload);
-                }
-                $pathFull = $pathUpload . $fileName;
-                unlink($pathFull);
-                file_put_contents($pathFull, $binaryData);
-                $arrSuccess[$key]['pathFull'] = $pathFull;
-                $arrSuccess[$key]['fileName'] = $fileName;
-                $arrSuccess[$key]['cdPhoto'] = $cdPhoto;
-                $arrFullPath[] = $pathFull;
-                $cdProdutoImagem = $produtos->saveProdutoImagem($cdProduto, $extensao, $pathFull, $isPhotoCapa);
-            }
+            $pathFull = Imagem::saveImageEmpresaProduto($photos, $cdEmpresa, $pathUpload, $extensao);
+            $cdProdutoImagem = $produtos->saveProdutoImagem($cdProduto, $extensao, $pathFull, $isPhotoCapa);
+            $arrFullPath[$photos['cdPhoto']] = $cdProdutoImagem;
         }
 
-         */
-        echo json_encode([$cdProduto, $arrProduto, $arrFullPath, $cdEmpresa, $cdUsuario, 'status'=>true]);
+        $message = 'Produto alterado com sucesso.';
 
         $produtos->getCommit();
-    } catch (Exception $ex) {
-        foreach($arrFullPath as $imagem) {
-            unlink($imagem);
-        }
+
+        echo json_encode([
+            'success' => true,
+            'data' => $arrFullPath,
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
         $produtos->getRollback();
-        echo json_encode(['exception'=>$ex->getMessage(), 'status'=>false]);
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 
@@ -88,15 +162,44 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $
  * Excluir Imagem do Servidor.
  * @link https://luzicity.com.br/app-sponsored/produtos/empresa/2/produto/imagem/excluir
  */
-$app->post('/produtos/empresa/{cdEmpresa}/produto/imagem/excluir', function($req, $res, $args) use ($app) {
+$app->post('/produtos/empresa/{cdEmpresa}/produto/imagem/excluir', 
+        function(Request $request, Response $response, $args) use ($app) {
+
+    $produtos = new Produtos();
     try {
-        $allPostPutVars = $req->getParsedBody();
-        $cdEmpresa = $args['cdEmpresa'];
-        $pathFull = $allPostPutVars['pathFull'];
-        unlink($pathFull);
-        echo json_encode(['status'=>true, 'cdEmpresa'=>$cdEmpresa]);
-    } catch (Exception $ex) {
-        echo json_encode(['exception'=>$ex->getMessage(), 'status'=>false]);
+        
+        $allPostPutVars = $request->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $produtos->getBegin();
+
+        $cdImagem = $objData->cdImagem;
+        $imagem = new Imagem();
+        $objImagem = $imagem->getImagem($cdImagem);
+
+        if(array_key_exists(0, $objImagem) ) {
+            $objImagem = (object) $objImagem[0];
+            @unlink($objImagem->tx_path);
+            $cdProduto = $objData->cdProduto;
+
+            $produtos->deleteProdutoImagem($cdProduto, $cdImagem);            
+        }
+
+        $message = 'Excluido com sucesso.';
+        $produtos->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $objData,
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
+        $produtos->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 

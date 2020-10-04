@@ -98,7 +98,8 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
         foreach($arrEmpresas as $keyEmpresa => $objEmpresa ) {
             $cdEmpresa = $objEmpresa['cdEmpresa'];
             //imagens empresas
-            $imagensEmpresas = Imagem::getImagensEmpresa($cdEmpresa);
+            $imagem = new Imagem();
+            $imagensEmpresas = $imagem->getImagensEmpresa($cdEmpresa);
             $arrImagensEmpresa[$cdEmpresa] = array_map(function($arr) {
                 return [
                     'cdImagem' => (int) $arr["id_imagem"],

@@ -9,10 +9,10 @@
     <ion-title><ion-icon name="create"></ion-icon>Produto</ion-title>
 
     <ion-buttons *ngIf="indexSignupSlider == 0" slot="secondary">
-      <ion-button color="medium" size="large" (click)="photoService.onTakePicture()">
+      <ion-button color="medium" size="large" (click)="onTakePicture()">
         <ion-icon slot="start" name="camera"></ion-icon>
       </ion-button>
-      <ion-button color="medium" size="large" (click)="photoService.onGaleryPicture()">
+      <ion-button color="medium" size="large" (click)="onGaleryPicture()">
         <ion-icon slot="start" name="images"></ion-icon>
       </ion-button>
     </ion-buttons>
@@ -35,23 +35,28 @@
             </ion-label>
           </ion-list-header>
 
-          <ion-card *ngIf="photoService.arrPhoto.length == 0">
+          <ion-card *ngIf="arrImagem.length == 0">
             <ion-card-content class="imgFoto">
-              <img [src]="imgSemFoto" class="img" *ngIf="photoService.arrPhoto.length == 0">
+              <img [src]="imgSemFoto" class="img" *ngIf="arrImagem.length == 0">
             </ion-card-content>
           </ion-card>
-          <ion-card *ngFor="let photo of photoService.arrPhoto; let i = index;">
+          <ion-card *ngFor="let photo of arrImagem; let i = index;">
             <ion-card-content class="imgFoto">
-              <img [src]="photo.photo" class="img">
-              <ion-grid>
+              <img [src]="photo.txPath" class="img">
+              <ion-grid *ngIf="photo.cdImagem != undefined && photo.cdImagem > 0">
                 <ion-row></ion-row>
                 <ion-row>
-                  <ion-col (click)="onTrashPicture(i)">
+
+                <!--ion-button (click)="onExcluir(produto)" fill="outline">
+                  <ion-icon name="trash"></ion-icon>
+                </ion-button-->
+
+                  <ion-col (click)="onTrashPicture(i, photo, produto.cdProduto)">
                     <ion-icon name="trash-outline"></ion-icon>&nbsp;Excluir?
                   </ion-col>
-                  <ion-col (click)="photoService.onCapaProduto(i)">
-                    <ion-icon *ngIf="photo.isPhotoCapa == true" name="radio-button-on-outline"></ion-icon>
-                    <ion-icon *ngIf="photo.isPhotoCapa == false" name="radio-button-off-outline"></ion-icon>
+                  <ion-col (click)="onCapaProduto(i)">
+                    <ion-icon *ngIf="photo.isCapa == 1" name="radio-button-on-outline"></ion-icon>
+                    <ion-icon *ngIf="photo.isCapa == 0" name="radio-button-off-outline"></ion-icon>
                     &nbsp;Capa?
                   </ion-col>
                 </ion-row>
@@ -73,9 +78,9 @@
 
           <ion-item>
             <ion-label position="floating">Codigo Referencia:</ion-label>
-            <ion-input formControlName="cdProduto" [(ngModel)]="produto.cdProduto" type="text" clearInput></ion-input>
-            <div *ngIf="submitted && produtoForm.cdProduto.errors" class="invalid-feedback">
-              <div *ngIf="produtoForm.cdProduto.errors.required">Obrigatorio!</div>
+            <ion-input formControlName="nuCodigo" [(ngModel)]="produto.nuCodigo" type="text" clearInput></ion-input>
+            <div *ngIf="submitted && produtoForm.nuCodigo.errors" class="invalid-feedback">
+              <div *ngIf="produtoForm.nuCodigo.errors.required">Obrigatorio!</div>
             </div>
 
           </ion-item>

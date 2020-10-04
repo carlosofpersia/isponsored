@@ -40,6 +40,7 @@ export class EmpresasService {
 
   public objProduto: any = {
     cdProduto: '',
+    nuCodigo: '',
     noProduto: '',
     vlProduto: '',
     vlPromocional: '',
@@ -57,6 +58,7 @@ export class EmpresasService {
 
   public validateProdutoForm: any = {
     cdProduto: [Validators.required],
+    nuCodigo: [Validators.required],
     noProduto: ['', Validators.compose([Validators.required
                   , Validators.minLength(3)
                   , Validators.maxLength(80)
@@ -105,6 +107,7 @@ export class EmpresasService {
 
   public initProduto() {
       this.objProduto.cdProduto = '';
+      this.objProduto.nuCodigo = '';
       this.objProduto.noProduto = '';
       this.objProduto.vlProduto = '';
       this.objProduto.vlPromocional = '';

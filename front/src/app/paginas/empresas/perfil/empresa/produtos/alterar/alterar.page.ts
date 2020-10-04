@@ -3,7 +3,7 @@ import { EmpresasService } from '../../../../empresas.service';
 import { PassIdService } from '../../../../../../provider/pass-id.service';
 import { NavController, LoadingController, AlertController } from '@ionic/angular';
 import { PhotoService } from '../../../../../../provider/photo.service';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/provider/utils.service';
 
 @Component({
@@ -25,7 +25,10 @@ export class AlterarPage implements OnInit {
   public indexSignupSlider: any = null;
 
   public arrCategoriasIds: string[] = [];
-  private idImagemPhotoCapaAux: number = 0;
+  public arrImagem: any[] = [];
+  private cdImagemPhotoCapaAux: number = 0;
+
+  public urlImage = this.empresasService.urlService.getUrl();
 
   public submitted = false;
 
@@ -35,37 +38,45 @@ export class AlterarPage implements OnInit {
   };
 
   constructor(private empresasService: EmpresasService,
-              private navController: NavController,
-              public photoService: PhotoService,
-              public passIdService: PassIdService,
-              public formBuilder: FormBuilder) {
-                
-      this.produto = this.empresasService.objProduto;
-      this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
-      this.listCategorias = this.empresasService.params.listDados.categorias;
-      this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
-      this.produto.arrCategorias.forEach((objCat:any) => {
-        this.arrCategoriasIds.push(objCat.cdCategoria);
-      });
-    if( this.photoService.arrPhoto.length == 0 ) {
-      this.photoService.arrPhoto = [];
-      this.produto.arrImagem.forEach((element: any, index: number) => {
-        let cdPhoto = index + 1;
-        this.photoService.indexPhotoCapa = element.isCapa === true ? cdPhoto : null;
-        let urlPhoto = this.empresasService.urlService.getUrl() + (element.txPath).substr(2, (element.txPath).length);
-        let objPhoto: any = {};
-        objPhoto.photo = urlPhoto;
-        objPhoto.cdPhoto = cdPhoto;
-        objPhoto.isPhotoCapa = element.isCapa ? true : false;
-        objPhoto.pathFull = element.txPath;
-        objPhoto.idImagem = element.idImagem;
-        objPhoto.cdProduto = element.cdProduto;
-        if( element.idImagem > 0 ) {
-          this.idImagemPhotoCapaAux = element.idImagem;
+    private navController: NavController,
+    public photoService: PhotoService,
+    public passIdService: PassIdService,
+    public formBuilder: FormBuilder) {
+
+    this.produto = this.empresasService.objProduto;
+    this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
+    this.listCategorias = this.empresasService.params.listDados.categorias;
+    this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
+    this.produto.arrCategorias.forEach((objCat: any) => {
+      this.arrCategoriasIds.push(objCat.cdCategoria);
+    });
+
+    this.arrImagem = this.produto.arrImagem;
+    this.arrImagem.forEach((element: any) => {
+      return element.txPath = this.urlImage + element.txPath;
+    });
+    console.log(this.arrImagem);
+    /*
+        if (this.photoService.arrPhoto.length == 0) {
+          this.photoService.arrPhoto = [];
+          this.arrImagem.forEach((element: any, index: number) => {
+            let cdPhoto = index + 1;
+            this.photoService.indexPhotoCapa = element.isCapa === true ? cdPhoto : null;
+            let urlPhoto = this.empresasService.urlService.getUrl() + (element.txPath).substr(2, (element.txPath).length);
+            let objPhoto: any = {};
+            objPhoto.photo = urlPhoto;
+            objPhoto.cdPhoto = cdPhoto;
+            objPhoto.isPhotoCapa = element.isCapa ? true : false;
+            objPhoto.pathFull = element.txPath;
+            objPhoto.cdImagem = element.cdImagem;
+            objPhoto.cdProduto = element.cdProduto;
+            if (element.cdImagem > 0) {
+              this.cdImagemPhotoCapaAux = element.cdImagem;
+            }
+            this.photoService.arrPhoto.push(objPhoto);
+          });
         }
-        this.photoService.arrPhoto.push(objPhoto);
-      });
-    }
+    */
   }
 
   ngOnInit() {
@@ -79,21 +90,20 @@ export class AlterarPage implements OnInit {
     this.submitted = true;
     this.produtoForm = this.registerForm.controls;
 
-    if( !this.registerForm.valid ) {
+    if (!this.registerForm.valid) {
       return this.empresasService.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
     }
 
-    if( this.produto.cdPedidoFormaCompra == '' || this.produto.cdPedidoFormaCompra == 0 ) {
+    if (this.produto.cdPedidoFormaCompra === '' || this.produto.cdPedidoFormaCompra == 0) {
       return this.empresasService.urlService.presentAlert('Atencao!', 'Informe o Tipo da forma da Venda.');
     }
 
-    if( this.arrCategoriasIds.length == 0 ) {
+    if (this.arrCategoriasIds.length === 0) {
       return this.empresasService.urlService.presentAlert('Atencao!', 'Informe pelo menos uma categoria.');
     }
 
-    if( this.produto.arrImagem.length == 0 
-      && this.photoService.arrPhoto.length == 0 ) {
-      return this.empresasService.urlService.presentAlert('Atencao!', 'Adicione pelo menos uma imagem.');
+    if (this.arrImagem.length === 0) {
+      this.empresasService.urlService.presentAlert('Atencao!', 'Adicione pelo menos uma imagem.');
     }
 
     this.onUploadPicture();
@@ -102,84 +112,85 @@ export class AlterarPage implements OnInit {
   onUploadPicture() {
     console.log('onUploadPicture');
 
-    let arrCategorias: any[] = [];
-    this.listCategorias.filter((item: any, index: number ) => {
-      if( this.arrCategoriasIds.indexOf(item.cdCategoria) >= 0 ) {
-        return arrCategorias[index] = item;
-      }
+    let objProduto = this.produto;
+
+    this.photoService.arrPhoto.forEach((element: any) => {
+      element.cdProduto = this.produto.cdProduto;
     });
 
-    let idImagemPhotoCapa = 0;
-    let arrPhotos = this.photoService.arrPhoto.filter((element: any) => {
-      if(element.idImagem != "" 
-        && this.idImagemPhotoCapaAux != element.idImagem 
-        && element.isPhotoCapa == true) {
-        idImagemPhotoCapa = element.idImagem;
-      }
-      if( element.idImagem == "" ) {
-        return element;
-      }
-    });
-
-    let produto = this.produto;
-
-    produto.isAtivo = this.produto.isAtivo == true ? 1 : 0;
-    produto.isDestaque = this.produto.isDestaque == true ? 1 : 0;
-    produto.arrCategorias = arrCategorias;
-    produto.idImagemPhotoCapa = idImagemPhotoCapa;
-    produto.arrImagem = arrPhotos;
-    produto.vlProduto.key = UtilsService.getBrToEn(this.produto.vlProduto.value);
-    produto.vlPromocional.key = UtilsService.getBrToEn(this.produto.vlPromocional.value);
-    produto.vlFrete.key = UtilsService.getBrToEn(this.produto.vlFrete.value);
+    objProduto.isAtivo = this.produto.isAtivo == true ? 1 : 0;
+    objProduto.isDestaque = this.produto.isDestaque == true ? 1 : 0;
+    objProduto.arrCategorias = this.arrCategoriasIds;
+    objProduto.cdImagemPhotoCapa = this.cdImagemPhotoCapaAux;
+    objProduto.arrImagem = this.photoService.arrPhoto;
+    console.log(objProduto.arrImagem);
+    objProduto.vlProduto.key = UtilsService.getBrToEn(this.produto.vlProduto.value);
+    objProduto.vlPromocional.key = UtilsService.getBrToEn(this.produto.vlPromocional.value);
+    objProduto.vlFrete.key = UtilsService.getBrToEn(this.produto.vlFrete.value);
     let data: any = {
       cdEmpresa: this.empresasService.params.cdEmpresa,
       cdUsuario: this.passIdService.getPassId().cdUsuario,
-      produto: produto
+      produto: objProduto
     }
-
     console.log(data);
-
-    return;
-
-/*
-
-    const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/'+data.cdEmpresa+'/produto/novo/salvar';
-    this.empresasService.http.post(url, data).subscribe((result: any) => {
-      console.info(result);
-      for(let i in result) {
-        let cdPhoto = result[i]['cdPhoto'];
-        let pathFull = result[i]['pathFull'];
-        this.photoService.arrPhoto.findIndex((i: any) => {
-          return (i.cdPhoto === cdPhoto) ? i.pathFull = pathFull: null;
+    const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/' + data.cdEmpresa + '/update';
+    console.log(url);
+    this.empresasService.http.put(url, data).subscribe((result: any) => {
+      console.log(result);
+      if (result.success) {
+        this.arrImagem.forEach((element: any) => {
+          if (element.cdPhoto != undefined) {
+            element.cdImagem = result.data[element.cdPhoto];
+            delete element.cdPhoto;
+          }
         });
+        console.warn(this.arrImagem);
+
+        this.photoService.arrPhoto = [];
+        this.empresasService.urlService.presentAlert('Success!', result.message);
+      } else {
+        this.empresasService.urlService.presentAlert('Atention!', result.message);
       }
-      this.submitted = false;
-      this.produtoForm = null;
-      return this.navController.navigateRoot('/empresa-tabs/produtos');
-    },
-      (error) => {
-        console.error(error);
-        this.empresasService.urlService.presentAlert('Error!', error);
+    }, (error: any) => {
+      console.error(error);
+      this.empresasService.urlService.presentAlert('Error!', error.message);
     }, () => {
       console.error('fim!');
     });
-    */
   }
 
-  async onTrashPicture(index: any) {
+  async onTrashPicture(index: any, photo: any, cdProduto: any) {
     const alertResult = await this.empresasService.urlService.presentAlertConfirm('Deseja remover a imagem?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
+
         let dataPhoto: any = {};
-        dataPhoto.pathFull = this.photoService.arrPhoto[index].pathFull;
         dataPhoto.cdEmpresa = this.empresasService.params.cdEmpresa;
+        dataPhoto.cdProduto = cdProduto;
+        dataPhoto.cdImagem = photo.cdImagem;
+
         this.empresasService.urlService.exibirLoading('Removendo Imagem...');
-        const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/'+dataPhoto.cdEmpresa+'/produto/imagem/excluir';
+        const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/' + dataPhoto.cdEmpresa + '/produto/imagem/excluir';
+        console.log(url);
+        console.log(dataPhoto);
         this.empresasService.http.post(url, dataPhoto).subscribe((result: any) => {
-          this.photoService.onTrashPicture(index);
-        }, (error) => {
-            this.empresasService.urlService.presentAlert('Atencao!', error);
+          if (result.success == true) {
+
+            this.empresasService.urlService.presentAlert('Sucesso!', result.message);
+
+            this.arrImagem[index].txPath = this.imgSemFoto;
+            delete this.arrImagem[index].cdImagem;
+
+            console.log(this.arrImagem[index]);
+
+          } else {
+            this.empresasService.urlService.presentAlert('Atencao!', result.message);
+          }
+          // this.photoService.onTrashPicture(index);
+        }, (error: any) => {
+          this.empresasService.urlService.presentAlert('Error!', error.message);
+          this.empresasService.urlService.fecharLoding();
         }, () => {
           this.empresasService.urlService.fecharLoding();
         });
@@ -199,6 +210,49 @@ export class AlterarPage implements OnInit {
     this.signupSlider.getActiveIndex().then((value: any) => {
       this.indexSignupSlider = value;
     });
+  }
+
+  onTakePicture() {
+    let promise = this.photoService.onTakePicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: '',
+        cdProduto: '',
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresasService.urlService.presentAlert('Camera Error', error.message);
+    });
+  }
+
+  onGaleryPicture() {
+    let promise = this.photoService.onGaleryPicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: '',
+        cdProduto: '',
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresasService.urlService.presentAlert('Galery Error', error.message);
+    });
+
+  }
+
+  async onCapaProduto(indexPhotoCapa: any) {
+    console.log('onCapaProduto');
+    this.arrImagem.forEach((element: any) => {
+      element.isCapa = 0;
+    });
+    this.arrImagem[indexPhotoCapa].isCapa = 1;
+    this.cdImagemPhotoCapaAux = this.arrImagem[indexPhotoCapa].cdImagem;
+    console.log(this.arrImagem);
   }
 
   onVoltar() {

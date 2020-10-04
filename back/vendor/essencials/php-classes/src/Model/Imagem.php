@@ -32,8 +32,7 @@ class Imagem extends Model {
              INNER JOIN imagem img ON usu_img.id_imagem = img.id
                   WHERE usu_img.id_usuario = :cdUsuario ";
 
-        $sql = new Sql();
-        $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
+        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
         return $results;
     }
     
@@ -48,8 +47,7 @@ class Imagem extends Model {
           LEFT OUTER JOIN imagem ON empresa_imagem.id_imagem = imagem.id
                     WHERE empresa_imagem.id_empresa = :cdEmpresa ";
 
-        $sql = new Sql();
-        $results = $sql->select($query, [':cdEmpresa' => $cdEmpresa]);
+        $results = $this->_sql->select($query, [':cdEmpresa' => $cdEmpresa]);
         return $results;
     }
 
@@ -74,15 +72,16 @@ class Imagem extends Model {
         if( $fileEncode ) {
             $namePhoto = md5(uniqid(rand(), true));
             $extensao = $extensao ? $extensao : 'png';
-            $fileName = 'cdEmpresa' . $cdEmpresa . '_' . $namePhoto . '.' . $extensao;
+            $fileName = $cdEmpresa . '_' . $namePhoto . '.' . $extensao;
             $binaryData = base64_decode($fileEncode, true);
             if( !$binaryData ) {
                 $encodeData = base64_encode(file_get_contents($fileEncode));
                 $binaryData = base64_decode($encodeData);
             }
-            $pathUpload = $pathUpload ? $pathUpload : "./assets/empresa{$cdEmpresa}ProdutoImg/";
-            if( is_dir($pathUpload) === false ) {
-                mkdir($pathUpload);
+            $pathUpload = $pathUpload ? $pathUpload : "./assets/empresas/{$cdEmpresa}/produtos/";
+            if( is_dir("./assets/empresas/{$cdEmpresa}") == false ) {
+                mkdir("./assets/empresas/{$cdEmpresa}");
+                mkdir("./assets/empresas/{$cdEmpresa}/produtos/");
             }
             $pathFull = $pathUpload . $fileName;
             unlink($pathFull);
@@ -120,18 +119,28 @@ class Imagem extends Model {
         }
         return $pathFull;
     }
-        public function excluirImage( $cdImagem ) {
+       
+    public function excluirImage( $cdImagem ) {
         try {
-    
-                $query = " DELETE FROM imagem
+            $query = " DELETE FROM imagem
                              WHERE id = :cdImagem ";
 
             $this->_sql->query($query, [
-                ':cdImagem'   => (int) $cdImagem
+                ':cdImagem' => (int) $cdImagem
             ]);
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
         }        
+    }
+
+    public function getImagem($cdImagem) {
+        $query = " SELECT id as id_imagem
+                        , tx_path 
+                     FROM imagem 
+                    WHERE id = :cdImagem ";
+
+        $results = $this->_sql->select($query, [':cdImagem' => $cdImagem]);
+        return $results;
     }
 
     public function getBegin()

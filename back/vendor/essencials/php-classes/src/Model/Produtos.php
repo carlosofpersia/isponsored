@@ -74,13 +74,12 @@ class Produtos extends Model {
     }
 
 
-    public static function listByProdutoCategoria(int $cdProduto) {
+    public static function listByProdutoCategoria($cdProduto) {
         $query = " SELECT produto_categoria.id_produto
                         , produto_categoria.id_categoria
                         , categoria.no_categoria 
                      FROM produto_categoria 
-               INNER JOIN categoria 
-                                ON categoria.id = produto_categoria.id_categoria 
+               INNER JOIN categoria ON categoria.id = produto_categoria.id_categoria 
                     WHERE produto_categoria.id_produto = :cdProduto ";
 
         $sql = new Sql();
@@ -180,21 +179,20 @@ class Produtos extends Model {
 
     public function saveProdutoCategoria ($cdProduto, $cdCategoria) {
         try {
-            $query = " INSERT INTO produto_categoria (id_produto, id_categoria) VALUES (:id_produto, :id_categoria)";
-            $id = $this->_sql->insert($query, [
-                          ':id_produto'   => (int) $cdProduto
-                        , ':id_categoria' => (int) $cdCategoria
+            $query = " INSERT INTO produto_categoria (id_produto, id_categoria, dt_datetime) VALUES (:cdProduto, :cdCategoria, CURRENT_TIMESTAMP())";
+            $this->_sql->query($query, [
+                          ':cdProduto'   => (int) $cdProduto
+                        , ':cdCategoria' => (int) $cdCategoria
             ]);
-            return ['cdProduto'=>$cdProduto, 'cdCategoria'=>$cdCategoria];
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
         }
     }
 
-    public function saveProdutoImagem ($cdProduto, $cdEmpresa, $extensao, $pathFull, $isPhotoCapa) {
+    public function saveProdutoImagem ($cdProduto, $extensao, $pathFull, $isPhotoCapa) {
 
         try {
-            
+
             $imagem = new Imagem($this->_sql);
             $cdImagem = $imagem->saveImage($extensao, $pathFull);
 
@@ -204,11 +202,120 @@ class Produtos extends Model {
                         , ':id_imagem' => (int) $cdImagem
                         , ':is_capa' => $isPhotoCapa ? 1 : 0
             ]);
-            return $id;
+            return $cdImagem;
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
         }        
     }
+
+    public function updateProduto ($objProduto) {
+
+        try {
+            /*
+            $imagem = new Imagem($this->_sql);
+            $cdImagem = $imagem->saveImage($extensao, $pathFull);
+            */
+
+            $query = " UPDATE produto SET id_empresa = :cdEmpresa
+                                        , id_usuario = :cdUsuario
+                                        , id_pedido_forma_compra = :cdPedidoFormaCompra
+                                        , nu_codigo = :nuCodigo
+                                        , no_produto = :noProduto
+                                        , nu_ncm = null
+                                        , nu_codigo_barras = null
+                                        , tx_referencia = :nuCodigo
+                                        , tx_resumo = :txResumo
+                                        , ds_produto = :txDescricao
+                                        , vl_produto = :vlProduto
+                                        , vl_promocional = :vlPromocional
+                                        , vl_frete = :vlFrete
+                                        , nu_largura = :nuLargura
+                                        , nu_altura = :nuAltura
+                                        , nu_comprimento = :nuComprimento
+                                        , nu_peso = :nuPeso
+                                        , nu_estoque = :nuEstoque
+                                        , is_destaque = :isDestaque
+                                        , is_ativo = :isAtivo
+                                        , dt_datetime = CURRENT_TIMESTAMP()
+                                    WHERE 1=1
+                                      AND id = :cdProduto ";
+
+            $this->_sql->insert($query, [
+                      ':cdProduto'   => (int) $objProduto->cdProduto
+                    , ':cdEmpresa' => (int) $objProduto->cdEmpresa
+                    , ':cdUsuario' => (int) $objProduto->cdUsuario
+                    , ':isAtivo' => $objProduto->isAtivo
+                    , ':isDestaque' => $objProduto->isDestaque
+                    , ':nuEstoque' => (int) $objProduto->nuEstoque
+                    , ':nuPeso' => (int) $objProduto->nuPeso
+                    , ':nuComprimento' => (int) $objProduto->nuComprimento
+                    , ':nuAltura' => (int) $objProduto->nuAltura
+                    , ':nuLargura' => (int) $objProduto->nuLargura
+                    , ':txDescricao' => $objProduto->txDescricao
+                    , ':txResumo' => $objProduto->txResumo
+                    , ':nuCodigo' => $objProduto->nuCodigo
+                    , ':noProduto' => $objProduto->noProduto
+                    , ':cdPedidoFormaCompra' => (int) $objProduto->cdPedidoFormaCompra
+                    , ':vlProduto' => (float) $objProduto->vlProduto
+                    , ':vlPromocional' => (float) $objProduto->vlPromocional
+                    , ':vlFrete' => (float) $objProduto->vlFrete
+                ]);
+
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }        
+    }
+
+    public function deleteProdutoCategoria ($cdProduto) {
+        try {
+            $query = " DELETE FROM produto_categoria WHERE id_produto = :cdProduto ";
+            $this->_sql->query($query, [
+                ':cdProduto' => (int) $cdProduto
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public function updateImagemPhotoCapa ($cdProduto, $cdImagem) {
+        try {
+            $query = " UPDATE produto_imagem SET is_capa = 0 
+                        WHERE id_produto = :cdProduto ";
+            $this->_sql->query($query, [
+                ':cdProduto' => (int) $cdProduto
+            ]);
+            $queryImagem = " UPDATE produto_imagem SET is_capa = 1 
+                              WHERE id_produto = :cdProduto
+                                AND id_imagem = :cdImagem ";
+
+            $this->_sql->query($queryImagem, [
+                ':cdProduto' => (int) $cdProduto,
+                ':cdImagem' => (int) $cdImagem
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public function deleteProdutoImagem ($cdProduto, $cdImagem) {
+        try {
+            $query = " DELETE FROM produto_imagem 
+                             WHERE id_produto = :cdProduto
+                               AND id_imagem = :cdImagem ";
+            $this->_sql->query($query, [
+                ':cdProduto' => (int) $cdProduto,
+                ':cdImagem' => (int) $cdImagem
+            ]);
+
+            $imagem = new Imagem($this->_sql);
+            $imagem->excluirImage($cdImagem);
+
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+
 
     public function getBegin()
     {

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Camera, CameraOptions } from '@ionic-native/camera/ngx';
 import { Storage } from '@ionic/storage';
 import { UrlService } from './url.service';
+import { rejects } from 'assert';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class PhotoService {
     cdPhoto: '',
     isPhotoCapa: false,
     pathFull: '',
-    idImagem: '',
+    cdImagem: '',
     cdProduto: ''
   };
 
@@ -36,7 +37,7 @@ export class PhotoService {
       encodingType: this.camera.EncodingType.JPEG,
       mediaType: this.camera.MediaType.PICTURE
     };
-    this.fillArrPhoto(options, 'Abrir Camera!');
+    return this.fillArrPhoto(options, 'Abrir Camera!');
   }
 
   onGaleryPicture() {
@@ -49,46 +50,49 @@ export class PhotoService {
       mediaType: this.camera.MediaType.PICTURE,
       allowEdit: true
     };
-    this.fillArrPhoto(options, 'Abrir Galeria!');
+    return this.fillArrPhoto(options, 'Abrir Galeria!');
   }
 
   private fillArrPhoto(options: any, msgLoading: string) {
     console.log('fillArrPhoto');
-    this.camera.getPicture(options).then((imageData) => {
-      this.urlService.exibirLoading(msgLoading);
-      let fileEncode = 'data:image/jpeg;base64,' + imageData;
-      let cdPhoto = this.arrPhoto.length + 1;
-      let cdPhotoCapa = 0;
-      if ( this.arrPhoto.length > 0 && this.indexPhotoCapa != null) {
-        cdPhotoCapa = this.arrPhoto[this.indexPhotoCapa].cdPhoto;
-      } else {
-        this.indexPhotoCapa = this.arrPhoto.length;
-      }
-      this.photo = {
-        photo: fileEncode,
-        cdPhoto: cdPhoto,
-        isPhotoCapa: cdPhotoCapa === cdPhoto ? true : false,
-        pathFull: '',
-        idImagem: '',
-        cdProduto: ''
-      }
-      this.arrPhoto.push(this.photo);
-      this.urlService.fecharLoding();
-    }), (error: any) => {
-      this.urlService.presentAlert('Atenção!', 'Problema: ' + msgLoading);
-    };
+
+    let promise = new Promise((resolve: any, reject: any) => {
+      this.camera.getPicture(options).then((imageData) => {
+        this.urlService.exibirLoading(msgLoading);
+        let fileEncode = 'data:image/jpeg;base64,' + imageData;
+        let cdPhoto = this.arrPhoto.length + 1;
+        let cdPhotoCapa = 0;
+        if (this.arrPhoto.length > 0 && this.indexPhotoCapa != null) {
+          cdPhotoCapa = this.arrPhoto[this.indexPhotoCapa].cdPhoto;
+        } else {
+          this.indexPhotoCapa = this.arrPhoto.length;
+        }
+        this.photo = {
+          photo: fileEncode,
+          cdPhoto: cdPhoto,
+          isPhotoCapa: cdPhotoCapa === cdPhoto ? true : false,
+          pathFull: '',
+          cdImagem: '',
+          cdProduto: ''
+        }
+        resolve(this.photo);
+        this.arrPhoto.push(this.photo);
+        this.urlService.fecharLoding();
+      }), (error: any) => {
+        reject(error);
+      };
+    });
+    return promise;
   }
 
-  async onTrashPicture(index: any)
-  {
+  async onTrashPicture(index: any) {
     console.log('photoService.onTrashPicture');
     (index === this.indexPhotoCapa) ? this.indexPhotoCapa = null : null;
     this.arrPhoto.splice(index, 1);
     console.log(this.arrPhoto);
   }
 
-  async onCapaProduto(indexPhotoCapa: any)
-  {
+  async onCapaProduto(indexPhotoCapa: any) {
     console.log('photoService.onCapaProduto');
     this.arrPhoto.forEach((element: any) => {
       element.isPhotoCapa = false;

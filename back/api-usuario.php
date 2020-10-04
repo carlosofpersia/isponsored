@@ -104,7 +104,8 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
                     'isMain' => $endereco['is_main']
                 ];
             }
-            $rsImagens = Imagem::getImagensUsuario($cdUsuario);
+            $imagem = new Imagem();
+            $rsImagens = $imagem->getImagensUsuario($cdUsuario);
             $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
                 $result['arrImagens'][$key] = [
@@ -233,7 +234,8 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                     'isMain' => $endereco['is_main']
                 ];
             }
-            $rsImagens = Imagem::getImagensUsuario($cdUsuario);
+            $imagem = new Imagem();
+            $rsImagens = $imagem->getImagensUsuario($cdUsuario);
             $result['arrImagens'] = [];
             foreach ($rsImagens as $key => $imagem) {
                 $result['arrImagens'][$key] = [
