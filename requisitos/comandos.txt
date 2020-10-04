@@ -19,10 +19,11 @@ $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -ke
 2. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 $ no diretorio java...
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
+> Senha: skater
 
 3. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.10.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.13.apk
 
 
 ---------------------------------------------
@@ -299,6 +300,13 @@ curl -H "Content-Type: application/json" -X POST -d '{"isVisibilidade":true,"cdU
 -------------
 
 curl -H "Content-Type: application/json" -X POST -d '{"email":"carloseduardophp@gmail.com","timestamp":"1598314738"}' http://luzicity.com.br/app-sponsored/auth/usuario/forgotpassword
+
+
+-------------
+
+curl -H "Content-Type: application/json" -X POST -d '{"cdUsuario":"14","timestamp":"1598314738"}' https://luzicity.com.br/app-sponsored/usuario/14/upload/save
+
+
 
 //
 
