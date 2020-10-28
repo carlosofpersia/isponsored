@@ -94,8 +94,8 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->cdEmpresa = $cdEmpresa;
         $objProduto->cdProduto = $cdProduto;
         $objProduto->cdPedidoFormaCompra = $objData->produto['cdPedidoFormaCompra'];
-        $objProduto->isAtivo = $objData->produto['isAtivo'] ? 1 : 0;
-        $objProduto->isDestaque = $objData->produto['isDestaque'] ? 1 : 0;
+        $objProduto->isAtivo = $objData->produto['isAtivo'] == true ? 1 : 0;
+        $objProduto->isDestaque = $objData->produto['isDestaque'] == true ? 1 : 0;
         $objProduto->noProduto = $objData->produto['noProduto'];
         $objProduto->nuAltura = $objData->produto['nuAltura'];
         $objProduto->nuCodigo = $objData->produto['nuCodigo'];

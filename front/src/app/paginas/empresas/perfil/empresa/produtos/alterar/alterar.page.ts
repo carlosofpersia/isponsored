@@ -45,8 +45,8 @@ export class AlterarPage implements OnInit {
 
     this.produto = this.empresasService.objProduto;
     this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
-    this.listCategorias = this.empresasService.params.listDados.categorias;
-    this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
+    this.listCategorias = this.empresasService.params.categorias;
+    this.listPedidoFormaCompras = this.empresasService.params.pedidoFormaCompras;
     this.produto.arrCategorias.forEach((objCat: any) => {
       this.arrCategoriasIds.push(objCat.cdCategoria);
     });
@@ -112,23 +112,25 @@ export class AlterarPage implements OnInit {
   onUploadPicture() {
     console.log('onUploadPicture');
 
+    this.empresasService.urlService.exibirLoading('Salvando imagem...');
+
     let objProduto = this.produto;
 
     this.photoService.arrPhoto.forEach((element: any) => {
       element.cdProduto = this.produto.cdProduto;
     });
 
-    objProduto.isAtivo = this.produto.isAtivo == true ? 1 : 0;
-    objProduto.isDestaque = this.produto.isDestaque == true ? 1 : 0;
+    objProduto.isAtivo = this.produto.isAtivo;
+    objProduto.isDestaque = this.produto.isDestaque;
     objProduto.arrCategorias = this.arrCategoriasIds;
     objProduto.cdImagemPhotoCapa = this.cdImagemPhotoCapaAux;
     objProduto.arrImagem = this.photoService.arrPhoto;
-    console.log(objProduto.arrImagem);
+    console.log(objProduto);
     objProduto.vlProduto.key = UtilsService.getBrToEn(this.produto.vlProduto.value);
     objProduto.vlPromocional.key = UtilsService.getBrToEn(this.produto.vlPromocional.value);
     objProduto.vlFrete.key = UtilsService.getBrToEn(this.produto.vlFrete.value);
     let data: any = {
-      cdEmpresa: this.empresasService.params.cdEmpresa,
+      cdEmpresa: this.empresasService.params.dados.cdEmpresa,
       cdUsuario: this.passIdService.getPassId().cdUsuario,
       produto: objProduto
     }
@@ -146,12 +148,14 @@ export class AlterarPage implements OnInit {
         });
         console.warn(this.arrImagem);
 
+        this.empresasService.urlService.fecharLoding();
         this.photoService.arrPhoto = [];
         this.empresasService.urlService.presentAlert('Success!', result.message);
       } else {
         this.empresasService.urlService.presentAlert('Atention!', result.message);
       }
     }, (error: any) => {
+      this.empresasService.urlService.fecharLoding();
       console.error(error);
       this.empresasService.urlService.presentAlert('Error!', error.message);
     }, () => {
@@ -166,7 +170,7 @@ export class AlterarPage implements OnInit {
       if (data.data === true) {
 
         let dataPhoto: any = {};
-        dataPhoto.cdEmpresa = this.empresasService.params.cdEmpresa;
+        dataPhoto.cdEmpresa = this.empresasService.params.dados.cdEmpresa;
         dataPhoto.cdProduto = cdProduto;
         dataPhoto.cdImagem = photo.cdImagem;
 

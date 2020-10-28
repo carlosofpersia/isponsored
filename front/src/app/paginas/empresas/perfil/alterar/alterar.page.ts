@@ -24,12 +24,11 @@ export class AlterarPage implements OnInit {
     
   public empresaForm: any;
   public registerForm: FormGroup;  
+  public submitted = false;
   
   @ViewChild('signupSlider') signupSlider: any;
   public indexSignupSlider: any = null;
 
-  public submitted = false;
-  
   public slideOpts = {
     initialSlide: 1,
     speed: 400
@@ -43,6 +42,9 @@ export class AlterarPage implements OnInit {
               private passIdService: PassIdService,
               private googleMapsService: GoogleMapsService,
               public formBuilder: FormBuilder) {
+
+
+                console.error(this.empresaService.objEmpresa);
 
       this.objEmpresa = {};
       this.objEmpresa.endereco = {};
@@ -58,20 +60,6 @@ export class AlterarPage implements OnInit {
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     }
-  }
-
-  onSignupSliderNext() {
-    this.signupSlider.slideNext();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  onSignupSliderPrev() {
-    this.signupSlider.slidePrev();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
   }
 
   onSave($event: any) {
@@ -129,10 +117,10 @@ export class AlterarPage implements OnInit {
     this.presentModalGoogleMaps({});
 /*
     if (this.empresaService.params &&
-      this.empresaService.params.listDados &&
-      this.empresaService.params.listDados.enderecos &&
-      this.empresaService.params.listDados.enderecos.length > 0) {
-      const objEmpresa = this.empresaService.params.listDados.objEmpresa;
+      this.empresaService.params &&
+      this.empresaService.params.enderecos &&
+      this.empresaService.params.enderecos.length > 0) {
+      const objEmpresa = this.empresaService.params.objEmpresa;
       this.presentModalGoogleMaps(objEmpresa);
     } else {
       return this.empresaService.urlService.presentAlert('Atenção!', 'Problema ao acessar google maps!');
@@ -152,6 +140,22 @@ export class AlterarPage implements OnInit {
     });
     return await modal.present();
   }
+
+
+  onSignupSliderNext() {
+    this.signupSlider.slideNext();
+    this.signupSlider.getActiveIndex().then((value: any) => {
+      this.indexSignupSlider = value;
+    });
+  }
+
+  onSignupSliderPrev() {
+    this.signupSlider.slidePrev();
+    this.signupSlider.getActiveIndex().then((value: any) => {
+      this.indexSignupSlider = value;
+    });
+  }
+
 
   public onSlideChanged($event: any) {
 

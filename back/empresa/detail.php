@@ -4,7 +4,6 @@
  * @author carloss
  * https://www.luzicity.com.br/app-sponsored/empresa/detail.php?cdEmpresa=1&cdUsuario=17
  */
-
 date_default_timezone_set('America/Sao_Paulo');
 header("Content-Type: application/json; charset=UTF-8");
 
@@ -38,8 +37,8 @@ try {
                             , emp.tx_coordinates_position
                             , emp.nu_prazo_maximo
                             , emp.vl_minimo
-                            , emp.tx_inscricao
-                            , emp.ds_email_xml
+                            , emp.tx_inscricao as tx_resumo
+                            , emp.ds_email_xml as tx_descricao
                          FROM empresa emp 
                         WHERE emp.is_ativo = 1
                           AND emp.id = {$cdEmpresa} ";
@@ -58,8 +57,8 @@ try {
 	$objDados .= '"nuCnpjCpf":"'     . $resultDados["nu_cnpj_cpf"]      . '",';
 	$objDados .= '"nuPrazoMaximo":"' . $resultDados["nu_prazo_maximo"]  . '",';
 	$objDados .= '"vlMinimo":"'      . $vlMinimo                        . '",';
-	$objDados .= '"txInscricao":"'   . $resultDados["tx_inscricao"]     . '",';
-    $objDados .= '"dsEmailXml":"'    . $resultDados["ds_email_xml"]     . '"}';
+	$objDados .= '"txResumo":"'   . $resultDados["tx_resumo"]     . '",';
+    $objDados .= '"txDescricao":"'    . $resultDados["tx_descricao"]     . '"}';
 
     /*** TELEFONES *******************************************************************/
 

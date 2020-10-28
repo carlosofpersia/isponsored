@@ -47,8 +47,8 @@ export class CadastrarPage implements OnInit {
       this.produto = this.empresasService.initProduto();
       this.photoService.arrPhoto = [];
       this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
-      this.listCategorias = this.empresasService.params.listDados.categorias;
-      this.listPedidoFormaCompras = this.empresasService.params.listDados.pedidoFormaCompras;
+      this.listCategorias = this.empresasService.params.categorias;
+      this.listPedidoFormaCompras = this.empresasService.params.pedidoFormaCompras;
   }
 
   ngOnInit() {
@@ -91,7 +91,7 @@ export class CadastrarPage implements OnInit {
     this.produto.vlFrete = UtilsService.getBrToEn(this.produto.vlFrete);
 
     let data: any = {
-      cdEmpresa: this.empresasService.params.cdEmpresa,
+      cdEmpresa: this.empresasService.params.detail.cdEmpresa,
       cdUsuario: this.passIdService.getPassId().cdUsuario,
       produto: this.produto,
       arrPhotos: this.photoService.arrPhoto
@@ -99,6 +99,7 @@ export class CadastrarPage implements OnInit {
     const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/'+data.cdEmpresa+'/produto/novo/salvar';
     this.empresasService.http.post(url, data).subscribe((result: any) => {
       console.info(result);
+      /*
       for(let i in result) {
         let cdPhoto = result[i]['cdPhoto'];
         let pathFull = result[i]['pathFull'];
@@ -106,6 +107,9 @@ export class CadastrarPage implements OnInit {
           return (i.cdPhoto === cdPhoto) ? i.pathFull = pathFull: null;
         });
       }
+      */
+
+      this.photoService.arrPhoto = [];
       this.submitted = false;
       this.produtoForm = null;
       return this.navController.navigateRoot('/empresa-tabs/produtos');
@@ -125,7 +129,7 @@ export class CadastrarPage implements OnInit {
       if (data.data === true) {
         let dataPhoto: any = {};
         dataPhoto.pathFull = this.photoService.arrPhoto[index].pathFull;
-        dataPhoto.cdEmpresa = this.empresasService.params.cdEmpresa;
+        dataPhoto.cdEmpresa = this.empresasService.params.detail.cdEmpresa;
         this.empresasService.urlService.exibirLoading('Removendo Imagem...');
         const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/'+dataPhoto.cdEmpresa+'/produto/imagem/excluir';
         this.empresasService.http.post(url, dataPhoto).subscribe((result: any) => {

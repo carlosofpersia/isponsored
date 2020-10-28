@@ -50,13 +50,14 @@ export class ListarPage implements OnInit {
     }
   }
 
-  slidesDidLoad(slides: IonSlides) {  
+  slidesDidLoad(slides: IonSlides) {
     slides.startAutoplay();
   }
 
   public onListProdutos() {
+    console.log('produtos.onListProdutos')
     this.empresasService.urlService.exibirLoading('Buscando produtos...');
-    const cdEmpresa = this.empresasService.params.cdEmpresa;
+    const cdEmpresa = this.empresasService.params.detail.cdEmpresa;
     const url: string = this.empresasService.urlService.getUrl() + 'vitrine/list-produtos/cd-empresa/' + cdEmpresa;
     console.log(url);
     this.empresasService.http.get(url).subscribe(

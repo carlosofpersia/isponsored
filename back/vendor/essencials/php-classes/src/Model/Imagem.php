@@ -38,8 +38,8 @@ class Imagem extends Model {
     
     public function getImagensEmpresa($cdEmpresa) {
 
-        $query = " SELECT empresa_imagem.id_empresa
-                        , empresa_imagem.id_imagem
+        $query = " SELECT empresa_imagem.id_empresa as cd_empresa
+                        , empresa_imagem.id_imagem as cd_imagem
                         , empresa_imagem.is_main
                         , imagem.tx_extensao
                         , imagem.tx_path 

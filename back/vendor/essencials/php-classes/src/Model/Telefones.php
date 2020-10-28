@@ -48,4 +48,26 @@ class Telefones extends Model {
 
         return $results;
     }
+
+    public static function getTelefonesByEmpresa( $cdCompany ) {
+        $sql = new Sql();
+
+        $query = " SELECT telefone.id as cd_telefone
+                        , telefone.tx_ddd
+                        , telefone.tx_telefone
+                        , telefone.nu_ramal
+                        , telefone.is_main
+                        , usu.id as cd_usuario
+                        , usu.no_nome
+                     FROM telefone 
+               INNER JOIN empresa_telefone empTel ON telefone.id = empTel.id_telefone
+               INNER JOIN usuario usu ON usu.id = telefone.id_usuario
+                    WHERE empTel.id_empresa = :cdCompany
+                 ORDER BY telefone.dt_datetime DESC ";
+
+        $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
+        return $results;
+    }
+
+
 }

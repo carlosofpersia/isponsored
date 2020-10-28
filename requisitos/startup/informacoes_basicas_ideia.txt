@@ -1,6 +1,14 @@
 
 
+http://web.programastartbsb.com.br/es1/ideia/sponsor-me-sports
 
+
+
+
+
+pitch empreendedorismo
+
+Problema: Vender produtos esportivos para usuarios com pouca ou sem nenhuma remuneracao. Senta que la vem Historia: Muitos skatistas entre 13 e 17 anos ainda não possuem fonte de renda, nessa fase o jovem quer mais adrenalina, talvez devido as mudancas hormonais, com toda essa energia eles estragam muitos equipamentos, tais como: shape, rolamentos, tenis. Quando isso acontece, muitos não conseguem repor imediatamente, geralmente o que ocorre é: um skatista com renda repõe uma peça e dá a velha para um com menos condições, isso é claro quando a peça não esta quebrada, e todos ficam felizes e contentes. Esse e o caminho feliz, mas quando isso ocorre nos encontramos 2 problemas mais graves: As lojas acabam vendendo menos produtos do que esperavam e muitas vezes nao conseguem se manter. Por outro lado skatistas com peças velhas não evoluem da mesma forma e acabam desistindo, viram atletas casuais. Solucao: Hoje o skate e o segundo maior esporte de vendas de produtos esportivos no Brasil, perde apenas para o futebol. Embutido em lojas de skate, temos uma gama de lojas que vendem roupas, tenis, patins, patinetes, bicicletas. O sonho de todo atleta é ser bom no que faz e receber patrocinio de grandes empresas, no skate o atleta faz um vídeo chamado SPONSOR-ME e envia para as lojas de sua região ou ate marcas maiores. O intuito do APP é criar esse mesmo cenário, mas de forma mais abrangente, agora não precisaremos mais esperar uma grande empresa nos encontrar, vamos poder utilizar um social-commerce onde cada atleta consegue criar uma campanha SPONSOR-ME e a própria galera vai patrocina-lo e por incrivel que pareca, vai ser legal. Sobre sua formula de sucesso, como os atletas vao poder solicitar um produto e pedir SPONSOR-ME a loja deve ter muitos produtos para os usuarios nao entrarem no sistema e nao conseguir nada, acabando sem acessar mais, pensando nisso o APP em vez de ser um sistema de vendas para uma loja, ele se tornou um social-business, isso faz com que as empresas sejam parceiras e coloquem seus produtos para aqueles que estao mais proximos a elas. agora nao faltara produtos para serem solicitados. Concorrencia: A concorrencia principal nesse meio e conseguir que os atletas facam seus cadastros e se identifiquem, outro problema e garantir o sistema com seguranca na web por ser um sistema de vendas on-line e por ultimo fazer com que as lojas simpatizem com o produto e entrem em acordo com nossos contratos de servico. Beneficios da solucao: O primeiro beneficio e conseguir vender os produtos das lojas para os atletas, pois muitas vezes um produto fica parado por muito tempo nas prateleiras, Segundo beneficio, ser um canal em todo Brasil dos skatistas, com um APP que com mecanismos de fidelizacao integra as noticias do esporte, os melhores pontos da cidades para praticar, as melhores lojas e todos os atletas, tambem quero colocar os campeonatos e games de skate nos eventos. O APP inicialmente seria um MVP para conseguir vender os produtos, mas a solucao se tornou algo mais que um sistema de vendas, ela virou um canal para os atletas, digo isso com propriedade, pois como sou skatista desde os anos 90 conheco bem o mercado e a historia que contei no inicio foi minha experiencia, eu era o garoto sem condicoes que ganhava pecas dos amigos. Como ganhar dinheiro: Vender produtos para as lojas no Brasil inteiro, recebendo porcentagem pela venda dos produtos e cobrando uma taxa mensal pela manutencao do servico do APP; Vender anuncios das marcas; Vender nossos proprios produtos; Criar espaco para videos no youtube, para apresentacao das campanhas; Equipe: Na equipe somos Eu -> Criador da Ideia e Desenvolvedor do APP; Jefferson -> Sera responsavel pelo marketing e pela criacao de Videos publicitarios; Nilton -> Loja Fisica de venda de skate; Manuel -> Skatista Pro Model, para divulgar nossa marca. Saulo -> Responsavel pela parte dos contratos com as lojas.
 
 
 1. PITCH *****************************************************************************************
@@ -59,6 +67,41 @@ Brenna -> ouvidoria.
 
 
 
+******************************************************************************
+
+
+
+O esporte é fundametal para os jovens, o skate é o segundo esporte que mais vende equipamentos no mundo. Muitos atletas não dispõem condições, pois a manutenção de alguns equipamentos precisam ser substituidos periodicamente e sao caros, portanto, o problema é conseguir vender esses produtos  para todos, inclusive, àqules com pouca ou sem nenhuma remuneracao.
+Existem muitas lojas de produtos esportivos dessa categoria espalhadas em todas as cidades do Pais, estas sofrem muito devido o público alvo/clientes serem pessoas muito novas e ate mesmo muito humildes, o diferencial inovativo é a forma de efetivar/finalizar uma compra. 
+Os clientes em potenciais sao os atletas de skate, longboard, patins, patinete, bicicletas e tambem as proprias lojas regionais que vendem esses produtos.
+Escalabilidade: deve prestar servicos em lojas do Brasil inteiro, pois como teremos muitos atletas, uma loja não vai conseguir suprir a demanda de mercado, o sistema não pode faltar produtos. 
+
+
+
+O sistema é um APP Social-commerce, que presta serviços para as empresas, vendendo diretamente seus produtos e busca os clientes mais próximos. O processo inovador é a forma de compra "SPONSOR-ME", onde um cliente  escolhe um produto e amigos/familiares/outros podem ajudar a custea-lo de forma divertida. Funciona com precisão para atletas de skate, que já o fazem.
+O sistema conta com uma estratégia de fidelização, os proprios atletas poderão apontar os melhores PICOS (rampas, skateparques, escadões), desta forma o atleta consegue saber, quais são os melhores lugares, as lojas cadastradas e até mesmo os usuários que estão andando. A viabilidade tecnica é conseguir vender um produto de uma empresa X para um cliente X1 que consiga efetivar a compra através de seu esforço via campanhas, com sistema de incentivos para os patrocinadores.
+Os testes realizados condizem com minha experiência como atleta (SKATE) e com pesquisas entre outros atletas. 
+
+
+O que já existe no mercado são muitas redes sociais, instagram, facebook, site da vaquinha, picpay, pois são apps que dependendo já fazem o que o APP faz, ou seja, uma rede social onde os atletas se patrocinam uns aos outros, mas o interessante é colocar todo o nicho ecologico do skate em um mesmo lugar, de forma funcional, somente o que é necessário, não é um site de conversa, é um sistema que une as lojas, os atletas e os melhores lugares das cidades com uma formula de exposição do que o atleta faz de melhor, não é esmola é uma forma eficaz onde os cadastrados, meia hora podem pedir um skate, em outro momento podem estar patrocinando. Um produto feito para o público do Skate, com características exclusivas do esporte. O sistema é um social-commerce com detalhes orçamentários - receita/despesas. As parcerias são atletas profissionais, marcas renomadas do esporte. Uma vez o APP aceito por um atleta de alto nível, todos os outros vão fidelizar.
+
+
+
+
+Carlos Eduardo (eu). Criação da Ideia, desenvolvedor da aplicação. 
+A equipe é ideial para divisão das responsábilidades do negócio, não existe uma forma do negócio se manter apenas comigo, é muito trabalho. Porém como ainda estou desenvolvendo o mínimo viável possível (MVP) não tenho uma equipe de desenvolvimento.
+O sistema está no googleplay apenas em testes internos.
+
+
+
+Carlos Eduardo (eu). Criação da Ideia, desenvolvedor da aplicação. 
+A equipe é ideial para divisão das responsábilidades do negócio, não existe uma forma do negócio se manter apenas comigo, é muito trabalho. 
+Porém como ainda estou desenvolvendo o mínimo viável possível (MVP) não tenho uma equipe consolidada, mas 
+
+Pessoas envolvidas:
+Nilton: Loja física - responsável pela loja física.
+Manuel: Atleta pró model - para exibição do produto.
+Jefferson: Marketing e Criador de Vídeos.
 
 
 

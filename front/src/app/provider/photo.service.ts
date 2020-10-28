@@ -32,9 +32,10 @@ export class PhotoService {
   onTakePicture() {
     const options: CameraOptions = {
       quality: 75,
-      destinationType: this.camera.DestinationType.FILE_URI,
+      destinationType: this.camera.DestinationType.DATA_URL,
       saveToPhotoAlbum: true,
-      encodingType: this.camera.EncodingType.JPEG,
+      sourceType: this.camera.PictureSourceType.CAMERA,
+      encodingType: this.camera.EncodingType.PNG,
       mediaType: this.camera.MediaType.PICTURE
     };
     return this.fillArrPhoto(options, 'Abrir Camera!');
@@ -75,12 +76,13 @@ export class PhotoService {
           cdImagem: '',
           cdProduto: ''
         }
+        this.urlService.fecharLoding();
         resolve(this.photo);
         this.arrPhoto.push(this.photo);
-        this.urlService.fecharLoding();
       }), (error: any) => {
+        this.urlService.fecharLoding();
         reject(error);
-      };
+      }
     });
     return promise;
   }

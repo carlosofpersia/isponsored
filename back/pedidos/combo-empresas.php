@@ -27,7 +27,7 @@ try {
                     , emp.nu_cnpj_cpf
                     , emp.nu_prazo_maximo
                     , emp.vl_minimo
-                    , emp.ds_email_xml
+                    , emp.ds_email_xml as tx_descricao
                     , pil.id as id_perfil
     	            , pil.no_perfil
                     , empdmt.id as id_empreendimento
@@ -60,7 +60,7 @@ try {
 		$out .= '"vlMinimo":"' . $result["vl_minimo"]            . '",';
 				$out .= '"vlMinimoReais":"' . $vlMinimo           . '",';
 
-		$out .= '"dsEmailXml":"' . $result["ds_email_xml"]. '",';
+		$out .= '"txDescricao":"' . $result["tx_descricao"]. '",';
 		$out .= '"idPerfil":"' . $result["id_perfil"]            . '",';
 		$out .= '"noPerfil":"' . $result["no_perfil"]            . '"}';
 	}
@@ -72,7 +72,9 @@ try {
 }
 
 /*
-$bad_utf8 = mb_convert_encoding($result["ds_email_xml"], 'UTF-8', mb_detect_encoding($result["ds_email_xml"]));
+$bad_utf8 = mb_convert_encoding($result["tx_descricao"], 'UTF-8'
+ * , mb_detect_encoding($result["tx_descricao"]));
 $bad_utf8 = htmlentities(htmlspecialchars($bad_utf8, ENT_NOQUOTES, 'UTF-8'));
-//var_dump(htmlspecialchars($bad_utf8, ENT_NOQUOTES, 'UTF-8'));  // string(23) "An invalid UTF-8 string" 
+//var_dump(htmlspecialchars($bad_utf8, ENT_NOQUOTES, 'UTF-8')); 
+ *  // string(23) "An invalid UTF-8 string" 
 */

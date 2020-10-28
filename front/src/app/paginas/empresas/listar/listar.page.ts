@@ -34,27 +34,44 @@ export class ListarPage implements OnInit {
     }
   }
 
-  public onDetalhes( cdEmpresa: number ) {
-    this.empresasService.params = {};
-    this.empresasService.params.cdEmpresa = cdEmpresa;
-    this.empresasService.params.cdUsuario = this.passIdService.getPassId().cdUsuario;
-    this.navController.navigateRoot('empresa-tabs');
-  }
-
   private getEmpresas() {
+    console.log('ListarPage.getEmpresas');
     this.empresasLength = 0;
     this.empresasService.urlService.exibirLoading('Buscando empresas...');
     const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
-    const url: string = this.empresasService.urlService.getUrl() + 'empresa/list.php?cdUsuario=' + cdUsuario;
+    const url: string = this.empresasService.urlService.getUrl() + 'companies/list/user/' + cdUsuario;
 
     console.info(url);
 
     this.empresasService.http.get(url).subscribe(
-        (listDados: any) => {
-          this.empresasService.urlService.fecharLoding();
-          this.empresasList = listDados;
-          this.empresasLength = listDados.length;
-        });
+      (listDados: any) => {
+        console.log('cadu!');
+        console.log('listDados!');
+
+        this.empresasService.urlService.fecharLoding();
+        this.empresasList = listDados.data;
+        this.empresasLength = (listDados.data).length;
+      });
+  }
+
+  public onDetalhes(cdEmpresa: number) {
+    console.log('empresas.onDetalhes: ' + cdEmpresa);
+
+    this.empresasService.urlService.exibirLoading('Buscando empresa...');
+    const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+    const url: string = this.empresasService.urlService.getUrl() + 'companies/view/' + cdEmpresa + '/user/' + cdUsuario;
+    console.info(url);
+    this.empresasService.http.get(url).subscribe(
+      (listDados: any) => {
+        if (listDados.success == true) {
+          this.empresasService.params = {};
+          this.empresasService.params = listDados.data;
+          this.navController.navigateRoot('empresa-tabs');
+        } else {
+          return this.empresasService.urlService.presentAlert('Atenção!', 'Ocorreu um problema. Reinicie o APP!');
+        }
+        this.empresasService.urlService.fecharLoding();
+      });
   }
 
   public onCadastrar() {

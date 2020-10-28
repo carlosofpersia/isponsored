@@ -30,8 +30,8 @@ class ApiVitrine {
             'vlPromocional' => (float) ($arr["vl_promocional"] ? $arr["vl_promocional"] : 0.0),
             'vlFrete' => (float) ($arr["vl_frete"] ? $arr["vl_frete"] : 0.0),
             'nuEstoque' => $arr["nu_estoque"],
-            'isDestaque' => $arr["is_destaque"],
-            'isAtivo' => $arr["is_ativo"],
+            'isDestaque' => $arr["is_destaque"] == 1 ? true : false,
+            'isAtivo' => $arr["is_ativo"] == 1 ? true : false,
             'nuLargura' => (int) $arr["nu_largura"],
             'nuAltura' => (int) $arr["nu_altura"],
             'nuComprimento' => (int) $arr["nu_comprimento"],
@@ -102,7 +102,8 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
             $imagensEmpresas = $imagem->getImagensEmpresa($cdEmpresa);
             $arrImagensEmpresa[$cdEmpresa] = array_map(function($arr) {
                 return [
-                    'cdImagem' => (int) $arr["id_imagem"],
+                    'cdEmpresa' => (int) $arr["cd_empresa"],
+                    'cdImagem' => (int) $arr["cd_imagem"],
                     'isMain' => (boolean) $arr["is_main"],
                     'txExtensao' => $arr["tx_extensao"],
                     'txPath' => $arr["tx_path"],

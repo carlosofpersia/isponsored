@@ -11,6 +11,16 @@ use \Essencials\Model;
 
 class Empresa extends Model {
 
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        $this->_sql = new Sql();
+    }
+    
     public static function listAll() {
         $sql = new Sql();
         $results = $sql->select("SELECT id as id_empresa
@@ -34,7 +44,55 @@ class Empresa extends Model {
                                     ", []);
         return $results;
     }
-    
+
+    public static function listByUser($cdUser) {
+
+        $sql = new Sql();
+
+        $query = "  SELECT DISTINCT emp.id as cd_empresa
+                            , CASE WHEN (emp.id_usuario = :cdUser) THEN true else false END is_diretor
+                            , emp.id_usuario as cd_usuario
+            	            , emp.no_fantasia
+                            , emp.no_razao_social
+                            , emp.nu_cnpj_cpf
+                            , emp.nu_prazo_maximo
+                            , emp.vl_minimo
+                            , emp.tx_inscricao as tx_resumo
+                            , emp.ds_email_xml as tx_descricao
+                         FROM empresa emp 
+              LEFT OUTER JOIN  perfil_empresa_usuario peu ON emp.id = peu.id_empresa 
+                        WHERE emp.is_ativo = 1
+                          AND ( emp.id_usuario = :cdUser
+                             OR peu.id_usuario = :cdUser )  ";
+
+        $results = $sql->select($query, [':cdUser' => $cdUser]);
+        return $results;
+    }
+
+    public static function getDetailById( $cdCompany ) {
+        $sql = new Sql();
+
+        $queryDetail = " SELECT emp.id as cd_empresa
+                              , emp.no_razao_social
+                              , emp.no_fantasia
+                              , emp.nu_cnpj_cpf
+                              , emp.id_usuario as cd_usuario
+                              , usu.no_nome
+                              , emp.nu_prazo_maximo
+                              , emp.vl_minimo
+                              , emp.tx_inscricao as tx_resumo
+                              , emp.ds_email_xml as tx_descricao
+                              , emp.nu_ordem
+                              , emp.is_ativo
+                           FROM empresa emp
+                     INNER JOIN usuario usu ON emp.id_usuario = usu.id
+                          WHERE emp.id = :cdCompany
+                       ORDER BY emp.dt_datetime DESC ";
+
+        $results = $sql->select($queryDetail, [':cdCompany'=>$cdCompany]);
+        return $results;
+    }
+
     public static function comboAllGeoLocalizacao($txLatitude = '', $txLongitude = '') {
         $sql = new Sql();
 
@@ -89,6 +147,23 @@ class Empresa extends Model {
                                      AND id_empresa = :cdEmpresa 
                                 ORDER BY no_categoria ASC ", [':cdEmpresa' => $cdEmpresa]);
         return $results;
+    }
+    
+    
+    
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
     }
 
 

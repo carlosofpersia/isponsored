@@ -75,6 +75,9 @@ export class FotosPage implements OnInit {
 
   onUploadPicture(event: Event) {
     console.log('onUploadPicture');
+
+    this.urlService.exibirLoading('Salvando imagem...');
+
     let data: any = {
       cdUsuario: this.passIdService.getPassId().cdUsuario,
       arrPhotos: this.photoService.arrPhoto
@@ -92,9 +95,11 @@ export class FotosPage implements OnInit {
       } else {
         this.urlService.presentAlert('Atencao!', result.message);
       }
+      this.urlService.fecharLoding();
     },
       (error: any) => {
         console.log(error);
+        this.urlService.fecharLoding();
         this.urlService.presentAlert('Error!', error.message);
       }, () => {
         console.log('fim!');

@@ -1,5 +1,3 @@
-<ion-header>
-</ion-header>
 <ion-content>
     <ion-card>
         <ion-item>
@@ -8,11 +6,11 @@
         </ion-item>
         <ion-card-content>
             {{objEmpresa.noFantasia}}
-            <br/> {{objEmpresa.noRazaoSocial}}
-            <br/>
+            <br /> {{objEmpresa.noRazaoSocial}}
+            <br />
             <b>Prazo: {{objEmpresa.nuPrazoMaximo}}</b> dias
-            <br/>
-            <p>{{objEmpresa.txInscricao}}</p>
+            <br />
+            <p>{{objEmpresa.txResumo}}</p>
         </ion-card-content>
         <ion-item>
             <ion-button (click)="onModalTelefones()" slot="start">
@@ -26,15 +24,7 @@
             </ion-button>
         </ion-item>
         <ion-card-content>
-            {{objEmpresa.dsEmailXml}}
+            {{objEmpresa.txDescricao}}
         </ion-card-content>
     </ion-card>
-    
-    <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
-        <ion-fab-button (click)="onAddEmpresa()">
-            <ion-icon name="add-circle"></ion-icon>
-        </ion-fab-button>
-    </ion-fab-->
 </ion-content>
-<ion-footer>
-</ion-footer>

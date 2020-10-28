@@ -58,4 +58,34 @@ class Enderecos extends Model {
         $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
         return $results;
     }
+
+    public static function getEnderecosByEmpresa( $cdCompany ) {
+        $sql = new Sql();
+
+        $query = " SELECT endereco.id as cd_endereco
+                        , endereco.nu_cep
+                        , endereco.tx_endereco
+                        , endereco.tx_endereco_resumido
+                        , endereco.tx_numero
+                        , endereco.tx_complemento
+                        , endereco.tx_bairro
+                        , endereco.tx_cidade
+                        , endereco.tx_uf
+                        , endereco.tx_pais
+                        , endereco.is_envio_correios
+                        , endereco.is_main
+                        , endereco.tx_latitude
+                        , endereco.tx_longitude
+                        , endereco.id_usuario as cd_usuario
+                        , usu.no_nome
+                     FROM endereco
+               INNER JOIN empresa_endereco empEnd ON endereco.id = empEnd.id_endereco
+               INNER JOIN usuario usu ON endereco.id_usuario = usu.id
+                    WHERE empEnd.id_empresa = :cdCompany
+                 ORDER BY endereco.dt_datetime ";
+
+        $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
+        return $results;
+    }
+
 }

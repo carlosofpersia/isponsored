@@ -5,7 +5,7 @@
     <ion-card *ngFor="let produto of listProdutos" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE;">
       <ion-card-header>
         <ion-card-subtitle>
-          {{produto.cdProduto}} {{produto.isAtivo == 1 ? ' - Ativo' : ' - Inativo'}}
+          {{produto.cdProduto}} {{produto.isAtivo === true ? ' - Ativo' : ' - Inativo'}}
         </ion-card-subtitle>
         <ion-card-title>
           {{produto.noProduto}}

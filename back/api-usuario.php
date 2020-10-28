@@ -45,8 +45,7 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
             $result['nuCpf'] = $objUsuario["nu_cpf"];
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
             $result['txDescricao'] = $objUsuario["tx_descricao"];
-            $result['isAtivo'] = $objUsuario["is_ativo"];
-            $result['isNewsletter'] = $objUsuario["is_newsletter"];
+            $result['isNewsletter'] = ($objUsuario["is_newsletter"]) == 1 ? true : false;
             $result['txEmail'] = $objUsuario["email_principal"];
             $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
             $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
@@ -176,8 +175,7 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
             $result['txSobremim'] = $objUsuario["tx_sobremim"];
             $result['txDescricao'] = $objUsuario["tx_descricao"];
             $result['txEmail'] = $objUsuario["email_principal"];
-            $result['isAtivo'] = $objUsuario["is_ativo"];
-            $result['isNewsletter'] = $objUsuario["is_newsletter"];
+            $result['isNewsletter'] = ($objUsuario["is_newsletter"]) == 1 ? true : false;
             $result['dtNascimento'] = date_format(date_create($objUsuario["dt_nascimento"]), 'd/m/Y');
             $result['nuIdade'] = Utils::descobrirIdade($objUsuario["dt_nascimento"]);
 
@@ -290,7 +288,7 @@ $app->post('/auth/usuario/forgotpassword', function(
         $rsEmail = Usuarios::getMail($txEmail);
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
-            if ($rsEmail['is_usuario_ativo'] === '1') {
+            if ($rsEmail['is_usuario_ativo'] == '1') {
                 $dataNow = new \DateTime();
                 $timestampNow = $dataNow->getTimestamp();
                 $data = date("d/m/Y H:i:s", $timestampNow);
@@ -363,9 +361,9 @@ $app->post('/auth/usuario/resetpassword', function(
         $rsEmail = Usuarios::getMail($txEmail);
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
-            if ($rsEmail['is_usuario_ativo'] === '1') {
+            if ($rsEmail['is_usuario_ativo'] == '1') {
 
-                if ($rsEmail['tx_token_timestamp'] === $txHash) {
+                if ($rsEmail['tx_token_timestamp'] == $txHash) {
                     $timestampToken = preg_replace("/^.*_([^0-9]*)/", "${1}", $txHash);
                     $arrData = explode("-", date("Y-m-d", $timestampToken));
                     $arrHora = explode(":", date("H:i:s", $timestampToken));
@@ -421,7 +419,7 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
         $timestampUnique = $uniqueId . '_' . $timestampNow;
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
-            if ($rsEmail['is_usuario_ativo'] === '1') {
+            if ($rsEmail['is_usuario_ativo'] == '1') {
 
                 throw new Exception("Usuario existente!");
             }
@@ -581,7 +579,7 @@ $app->put('/auth/usuario/update/save', function(Request $request, Response $resp
         $objUsuario->nuCpf = preg_replace('/[^0-9]/', '', $objData->nuCpf);
         $objUsuario->txSobremim = $objData->txSobremim;
         $objUsuario->txDescricao = $objData->txDescricao;
-        $objUsuario->isNewsletter = $objData->isNewsletter ? 1 : 0;
+        $objUsuario->isNewsletter = ($objData->isNewsletter == true) ? 1 : 0;
         $objUsuario->isAtivo = $objData->isAtivo ? 1 : 0;
         $arrDtNascimento = explode('/', $objData->dtNascimento);
         $data = mktime(0, 0, 0, $arrDtNascimento[1], $arrDtNascimento[0], $arrDtNascimento[2]);
@@ -653,10 +651,10 @@ $app->get('/auth/usuario/active/hash/{txHash}/e-mail/{txEmail}', function(Reques
         $rsEmail = Usuarios::getMail($txEmail);
         if (array_key_exists(0, $rsEmail)) {
             $rsEmail = $rsEmail[0];
-            if ($rsEmail['is_usuario_ativo'] === '1') {
+            if ($rsEmail['is_usuario_ativo'] == '1') {
                 throw new Exception('Usuario ativo!');
             } else {
-                if ($rsEmail['tx_token_timestamp'] === $txHash) {
+                if ($rsEmail['tx_token_timestamp'] == $txHash) {
                     $timestampToken = preg_replace("/^.*_([^0-9]*)/", "${1}", $txHash);
                     $arrData = explode("-", date("Y-m-d", $timestampToken));
                     $arrHora = explode(":", date("H:i:s", $timestampToken));

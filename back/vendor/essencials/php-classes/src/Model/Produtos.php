@@ -168,7 +168,7 @@ class Produtos extends Model {
                         , ':nu_comprimento'         => 0
                         , ':nu_peso'                => 0
                         , ':nu_estoque'             => (int) $arrProduto['nuEstoque']
-                        , ':is_destaque'            => $arrProduto['isDestaque'] ? 1: 0
+                        , ':is_destaque'            => $arrProduto['isDestaque']
                         , ':is_ativo'               => $arrProduto['isAtivo']
             ]);
             return $id;

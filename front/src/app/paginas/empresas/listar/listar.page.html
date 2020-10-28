@@ -12,35 +12,51 @@
 
 <ion-content>
 
-  <ion-card *ngFor="let empresa of empresasList">
-    <ion-item>
-      <ion-label>{{empresa.noFantasia}}</ion-label>
-      <!--ion-button style="margin: 0px;padding: 0px;" (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
+  <div *ngIf="empresasLength > 0">
+    <ion-card *ngFor="let empresa of empresasList">
+      <ion-item>
+        <ion-label>{{empresa.noFantasia}}</ion-label>
+        <!--ion-button style="margin: 0px;padding: 0px;" (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
         <ion-icon name="create"></ion-icon>
       </ion-button-->
-      <ion-button (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
-        <ion-icon name="list-outline"></ion-icon>
-      </ion-button>
-    </ion-item>
-    <ion-card-content>
-      <ion-item>
-        <ion-label>
-          <b>{{empresa.nuCnpjCpf}}</b>
-        </ion-label>
-        <ion-badge slot="end" color="secondary"> Prazo {{empresa.nuPrazoMaximo}} dias </ion-badge>
+        <ion-button (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
+          <ion-icon name="list-outline"></ion-icon>
+        </ion-button>
       </ion-item>
-    </ion-card-content>
-  </ion-card>
+      <ion-card-content>
+        <ion-item>
+          <ion-label>
+            <b>{{empresa.nuCnpjCpf}}</b>
+          </ion-label>
+          <ion-badge slot="end" color="secondary"> Prazo {{empresa.nuPrazoMaximo}} dias </ion-badge>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </div>
 
-  <br/>
-  <br/>
-  <br/>
-  <br/>
-  <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
-      <ion-fab-button (click)="onCadastrar()">
-        <ion-icon name="add-circle"></ion-icon>
+  <div *ngIf="empresasLength === 0">
+    <br />
+    <br />
+    Cadastre sua empresa e venda seus produtos conosco.
+    <br />
+    <br />
+    Termos e contrato...
+    <br />
+    <br />
+    <br />
+    <br />
+    Clique no botao + para add uma nova empresa.
+  </div>
+
+  <br />
+  <br />
+  <br />
+  <br />
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onCadastrar()">
+      <ion-icon name="add-circle"></ion-icon>
     </ion-fab-button>
-  </ion-fab-->
+  </ion-fab>
 
 </ion-content>
 

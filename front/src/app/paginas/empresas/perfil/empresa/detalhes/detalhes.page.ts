@@ -20,7 +20,6 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 export class DetalhesPage implements OnInit {
 
   public objEmpresa: any = {};
-  public cdEmpresa: number;
 
   constructor(
     public empresasService: EmpresasService,
@@ -37,36 +36,31 @@ export class DetalhesPage implements OnInit {
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
-      this.cdEmpresa = this.empresasService.params.cdEmpresa;
       this.getEmpresa();
     }
   }
 
   private getEmpresa() {
-    console.log('getEmpresa');
-    this.empresasService.urlService.exibirLoading('Buscando Empresa...');
-    const cdEmpresa = this.cdEmpresa;
-    const cdUsuario = this.empresasService.params.cdUsuario;
-    const url: string = this.empresasService.urlService.getUrl() + '/empresa/detail.php?cdEmpresa=' + cdEmpresa + '&cdUsuario=' + cdUsuario;
-    this.empresasService.http.get(url).subscribe(
-        (listDados: any) => {
-          this.empresasService.urlService.fecharLoding();
-          this.empresasService.params.listDados = listDados;
-          this.objEmpresa = listDados.dados;
-        });
+    console.log('DetalhesPage.getEmpresa');
+
+    console.log(this.empresasService.params.detail);
+    this.objEmpresa = this.empresasService.params.detail;
   }
 
   public onAlterar(objEmpresa: any) {
     console.log('onAlterar');
+
+    console.log(this.empresasService.params);
+    console.log(this.empresasService.objEmpresa);
+
     this.navController.navigateBack('empresa-alterar');
   }
-
+  
   public onModalTelefones() {
     if (this.empresasService.params &&
-      this.empresasService.params.listDados &&
-      this.empresasService.params.listDados.telefones &&
-      this.empresasService.params.listDados.telefones.length > 0) {
-      const listTelefones = this.empresasService.params.listDados.telefones;
+      this.empresasService.params.telefones &&
+      this.empresasService.params.telefones.length > 0) {
+      const listTelefones = this.empresasService.params.telefones;
       this.presentModalTelefones(listTelefones);
     } else {
       return this.empresasService.urlService.presentAlert('Atenção!', 'Não existem telefones relacionados a empresa!');
@@ -75,10 +69,9 @@ export class DetalhesPage implements OnInit {
 
   public onModalEnderecos() {
     if (this.empresasService.params &&
-      this.empresasService.params.listDados &&
-      this.empresasService.params.listDados.enderecos &&
-      this.empresasService.params.listDados.enderecos.length > 0) {
-      const listEnderecos = this.empresasService.params.listDados.enderecos;
+      this.empresasService.params.enderecos &&
+      this.empresasService.params.enderecos.length > 0) {
+      const listEnderecos = this.empresasService.params.enderecos;
       this.presentModalEnderecos(listEnderecos);
     } else {
       return this.empresasService.urlService.presentAlert('Atenção!', 'Não existem endereços relacionados a empresa!');

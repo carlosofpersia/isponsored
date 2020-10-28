@@ -6,36 +6,49 @@ use \Essencials\DB\Sql;
 use \Essencials\Model;
 
 class Categoria extends Model {
-    /*
-      public static function listProdutos(int $cdCategoria, int $cdUsuario = 0) {
-      $sql = new Sql();
-      $results = $sql->select("SELECT  produto.id as id_produto,
-      produto.nu_codigo,
-      produto.no_produto,
-      produto.nu_ncm,
-      produto.nu_codigo_barras,
-      produto.tx_resumo,
-      produto.ds_produto,
-      produto.vl_produto,
-      produto.is_ativo,
-      imagem.tx_path,
-      imagem.tx_extensao,
-      (select count(id) from pedidos where id_usuario_solicitante = :cdUsuario) as has_pedido
-      FROM produto
-      INNER JOIN produto_categoria pc ON pc.id_produto = produto.id
-      LEFT OUTER JOIN imagem ON produto.id_imagem = imagem.id
-      WHERE pc.id_categoria = :cdCategoria
-      ", [':cdCategoria' => $cdCategoria, ':cdUsuario' => $cdUsuario]);
-      return $results;
-      }
 
-      public function get($id)
-      {
-      $sql = new Sql();
-      $results = $sql->select("SELECT * FROM produtos WHERE id = :id", [
-      ':id'=>$cdUsuario
-      ]);
-      $this->setData($results[0]);
-      }
-     */
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        $this->_sql = new Sql();
+    }
+    
+    public static function getCategoriaByEmpresa( $cdEmpresa ) {
+        $sql = new Sql();
+
+        $query = " SELECT categoria.id as cd_categoria
+                                       , categoria.id_pai as cd_categoria_pai
+                                       , categoria.id_empresa as cd_empresa
+                                       , categoria.no_categoria
+                                    FROM categoria
+                                   WHERE is_ativo = 1
+                                     AND id_empresa = :cdEmpresa
+                                ORDER BY no_categoria ASC ";
+        
+        $results = $sql->select($query, ['cdEmpresa'=>$cdEmpresa]);
+        return $results;
+    }
+
+    
+    
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
+    }
+
+    
 }
