@@ -6,6 +6,18 @@ use \Essencials\Model;
 
 class Enderecos extends Model {
 
+    
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        $this->_sql = new Sql();
+    }
+
+    
     public static function listAll() {
         $sql = new Sql();
         return $sql->select("");
@@ -87,5 +99,80 @@ class Enderecos extends Model {
         $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
         return $results;
     }
+    
+    public function saveEndereco($data)
+    {
+
+        $query = " INSERT INTO endereco ( id_usuario
+                                        , nu_cep
+                                        , tx_endereco
+                                        , tx_endereco_resumido
+                                        , tx_numero
+                                        , tx_complemento
+                                        , tx_bairro
+                                        , tx_cidade
+                                        , tx_uf
+                                        , tx_pais
+                                        , is_envio_correios
+                                        , is_main
+                                        , dt_datetime
+                                        , tx_latitude
+                                        , tx_longitude
+                                    ) VALUES (
+                                          :cdUsuario
+                                        , :nuCep
+                                        , :txEndereco
+                                        , :txEnderecoResumido
+                                        , :txNumero
+                                        , :txComplemento
+                                        , :txBairro
+                                        , :txCidade
+                                        , :txUf
+                                        , :txPais
+                                        , 1
+                                        , 1
+                                        , CURRENT_TIMESTAMP()
+                                        , :txLatitude
+                                        , :txLongitude);";
+
+        $id = $this->_sql->insert($query, [
+              ':cdUsuario' => $data['cdUsuario']
+            , ':nuCep' => $data['nuCep']
+            , ':txEndereco' => $data['txEndereco']
+            , ':txEnderecoResumido' => $data['txEnderecoResumido']
+            , ':txNumero' => $data['txNumero']
+            , ':txComplemento' => $data['txComplemento']
+            , ':txBairro' => $data['txBairro']
+            , ':txCidade' => $data['txCidade']
+            , ':txUf' => $data['txUf']
+            , ':txPais' => $data['txPais']
+            , ':txLatitude' => $data['txLatitude']
+            , ':txLongitude' => $data['txLongitude']
+        ]);
+
+        return $id;
+    }
+    
+    
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
+    }
+
+    public function getSqlTransaction()
+    {
+        return $this->_sql;
+    }
+
 
 }

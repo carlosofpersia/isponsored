@@ -89,6 +89,8 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
                         , 'noFantasia' => $detail['no_fantasia']
                         , 'nuCnpjCpf' => $detail['nu_cnpj_cpf']
                         , 'cdUsuario' => $detail['cd_usuario']
+                        , 'isDiretor' => $detail['cd_usuario'] == $cdUser ? true : false
+                        , 'txCurrentPosition' => $detail['tx_coordinates_position']
                         , 'noUsuario' => $detail['no_nome']
                         , 'nuPrazoMaximo' => $detail['nu_prazo_maximo']
                         , 'vlMinimo' => $detail['vl_minimo']
@@ -124,6 +126,8 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
             $arrEnderecos[$key]['txPais'] = $endereco['tx_pais'];
             $arrEnderecos[$key]['txLatitude'] = $endereco['tx_latitude'];
             $arrEnderecos[$key]['txLongitude'] = $endereco['tx_longitude'];
+            $txCurrentPosition = substr($endereco['tx_latitude'], 0 , 10) . ', ' . substr($endereco['tx_longitude'], 0 , 10);
+            $arrEnderecos[$key]['txCurrentPosition'] =  $txCurrentPosition;
             $arrEnderecos[$key]['txEnderecoResumido'] = $endereco['tx_endereco_resumido'];
             $arrEnderecos[$key]['isEnvioCorreios'] = $endereco['is_envio_correios'];
             $arrEnderecos[$key]['isMain'] = (boolean) $endereco['is_main'];
@@ -137,10 +141,10 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
         foreach($imagens as $key => $imagem) {
             $arrImagens[$key]['cdEmpresa'] = $imagem['cd_empresa'];
             $arrImagens[$key]['cdImagem'] = $imagem['cd_imagem'];
-            $arrImagens[$key]['isMain'] = $imagem['is_main'];
+            $arrImagens[$key]['isCapa'] = $imagem['is_main'];
             $arrImagens[$key]['txExtensao'] = $imagem['tx_extensao'];
             $arrImagens[$key]['txPath'] = $imagem['tx_path'];
-        }
+        }  
 
         $categorias = Categoria::getCategoriaByEmpresa($cdCompany);
         $arrCategorias = [];
@@ -184,9 +188,84 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
 
 /**
  * New companie.
- * @link https://luzicity.com.br/app-sponsored/companies/save/user/14
+ * @link https://luzicity.com.br/app-sponsored/companies/new/user/14
  */
-$app->get('/companies/save/user/{cdUser}'
+$app->post('/companies/new/user/{cdUser}'
+        , function($req, $res, $args) use ($app) {
+    
+    $objEmpresa = new Empresa();
+    $objEmpresa->getBegin();
+    try {
+
+        $cdUser = $args['cdUser'];
+        if (isset($args['cdUser'])) {
+            $cdUser = $args['cdUser'];
+        }
+
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $data = [];
+        $data['cdUsuario'] = $cdUser;
+        $data['noRazaoSocial'] = $objData->empresa['noRazaoSocial'];
+        $data['noFantasia'] = $objData->empresa['noFantasia'];
+        $data['nuCnpjCpf'] = preg_replace('/[^0-9]/', '', $objData->empresa['nuCnpjCpf']);
+        $data['txInscricao'] = $objData->empresa['txInscricao'];
+        $data['dsEmailXml'] = $objData->empresa['dsEmailXml'];
+        $cdEmpresa = $objEmpresa->saveEmpresa($data);
+
+        $arrTelefone = [];
+        $txTelefoneCompleto = preg_replace("/[^0-9]/", '', $objData->telefones['txTelefoneFull']);
+        $arrTelefone['txDdd'] = substr($txTelefoneCompleto, 0, 2);
+        $arrTelefone['txTelefone'] = substr($txTelefoneCompleto, 2);
+        $arrTelefone['cdUsuario'] = $cdUser;
+
+        $objTelefone = new Telefones($objEmpresa->getSqlTransaction());
+        $cdTelefone = $objTelefone->saveTelefone($arrTelefone);
+
+        $objEmpresa->saveEmpresaTelefone($cdEmpresa, $cdTelefone);
+
+        $arrEndereco = [];
+        $arrEndereco['cdUsuario'] = $cdUser;
+        $arrEndereco['nuCep'] = $objData->enderecos['enderecoPostalCode'];
+        $arrEndereco['txEndereco'] = $objData->enderecos['enderecoStreet'];
+        $arrEndereco['txEnderecoResumido'] = $objData->enderecos['enderecoSmallStreet'];
+        $arrEndereco['txNumero'] = $objData->enderecos['enderecoNumber'];
+        $arrEndereco['txComplemento'] = $objData->enderecos['enderecoComplement'];
+        $arrEndereco['txBairro'] = $objData->enderecos['enderecoDistrict'];
+        $arrEndereco['txCidade'] = $objData->enderecos['enderecoCity'];
+        $arrEndereco['txUf'] = $objData->enderecos['enderecoState'];
+        $arrEndereco['txPais'] = $objData->enderecos['enderecoCountry'];
+        $arrEndereco['txLatitude'] = $objData->enderecos['txCurrentPosition']['lat'];
+        $arrEndereco['txLongitude'] = $objData->enderecos['txCurrentPosition']['lng'];
+
+        $objEnderecos = new Enderecos($objEmpresa->getSqlTransaction());
+        $cdEndereco = $objEnderecos->saveEndereco($arrEndereco);
+
+        $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco);
+        $objEmpresa->getCommit();
+
+        echo json_encode([
+            'success' => true,
+            'data' => ['cdEmpresa'=>$cdEmpresa, 'cdTelefone'=>$cdTelefone, 'cdEndereco'=>$cdEndereco],
+            'environment' => Config::getEnvironment(),
+            'message' => 'Empresa cadastrada com sucesso.'
+        ]);
+    } catch (\Exception $ex) {
+        $objEmpresa->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+/**
+ * Update companie.
+ * @link https://luzicity.com.br/app-sponsored/companies/update/user/14/company/2
+ */
+$app->put('/companies/update/user/{cdUser}/company/{cdCompany}'
         , function($req, $res, $args) use ($app) {
     try {
 
@@ -195,29 +274,74 @@ $app->get('/companies/save/user/{cdUser}'
             $cdUser = $args['cdUser'];
         }
         
-        $arr = ['save'=> ['user'=>$cdUser]];
-        echo json_encode($arr);
-    } catch (Exception $ex) {
-        echo json_encode("Exception: " . $ex->getMessage());
+        $cdCompany = $args['cdCompany'];
+        if (isset($args['cdCompany'])) {
+            $cdCompany = $args['cdCompany'];
+        }
+        
+        // $produtos = new Produtos();
+        // $produtos->getBegin();
+
+        $objData = ['update'=> ['user'=>$cdUser, 'cdCompany'=>$cdCompany]];
+        // $produtos->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $objData,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Empresa alterada com sucesso.'
+        ]);
+    } catch (\Exception $ex) {
+        // $produtos->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 
 /**
- * Update companie.
- * @link https://luzicity.com.br/app-sponsored/companies/update/user/14
+ * Excluir Imagem do Servidor.
+ * @link https://luzicity.com.br/app-sponsored/empresa/2/imagem/excluir
  */
-$app->get('/companies/update/user/{cdUser}'
-        , function($req, $res, $args) use ($app) {
-    try {
+$app->post('/empresa/{cdEmpresa}/imagem/excluir', 
+        function(Request $request, Response $response, $args) use ($app) {
 
-        $cdUser = $args['cdUser'];
-        if (isset($args['cdUser'])) {
-            $cdUser = $args['cdUser'];
+    $produtos = new Produtos();
+    try {
+        
+        $allPostPutVars = $request->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $produtos->getBegin();
+
+        $cdImagem = $objData->cdImagem;
+        $imagem = new Imagem();
+        $objImagem = $imagem->getImagem($cdImagem);
+
+        if(array_key_exists(0, $objImagem) ) {
+            $objImagem = (object) $objImagem[0];
+            @unlink($objImagem->tx_path);
+            $cdProduto = $objData->cdProduto;
+
+            $produtos->deleteProdutoImagem($cdProduto, $cdImagem);            
         }
 
-        $arr = ['update'=> ['user'=>$cdUser]];
-        echo json_encode($arr);
-    } catch (Exception $ex) {
-        echo json_encode("Exception: " . $ex->getMessage());
+        $message = 'Excluido com sucesso.';
+        $produtos->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $objData,
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
+        $produtos->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
+

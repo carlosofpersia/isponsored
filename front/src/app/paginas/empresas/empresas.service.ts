@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { UrlService } from '../../provider/url.service';
 import { HttpClient } from '@angular/common/http';
 
-import {Validators} from '@angular/forms';
+import { Validators } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -28,37 +28,10 @@ export class EmpresasService {
     nuOrdem: '',
     isAtivo: false,
     txCurrentPosition: '',
-    nuTelefoneCompleto: '',
-    telefone: {
-      cdTelefone: 0,
-      txDdd: '',
-      txTelefone: '',
-      nuRamal: '',
-      isMain: false,
-      cdUsuario: 0,
-      noUsuario: '',
-    },
-    endereco: {
-      cdEndereco: 0,
-      postalCode: '',
-      street: '',
-      number: 'S/N',
-      complement: '',
-      district: '',
-      city: '',
-      state: '',
-      country: '',
-      txLatitude: '',
-      txLongitude: '',
-      shortAddress: '',
-      isSendCorreios: '',
-      isMain: false,
-      cdUsuario: 0,
-      noUsuario: ''
-    }
+    nuTelefoneCompleto: ''
   };
 
-  public listProdutos: any[] = []; 
+  public listProdutos: any[] = [];
 
   public objProduto: any = {
     cdProduto: '',
@@ -82,19 +55,19 @@ export class EmpresasService {
     cdProduto: [Validators.required],
     nuCodigo: [Validators.required],
     noProduto: ['', Validators.compose([Validators.required
-                  , Validators.minLength(3)
-                  , Validators.maxLength(80)
-                  , Validators.pattern('.+')])],
+      , Validators.minLength(3)
+      , Validators.maxLength(80)
+      , Validators.pattern('.+')])],
     vlProduto: ['', Validators.required],
     vlPromocional: [],
     vlFrete: [],
     txResumo: ['', Validators.compose([Validators.required
-                 , Validators.minLength(3)
-                 , Validators.maxLength(140)
-                 , Validators.pattern('.+')])],
+      , Validators.minLength(3)
+      , Validators.maxLength(140)
+      , Validators.pattern('.+')])],
     txDescricao: ['', Validators.compose([Validators.minLength(3)
-                    , Validators.maxLength(255)
-                    , Validators.pattern('.+')])],
+      , Validators.maxLength(255)
+      , Validators.pattern('.+')])],
     nuEstoque: [Validators.required],
     isDestaque: [],
     isAtivo: [],
@@ -107,42 +80,84 @@ export class EmpresasService {
     noFantasia: [Validators.required],
     noRazaoSocial: [Validators.required],
     nuCnpjCpf: [Validators.required],
-    nuTelefone: [Validators.required],
     txResumo: [],
     txDescricao: [],
-    isDiretor: [],
-    txCurrentPosition: [Validators.required],
-    enderecoPostalCode: [Validators.required],
-    enderecoStreet: [Validators.required],
-    enderecoNumber: [Validators.required],
-    enderecoComplement: [],
-    enderecoDistrict: [Validators.required],
-    enderecoCity: [Validators.required],
-    enderecoState: [Validators.required],
-    enderecoCountry: [Validators.required]
+    isAtivo: []
   }
 
   constructor(
     public urlService: UrlService,
     public http: HttpClient
-  ) {}
+  ) { }
+
+  createTelefoneFormGroup(data: any, formBuilder: any) {
+    console.log('createTelefoneFormGroup');
+    console.log(data);
+    if (data == undefined || data == null) {
+      data = {
+        cdTelefone: '',
+        txDdd: '',
+        txTelefone: '',
+        txTelefoneFull: ''
+      }
+    }
+    return formBuilder.group({
+      cdTelefone: [data.cdTelefone],
+      txDdd: [data.txDdd],
+      txTelefone: [data.txTelefone],
+      txTelefoneFull: [data.txDdd + data.txTelefone, Validators.required]
+    });
+  }
+
+  createEnderecoFormGroup(data: any, formBuilder: any) {
+    console.log('createEnderecoFormGroup');
+    console.log(data);
+    if (data == undefined || data == null) {
+      data = {
+        cdEndereco: '',
+        txCurrentPosition: '',
+        enderecoPostalCode: '',
+        enderecoStreet: '',
+        enderecoNumber: '',
+        enderecoComplement: '',
+        enderecoDistrict: '',
+        enderecoCity: '',
+        enderecoState: '',
+        enderecoCountry: ''
+      }
+    }
+    return formBuilder.group({
+      cdEndereco: [data.cdEndereco],
+      txCurrentPosition: [data.txCurrentPosition, Validators.required],
+      enderecoPostalCode: [data.nuCep, Validators.required],
+      enderecoStreet: [data.txEndereco, Validators.required],
+      enderecoNumber: [data.txNumero, Validators.required],
+      enderecoComplement: [data.txComplemento],
+      enderecoDistrict: [data.txBairro, Validators.required],
+      enderecoCity: [data.txCidade, Validators.required],
+      enderecoState: [data.txUf, Validators.required],
+      enderecoCountry: [data.txPais, Validators.required],
+      enderecoSmallStreet: [data.txEnderecoResumido]
+
+    });
+  }
 
   public initProduto() {
-      this.objProduto.cdProduto = '';
-      this.objProduto.nuCodigo = '';
-      this.objProduto.noProduto = '';
-      this.objProduto.vlProduto = '';
-      this.objProduto.vlPromocional = '';
-      this.objProduto.vlFrete = '';
-      this.objProduto.txResumo = '';
-      this.objProduto.txDescricao = '';
-      this.objProduto.nuEstoque = '';
-      this.objProduto.isDestaque = false;
-      this.objProduto.isAtivo = false;
-      this.objProduto.arrCategorias = [];
-      this.objProduto.arrImagem = [];
-      this.objProduto.cdPedidoFormaCompra = 0;
-      this.objProduto.noPedidoFormaCompra = '';
-      return this.objProduto;
+    this.objProduto.cdProduto = '';
+    this.objProduto.nuCodigo = '';
+    this.objProduto.noProduto = '';
+    this.objProduto.vlProduto = '';
+    this.objProduto.vlPromocional = '';
+    this.objProduto.vlFrete = '';
+    this.objProduto.txResumo = '';
+    this.objProduto.txDescricao = '';
+    this.objProduto.nuEstoque = '';
+    this.objProduto.isDestaque = false;
+    this.objProduto.isAtivo = false;
+    this.objProduto.arrCategorias = [];
+    this.objProduto.arrImagem = [];
+    this.objProduto.cdPedidoFormaCompra = 0;
+    this.objProduto.noPedidoFormaCompra = '';
+    return this.objProduto;
   }
 }

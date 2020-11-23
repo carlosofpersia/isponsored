@@ -11,12 +11,24 @@
     </ion-title>
 
     <ion-buttons *ngIf="indexSignupSlider == 0" slot="secondary">
-      <ion-button color="medium" size="large" (click)="photoService.onTakePicture()">
+      <ion-button color="medium" size="large" (click)="onTakePicture()">
         <ion-icon slot="start" name="camera"></ion-icon>
       </ion-button>
-      <ion-button color="medium" size="large" (click)="photoService.onGaleryPicture()">
+      <ion-button color="medium" size="large" (click)="onGaleryPicture()">
         <ion-icon slot="start" name="images"></ion-icon>
       </ion-button>
+    </ion-buttons>
+
+    <ion-buttons *ngIf="indexSignupSlider == 2" slot="secondary">
+      <button (click)="addFormTelefones(null)">
+        <ion-icon slot="start" name="add-circle"></ion-icon>
+      </button>
+    </ion-buttons>
+
+    <ion-buttons *ngIf="indexSignupSlider == 3" slot="secondary">
+      <button (click)="addFormEnderecos(null)">
+        <ion-icon slot="start" name="add-circle"></ion-icon>
+      </button>
     </ion-buttons>
 
   </ion-toolbar>
@@ -24,11 +36,12 @@
 
 <ion-content fullscreen class="ion-padding" scroll-y="true" scroll-x="true">
 
-  <form [formGroup]="registerForm">
+  <form [formGroup]="registerForm" class="ion-no-margin ion-no-padding">
 
-    <ion-slides [options]="slideOpts" #signupSlider (ionDidChange)="onSlideChanged($event)">
+    <ion-slides [options]="slideOpts" class="ion-no-margin ion-no-padding" #signupSlider
+      (ionDidChange)="onSlideChanged($event)">
 
-      <ion-slide>
+      <ion-slide class="ion-no-margin ion-no-padding">
 
         <ion-list lines="full" class="ion-no-margin ion-no-padding">
 
@@ -38,23 +51,28 @@
             </ion-label>
           </ion-list-header>
 
-          <ion-card *ngIf="photoService.arrPhoto.length == 0">
+          <ion-card *ngIf="arrImagem.length == 0">
             <ion-card-content class="imgFoto">
-              <img [src]="imgSemFoto" class="img" *ngIf="photoService.arrPhoto.length == 0">
+              <img [src]="imgSemFoto" class="img" *ngIf="arrImagem.length == 0">
             </ion-card-content>
           </ion-card>
-          <ion-card *ngFor="let photo of photoService.arrPhoto; let i = index;">
+          <ion-card *ngFor="let photo of arrImagem; let i = index;">
             <ion-card-content class="imgFoto">
-              <img [src]="photo.photo" class="img">
-              <ion-grid>
+              <img [src]="photo.txPath" class="img">
+              <ion-grid *ngIf="photo.cdImagem != undefined && photo.cdImagem > 0">
                 <ion-row></ion-row>
                 <ion-row>
-                  <ion-col (click)="onTrashPicture(i)">
+
+                  <!--ion-button (click)="onExcluir(produto)" fill="outline">
+                  <ion-icon name="trash"></ion-icon>
+                </ion-button-->
+
+                  <ion-col (click)="onTrashPicture(i, photo, produto.cdProduto)">
                     <ion-icon name="trash-outline"></ion-icon>&nbsp;Excluir?
                   </ion-col>
-                  <ion-col (click)="photoService.onCapaProduto(i)">
-                    <ion-icon *ngIf="photo.isPhotoCapa == true" name="radio-button-on-outline"></ion-icon>
-                    <ion-icon *ngIf="photo.isPhotoCapa == false" name="radio-button-off-outline"></ion-icon>
+                  <ion-col (click)="onCapaProduto(i)">
+                    <ion-icon *ngIf="photo.isCapa == 1" name="radio-button-on-outline"></ion-icon>
+                    <ion-icon *ngIf="photo.isCapa == 0" name="radio-button-off-outline"></ion-icon>
                     &nbsp;Capa?
                   </ion-col>
                 </ion-row>
@@ -68,8 +86,8 @@
 
 
 
-      <ion-slide>
-        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+      <ion-slide class="ion-no-margin ion-no-padding">
+        <ion-list lines="full">
           <ion-list-header>
             <ion-label>
               Informacoes Basicas
@@ -94,11 +112,24 @@
               [(ngModel)]="objEmpresa.nuCnpjCpf" maxlength="18" type="text" [brmasker]="{person: true}"></ion-input>
           </ion-item>
 
+          <!--ion-item>
+            <ion-label position="fixed">
+              <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition(null)">
+                <ion-icon name="navigate-outline"></ion-icon>
+              </ion-button>
+            </ion-label>
+            <ion-input formControlName="txCurrentPosition" [(ngModel)]="objEmpresa.txCurrentPosition" clearInput
+              placeholder="PIN Google Maps">
+            </ion-input>
+            <ion-button (click)="onModalGoogleMaps()" slot="end" style="margin: 0 auto;">
+              <ion-icon name="pin"></ion-icon>
+            </ion-button>
+          </ion-item-->
 
           <ion-item>
             <ion-label position="floating">Informacoes</ion-label>
-            <ion-input formControlName="txResumo" required [(ngModel)]="objEmpresa.txResumo" type="text"
-              clearInput></ion-input>
+            <ion-input formControlName="txResumo" [(ngModel)]="objEmpresa.txResumo" type="text" required clearInput>
+            </ion-input>
           </ion-item>
 
           <ion-item>
@@ -107,94 +138,111 @@
           </ion-item>
 
           <ion-item>
-            <ion-checkbox formControlName="isDiretor" [(ngModel)]="objEmpresa.isDiretor" color="tertiary" slot="end">
+            <ion-checkbox formControlName="isAtivo" [(ngModel)]="objEmpresa.isAtivo" color="tertiary" slot="end">
             </ion-checkbox>
-            <ion-label>Diretor?</ion-label>
-          </ion-item>
-
-        </ion-list>
-
-      </ion-slide>
-      <ion-slide>
-
-        <ion-list lines="full" class="ion-no-margin ion-no-padding">
-          <ion-list-header>
-            <ion-label>
-              Telefone
-            </ion-label>
-          </ion-list-header>
-
-          <ion-item>
-            <ion-label position="floating">Telefone</ion-label>
-            <ion-input formControlName="nuTelefone" required clearInput maxlength="15" placeholder="(99) 99999-9999"
-              [(ngModel)]="objEmpresa.nuTelefone" type="text" [brmasker]="{phone: true}"></ion-input>
+            <ion-label>Ativo?</ion-label>
           </ion-item>
 
         </ion-list>
 
       </ion-slide>
 
-      <ion-slide>
+      <ion-slide class="ion-no-margin ion-no-padding">
+        <ion-list lines="full" style="width: 100%;">
+          <ion-card *ngFor="let objTelefone of arrTelefones.controls; let i = index;">
+            <ion-card-header>
+              <ion-label *ngIf="i === 0">
+                * Telefone
+              </ion-label>
+              <ion-label *ngIf="i > 0">
+                Telefone
+              </ion-label>
+              <button *ngIf="i > 0" (click)="deleteFormTelefones(i)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </ion-card-header>
+            <ion-card-content [formGroup]="objTelefone">
+              <ion-item>
+                <ion-label position="floating">Telefone {{i + 1}} - {{cdTelefone}}</ion-label>
+                <ion-input formControlName="txTelefoneFull" [brmasker]="{phone: true}" required clearInput
+                  maxlength="15" placeholder="(99) 99999-9999" type="text">
+                </ion-input>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+        </ion-list>
+      </ion-slide>
 
-        <ion-list lines="full" class="ion-no-margin ion-no-padding">
-          <ion-list-header>
-            <ion-label>
-              Endereço
-            </ion-label>
-          </ion-list-header>
+      <ion-slide class="ion-no-margin ion-no-padding">
 
+        <ion-list lines="full" style="width: 100%;">
+          <ion-card *ngFor="let objEndereco of arrEnderecos.controls; let i = index;">
+            <ion-card-header>
+              <ion-label>
+                Endereço
+              </ion-label>
+              <button *ngIf="i > 0" (click)="deleteFormEnderecos(i)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </ion-card-header>
+            <ion-card-content [formGroup]="arrEnderecos.controls[i]">
 
-          <ion-item>
-            <ion-label position="fixed">
-              <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition()">
-                <ion-icon name="navigate-outline"></ion-icon>
-              </ion-button>
-            </ion-label>
-            <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps"
-              [(ngModel)]="objEmpresa.txCurrentPosition">
-            </ion-input>
-            <ion-button (click)="onModalGoogleMaps()" slot="end" style="margin: 0 auto;">
-              <ion-icon name="pin"></ion-icon>
-            </ion-button>
-          </ion-item>
+              <ion-item>
+                <ion-label position="fixed">
+                  <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition(i)">
+                    <ion-icon name="navigate-outline"></ion-icon>
+                  </ion-button>
+                </ion-label>
+                <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps">
 
-          <ion-item>
-            <ion-label position="fixed">CEP:</ion-label>
-            <ion-input formControlName="enderecoPostalCode" [(ngModel)]="objEmpresa.endereco.postalCode" maxlength="10"
-              (change)="onChangePostalCode($event)" [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999">
-            </ion-input>
-          </ion-item>
+                </ion-input>
+                <ion-button (click)="onModalGoogleMaps()" slot="end" style="margin: 0 auto;">
+                  <ion-icon name="pin"></ion-icon>
+                </ion-button>
+              </ion-item>
 
-          <ion-item>
-            <ion-label position="stacked">Endereço:</ion-label>
-            <ion-input formControlName="enderecoStreet" [(ngModel)]="objEmpresa.endereco.street" placeholder="Endereço">
-            </ion-input>
-            <ion-input formControlName="enderecoNumber" [(ngModel)]="objEmpresa.endereco.number" placeholder="Número">
-            </ion-input>
-            <ion-input formControlName="enderecoComplement" [(ngModel)]="objEmpresa.endereco.complement"
-              placeholder="Complemento"></ion-input>
-          </ion-item>
+              <ion-item>
+                <ion-label position="fixed">CEP:</ion-label>
+                <ion-input formControlName="enderecoPostalCode" maxlength="10" (change)="onChangePostalCode($event, i)"
+                  [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999">
+                </ion-input>
+              </ion-item>
 
-          <ion-item>
-            <ion-label position="fixed">Bairro:</ion-label>
-            <ion-input formControlName="enderecoDistrict" [(ngModel)]="objEmpresa.endereco.district"
-              placeholder="Bairro"></ion-input>
-          </ion-item>
+              <ion-item>
+                <ion-label position="stacked">Endereço:</ion-label>
+                <ion-input formControlName="enderecoStreet" placeholder="Endereço">
+                </ion-input>
+                <ion-input formControlName="enderecoNumber" placeholder="Número">
+                </ion-input>
+                <ion-input formControlName="enderecoComplement" placeholder="Complemento"></ion-input>
+              </ion-item>
 
-          <ion-item>
-            <ion-label position="fixed">Cidade UF:</ion-label>
-            <ion-input formControlName="enderecoCity" [(ngModel)]="objEmpresa.endereco.city" placeholder="Cidade">
-            </ion-input>
-            <ion-input formControlName="enderecoState" [(ngModel)]="objEmpresa.endereco.state" placeholder="UF">
-            </ion-input>
-          </ion-item>
+              <ion-item>
+                <ion-label position="fixed">Bairro:</ion-label>
+                <ion-input formControlName="enderecoDistrict" placeholder="Bairro"></ion-input>
+              </ion-item>
 
-          <ion-item>
-            <ion-label position="fixed">País:</ion-label>
-            <ion-input formControlName="enderecoCountry" [(ngModel)]="objEmpresa.endereco.country" placeholder="País">
-            </ion-input>
-          </ion-item>
+              <ion-item>
+                <ion-label position="fixed">Cidade UF:</ion-label>
+                <ion-input formControlName="enderecoCity" placeholder="Cidade">
+                </ion-input>
+                <ion-input formControlName="enderecoState" placeholder="UF">
+                </ion-input>
+              </ion-item>
 
+              <ion-item>
+                <ion-label position="fixed">País:</ion-label>
+                <ion-input formControlName="enderecoCountry" placeholder="País">
+                </ion-input>
+              </ion-item>
+
+              <ion-item>
+                <ion-label position="floating">Endereço Resumido:</ion-label>
+                <ion-textarea formControlName="enderecoSmallStreet"></ion-textarea>
+              </ion-item>
+
+            </ion-card-content>
+          </ion-card>
         </ion-list>
 
       </ion-slide>

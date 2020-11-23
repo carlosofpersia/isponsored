@@ -53,7 +53,9 @@ export class AlterarPage implements OnInit {
 
     this.arrImagem = this.produto.arrImagem;
     this.arrImagem.forEach((element: any) => {
-      return element.txPath = this.urlImage + element.txPath;
+      if ((element.txPath).indexOf(this.urlImage) === -1) {
+        return element.txPath = this.urlImage + element.txPath;
+      }
     });
     console.log(this.arrImagem);
     /*

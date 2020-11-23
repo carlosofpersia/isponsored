@@ -4,6 +4,40 @@
 
 
 
+-------------------------------------------------------
+
+SELECT * FROM u573575673_ispon.empresa_imagem;
+
+select * from u573575673_ispon.empresa;
+delete from u573575673_ispon.empresa where id > 2;
+
+SELECT * FROM u573575673_ispon.telefone;
+delete FROM u573575673_ispon.telefone where id > 18;
+
+SELECT * FROM u573575673_ispon.empresa_telefone;
+delete from u573575673_ispon.empresa_telefone where id_empresa > 2;
+
+SELECT * FROM u573575673_ispon.endereco;
+DELETE FROM u573575673_ispon.endereco where id > 5;
+
+SELECT * FROM u573575673_ispon.empresa_endereco;
+DELETE FROM u573575673_ispon.empresa_endereco where id_endereco > 5;
+
+
+
+
+
+
+
+
+-------------------------------------------------------
+
+
+
+
+
+
+
 
 WITH RECURSIVE sponsorme AS (
 

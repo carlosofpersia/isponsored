@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, ViewChild, ElementRef, Output, Injectable } from '@angular/core';
 import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
-import { FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { EmpresasService } from '../../empresas.service';
 import { PhotoService } from 'src/app/provider/photo.service';
 import { PassIdService } from 'src/app/provider/pass-id.service';
@@ -21,11 +21,16 @@ export class AlterarPage implements OnInit {
 
   public imageResponse: any = [];
   public objEmpresa: any;
-    
+
   public empresaForm: any;
-  public registerForm: FormGroup;  
+  public registerForm: FormGroup;
   public submitted = false;
-  
+
+  public urlImage = this.empresaService.urlService.getUrl();
+
+  public arrImagem: any[] = [];
+  private cdImagemPhotoCapaAux: number = 0;
+
   @ViewChild('signupSlider') signupSlider: any;
   public indexSignupSlider: any = null;
 
@@ -34,47 +39,122 @@ export class AlterarPage implements OnInit {
     speed: 400
   };
 
+  get arrTelefones(): FormArray {
+    return this.registerForm.get("arrTelefones") as FormArray;
+  }
+
+  get arrEnderecos(): FormArray {
+    return this.registerForm.get("arrEnderecos") as FormArray;
+  }
+
   constructor(private empresaService: EmpresasService,
-              private enderecoService: EnderecoService,
-              private navController: NavController,
-              private modalController: ModalController,
-              public photoService: PhotoService,
-              private passIdService: PassIdService,
-              private googleMapsService: GoogleMapsService,
-              public formBuilder: FormBuilder) {
+    private enderecoService: EnderecoService,
+    private navController: NavController,
+    private modalController: ModalController,
+    public photoService: PhotoService,
+    private passIdService: PassIdService,
+    private googleMapsService: GoogleMapsService,
+    private readonly formBuilder: FormBuilder) {
 
 
-                console.error(this.empresaService.objEmpresa);
+    console.error(this.empresaService.params);
 
-      this.objEmpresa = {};
-      this.objEmpresa.endereco = {};
-      this.photoService.arrPhoto = [];
+    this.objEmpresa = this.empresaService.params.detail;
+    this.arrImagem = [];
+    this.arrImagem = this.empresaService.params.imagens;
+    this.arrImagem.forEach((element: any) => {
+      if ((element.txPath).indexOf(this.urlImage) === -1) {
+        return element.txPath = this.urlImage + element.txPath;
+      }
+    });
+    console.log(this.arrImagem);
 
-      this.registerForm = formBuilder.group(this.empresaService.validateEmpresaForm);
-
-      // this.objEmpresa.noRazaoSocial = '@todo setando campo!';
-
+    // this.objEmpresa.noRazaoSocial = '@todo setando campo!';
   }
 
   ngOnInit() {
+    console.log('ngOnInit');
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
+    } else {
+
+
+
+      let validateEmpresaForm = this.empresaService.validateEmpresaForm;
+
+      validateEmpresaForm.arrTelefones = this.formBuilder.array([]);
+      validateEmpresaForm.arrEnderecos = this.formBuilder.array([]);
+      this.registerForm = this.formBuilder.group(validateEmpresaForm);
+
+      console.log(this.empresaService.params);
+
+      let telefones = this.empresaService.params.telefones;
+      if (telefones.length > 0) {
+        (telefones).forEach((data: any, index: number) => {
+          this.addFormTelefones(data);
+        });
+      } else {
+        this.addFormTelefones(null);
+      }
+
+      let enderecos = this.empresaService.params.enderecos;
+      if (enderecos.length > 0) {
+        (enderecos).forEach((data: any, index: number) => {
+          this.addFormEnderecos(data);
+        });
+      } else {
+        this.addFormEnderecos(null);
+      }
+
     }
   }
+
+  addFormTelefones(data: any) {
+    console.log('addFormTelefones');
+    this.arrTelefones.push(this.empresaService.createTelefoneFormGroup(data, this.formBuilder));
+    console.warn(this.registerForm.getRawValue());
+  }
+
+  deleteFormTelefones(index: any) {
+    console.log('deleteArrTelefones: ' + index);
+    this.arrTelefones.removeAt(index);
+    console.warn(this.registerForm.getRawValue());
+  }
+
+  addFormEnderecos(data: any) {
+    console.log('addFormEnderecos');
+    this.arrEnderecos.push(this.empresaService.createEnderecoFormGroup(data, this.formBuilder));
+    console.warn(this.registerForm.getRawValue());
+  }
+
+  deleteFormEnderecos(index: any) {
+
+    console.log('deleteFormEnderecos: ' + index);
+    this.arrEnderecos.removeAt(index);
+    console.warn(this.registerForm.getRawValue());
+  }
+
+
 
   onSave($event: any) {
 
     console.log($event.target);
 
-
     this.submitted = true;
     this.empresaForm = this.registerForm.controls;
 
-    if( !this.registerForm.valid ) {
+    console.log(this.empresaForm);
+    console.log(this.empresaForm.arrTelefones.value);
+    console.log(this.empresaForm.arrEnderecos.value);
+
+    if (!this.registerForm.valid) {
+      console.log('FORM FAIL!');
       return this.empresaService.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
     }
 
+    this.onUploadPicture();
 
+    console.log('OK');
     // success 
     this.submitted = false;
 
@@ -84,12 +164,24 @@ export class AlterarPage implements OnInit {
     this.navController.navigateBack('/empresa-tabs/detalhes');
   }
 
-  public onChangePostalCode($event: any) {
+  public onChangePostalCode($event: any, id: any) {
+    console.log('onChangePostalCode');
+
     this.empresaService.urlService.exibirLoading("Buscando Endereço...");
     let numPostalCode: string = $event.target.value;
     let enderecoPromise = this.enderecoService.onChangePostalCode(numPostalCode);
-    enderecoPromise.then((objSuccess: any) => {
-        return this.objEmpresa.endereco = objSuccess;
+    enderecoPromise.then((data: any) => {
+      console.log(data);
+      return this.arrEnderecos.controls[id].patchValue({
+        // enderecoPostalCode: data.postalCode,
+        enderecoStreet: data.street,
+        enderecoNumber: data.number,
+        enderecoComplement: data.complement,
+        enderecoDistrict: data.district,
+        enderecoCity: data.city,
+        enderecoState: data.state,
+        enderecoCountry: data.country
+      });
     }).catch((objError: any) => {
       console.error(objError);
     }).finally(() => {
@@ -99,12 +191,18 @@ export class AlterarPage implements OnInit {
   }
 
 
-  public onCoordinatesCurrentPosition() {
-    console.info('onCurrentPosition');
+  public onCoordinatesCurrentPosition(id: any) {
+    console.info('onCoordinatesCurrentPosition');
     this.empresaService.urlService.exibirLoading("Buscando Posicao...");
     let promise = this.googleMapsService.onCoordinatesCurrentPosition();
     promise.then((coordinates: any) => {
-      this.objEmpresa.txCurrentPosition = coordinates;
+      if (id != undefined || id != null) {
+        this.arrEnderecos.controls[id].patchValue({
+          txCurrentPosition: coordinates
+        });
+      } else {
+        this.objEmpresa.txCurrentPosition = coordinates;
+      }
     }).catch((objError: any) => {
       console.error(objError);
     }).finally(() => {
@@ -115,17 +213,17 @@ export class AlterarPage implements OnInit {
 
   public onModalGoogleMaps() {
     this.presentModalGoogleMaps({});
-/*
-    if (this.empresaService.params &&
-      this.empresaService.params &&
-      this.empresaService.params.enderecos &&
-      this.empresaService.params.enderecos.length > 0) {
-      const objEmpresa = this.empresaService.params.objEmpresa;
-      this.presentModalGoogleMaps(objEmpresa);
-    } else {
-      return this.empresaService.urlService.presentAlert('Atenção!', 'Problema ao acessar google maps!');
-    }
-*/
+    /*
+        if (this.empresaService.params &&
+          this.empresaService.params &&
+          this.empresaService.params.enderecos &&
+          this.empresaService.params.enderecos.length > 0) {
+          const objEmpresa = this.empresaService.params.objEmpresa;
+          this.presentModalGoogleMaps(objEmpresa);
+        } else {
+          return this.empresaService.urlService.presentAlert('Atenção!', 'Problema ao acessar google maps!');
+        }
+    */
   }
 
   async presentModalGoogleMaps(objEmpresa: any) {
@@ -135,7 +233,7 @@ export class AlterarPage implements OnInit {
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
-        console.log('The result:', detail.data);
+        console.log('presentModalGoogleMaps. The result:', detail.data);
       }
     });
     return await modal.present();
@@ -166,11 +264,139 @@ export class AlterarPage implements OnInit {
       this.indexSignupSlider = value;
     });
   }
-  
-  public onTrashPicture(i: number) {
 
-    console.warn('onTrashPicture');
-    console.log('index: ' + i);
+  onUploadPicture() {
+    console.log('onUploadPicture');
+
+    this.empresaService.urlService.exibirLoading('Salvando imagem...');
+
+    let objEmpresa = this.objEmpresa;
+
+    this.photoService.arrPhoto.forEach((element: any) => {
+      element.cdEmpresa = this.objEmpresa.cdEmpresa;
+    });
+
+    objEmpresa.cdImagemPhotoCapa = this.cdImagemPhotoCapaAux;
+    objEmpresa.arrImagem = this.photoService.arrPhoto;
+    console.log(objEmpresa);
+    let data: any = {
+      cdEmpresa: this.objEmpresa.cdEmpresa,
+      cdUsuario: this.passIdService.getPassId().cdUsuario,
+      empresa: objEmpresa
+    }
+    console.log(data);
+
+    const url: string = this.empresaService.urlService.getUrl() + 'companies/update/user/' + data.cdUsuario + '/company/' + data.cdEmpresa;
+    console.log(url);
+    this.empresaService.http.put(url, data).subscribe((result: any) => {
+      console.log(result);
+      if (result.success) {
+        this.arrImagem.forEach((element: any) => {
+          if (element.cdPhoto != undefined) {
+            element.cdImagem = result.data[element.cdPhoto];
+            delete element.cdPhoto;
+          }
+        });
+        console.warn(this.arrImagem);
+
+        this.empresaService.urlService.fecharLoding();
+        this.photoService.arrPhoto = [];
+        this.empresaService.urlService.presentAlert('Success!', result.message);
+      } else {
+        this.empresaService.urlService.fecharLoding();
+        this.empresaService.urlService.presentAlert('Atention!', result.message);
+      }
+    }, (error: any) => {
+      this.empresaService.urlService.fecharLoding();
+      console.error(error);
+      this.empresaService.urlService.presentAlert('Error!', error.message);
+    }, () => {
+      console.error('fim!');
+    });
+  }
+
+  async onTrashPicture(index: any, photo: any, cdProduto: any) {
+    const alertResult = await this.empresaService.urlService.presentAlertConfirm('Deseja remover a imagem?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data) => {
+      if (data.data === true) {
+
+        let dataPhoto: any = {};
+        dataPhoto.cdEmpresa = this.objEmpresa.cdEmpresa;
+        dataPhoto.cdImagem = photo.cdImagem;
+
+        this.empresaService.urlService.exibirLoading('Removendo Imagem...');
+        const url: string = this.empresaService.urlService.getUrl() + 'empresa/' + dataPhoto.cdEmpresa + '/imagem/excluir';
+        console.log(url);
+        console.log(dataPhoto);
+        this.empresaService.http.post(url, dataPhoto).subscribe((result: any) => {
+          if (result.success == true) {
+
+            this.empresaService.urlService.presentAlert('Sucesso!', result.message);
+
+            this.arrImagem[index].txPath = this.imgSemFoto;
+            delete this.arrImagem[index].cdImagem;
+
+            console.log(this.arrImagem[index]);
+
+          } else {
+            this.empresaService.urlService.presentAlert('Atencao!', result.message);
+          }
+          // this.photoService.onTrashPicture(index);
+        }, (error: any) => {
+          this.empresaService.urlService.presentAlert('Error!', error.message);
+          this.empresaService.urlService.fecharLoding();
+        }, () => {
+          this.empresaService.urlService.fecharLoding();
+        });
+      };
+    });
+  }
+
+
+  onTakePicture() {
+    console.log('onTakePicture');
+    let promise = this.photoService.onTakePicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: '',
+        cdEmpresa: '',
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresaService.urlService.presentAlert('Camera Error', error.message);
+    });
+  }
+
+  onGaleryPicture() {
+    console.log('onGaleryPicture');
+    let promise = this.photoService.onGaleryPicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: '',
+        cdEmpresa: '',
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresaService.urlService.presentAlert('Galery Error', error.message);
+    });
+
+  }
+
+  async onCapaProduto(indexPhotoCapa: any) {
+    console.log('onCapaProduto');
+    this.arrImagem.forEach((element: any) => {
+      element.isCapa = 0;
+    });
+    this.arrImagem[indexPhotoCapa].isCapa = 1;
+    this.cdImagemPhotoCapaAux = this.arrImagem[indexPhotoCapa].cdImagem;
+    console.log(this.arrImagem);
   }
 
 }

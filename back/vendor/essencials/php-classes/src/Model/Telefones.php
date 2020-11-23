@@ -6,6 +6,17 @@ use \Essencials\Model;
 
 class Telefones extends Model {
 
+
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        $this->_sql = new Sql();
+    }
+
     public static function listAll() {
         $sql = new Sql();
         return $sql->select("");
@@ -68,6 +79,47 @@ class Telefones extends Model {
         $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
         return $results;
     }
+    
+    public function saveTelefone($data) {
 
+        $queryInsertTel = " INSERT INTO telefone (tx_ddd
+                                                , tx_telefone
+                                                , id_usuario
+                                                , is_main
+                                                , dt_datetime 
+                                            ) VALUES (
+                                                  :txDdd
+                                                , :txTelefone
+                                                , :cdUsuario
+                                                , 1
+                                                , CURRENT_TIMESTAMP() )";
+
+        $cdTelefone = $this->_sql->insert($queryInsertTel, [
+            ':txDdd' => $data['txDdd']
+          , ':txTelefone' => $data['txTelefone']
+          , ':cdUsuario' => $data['cdUsuario']
+        ]);
+        return $cdTelefone;
+    }
+
+    public function getBegin()
+    {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit()
+    {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback()
+    {
+        return $this->_sql->rollback();
+    }
+
+    public function getSqlTransaction()
+    {
+        return $this->_sql;
+    }
 
 }
