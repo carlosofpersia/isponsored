@@ -126,7 +126,10 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
             $arrEnderecos[$key]['txPais'] = $endereco['tx_pais'];
             $arrEnderecos[$key]['txLatitude'] = $endereco['tx_latitude'];
             $arrEnderecos[$key]['txLongitude'] = $endereco['tx_longitude'];
-            $txCurrentPosition = substr($endereco['tx_latitude'], 0 , 10) . ', ' . substr($endereco['tx_longitude'], 0 , 10);
+            $txCurrentPosition = '';
+            if(!empty($endereco['tx_latitude']) && !empty($endereco['tx_longitude'])) {
+                $txCurrentPosition = substr($endereco['tx_latitude'], 0 , 10) . ', ' . substr($endereco['tx_longitude'], 0 , 10);
+            }
             $arrEnderecos[$key]['txCurrentPosition'] =  $txCurrentPosition;
             $arrEnderecos[$key]['txEnderecoResumido'] = $endereco['tx_endereco_resumido'];
             $arrEnderecos[$key]['isEnvioCorreios'] = $endereco['is_envio_correios'];
@@ -265,8 +268,11 @@ $app->post('/companies/new/user/{cdUser}'
  * Update companie.
  * @link https://luzicity.com.br/app-sponsored/companies/update/user/14/company/2
  */
-$app->put('/companies/update/user/{cdUser}/company/{cdCompany}'
+$app->put('/companies/update/user/{cdUser}/company/{cdEmpresa}'
         , function($req, $res, $args) use ($app) {
+
+    $objEmpresa = new Empresa();
+    $objEmpresa->getBegin();
     try {
 
         $cdUser = $args['cdUser'];
@@ -274,24 +280,33 @@ $app->put('/companies/update/user/{cdUser}/company/{cdCompany}'
             $cdUser = $args['cdUser'];
         }
         
-        $cdCompany = $args['cdCompany'];
-        if (isset($args['cdCompany'])) {
-            $cdCompany = $args['cdCompany'];
+        $cdEmpresa = $args['cdEmpresa'];
+        if (isset($args['cdEmpresa'])) {
+            $cdEmpresa = $args['cdEmpresa'];
         }
-        
-        // $produtos = new Produtos();
-        // $produtos->getBegin();
 
-        $objData = ['update'=> ['user'=>$cdUser, 'cdCompany'=>$cdCompany]];
-        // $produtos->getCommit();
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $data = [];
+        $data['cdUsuario'] = $cdUser;
+        $data['noRazaoSocial'] = $objData->empresa['noRazaoSocial'];
+        $data['noFantasia'] = $objData->empresa['noFantasia'];
+        $data['nuCnpjCpf'] = preg_replace('/[^0-9]/', '', $objData->empresa['nuCnpjCpf']);
+        $data['txInscricao'] = $objData->empresa['txInscricao'];
+        $data['dsEmailXml'] = $objData->empresa['dsEmailXml'];
+        $data['isAtivo'] = $objData->empresa['isAtivo'];
+        $objEmpresa->updateEmpresa($data, $cdEmpresa);
+
+        $objEmpresa->getCommit();
         echo json_encode([
             'success' => true,
-            'data' => $objData,
+            'data' => $data,
             'environment' => Config::getEnvironment(),
             'message' => 'Empresa alterada com sucesso.'
         ]);
     } catch (\Exception $ex) {
-        // $produtos->getRollback();
+        $objEmpresa->getRollback();
         echo json_encode([
             'success' => false,
             'environment' => Config::getEnvironment(),

@@ -240,7 +240,7 @@ class Produtos extends Model {
                                     WHERE 1=1
                                       AND id = :cdProduto ";
 
-            $this->_sql->insert($query, [
+            $this->_sql->query($query, [
                       ':cdProduto'   => (int) $objProduto->cdProduto
                     , ':cdEmpresa' => (int) $objProduto->cdEmpresa
                     , ':cdUsuario' => (int) $objProduto->cdUsuario

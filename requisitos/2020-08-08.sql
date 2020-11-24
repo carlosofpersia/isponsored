@@ -6,6 +6,7 @@
 
 -------------------------------------------------------
 
+
 SELECT * FROM u573575673_ispon.empresa_imagem;
 
 select * from u573575673_ispon.empresa;
@@ -23,19 +24,7 @@ DELETE FROM u573575673_ispon.endereco where id > 5;
 SELECT * FROM u573575673_ispon.empresa_endereco;
 DELETE FROM u573575673_ispon.empresa_endereco where id_endereco > 5;
 
-
-
-
-
-
-
-
 -------------------------------------------------------
-
-
-
-
-
 
 
 

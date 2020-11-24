@@ -141,18 +141,31 @@ export class AlterarPage implements OnInit {
     console.log($event.target);
 
     this.submitted = true;
-    this.empresaForm = this.registerForm.controls;
+    let empresaForm = this.registerForm.controls;
 
-    console.log(this.empresaForm);
-    console.log(this.empresaForm.arrTelefones.value);
-    console.log(this.empresaForm.arrEnderecos.value);
+    console.log(empresaForm);
+    console.log(empresaForm.arrTelefones.value);
+    console.log(empresaForm.arrEnderecos.value);
 
     if (!this.registerForm.valid) {
       console.log('FORM FAIL!');
       return this.empresaService.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos.');
     }
 
-    this.onUploadPicture();
+    let data: any = {};
+    data.cdUsuario = this.passIdService.getPassId().cdUsuario;
+    data.empresa = {};
+    data.empresa.cdEmpresa = this.objEmpresa.cdEmpresa;
+    data.empresa.nuCnpjCpf = empresaForm.nuCnpjCpf.value;
+    data.empresa.noRazaoSocial = empresaForm.noRazaoSocial.value;
+    data.empresa.noFantasia = empresaForm.noFantasia.value;
+    data.empresa.txInscricao = empresaForm.txResumo.value;
+    data.empresa.dsEmailXml = empresaForm.txDescricao.value;
+    data.empresa.isAtivo = empresaForm.isAtivo.value;
+
+    console.log(data);
+
+    this.onUploadPicture(data);
 
     console.log('OK');
     // success 
@@ -265,10 +278,10 @@ export class AlterarPage implements OnInit {
     });
   }
 
-  onUploadPicture() {
+  onUploadPicture(data: any) {
     console.log('onUploadPicture');
 
-    this.empresaService.urlService.exibirLoading('Salvando imagem...');
+    this.empresaService.urlService.exibirLoading('Salvando...');
 
     let objEmpresa = this.objEmpresa;
 
@@ -279,14 +292,8 @@ export class AlterarPage implements OnInit {
     objEmpresa.cdImagemPhotoCapa = this.cdImagemPhotoCapaAux;
     objEmpresa.arrImagem = this.photoService.arrPhoto;
     console.log(objEmpresa);
-    let data: any = {
-      cdEmpresa: this.objEmpresa.cdEmpresa,
-      cdUsuario: this.passIdService.getPassId().cdUsuario,
-      empresa: objEmpresa
-    }
-    console.log(data);
 
-    const url: string = this.empresaService.urlService.getUrl() + 'companies/update/user/' + data.cdUsuario + '/company/' + data.cdEmpresa;
+    const url: string = this.empresaService.urlService.getUrl() + 'companies/update/user/' + data.cdUsuario + '/company/' + data.empresa.cdEmpresa;
     console.log(url);
     this.empresaService.http.put(url, data).subscribe((result: any) => {
       console.log(result);

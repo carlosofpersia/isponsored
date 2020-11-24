@@ -193,6 +193,34 @@ class Empresa extends Model {
             throw new \Exception($ex->getMessage());
         }
     }
+
+    public function updateEmpresa($data, $cdEmpresa) {
+
+        try {
+            $query = " UPDATE empresa SET id_usuario = :cdUsuario
+                            , no_razao_social = :noRazaoSocial
+                            , no_fantasia = :noFantasia
+                            , nu_cnpj_cpf = :nuCnpjCpf
+                            , tx_inscricao = :txInscricao
+                            , ds_email_xml = :dsEmailXml
+                            , is_ativo = :isAtivo
+                            , dt_datetime = CURRENT_TIMESTAMP()
+                        WHERE id = :cdEmpresa ";
+
+            $this->_sql->query($query, [
+                      ':cdUsuario'   => (int) $data['cdUsuario']
+                    , ':noRazaoSocial' => $data['noRazaoSocial']
+                    , ':noFantasia' => $data['noFantasia']
+                    , ':nuCnpjCpf' => $data['nuCnpjCpf']
+                    , ':txInscricao' => $data['txInscricao']
+                    , ':dsEmailXml' => $data['dsEmailXml']
+                    , ':isAtivo' => $data['isAtivo']
+                    , ':cdEmpresa' => (int) $cdEmpresa
+                ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
     
     public function saveEmpresaTelefone($cdEmpresa, $cdTelefone) {
 
@@ -240,7 +268,6 @@ class Empresa extends Model {
         }
     }
 
-    
     public function saveEmpresaImagem ($cdEmpresa, $extensao, $pathFull, $isPhotoCapa) {
 
         try {
@@ -255,64 +282,6 @@ class Empresa extends Model {
                         , ':is_capa' => $isPhotoCapa ? 1 : 0
             ]);
             return $cdImagem;
-        } catch (\Exception $ex) {
-            throw new \Exception($ex->getMessage());
-        }        
-    }
-
-    public function updateEmpresa($data) {
-
-        try {
-            /*
-            $imagem = new Imagem($this->_sql);
-            $cdImagem = $imagem->saveImage($extensao, $pathFull);
-            */
-
-            $query = " UPDATE produto SET id_empresa = :cdEmpresa
-                                        , id_usuario = :cdUsuario
-                                        , id_pedido_forma_compra = :cdPedidoFormaCompra
-                                        , nu_codigo = :nuCodigo
-                                        , no_produto = :noProduto
-                                        , nu_ncm = null
-                                        , nu_codigo_barras = null
-                                        , tx_referencia = :nuCodigo
-                                        , tx_resumo = :txResumo
-                                        , ds_produto = :txDescricao
-                                        , vl_produto = :vlProduto
-                                        , vl_promocional = :vlPromocional
-                                        , vl_frete = :vlFrete
-                                        , nu_largura = :nuLargura
-                                        , nu_altura = :nuAltura
-                                        , nu_comprimento = :nuComprimento
-                                        , nu_peso = :nuPeso
-                                        , nu_estoque = :nuEstoque
-                                        , is_destaque = :isDestaque
-                                        , is_ativo = :isAtivo
-                                        , dt_datetime = CURRENT_TIMESTAMP()
-                                    WHERE 1=1
-                                      AND id = :cdProduto ";
-
-            $this->_sql->insert($query, [
-                      ':cdProduto'   => (int) $objProduto->cdProduto
-                    , ':cdEmpresa' => (int) $objProduto->cdEmpresa
-                    , ':cdUsuario' => (int) $objProduto->cdUsuario
-                    , ':isAtivo' => $objProduto->isAtivo
-                    , ':isDestaque' => $objProduto->isDestaque
-                    , ':nuEstoque' => (int) $objProduto->nuEstoque
-                    , ':nuPeso' => (int) $objProduto->nuPeso
-                    , ':nuComprimento' => (int) $objProduto->nuComprimento
-                    , ':nuAltura' => (int) $objProduto->nuAltura
-                    , ':nuLargura' => (int) $objProduto->nuLargura
-                    , ':txDescricao' => $objProduto->txDescricao
-                    , ':txResumo' => $objProduto->txResumo
-                    , ':nuCodigo' => $objProduto->nuCodigo
-                    , ':noProduto' => $objProduto->noProduto
-                    , ':cdPedidoFormaCompra' => (int) $objProduto->cdPedidoFormaCompra
-                    , ':vlProduto' => (float) $objProduto->vlProduto
-                    , ':vlPromocional' => (float) $objProduto->vlPromocional
-                    , ':vlFrete' => (float) $objProduto->vlFrete
-                ]);
-
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
         }        
