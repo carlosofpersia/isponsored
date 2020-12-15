@@ -122,9 +122,13 @@ export class FotosPage implements OnInit {
         const url: string = this.urlService.getUrl() + 'auth/usuario/' + dataPhoto.cdUsuario + '/upload/excluir';
         console.log(url);
         this.http.post(url, dataPhoto).subscribe((result: any) => {
-          this.photoService.onTrashPicture(index);
 
-          this.arrImagens.splice(index, 1);
+          if (result.success == true) {
+            this.photoService.onTrashPicture(index);
+            this.arrImagens.splice(index, 1);
+          } else {
+            this.urlService.presentAlert('Atencao!', result.message);
+          }
 
         }, (error: any) => {
           this.urlService.presentAlert('Atencao!', error);

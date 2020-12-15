@@ -358,7 +358,7 @@ class Usuarios extends Model
             ]);
 
             $imagem = new Imagem($this->_sql);
-            $imagem->excluirImage( $cdImagem );
+            // $imagem->excluirImage( $cdImagem );
 
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());

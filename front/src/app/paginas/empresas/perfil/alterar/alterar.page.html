@@ -20,15 +20,15 @@
     </ion-buttons>
 
     <ion-buttons *ngIf="indexSignupSlider == 2" slot="secondary">
-      <button (click)="addFormTelefones(null)">
+      <ion-button (click)="addFormTelefones(null)">
         <ion-icon slot="start" name="add-circle"></ion-icon>
-      </button>
+      </ion-button>
     </ion-buttons>
 
     <ion-buttons *ngIf="indexSignupSlider == 3" slot="secondary">
-      <button (click)="addFormEnderecos(null)">
+      <ion-button (click)="addFormEnderecos(null)">
         <ion-icon slot="start" name="add-circle"></ion-icon>
-      </button>
+      </ion-button>
     </ion-buttons>
 
   </ion-toolbar>
@@ -57,7 +57,7 @@
             </ion-card-content>
           </ion-card>
           <ion-card *ngFor="let photo of arrImagem; let i = index;">
-            <ion-card-content class="imgFoto">
+            <ion-card-content class="imgFoto" *ngIf="photo.cdImagem != undefined">
               <img [src]="photo.txPath" class="img">
               <ion-grid *ngIf="photo.cdImagem != undefined && photo.cdImagem > 0">
                 <ion-row></ion-row>
@@ -67,7 +67,7 @@
                   <ion-icon name="trash"></ion-icon>
                 </ion-button-->
 
-                  <ion-col (click)="onTrashPicture(i, photo, produto.cdProduto)">
+                  <ion-col (click)="onTrashPicture(i, photo, objEmpresa.cdEmpresa)">
                     <ion-icon name="trash-outline"></ion-icon>&nbsp;Excluir?
                   </ion-col>
                   <ion-col (click)="onCapaProduto(i)">
@@ -157,9 +157,9 @@
               <ion-label *ngIf="i > 0">
                 Telefone
               </ion-label>
-              <button *ngIf="i > 0" (click)="deleteFormTelefones(i)">
+              <ion-button *ngIf="i > 0" (click)="onDeleteFormTelefones(i, objTelefone)">
                 <ion-icon name="trash-outline"></ion-icon>
-              </button>
+              </ion-button>
             </ion-card-header>
             <ion-card-content [formGroup]="objTelefone">
               <ion-item>
@@ -181,9 +181,9 @@
               <ion-label>
                 Endereço
               </ion-label>
-              <button *ngIf="i > 0" (click)="deleteFormEnderecos(i)">
+              <ion-button *ngIf="i > 0" (click)="onDeleteFormEnderecos(i, objEndereco)">
                 <ion-icon name="trash-outline"></ion-icon>
-              </button>
+              </ion-button>
             </ion-card-header>
             <ion-card-content [formGroup]="arrEnderecos.controls[i]">
 
@@ -196,7 +196,7 @@
                 <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps">
 
                 </ion-input>
-                <ion-button (click)="onModalGoogleMaps()" slot="end" style="margin: 0 auto;">
+                <ion-button (click)="onModalGoogleMaps(i)" slot="end" style="margin: 0 auto;">
                   <ion-icon name="pin"></ion-icon>
                 </ion-button>
               </ion-item>
@@ -239,6 +239,12 @@
               <ion-item>
                 <ion-label position="floating">Endereço Resumido:</ion-label>
                 <ion-textarea formControlName="enderecoSmallStreet"></ion-textarea>
+              </ion-item>
+
+              <ion-item>
+                <ion-checkbox formControlName="isEnvioCorreios" color="tertiary" slot="end">
+                </ion-checkbox>
+                <ion-label>Endereco Entrega?</ion-label>
               </ion-item>
 
             </ion-card-content>

@@ -115,10 +115,43 @@ export class AlterarPage implements OnInit {
     console.warn(this.registerForm.getRawValue());
   }
 
-  deleteFormTelefones(index: any) {
-    console.log('deleteArrTelefones: ' + index);
-    this.arrTelefones.removeAt(index);
-    console.warn(this.registerForm.getRawValue());
+  async onDeleteFormTelefones(index: any, objTelefone: any) {
+    console.log('onDeleteFormTelefones: ' + index);
+    console.log(objTelefone);
+
+    const alertResult = await this.empresaService.urlService.presentAlertConfirm('Deseja remover o telefone?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data: any) => {
+
+      let cdTelefone: number = objTelefone.controls.cdTelefone.value;
+      let cdEmpresa: number = this.objEmpresa.cdEmpresa;
+      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+
+      console.log(cdTelefone + cdEmpresa + ' - ' + cdUsuario);
+
+      if (objTelefone != null && cdTelefone > 0) {
+        this.empresaService.urlService.exibirLoading('Removendo...');
+        const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/telefone/' + cdTelefone;
+        console.log(url);
+        this.empresaService.http.delete(url).subscribe((result: any) => {
+          if (result.success == true) {
+            this.arrTelefones.removeAt(index);
+            console.warn(this.registerForm.getRawValue());
+            this.empresaService.urlService.presentAlert('Sucesso!', result.message);
+          } else {
+            this.empresaService.urlService.presentAlert('Error!', result.message);
+          }
+          this.empresaService.urlService.fecharLoding();
+        }, (error: any) => {
+          this.empresaService.urlService.presentAlert('Atencao!', error);
+        }, () => {
+          this.empresaService.urlService.fecharLoding();
+        });
+      } else {
+        this.arrTelefones.removeAt(index);
+        console.warn(this.registerForm.getRawValue());
+      }
+    });
   }
 
   addFormEnderecos(data: any) {
@@ -127,16 +160,51 @@ export class AlterarPage implements OnInit {
     console.warn(this.registerForm.getRawValue());
   }
 
-  deleteFormEnderecos(index: any) {
+  async onDeleteFormEnderecos(index: any, objEndereco: any) {
+    console.log('onDeleteFormEnderecos: ' + index);
 
-    console.log('deleteFormEnderecos: ' + index);
-    this.arrEnderecos.removeAt(index);
-    console.warn(this.registerForm.getRawValue());
+    console.log(objEndereco);
+
+    const alertResult = await this.empresaService.urlService.presentAlertConfirm('Deseja remover o endereço?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data: any) => {
+
+      let cdEndereco: number = objEndereco.controls.cdEndereco.value;
+      let cdEmpresa: number = this.objEmpresa.cdEmpresa;
+      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+
+      console.log(cdEndereco + cdEmpresa + ' - ' + cdUsuario);
+
+      if (objEndereco != null && cdEndereco > 0) {
+
+        this.empresaService.urlService.exibirLoading('Removendo...');
+        const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/endereco/' + cdEndereco;
+        console.log(url);
+        this.empresaService.http.delete(url).subscribe((result: any) => {
+          if (result.success == true) {
+            this.arrEnderecos.removeAt(index);
+            console.warn(this.registerForm.getRawValue());
+            this.empresaService.urlService.presentAlert('Sucesso!', result.message);
+          } else {
+            this.empresaService.urlService.presentAlert('Error!', result.message);
+          }
+          this.empresaService.urlService.fecharLoding();
+        }, (error: any) => {
+          this.empresaService.urlService.presentAlert('Atencao!', error);
+        }, () => {
+          this.empresaService.urlService.fecharLoding();
+        });
+      } else {
+        this.arrEnderecos.removeAt(index);
+        console.warn(this.registerForm.getRawValue());
+      }
+    });
   }
 
 
 
   onSave($event: any) {
+    console.log('onSave');
 
     console.log($event.target);
 
@@ -162,6 +230,12 @@ export class AlterarPage implements OnInit {
     data.empresa.txInscricao = empresaForm.txResumo.value;
     data.empresa.dsEmailXml = empresaForm.txDescricao.value;
     data.empresa.isAtivo = empresaForm.isAtivo.value;
+
+    data.telefones = {};
+    data.telefones = empresaForm.arrTelefones.value;
+
+    data.enderecos = {};
+    data.enderecos = empresaForm.arrEnderecos.value;
 
     console.log(data);
 
@@ -224,8 +298,8 @@ export class AlterarPage implements OnInit {
     });
   }
 
-  public onModalGoogleMaps() {
-    this.presentModalGoogleMaps({});
+  public onModalGoogleMaps(id: number) {
+    this.presentModalGoogleMaps(id, {});
     /*
         if (this.empresaService.params &&
           this.empresaService.params &&
@@ -239,14 +313,19 @@ export class AlterarPage implements OnInit {
     */
   }
 
-  async presentModalGoogleMaps(objEmpresa: any) {
+  async presentModalGoogleMaps(id, objEmpresa: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalGoogleMapsPage,
       componentProps: {}
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
+        console.log(detail);
         console.log('presentModalGoogleMaps. The result:', detail.data);
+        console.log(this.empresaService.params.pinManual);
+        return this.arrEnderecos.controls[id].patchValue({
+          txCurrentPosition: this.empresaService.params.pinManual
+        });
       }
     });
     return await modal.present();
@@ -267,11 +346,8 @@ export class AlterarPage implements OnInit {
     });
   }
 
-
   public onSlideChanged($event: any) {
-
-    console.log("slide CHANGED", this.signupSlider.getActiveIndex());
-
+    console.log("onSlideChanged - slide CHANGED", this.signupSlider.getActiveIndex());
     console.log($event.target.value);
     this.signupSlider.getActiveIndex().then((value: any) => {
       this.indexSignupSlider = value;
@@ -280,19 +356,16 @@ export class AlterarPage implements OnInit {
 
   onUploadPicture(data: any) {
     console.log('onUploadPicture');
-
     this.empresaService.urlService.exibirLoading('Salvando...');
-
     let objEmpresa = this.objEmpresa;
-
     this.photoService.arrPhoto.forEach((element: any) => {
       element.cdEmpresa = this.objEmpresa.cdEmpresa;
     });
-
     objEmpresa.cdImagemPhotoCapa = this.cdImagemPhotoCapaAux;
     objEmpresa.arrImagem = this.photoService.arrPhoto;
     console.log(objEmpresa);
-
+    data.cdImagemPhotoCapa = objEmpresa.cdImagemPhotoCapa;
+    data.imagens = objEmpresa.arrImagem;
     const url: string = this.empresaService.urlService.getUrl() + 'companies/update/user/' + data.cdUsuario + '/company/' + data.empresa.cdEmpresa;
     console.log(url);
     this.empresaService.http.put(url, data).subscribe((result: any) => {
@@ -300,7 +373,7 @@ export class AlterarPage implements OnInit {
       if (result.success) {
         this.arrImagem.forEach((element: any) => {
           if (element.cdPhoto != undefined) {
-            element.cdImagem = result.data[element.cdPhoto];
+            element.cdImagem = result.data.imagem[element.cdPhoto];
             delete element.cdPhoto;
           }
         });
@@ -309,6 +382,7 @@ export class AlterarPage implements OnInit {
         this.empresaService.urlService.fecharLoding();
         this.photoService.arrPhoto = [];
         this.empresaService.urlService.presentAlert('Success!', result.message);
+        // this.navController.navigateBack('/empresas-listar');
       } else {
         this.empresaService.urlService.fecharLoding();
         this.empresaService.urlService.presentAlert('Atention!', result.message);
@@ -322,21 +396,55 @@ export class AlterarPage implements OnInit {
     });
   }
 
-  async onTrashPicture(index: any, photo: any, cdProduto: any) {
+  onTakePicture() {
+    console.log('onTakePicture');
+    let promise = this.photoService.onTakePicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: '',
+        cdEmpresa: this.objEmpresa.cdEmpresa,
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresaService.urlService.presentAlert('Camera Error', error.message);
+    });
+  }
+
+  onGaleryPicture() {
+    console.log('onGaleryPicture');
+    let promise = this.photoService.onGaleryPicture();
+    promise.then((result: any) => {
+      let objImagem: any = {
+        cdImagem: this.objEmpresa.cdEmpresa,
+        cdEmpresa: '',
+        isCapa: 0,
+        cdPhoto: result.cdPhoto,
+        txPath: result.photo
+      };
+      this.arrImagem.push(objImagem);
+    }).catch((error: any) => {
+      this.empresaService.urlService.presentAlert('Galery Error', error.message);
+    });
+
+  }
+
+  async onTrashPicture(index: any, photo: any, cdEmpresa: any) {
+    console.log('onTrashPicture' + index);
+    console.log(photo);
+
     const alertResult = await this.empresaService.urlService.presentAlertConfirm('Deseja remover a imagem?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
-
-        let dataPhoto: any = {};
-        dataPhoto.cdEmpresa = this.objEmpresa.cdEmpresa;
-        dataPhoto.cdImagem = photo.cdImagem;
-
         this.empresaService.urlService.exibirLoading('Removendo Imagem...');
-        const url: string = this.empresaService.urlService.getUrl() + 'empresa/' + dataPhoto.cdEmpresa + '/imagem/excluir';
+        const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/imagem/' + photo.cdImagem;
         console.log(url);
-        console.log(dataPhoto);
-        this.empresaService.http.post(url, dataPhoto).subscribe((result: any) => {
+        this.empresaService.http.delete(url).subscribe((result: any) => {
+
+          console.log(result);
           if (result.success == true) {
 
             this.empresaService.urlService.presentAlert('Sucesso!', result.message);
@@ -358,42 +466,6 @@ export class AlterarPage implements OnInit {
         });
       };
     });
-  }
-
-
-  onTakePicture() {
-    console.log('onTakePicture');
-    let promise = this.photoService.onTakePicture();
-    promise.then((result: any) => {
-      let objImagem: any = {
-        cdImagem: '',
-        cdEmpresa: '',
-        isCapa: 0,
-        cdPhoto: result.cdPhoto,
-        txPath: result.photo
-      };
-      this.arrImagem.push(objImagem);
-    }).catch((error: any) => {
-      this.empresaService.urlService.presentAlert('Camera Error', error.message);
-    });
-  }
-
-  onGaleryPicture() {
-    console.log('onGaleryPicture');
-    let promise = this.photoService.onGaleryPicture();
-    promise.then((result: any) => {
-      let objImagem: any = {
-        cdImagem: '',
-        cdEmpresa: '',
-        isCapa: 0,
-        cdPhoto: result.cdPhoto,
-        txPath: result.photo
-      };
-      this.arrImagem.push(objImagem);
-    }).catch((error: any) => {
-      this.empresaService.urlService.presentAlert('Galery Error', error.message);
-    });
-
   }
 
   async onCapaProduto(indexPhotoCapa: any) {

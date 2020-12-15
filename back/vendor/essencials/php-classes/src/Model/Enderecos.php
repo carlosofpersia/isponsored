@@ -94,7 +94,7 @@ class Enderecos extends Model {
                INNER JOIN empresa_endereco empEnd ON endereco.id = empEnd.id_endereco
                INNER JOIN usuario usu ON endereco.id_usuario = usu.id
                     WHERE empEnd.id_empresa = :cdCompany
-                 ORDER BY endereco.dt_datetime ";
+                 ORDER BY endereco.id ASC";
 
         $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
         return $results;
@@ -153,7 +153,49 @@ class Enderecos extends Model {
         return $id;
     }
     
-    
+
+    public function updateEndereco($cdEndereco, $data)
+    {
+        $query = " UPDATE endereco SET id_usuario = :cdUsuario
+                                     , nu_cep = :nuCep
+                                     , tx_endereco = :txEndereco
+                                     , tx_endereco_resumido = :txEnderecoResumido
+                                     , tx_numero = :txNumero
+                                     , tx_complemento = :txComplemento
+                                     , tx_bairro = :txBairro
+                                     , tx_cidade = :txCidade
+                                     , tx_uf = :txUf
+                                     , tx_pais = :txPais
+                                     , is_envio_correios = :isEnvioCorreios
+                                     , dt_datetime = CURRENT_TIMESTAMP()
+                                     , tx_latitude = :txLatitude
+                                     , tx_longitude = :txLongitude
+                                 WHERE id = :cdEndereco; ";
+
+        $this->_sql->query($query, [
+              ':cdUsuario' => $data['cdUsuario']
+            , ':nuCep' => $data['nuCep']
+            , ':txEndereco' => $data['txEndereco']
+            , ':txEnderecoResumido' => $data['txEnderecoResumido']
+            , ':isEnvioCorreios' => $data['isEnvioCorreios']
+            , ':txNumero' => $data['txNumero']
+            , ':txComplemento' => $data['txComplemento']
+            , ':txBairro' => $data['txBairro']
+            , ':txCidade' => $data['txCidade']
+            , ':txUf' => $data['txUf']
+            , ':txPais' => $data['txPais']
+            , ':txLatitude' => $data['txLatitude']
+            , ':txLongitude' => $data['txLongitude']
+            , ':cdEndereco' => $cdEndereco
+        ]);
+    }
+
+    public function deleteEndereco($cdEndereco)
+    {
+        $query = " DELETE FROM endereco WHERE id = :cdEndereco; ";
+        $this->_sql->query($query, [':cdEndereco' => $cdEndereco]);
+    }
+
     public function getBegin()
     {
         return $this->_sql->transactionBegin();

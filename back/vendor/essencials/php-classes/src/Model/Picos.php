@@ -25,7 +25,7 @@ class Picos extends Model {
     public static function getPicoAllGeoLocalizacao($cdUsuario, $txLatitude, $txLongitude) {
 
          /* 1 => empresa, 2 => picos , 3 => usuarios , 4 => eu mesmo */
-        
+
         $query = " WITH RECURSIVE sponsorme AS ( 
                    ( SELECT empresa.id as id
                          , 1 as id_pico_tipo
@@ -39,6 +39,7 @@ class Picos extends Model {
                       FROM empresa 
                 INNER JOIN empresa_endereco emp_end ON (emp_end.id_empresa = empresa.id AND emp_end.is_main = true)
                 INNER JOIN endereco ON endereco.id = emp_end.id_endereco
+                     WHERE empresa.is_ativo = true
 
                 ) UNION ( 
 

@@ -3,6 +3,7 @@ import { NavParams, ModalController } from '@ionic/angular';
 
 import { GoogleMaps, GoogleMap, CameraPosition, LatLng, GoogleMapsEvent, MarkerOptions, Marker, GoogleMapOptions } from '@ionic-native/google-maps/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { EmpresasService } from '../../empresas.service';
 
 @Component({
   selector: 'app-modal-googlemaps',
@@ -24,7 +25,8 @@ export class ModalGoogleMapsPage implements OnInit {
 
   constructor(private navParams: NavParams,
     private geoLoc: Geolocation,
-    private modalCtrl: ModalController) {
+    private modalCtrl: ModalController
+    , private empresasService: EmpresasService) {
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('listEnderecos'));
   }
@@ -101,6 +103,9 @@ export class ModalGoogleMapsPage implements OnInit {
             console.log('Click Map');
             console.log(JSON.stringify(res));
             const coordinates: LatLng = new LatLng(res[0].lat, res[0].lng);
+            this.empresasService.params.pinManual = coordinates;
+            console.log('pinManual');
+            console.log(this.empresasService.params.pinManual);
             const markerOptions: MarkerOptions = {
               position: coordinates,
               // icon: "../../assets/images/icons8-Marker-64.png",

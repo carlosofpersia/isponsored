@@ -132,7 +132,7 @@ export class AlterarPage implements OnInit {
     objProduto.vlPromocional.key = UtilsService.getBrToEn(this.produto.vlPromocional.value);
     objProduto.vlFrete.key = UtilsService.getBrToEn(this.produto.vlFrete.value);
     let data: any = {
-      cdEmpresa: this.empresasService.params.dados.cdEmpresa,
+      cdEmpresa: this.empresasService.params.detail.cdEmpresa,
       cdUsuario: this.passIdService.getPassId().cdUsuario,
       produto: objProduto
     }
@@ -171,8 +171,10 @@ export class AlterarPage implements OnInit {
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
 
+console.log(this.empresasService.params);
+
         let dataPhoto: any = {};
-        dataPhoto.cdEmpresa = this.empresasService.params.dados.cdEmpresa;
+        dataPhoto.cdEmpresa = this.empresasService.params.detail.cdEmpresa;
         dataPhoto.cdProduto = cdProduto;
         dataPhoto.cdImagem = photo.cdImagem;
 

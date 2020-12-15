@@ -64,6 +64,34 @@ class Imagem extends Model {
             throw new \Exception($ex->getMessage());
         }
     }
+
+    public static function saveImageEmpresa($photos, $cdEmpresa, $pathUpload, $extensao)
+    {
+        $fileEncode = $photos['photo'];
+        $cdPhoto = $photos['cdPhoto'];
+        if( $fileEncode ) {
+            $namePhoto = md5(uniqid(rand(), true));
+            $extensao = $extensao ? $extensao : 'png';
+            $fileName = $cdEmpresa . '_' . $namePhoto . '.' . $extensao;
+            $binaryData = base64_decode($fileEncode, true);
+            if( !$binaryData ) {
+                $encodeData = base64_encode(file_get_contents($fileEncode));
+                $binaryData = base64_decode($encodeData);
+            }
+            $pathUpload = $pathUpload ? $pathUpload : "./assets/empresas/{$cdEmpresa}/";
+            if( is_dir("./assets/empresas/{$cdEmpresa}") == false ) {
+                mkdir("./assets/empresas/{$cdEmpresa}");
+            }
+            $pathFull = $pathUpload . $fileName;
+            unlink($pathFull);
+            file_put_contents($pathFull, $binaryData);
+            $arrSuccess[$key]['pathFull'] = $pathFull;
+            $arrSuccess[$key]['fileName'] = $fileName;
+            $arrSuccess[$key]['cdPhoto'] = $cdPhoto;
+        }
+        return $pathFull;
+    }
+
     
     public static function saveImageEmpresaProduto($photos, $cdEmpresa, $pathUpload, $extensao) {
         

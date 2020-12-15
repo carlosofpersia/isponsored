@@ -1,7 +1,27 @@
 
+2. salvar pedido 
+  venda direta
+  sponsor-me
+
+3. meus pedidos
+  andamento correios
+
+4. me salva
+  andamento do sponsor-me
+  andamento correios
+
+5. salva noix
+  galera add dinheiro - sponsor-me
+
+6. Pagar para cadastrar nova empresa.
+
+7. Crud novos picos.
+
+
 
 
 https://app.diagrams.net/
+
 
 -----------------------------------------------------
 
@@ -329,4 +349,12 @@ https://www.techiediaries.com/inappbrowser-ionic-v3/
 
 
 element array form
+https://stackblitz.com/edit/simple-dynamic-form-builder-example?file=src%2Fapp%2Fapp.component.ts
+
+
+
+********************************************
+
+
+FormGroup 
 https://stackblitz.com/edit/simple-dynamic-form-builder-example?file=src%2Fapp%2Fapp.component.ts

@@ -12,10 +12,11 @@
     <ion-slides>
 
       <ion-slide>
-
         <ion-avatar style="margin: 0; padding: 0; max-height: 40px;" *ngFor="let empresa of listEmpresas"
           (click)="onChangeEmpresa(empresa)">
-          <img [src]="urlImagemEmpresa + empresa.imagem.txPath" class="item-avatar" />
+          <img *ngIf="empresa.imagem != undefined" [src]="urlImagemEmpresa + empresa.imagem.txPath"
+            class="item-avatar" />
+          <img *ngIf="empresa.imagem == undefined" [src]="imgSemFoto" class="item-avatar" />
         </ion-avatar>
 
       </ion-slide>
@@ -41,8 +42,11 @@
   <ion-list>
     <ion-list-header>
       <ion-item style="width: 100%; margin-right: 2em;">
-        <ion-avatar *ngIf="params.isPico" style="margin: 0; padding: 0; margin-right: 1em; max-height: 40px; float: left;">
-          <img [src]="urlImagemEmpresa + params.empresa.imagem.txPath" class="item-avatar" />
+        <ion-avatar *ngIf="params.isPico"
+          style="margin: 0; padding: 0; margin-right: 1em; max-height: 40px; float: left;">
+          <img *ngIf="params.empresa.imagem != undefined" [src]="urlImagemEmpresa + params.empresa.imagem.txPath"
+            class="item-avatar" />
+          <img *ngIf="params.empresa.imagem == undefined" [src]="imgSemFoto" class="item-avatar" />
         </ion-avatar>
         <ion-label color="medium">
           {{params.empresa.noEmpresa}}
@@ -81,7 +85,7 @@
                   </ion-text>
                 </ion-card-title>
                 <ion-card-title *ngIf="produto.vlPromocional > 0">
-                  <ion-text  color="secondary">
+                  <ion-text color="secondary">
                     <b>R$ {{produto.vlPromocionalBr}}</b>
                   </ion-text>
                 </ion-card-title>

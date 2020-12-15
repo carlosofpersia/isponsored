@@ -98,14 +98,17 @@ export class EmpresasService {
         cdTelefone: '',
         txDdd: '',
         txTelefone: '',
-        txTelefoneFull: ''
+        txTelefoneFull: '',
+        isNew: true
       }
     }
+    console.log(data);
     return formBuilder.group({
       cdTelefone: [data.cdTelefone],
       txDdd: [data.txDdd],
       txTelefone: [data.txTelefone],
-      txTelefoneFull: [data.txDdd + data.txTelefone, Validators.required]
+      txTelefoneFull: [data.txDdd + data.txTelefone, Validators.required],
+      isNew: data.isNew
     });
   }
 
@@ -123,7 +126,8 @@ export class EmpresasService {
         enderecoDistrict: '',
         enderecoCity: '',
         enderecoState: '',
-        enderecoCountry: ''
+        enderecoCountry: '',
+        isNew: true
       }
     }
     return formBuilder.group({
@@ -137,8 +141,9 @@ export class EmpresasService {
       enderecoCity: [data.txCidade, Validators.required],
       enderecoState: [data.txUf, Validators.required],
       enderecoCountry: [data.txPais, Validators.required],
-      enderecoSmallStreet: [data.txEnderecoResumido]
-
+      enderecoSmallStreet: [data.txEnderecoResumido],
+      isEnvioCorreios: [data.isEnvioCorreios],
+      isNew: [data.isNew]
     });
   }
 

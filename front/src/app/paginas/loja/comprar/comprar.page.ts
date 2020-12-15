@@ -42,6 +42,7 @@ export class ComprarPage implements OnInit {
 
   public params: any = {};
 
+  public imgSemFoto: string = '../../assets/icon/ionic.png';
   public urlImagemEmpresa = this.lojaService.urlService.getUrl();
 
   @ViewChild('sliderImage', {static: true}) sliderImage: any;

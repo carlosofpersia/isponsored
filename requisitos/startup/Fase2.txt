@@ -1,7 +1,124 @@
 
 
 
+********************************************
 
+
+metricas: iniciar um novo projeto, visionario, inovador, ser gestor, liderar a organização, multiplicador do negócio e um lider na sociedade.
+
+Despesas de custeio de manutenção das atividades dos órgãos da administração pública, 
+como por exemplo: despesas com pessoal, juros da dívida, aquisição de bens de consumo, 
+serviços de terceiros, manutenção de equipamentos, despesas com água, energia, telefone etc.
+
+
+
+9. DOS ITENS FINANCIÁVEIS
+
+Os itens financiáveis com recursos da subvenção econômica serão destinados a cobertura de despesas correntes de Custeio, conforme a seguir:
+
+a) Passagens aéreas e/ou terrestres nacionais, exclusivas para o Coordenador ou membros da Equipe do Projeto, para cobrir despesas diretamente ligadas ao desenvolvimento da inovação, devidamente justificadas.
+
+b) Material de consumo, incluindo livros ou software, componentes e/ou peças de reposição de equipamentos.
+
+c) Serviços de Terceiros Pessoa Física e/ou Jurídica de caráter eventual ligados ao desenvolvimento da inovação e estruturação do empreendimento. Os pagamentos a pessoas físicas deverão ser realizados de acordo com a legislação em vigor, de forma a não caracterizar vínculo empregatício. Os itens financiáveis de despesas de capital (aquisição de máquinas, equipamentos, etc.) devem estar diretamente ligados ao Projeto e mediante justificativa a ser avaliada pela FAPDF. 
+Os itens de despesa capital podem corresponder até 30% do valor total da proposta.
+
+	a) Os itens de capital adquiridos são de propriedade da FAPDF;
+	
+	b) Os itens de capital adquiridos serão alocados na Empresa Executora do projeto sob a responsabilidade, manutenção e guarda do Coordenador; 
+	
+	c) Após o encerramento do projeto e aprovação da prestação de contas os itens de capital, ao critério da FAPDF, poderão ser doados à Empresa Executora, mediante assinatura de Termo de Doação, nos termos da legislação vigente. Serão financiáveis apenas as despesas realizadas após a contratação do Projeto e o recebimento em conta dos recursos da subvenção. Não será realizado o reembolso de quaisquer despesas efetuadas em período anterior à contratação e recebimento da subvenção. 
+
+10. DOS ITENS NÃO FINANCIÁVEIS
+Os seguintes itens são considerados não financiáveis com recursos da subvenção econômica:
+
+	a) aquisição de veículos, máquinas, materiais permanentes, equipamentos de comunicação e telefonia,
+	mobiliários de escritório, eletrônicos, eletrodomésticos e outros bens de capital;
+
+	b) despesas com construção civil, para planejamento e execução de obras e instalações;
+
+	c) gastos com recepções, eventos de homenagens ou festividades, inclusive despesas com refeições, lanches, coffee break e vale-refeição;
+
+	d) despesas com combustível e pedágio; 
+
+	e) tarifas relativas a serviços postais e de telecomunicação, tarifas bancárias e de serviços (água, luz, telefone, etc.);
+
+	f) pagamentos de qualquer natureza a servidor da administração pública, empregado de empresa pública ou de sociedade de economia mista;
+
+	g) salários ou qualquer outro tipo de remuneração, inclusive pagamentos a estagiários;
+
+	h) contratações como pessoa física de Coordenador, membro de Equipe do Projeto, sócio ou empregado de
+	Empresa Executora; 
+
+	i) contratações como pessoa física de cônjuge, companheiro ou parente, consanguíneo ou afim, em linha reta ou colateral, até o terceiro grau com Coordenador, membro de Equipe do Projeto, sócio ou empregado de
+	Empresa Executora;
+
+	j) contratações de pessoas jurídicas que tenham qualquer vínculo com Coordenador, membro de Equipe do
+	Projeto, sócio ou empregado de Empresa Executora;
+
+	k) contratações de pessoas jurídicas que tenham qualquer vínculo com cônjuge, companheiro ou parente, consanguíneo ou afim, em linha reta ou colateral, até o terceiro grau com Coordenador, membro de Equipe do Projeto, sócio ou empregado de Empresa Executora; e
+
+	l) multas e encargos sociais de qualquer natureza.
+
+10.1.1. As vedações descritas nos itens “h”, “i”, “j” e “k” aplicam-se também à relação entre o Projeto beneficiado e todos os demais Projetos participantes deste Edital.
+
+Todos os itens não financiáveis, além de outros não mencionados acima, mas necessários para a execução da
+proposta, poderão ser considerados como contrapartida econômica voluntária. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+***********************
+
+
+
+O ponto chave do App é ser um canal para os skatistas, trazendo não só os atletas como usuários do sistema, mas criando uma rede social-commerce entre os atletas e as pequenas empresas que vendem os equipamentos esportivos.
+Um dos pontos de inovação e uma característica forte do produto é sua interface priorizar os atletas e suas lojas mais próximas, pois conta com sistema de geolocalização, onde uma empresa que se cadastrar no App, poderá mostrar seus produtos para todos, mas será principalmente priorizado para quem está mais perto, sendo assim venderá seus produtos e fará amizades com os atletas locais. 
+Partindo do pressuposto que no esporte, os atletas quebram muito equipamentos e por estes serem muito caros, os jovens muitas vezes não conseguem comprar outro, nesse sentido o principal processo inovador é a possibilidade das empresas permitir aos atletas criarem suas campanhas. A empresa permite a venda por 2 meios, venda normal: comprou pagou, e por meio do Sponsor-ME, essa modalidade permite o cliente clique no botão Sponsor-ME, aceita os termos, e logo será listado na funcionalidade "Salva Nóix", quando um outro usuário acessar essa funcionalidade, poderá ver os pedidos e poderá ajuda-lo ou não. Conforme for sendo patrocinado, o usuário chegará mais perto de obter seu bem e todos ficam felizes e contentes.
+O sistema possui uma funcionalidade chamada picos, onde serão cadastrados os melhores pontos da cidade para a prática do esporte. 
+
+
+***********************
+
+, lojas, marcas, atletas, entusiastas. 
+
+
+
+
+mas todo o meio ao qual o esporte está ligado, como as lojas que vendem peças, roupas, tenis, acessórios em gerais, 
+
+
+existem os atletas e existem aquele público que acompanha os atletas, as bandas de rock, rap, os que filmam, aqueles que gostam de estarem perto, portanto é um público jovem
+
+como os caras que trabalham por traz dos atletas,  lojas físicas, marcas em gerais, publicidades.
+
+, , onde os atletas terão visibilidade conforme a pontuação do seu perfil
+
+A proposta do App é ser um canal dos skatistas, 
+
+
+produtos esportivos, 
+
+
+
+Descreva detalhadamente seu produto, caracterizando seus aspectos inovadores, suas características e funcionalidades bem como o que ele possui de diferente em relação ao que existe no mercado. Enumere alguns benefícios que o mesmo irá proporcionar aos potenciais clientes.
+
+
+
+******************************************************************
+
+Fase 2: Projetos de empreendimento; e
 
 
 
@@ -38,3 +155,11 @@ Os Projetos serão avaliados de acordo com os seguintes critérios:
 Nesta Fase poderão ser selecionadas até 200 (duzentos) Projetos em ordem decrescente da Nota Fase 2, e passarão para a Fase 3 – Projeto de Fomento os que obtiverem as maiores notas. 
 
 17.4.1. Em caso de empate, será considerada a pontuação obtida nos critérios Risco (R), Potencial de Inov
+
+
+
+
+****************************************
+
+
+Ideia inicial para alavancar o projeto é criar uma turne de campeonados com os atletas de Brasília e RIDE. Principalmente das cidades mais próximas de Brasíla-DF. Nossa ideia é fazer 5 etapas do campeonato, iniciante, amador, feminino e masculino, o intuito do evento é apresentar o produto para os atletas e para as empresas, dessa forma sortearemos produtos para os ganhadores, e distruibuiremos brindes;

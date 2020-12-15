@@ -61,7 +61,7 @@ class Empresa extends Model {
                             , emp.ds_email_xml as tx_descricao
                          FROM empresa emp 
               LEFT OUTER JOIN  perfil_empresa_usuario peu ON emp.id = peu.id_empresa 
-                        WHERE emp.is_ativo = 1
+                        WHERE 1=1
                           AND ( emp.id_usuario = :cdUser
                              OR peu.id_usuario = :cdUser )  ";
 
@@ -245,6 +245,22 @@ class Empresa extends Model {
         }
     }
 
+    public function deleteEmpresaTelefone($cdEmpresa, $cdTelefone)
+    {
+        try {
+            $query = " DELETE FROM empresa_telefone 
+                        WHERE id_empresa = :cdEmpresa 
+                          AND id_telefone = :cdTelefone; ";
+
+            $this->_sql->query($query, [
+                ':cdEmpresa' => (int) $cdEmpresa,
+                ':cdTelefone' => (int) $cdTelefone]);
+
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
     public function saveEmpresaEndereco($cdEmpresa, $cdEndereco) {
 
         try {
@@ -268,6 +284,22 @@ class Empresa extends Model {
         }
     }
 
+    public function deleteEmpresaEndereco($cdEmpresa, $cdEndereco)
+    {
+        try {
+            $query = " DELETE FROM empresa_endereco 
+                        WHERE id_empresa = :cdEmpresa 
+                          AND id_endereco = :cdEndereco; ";
+
+            $this->_sql->query($query, [
+                ':cdEmpresa' => (int) $cdEmpresa,
+                ':cdEndereco' => (int) $cdEndereco]);
+
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
     public function saveEmpresaImagem ($cdEmpresa, $extensao, $pathFull, $isPhotoCapa) {
 
         try {
@@ -275,11 +307,11 @@ class Empresa extends Model {
             $imagem = new Imagem($this->_sql);
             $cdImagem = $imagem->saveImage($extensao, $pathFull);
 
-            $query = " INSERT INTO produto_imagem (id_produto, id_imagem, is_capa) VALUES (:id_produto, :id_imagem, :is_capa) ";
+            $query = " INSERT INTO empresa_imagem (id_empresa, id_imagem, is_main) VALUES (:cdEmpresa, :cdImagem, :isMain); ";
             $id = $this->_sql->insert($query, [
-                          ':id_produto'   => (int) $cdProduto
-                        , ':id_imagem' => (int) $cdImagem
-                        , ':is_capa' => $isPhotoCapa ? 1 : 0
+                    ':cdEmpresa'   => (int) $cdEmpresa
+                  , ':cdImagem' => (int) $cdImagem
+                  , ':isMain' => $isPhotoCapa ? 1 : 0
             ]);
             return $cdImagem;
         } catch (\Exception $ex) {
@@ -287,19 +319,21 @@ class Empresa extends Model {
         }        
     }
 
-    public function updateImagemPhotoCapa ($cdProduto, $cdImagem) {
+    public function updateImagemPhotoCapa ($cdEmpresa, $cdImagem) {
         try {
-            $query = " UPDATE produto_imagem SET is_capa = 0 
-                        WHERE id_produto = :cdProduto ";
+
+            $query = " UPDATE empresa_imagem SET is_main = 0 
+                        WHERE id_empresa = :cdEmpresa; ";
             $this->_sql->query($query, [
-                ':cdProduto' => (int) $cdProduto
+                ':cdEmpresa' => (int) $cdEmpresa
             ]);
-            $queryImagem = " UPDATE produto_imagem SET is_capa = 1 
-                              WHERE id_produto = :cdProduto
+
+            $queryImagem = " UPDATE empresa_imagem SET is_main = 1 
+                              WHERE id_empresa = :cdEmpresa
                                 AND id_imagem = :cdImagem ";
 
             $this->_sql->query($queryImagem, [
-                ':cdProduto' => (int) $cdProduto,
+                ':cdEmpresa' => (int) $cdEmpresa,
                 ':cdImagem' => (int) $cdImagem
             ]);
         } catch (\Exception $ex) {
@@ -307,19 +341,16 @@ class Empresa extends Model {
         }
     }
 
-    public function deleteEmpresaImagem ($cdProduto, $cdImagem) {
+    public function deleteEmpresaImagem ($cdEmpresa, $cdImagem) {
         try {
-            $query = " DELETE FROM produto_imagem 
-                             WHERE id_produto = :cdProduto
-                               AND id_imagem = :cdImagem ";
+            $query = " DELETE FROM empresa_imagem 
+                             WHERE id_empresa = :cdEmpresa
+                               AND id_imagem = :cdImagem; ";
+
             $this->_sql->query($query, [
-                ':cdProduto' => (int) $cdProduto,
+                ':cdEmpresa' => (int) $cdEmpresa,
                 ':cdImagem' => (int) $cdImagem
             ]);
-
-            $imagem = new Imagem($this->_sql);
-            $imagem->excluirImage($cdImagem);
-
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
         }

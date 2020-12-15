@@ -78,4 +78,10 @@ export class ListarPage implements OnInit {
     this.navController.navigateForward('empresa-cadastrar');
   }
 
+  public onExcluir(cdEmpresa: number) {
+
+    this.empresasService.urlService.presentAlert('Atenção!', 'Em desenvolvimento!');
+
+  }
+
 }

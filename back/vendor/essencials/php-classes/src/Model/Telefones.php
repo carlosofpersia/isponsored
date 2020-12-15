@@ -74,7 +74,7 @@ class Telefones extends Model {
                INNER JOIN empresa_telefone empTel ON telefone.id = empTel.id_telefone
                INNER JOIN usuario usu ON usu.id = telefone.id_usuario
                     WHERE empTel.id_empresa = :cdCompany
-                 ORDER BY telefone.dt_datetime DESC ";
+                 ORDER BY telefone.id ASC ";
 
         $results = $sql->select($query, [':cdCompany'=>$cdCompany]);
         return $results;
@@ -102,6 +102,29 @@ class Telefones extends Model {
         return $cdTelefone;
     }
 
+
+    public function updateTelefone($cdTelefone, $data) {
+
+        $query = " UPDATE telefone SET tx_ddd = :txDdd
+                                              , tx_telefone = :txTelefone
+                                              , id_usuario = :cdUsuario
+                                              , dt_datetime = CURRENT_TIMESTAMP()
+                                          WHERE id = :cdTelefone; ";
+
+        $this->_sql->query($query, [
+            ':txDdd' => $data['txDdd']
+          , ':txTelefone' => $data['txTelefone']
+          , ':cdUsuario' => $data['cdUsuario']
+          , ':cdTelefone' => $cdTelefone
+        ]);
+    }
+
+    public function deleteTelefone($cdTelefone)
+    {
+        $query = " DELETE FROM telefone WHERE id = :cdTelefone; ";
+        $this->_sql->query($query, [':cdTelefone' => $cdTelefone]);
+    }
+    
     public function getBegin()
     {
         return $this->_sql->transactionBegin();

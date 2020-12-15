@@ -16,11 +16,11 @@
     <ion-card *ngFor="let empresa of empresasList">
       <ion-item>
         <ion-label>{{empresa.noFantasia}}</ion-label>
-        <!--ion-button style="margin: 0px;padding: 0px;" (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
-        <ion-icon name="create"></ion-icon>
-      </ion-button-->
         <ion-button (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
           <ion-icon name="list-outline"></ion-icon>
+        </ion-button>
+        <ion-button (click)="onExcluir(empresa.cdEmpresa)" fill="outline" color="danger">
+          <ion-icon name="trash-outline"></ion-icon>
         </ion-button>
       </ion-item>
       <ion-card-content>
