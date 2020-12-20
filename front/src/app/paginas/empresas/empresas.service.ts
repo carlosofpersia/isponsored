@@ -40,6 +40,7 @@ export class EmpresasService {
     vlProduto: '',
     vlPromocional: '',
     vlFrete: '',
+    vlEntradaMinima: '',
     txResumo: '',
     txDescricao: '',
     nuEstoque: '',
@@ -61,6 +62,7 @@ export class EmpresasService {
     vlProduto: ['', Validators.required],
     vlPromocional: [],
     vlFrete: [],
+    vlEntradaMinima: [],
     txResumo: ['', Validators.compose([Validators.required
       , Validators.minLength(3)
       , Validators.maxLength(140)
@@ -154,6 +156,7 @@ export class EmpresasService {
     this.objProduto.vlProduto = '';
     this.objProduto.vlPromocional = '';
     this.objProduto.vlFrete = '';
+    this.objProduto.vlEntradaMinima = '';
     this.objProduto.txResumo = '';
     this.objProduto.txDescricao = '';
     this.objProduto.nuEstoque = '';

@@ -58,7 +58,7 @@ export class UrlService {
   }
 
 
-  async exibirLoading(message) {
+  async exibirLoading(message: any) {
     if (this.loading === true) {
       return false;
     }

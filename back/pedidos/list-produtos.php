@@ -44,6 +44,7 @@ $sql = "
                                                 produto.vl_produto,
                                                 produto.vl_promocional,
                                                 produto.vl_frete,
+                                                produto.vl_entrada_minima,
 	                                        produto.is_ativo,
 	                                        imagem.tx_path, 
 	                                        imagem.tx_extensao,
@@ -77,8 +78,7 @@ if( $cdPedido > 0 ) {
 	    $vlUnidadeProduto = ($result["vl_produto"]) ? number_format($result["vl_produto"], 2, ',', '.') : 0;
 	    $vlPromocional = ($result["vl_promocional"]) ? number_format($result["vl_promocional"], 2, ',', '.') : 0;
 	    $vlFrete = ($result["vl_frete"]) ? number_format($result["vl_frete"], 2, ',', '.') : 0;
-	    
-	    
+
 		if ($out != "[") {
 			$out .= ",";
 		}
@@ -92,6 +92,7 @@ if( $cdPedido > 0 ) {
 		$out .= '"valor"         : "' . $vlUnidadeProduto           . '",';
 		$out .= '"vlPromocional" : "' . $vlPromocional              . '",';
 		$out .= '"vlFrete"       : "' . $vlFrete                    . '",';
+                $out .= '"vlEntradaMinima": "' . $result["vl_entrada_minima"] . '",';
 		$out .= '"cdPedido"      : "' . $result["id_pedido"]        . '",';
 		$out .= '"nuQuantidade"  : "' . $result["nu_quantidade"]    . '",';
 		$out .= '"dtPedido"      : "' . $result["dt_pedido"]        . '",';

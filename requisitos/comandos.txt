@@ -1,21 +1,19 @@
 
-2. salvar pedido 
-  venda direta
-  sponsor-me
-
 3. meus pedidos
-  andamento correios
+    andamento correios
 
 4. me salva
-  andamento do sponsor-me
-  andamento correios
+    andamento do sponsor-me
+    andamento correios
 
 5. salva noix
   galera add dinheiro - sponsor-me
 
-6. Pagar para cadastrar nova empresa.
+7. Deletar empresas que ainda não possuem pedidos.
 
-7. Crud novos picos.
+6. Crud novos picos (pagando?).
+
+8. Pagar para cadastrar nova empresa.
 
 
 
@@ -358,3 +356,32 @@ https://stackblitz.com/edit/simple-dynamic-form-builder-example?file=src%2Fapp%2
 
 FormGroup 
 https://stackblitz.com/edit/simple-dynamic-form-builder-example?file=src%2Fapp%2Fapp.component.ts
+
+
+
+****************************************
+
+
+/*
+
+SELECT *, 
+    SQRT(
+        POW((69.1 * (registro.tx_latitude - -16.2514778)) , 2 ) + POW((53 * (registro.tx_longitude - -47.917755799999995)), 2)) AS distance 
+FROM endereco registro ORDER BY distance ASC LIMIT 5
+
+/*
+SELECT *, SQRT(POW((69.1 * (locations.latitude - -25.428356)) , 2 ) + POW((53 * (locations.longitude - -49.273252          )), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
+SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 * (locations.longitude - -47.917755799999995)), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
+*/
+
+
+/*
+  public function get($id)
+  {
+    $sql = new Sql();
+    $results = $sql->select("SELECT * FROM produtos WHERE id = :id", [
+      ':id'=>$cdUsuario
+    ]);
+    $this->setData($results[0]);
+  }
+*/

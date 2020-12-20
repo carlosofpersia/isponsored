@@ -28,6 +28,7 @@ class Produtos extends Model {
                                             produto.vl_produto,
                                             produto.vl_promocional,
                                             produto.vl_frete,
+                                            produto.vl_entrada_minima,
                                             produto.nu_estoque,
                                             produto.is_destaque,
                                             produto.nu_largura,
@@ -120,6 +121,7 @@ class Produtos extends Model {
                                           , vl_produto
                                           , vl_promocional
                                           , vl_frete
+                                          , vl_entrada_minima
                                           , nu_largura
                                           , nu_altura
                                           , nu_comprimento
@@ -141,6 +143,7 @@ class Produtos extends Model {
                                           , :vl_produto
                                           , :vl_promocional
                                           , :vl_frete
+                                          , :vl_entrada_minima
                                           , :nu_largura
                                           , :nu_altura
                                           , :nu_comprimento
@@ -163,6 +166,7 @@ class Produtos extends Model {
                         , ':vl_produto'             => $arrProduto['vlProduto']
                         , ':vl_promocional'         => $arrProduto['vlPromocional']
                         , ':vl_frete'               => $arrProduto['vlFrete']
+                        , ':vl_entrada_minima'      => $arrProduto['vlEntradaMinima']
                         , ':nu_largura'             => 0
                         , ':nu_altura'              => 0
                         , ':nu_comprimento'         => 0
@@ -229,6 +233,7 @@ class Produtos extends Model {
                                         , vl_produto = :vlProduto
                                         , vl_promocional = :vlPromocional
                                         , vl_frete = :vlFrete
+                                        , vl_entrada_minima = :vlEntradaMinima
                                         , nu_largura = :nuLargura
                                         , nu_altura = :nuAltura
                                         , nu_comprimento = :nuComprimento
@@ -259,6 +264,7 @@ class Produtos extends Model {
                     , ':vlProduto' => (float) $objProduto->vlProduto
                     , ':vlPromocional' => (float) $objProduto->vlPromocional
                     , ':vlFrete' => (float) $objProduto->vlFrete
+                    , ':vlEntradaMinima' => (float) $objProduto->vlEntradaMinima
                 ]);
 
         } catch (\Exception $ex) {

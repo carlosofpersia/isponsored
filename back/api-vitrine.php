@@ -6,6 +6,11 @@
  * 
  * 
  */
+
+use \Essencials\PagSeguro\Config;
+use \Slim\Http\Request as Request;
+use \Slim\Http\Response as Response;
+
 use \Essencials\Model\Empresa;
 use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
@@ -29,6 +34,7 @@ class ApiVitrine {
             'vlProduto' => (float) ($arr["vl_produto"] ? $arr["vl_produto"] : 0.0),
             'vlPromocional' => (float) ($arr["vl_promocional"] ? $arr["vl_promocional"] : 0.0),
             'vlFrete' => (float) ($arr["vl_frete"] ? $arr["vl_frete"] : 0.0),
+            'vlEntradaMinima' => (int) $arr["vl_entrada_minima"],
             'nuEstoque' => $arr["nu_estoque"],
             'isDestaque' => $arr["is_destaque"] == 1 ? true : false,
             'isAtivo' => $arr["is_ativo"] == 1 ? true : false,
@@ -244,8 +250,6 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
             }, $imagens);
             $arrProdutos[$key]['arrImagem'] = $arrImagens[$cdProduto];
         }
-
-        
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
@@ -253,75 +257,131 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
 });
 
 /**
- * https://luzicity.com.br/app-sponsored/vitrine/list-produtos/pagina/2
- * 
+ * Salvar pedido.
+ * @link https://luzicity.com.br/app-sponsored/vitrine/new/user/14
  */
-$app->get('/vitrine/list-produtos/pagina/{numPagina}', function($request, $response, $params) use ($app) {
+$app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) use ($app) {
+
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
     try {
-        
-        
-        //Note: For FTP Link user: softcobra pass: softcobra.com
+        $cdUser = null;
+        if (isset($args['cdUser'])) {
+            $cdUser = (int) $args['cdUser'];
+        }
 
-
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+        $data = [];
         
-        $dataEncode = base64_decode("U2FsdGVkX19+tBZPaBYJnyNm9Avcg1bQre0Gjtfeey+V+xp+KQJWncXy3Mb2FmSp"); 
-        
-        var_dump($dataEncode);
-        exit();
+        $pedido = new stdClass();
+        $pedido->cdPedidoFormaCompra = 1;
+        $pedido->cdUsuarioSolicitante = $cdUser;
+        $pedido->cdEmpresa = $objData->cdEmpresa;
+        $pedido->vlTotalCompra = $objData->vlTotalProduto;
+        $pedido->vlTotalFrete = $objData->vlTotalFrete;
+        $cdPedido = (int) $objPedido->savePedido($pedido);
+        $data['pedido'] = $cdPedido;
 
-        $a = base64_decode("aHR0cDovL2Nsa3ouYmUvVWp0ZHoyTA==");
-        var_dump($a);
-        $b = explode('.', $a);
-        var_dump($b);
-        exit();
-        
+        foreach ( $objData->formComprar as $arrProduto ) {
+            $produto = new stdClass();
+            $produto->cdPedido = $cdPedido;
+            $produto->cdProduto = (int) $arrProduto['cdProduto'];
+            $vlProduto = ( array_key_exists('vlPromocional', $arrProduto) 
+                    && $arrProduto['vlPromocional'] > 0) 
+                    ? $arrProduto['vlPromocional'] : $arrProduto['vlProduto'];
+            $produto->vlProduto = $vlProduto;
+            $produto->vlFrete = $arrProduto['vlFrete'];
+            $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
+            $data['pedidoProduto'][] = $cdPedidoProduto;
+        }
 
-        //$d = "https://ws.sandbox.pagseguro.uol.com.br/v3/transactions/13503E2EF750F750589FF4F73F97837C2E98?email=carloseduardophp%40gmail.com&token=33F14C8920584CB89114D64FD73F1344";
-        //$e = preg_replace("/(%40)/", '@', $d);
-        
-var_dump($d);
-var_dump($e);
-exit();
-                
-        //WALLET.1581476036.14
-
-        $hash = base64_decode("V0FMTEVULjE1ODE0NzYwMzYuMTQ=");
-
-        $arr = explode('.', $hash);
-        
-        $data = date("d/m/Y h:i:s", $arr[1]);
-
-        var_dump($data);
-        exit();
-        
-        $data = "4F76980D-F430-437D-B088-D56ABAC93AAF"; 
-
-        var_dump(preg_replace("/[-]/", '', $data));
-        exit();
-        
-//        
-
-//        
-        $numPagina = (int) $params['numPagina'];
-        $produtos = Produtos::listAll($numPagina);
-        $arrProdutos = array_map(function($arr) use ($numPagina) {
-            return ApiVitrine::arrProdutos($arr);
-        }, $produtos);
-        echo json_encode($arrProdutos);
-    } catch (Exception $ex) {
-        echo json_encode("Exception: " . $ex->getMessage());
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => [$objData, $data],
+            'environment' => Config::getEnvironment(),
+            'message' => 'Pedido gerado, finalize a compra em meus pedidos.'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 
+/**
+ * Salvar pedido.
+ * @link https://luzicity.com.br/app-sponsored/vitrine/new/user/14
+ */
+$app->post('/vitrine/gerar-sponsor-me/user/{cdUser}', function($req, $res, $args) use ($app) {
 
-/*
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
+    try {
+        $cdUser = null;
+        if (isset($args['cdUser'])) {
+            $cdUser = (int) $args['cdUser'];
+        }
 
-SELECT *, 
-		SQRT(
-        POW((69.1 * (registro.tx_latitude - -16.2514778)) , 2 ) + POW((53 * (registro.tx_longitude - -47.917755799999995)), 2)) AS distance 
-FROM endereco registro ORDER BY distance ASC LIMIT 5
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+        
+        if( $objData->isTermoAceite !== true ) {
+            throw new Exception('Necessário ler, entender e aceitar os termos do contrato.');
+        }
 
-/*
-SELECT *, SQRT(POW((69.1 * (locations.latitude - -25.428356)) , 2 ) + POW((53 * (locations.longitude - -49.273252          )), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
-SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 * (locations.longitude - -47.917755799999995)), 2)) AS distance FROM locations ORDER BY distance ASC LIMIT 5
-*/
+        $data = [];
+
+        $pedido = new stdClass();
+        $pedido->cdPedidoFormaCompra = 2;
+        $pedido->cdUsuarioSolicitante = $cdUser;
+        $pedido->cdEmpresa = $objData->cdEmpresa;
+        $pedido->vlTotalCompra = $objData->vlTotalProduto;
+        $pedido->vlTotalFrete = $objData->vlTotalFrete;
+        $pedido->isTermoAceite = $objData->isTermoAceite;
+        $cdPedido = (int) $objPedido->savePedido($pedido);
+        $data['pedido'] = $cdPedido;
+  
+        foreach ( $objData->formComprar as $arrProduto ) {
+            $produto = new stdClass();
+            $produto->cdPedido = $cdPedido;
+            $produto->cdProduto = (int) $arrProduto['cdProduto'];
+            $vlProduto = ( array_key_exists('vlPromocional', $arrProduto) 
+                    && $arrProduto['vlPromocional'] > 0) 
+                    ? $arrProduto['vlPromocional'] : $arrProduto['vlProduto'];
+
+            $produto->vlProduto = (float) $vlProduto;
+            $produto->vlFrete = (float) $arrProduto['vlFrete'];
+
+            $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
+            $data['pedidoProduto'][] = $cdPedidoProduto;
+        }
+
+        if( $objData->vlEntrada > 0 ) {
+            $sponsorMe = new stdClass();
+            $sponsorMe->cdPedido = $cdPedido;
+            $sponsorMe->cdUsuarioPatrocinador = $cdUser;
+            $sponsorMe->vlSponsorMe = $objData->vlEntrada;
+            $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($sponsorMe);
+            $data['pedidoCarteiraFinanceira'][] = $cdPedidoCarteiraFinanceira;
+        }
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => [$objData, $data, $objData->isTermoAceite, $objData->vlEntrada],
+            'environment' => Config::getEnvironment(),
+            'message' => 'Sponsor-ME gerado com sucesso. Faça sua campanha, adicione um perfil legal para ser patrocinado.'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});

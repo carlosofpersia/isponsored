@@ -131,6 +131,7 @@ export class AlterarPage implements OnInit {
     objProduto.vlProduto.key = UtilsService.getBrToEn(this.produto.vlProduto.value);
     objProduto.vlPromocional.key = UtilsService.getBrToEn(this.produto.vlPromocional.value);
     objProduto.vlFrete.key = UtilsService.getBrToEn(this.produto.vlFrete.value);
+    objProduto.vlEntradaMinima = this.produto.vlEntradaMinima;
     let data: any = {
       cdEmpresa: this.empresasService.params.detail.cdEmpresa,
       cdUsuario: this.passIdService.getPassId().cdUsuario,

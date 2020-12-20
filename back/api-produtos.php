@@ -108,6 +108,7 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->vlProduto = $objData->produto['vlProduto']['key'];
         $objProduto->vlPromocional = $objData->produto['vlPromocional']['key'];
         $objProduto->vlFrete = $objData->produto['vlFrete']['key'];
+        $objProduto->vlEntradaMinima = $objData->produto['vlEntradaMinima'];
 
         $produtos->getBegin();
 

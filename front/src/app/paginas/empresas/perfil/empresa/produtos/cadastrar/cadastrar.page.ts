@@ -89,6 +89,7 @@ export class CadastrarPage implements OnInit {
     this.produto.vlProduto = UtilsService.getBrToEn(this.produto.vlProduto);
     this.produto.vlPromocional = UtilsService.getBrToEn(this.produto.vlPromocional);
     this.produto.vlFrete = UtilsService.getBrToEn(this.produto.vlFrete);
+    this.produto.vlEntradaMinima = this.produto.vlEntradaMinima;
 
     let data: any = {
       cdEmpresa: this.empresasService.params.detail.cdEmpresa,

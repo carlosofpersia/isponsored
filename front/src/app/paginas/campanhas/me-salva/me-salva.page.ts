@@ -11,8 +11,6 @@ import { map } from 'rxjs/operators';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
 
-import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
-
 @Component({
   selector: 'app-me-salva',
   templateUrl: './me-salva.page.html',
@@ -20,10 +18,13 @@ import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 })
 export class MeSalvaPage implements OnInit {
 
+  pedido: any = {};
   listPedidos: any[];
   pedidosLength: number;
   listProdutos: any[];
   produtosLength: number;
+  listPatrocinadores: any[];
+  patrocinadoresLength: number;
 
   transfereFundos: {
     vlCaixa: any,
@@ -32,7 +33,6 @@ export class MeSalvaPage implements OnInit {
   };
 
   constructor(
-    private http: HttpClient,
     private navController: NavController,
     private campanhasService: CampanhasService,
     private modalController: ModalController,
@@ -40,7 +40,8 @@ export class MeSalvaPage implements OnInit {
     private pagSeguroService: PagSeguroService
   ) {
 
-    console.log('MeSalvaPage.constructor.andamento.pedido' + this.pagSeguroService.vlSaldoLiquido);
+    console.log('MeSalvaPage.constructor.andamento.pedido');
+    console.log(this.pagSeguroService);
     this.transfereFundos = {
       vlCaixa: '0,00',
       vlPatrocinar: '0,00',
@@ -60,26 +61,35 @@ export class MeSalvaPage implements OnInit {
   public getPedidos() {
 
     /*
-    */
     if (this.campanhasService.isReturnSuccess) {
       const params: any[] = this.setParams(this.campanhasService.params.listPedidos);
       this.listPedidos = params;
       this.pedidosLength = params.length;
     } else {
+      */
 
-      this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-      const cdUsuario = this.passIdService.getPassId().cdUsuario;
-      const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/list-pedidos.php?cdUsuario=' + cdUsuario;
-      console.info(url);
-      this.campanhasService.http.get(url).subscribe((listDados: any) => {
+    this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
+    const cdUsuario = this.passIdService.getPassId().cdUsuario;
+    const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/me-salva/cd-usuario/' + cdUsuario;
+    console.info(url);
+    this.campanhasService.http.get(url).subscribe((data: any) => {
 
-        this.campanhasService.urlService.fecharLoding();
-        console.log(listDados);
-        this.listPedidos = this.setParams(listDados);
-        this.pedidosLength = listDados.length;
-        
-      });
-    }
+      console.log(data);
+
+      if(data.success == true) {
+
+      } else {
+
+      }
+      this.campanhasService.urlService.fecharLoding();
+    }, (error: any) => {
+      this.campanhasService.urlService.fecharLoding();
+      this.campanhasService.urlService.presentAlert('Error!', error.message);
+      console.error(error);
+    }, () => {
+      console.error('fim!');
+    });
+    // }
   }
 
   public onListProdutos(pedido) {
@@ -89,21 +99,21 @@ export class MeSalvaPage implements OnInit {
     const cdPedido = pedido.cdPedido;
     const cdEmpresa = pedido.cdEmpresa;
     const url: string = this.campanhasService.urlService.getUrl() +
-    'pedidos/list-produtos.php?cdEmpresa=' +
-    cdEmpresa + '&cdPedido=' + cdPedido;
+      'pedidos/list-produtos.php?cdEmpresa=' +
+      cdEmpresa + '&cdPedido=' + cdPedido;
 
     this.campanhasService.http.get(url).subscribe((listDados: any) => {
 
-          this.campanhasService.urlService.fecharLoding();
-          this.listProdutos = listDados;
-          this.produtosLength = listDados.length;
-          if (listDados.length > 0) {
-            this.presentModalProdutos(listDados);
-          } else {
-            return this.campanhasService.urlService.presentAlert('Atenção!',
-            'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
-          }
-        });
+      this.campanhasService.urlService.fecharLoding();
+      this.listProdutos = listDados;
+      this.produtosLength = listDados.length;
+      if (listDados.length > 0) {
+        this.presentModalProdutos(listDados);
+      } else {
+        return this.campanhasService.urlService.presentAlert('Atenção!',
+          'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
+      }
+    });
   }
 
   async onDelete(cdPedido) {
@@ -133,6 +143,7 @@ export class MeSalvaPage implements OnInit {
       }
     });
   }
+
 
   async onRecebido(pedido) {
     const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');

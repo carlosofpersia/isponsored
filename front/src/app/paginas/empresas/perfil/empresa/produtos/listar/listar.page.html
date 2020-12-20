@@ -68,6 +68,14 @@
               </ion-text>
             </li>
           </ul>
+          <ul *ngIf="produto.vlEntradaMinima > 0">
+            <li class="firstLi">Entrada Sponsor-ME:</li>
+            <li>
+              <ion-text color="primary">
+                R$ {{produto.vlEntradaMinima}}
+              </ion-text>
+            </li>
+          </ul>
           <ul>
             <li class="firstLi" title="Pedido Forma Compra - Tipo de Venda - Campanha, Venda direta">Forma:</li>
             <li>

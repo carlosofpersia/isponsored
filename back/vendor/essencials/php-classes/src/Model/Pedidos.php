@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace Essencials\Model;
 
@@ -7,113 +7,222 @@ use \Essencials\Model;
 
 class Pedidos extends Model {
 
-	public static function listAll()
-	{
-            $sql = new Sql();
-            $results = $sql->select(" SELECT pedidos.id as id_pedido
-                                           , id_usuario_solicitante
-                                           , usuario.no_nome
-                                           , imagem.tx_path
-                                           , id_usuario_recebido
-                                           , dt_recebido
-                                           , tx_justificativa
-                                           , pedidos.dt_datetime
-                                        FROM pedidos
-                                  INNER JOIN usuario ON usuario.id = id_usuario_solicitante
-                                  INNER JOIN imagem ON imagem.id = usuario.id_imagem
-                                       WHERE pedidos.is_ativo = true
-                                  ", []);
-            return $results;
-	}
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
 
-	public static function listByUsuario(int $cdUsuario)
-	{
-            $sql = new Sql();
-            $results = $sql->select(" SELECT pedidos.id as id_pedido
-                                           , id_usuario_solicitante
-                                           , usuario.no_nome
-                                           , imagem.tx_path
-                                           , id_usuario_recebido
-                                           , dt_recebido
-                                           , tx_justificativa
-                                           , pedidos.dt_datetime
-                                        FROM pedidos
-                                  INNER JOIN usuario ON usuario.id = id_usuario_solicitante
-                                  INNER JOIN imagem ON imagem.id = usuario.id_imagem
-                                       WHERE pedidos.is_ativo = true
-                                       AND pedidos.id_usuario_solicitante = :cdUsuario
-                                  ", [':cdUsuario'=>$cdUsuario]);
-            return $results;
-	}
+    private $_sql;
 
-	public static function hasPedido(int $cdUsuario)
-	{
-            $sql = new Sql();
-            $results = $sql->select("
-                                      SELECT CASE WHEN COUNT(pedidos.id) > 0 
-                                                  THEN COUNT(pedidos.id) 
-                                                  ELSE 0 
-                                                   END AS has_pedido 
-                                        FROM pedidos
-                                  INNER JOIN status on id_status = status.id
-                                       WHERE pedidos.is_ativo = true
-                                         AND status.cd_status != 3
-                                         AND pedidos.id_usuario_solicitante = :cdUsuario
-                                  ", [':cdUsuario'=>$cdUsuario]);
-            return $results;
-	}
+    public function __construct($sql = null) {
+        $this->_sql = new Sql();
+    }
 
-	public static function listProdutos( int $cdPedido )
-	{
-            $sql = new Sql();
-            $results = $sql->select("SELECT id_pedido
-                                          , id_produto
-                                          , produto.no_produto
-                                          , pedido.vl_produto
-                                          , pedido.vl_frete
-                                          , pedido.dt_datetime
-                                       FROM pedido_produtos pedido
-                                 INNER JOIN produto ON produto.id = id_produto
-                                      WHERE pedido.id_pedido = :cdPedido
-                                      ", [':cdPedido'=>$cdPedido]);
-            return $results;
-        }
-	
+    public static function listAll() {
+        $sql = new Sql();
+        $results = $sql->select(" SELECT pedidos.id as id_pedido
+                                       , id_usuario_solicitante
+                                       , usuario.no_nome
+                                       , imagem.tx_path
+                                       , id_usuario_recebido
+                                       , dt_recebido
+                                       , tx_justificativa
+                                       , pedidos.dt_datetime
+                                    FROM pedidos
+                              INNER JOIN usuario ON usuario.id = id_usuario_solicitante
+                              INNER JOIN imagem ON imagem.id = usuario.id_imagem
+                                   WHERE pedidos.is_ativo = true
+                              ", []);
+        return $results;
+    }
 
-	public static function listPatrocinadores( int $cdPedido )
-	{
-            $sql = new Sql();
-            $results = $sql->select("SELECT id_pedido
-                                          , id_usuario_patrocinador
-                                          , usuario.no_nome
-                                          , imagem.tx_path
-                                          , vl_patrocinio
-                                          , patrocinadores.dt_datetime
-                                       FROM pedido_patrocinadores patrocinadores
-                                 INNER JOIN usuario ON usuario.id = id_usuario_patrocinador
-                            LEFT OUTER JOIN imagem ON imagem.id = usuario.id_imagem
-                                      WHERE patrocinadores.id_pedido = :cdPedido
-                                         ", [':cdPedido'=>$cdPedido]);
-            return $results;
-        }
-	
-        
-        
+    public function listByUsuario(int $cdUsuario, int $cdPedidoFormaCompra) {
+        $query = " WITH total_patrocinado AS ( 
+            SELECT id_pedido
+                 , SUM(vl_sponsor_me) vl_total_patrocinado
+              FROM pedido_carteira_financeira 
+            ) SELECT pedidos.id as id_pedido
+                   , pedidos.id_pedido_forma_compra as id_forma_compra
+                   , pedido_forma_compra.no_forma_compra
+                   , pedidos.id_usuario_solicitante
+                   , usuario_solicitante.no_nome as no_usuario_solicitante
+                   , img.tx_path
+                   , pedidos.id_empresa
+                   , pedidos.vl_total_compra
+                   , pedidos.vl_total_frete
+                   , total_patrocinado.vl_total_patrocinado
+                   , CAST(((total_patrocinado.vl_total_patrocinado * 100) / (pedidos.vl_total_compra + pedidos.vl_total_frete) ) as DECIMAL(10,2)) as nu_percente_total_patrocinado
+                   , pedidos.is_ativo
+                   , pedidos.dt_datetime
+                   , pedidos.id_usuario_recebido
+                   , usuario_recebido.no_nome as no_usuario_recebido
+                   , pedidos.dt_recebido
+                   , pedidos.tx_justificativa
+                FROM pedidos 
+          INNER JOIN pedido_forma_compra ON pedido_forma_compra.id = pedidos.id_pedido_forma_compra
+          INNER JOIN usuario usuario_solicitante ON usuario_solicitante.id = pedidos.id_usuario_solicitante
+     LEFT OUTER JOIN total_patrocinado on total_patrocinado.id_pedido = pedidos.id
+     LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
+     LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usuario_solicitante.id
+     LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+               WHERE 1 = 1 
+                 AND pedidos.id_usuario_solicitante = :cdUsuario
+                 AND pedidos.id_pedido_forma_compra = :cdPedidoFormaCompra
+                 AND pedidos.is_ativo = true
+            ORDER BY pedidos.id DESC; ";
 
-        
-        
-        
+        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario
+                                       , ':cdPedidoFormaCompra' => $cdPedidoFormaCompra]);
+        return $results;
+    }
 
-/*
-	public function get($id)
-	{
-		$sql = new Sql();
-		$results = $sql->select("SELECT * FROM produtos WHERE id = :id", [
-			':id'=>$cdUsuario
-		]);
-		$this->setData($results[0]);
-	}
-*/
+    public static function hasPedido(int $cdUsuario) {
+        $sql = new Sql();
+        $results = $sql->select("
+                                  SELECT CASE WHEN COUNT(pedidos.id) > 0 
+                                              THEN COUNT(pedidos.id) 
+                                              ELSE 0 
+                                               END AS has_pedido 
+                                    FROM pedidos
+                              INNER JOIN status on id_status = status.id
+                                   WHERE pedidos.is_ativo = true
+                                     AND status.cd_status != 3
+                                     AND pedidos.id_usuario_solicitante = :cdUsuario
+                              ", [':cdUsuario' => $cdUsuario]);
+        return $results;
+    }
 
+    public function listProdutos(int $cdPedido) {
+        $query = " SELECT pedido_produtos.id as id_pedido_produtos
+                        , pedido_produtos.id_pedido
+                        , pedido_produtos.id_produto
+                        , pedido_produtos.vl_produto
+                        , pedido_produtos.vl_frete
+                        , produto.nu_codigo
+                        , produto.no_produto
+                        , produto.ds_produto
+                        , produto.nu_estoque
+                     FROM pedido_produtos
+               INNER JOIN produto ON produto.id = pedido_produtos.id_produto
+                    WHERE pedido_produtos.id_pedido = :cdPedido
+                 ORDER BY pedido_produtos.vl_produto DESC; ";
+
+        $results = $this->_sql->select($query, [':cdPedido' => $cdPedido]);
+        return $results;
+    }
+
+    public function listPatrocinadores(int $cdPedido) {
+        $query = " SELECT carteira.id AS id_pedido_carteira_financeira
+                        , usu.id as id_usuario
+                        , usu.no_nome
+                        , carteira.vl_sponsor_me
+                        , img.id as id_imagem
+                        , img.tx_path
+                     FROM pedido_carteira_financeira carteira
+               INNER JOIN usuario usu ON carteira.id_usuario_patrocinador = usu.id
+          LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usu.id
+          LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+                    WHERE carteira.id_pedido = :cdPedido;";
+
+        $results = $this->_sql->select($query, [':cdPedido' => $cdPedido]);
+        return $results;
+    }
+
+    public function savePedido($data) {
+        $query = " INSERT INTO pedidos ( id_pedido_forma_compra
+                                       , id_usuario_solicitante
+                                       , vl_total_compra
+                                       , vl_total_frete
+                                       , id_empresa
+                                       , is_termo_aceite
+                                       , is_ativo
+                                       , dt_datetime
+                                    ) values (
+                                         :cdPedidoFormaCompra
+                                       , :cdUsuarioSolicitante
+                                       , :vlTotalCompra
+                                       , :vlTotalFrete
+                                       , :cdEmpresa
+                                       , :isTermoAceite
+                                       , 1
+                                       , CURRENT_TIMESTAMP()); ";
+
+        $cdPedido = (int) $this->_sql->insert($query, [
+                    ':cdPedidoFormaCompra' => $data->cdPedidoFormaCompra
+                    , ':cdUsuarioSolicitante' => $data->cdUsuarioSolicitante
+                    , ':vlTotalCompra' => $data->vlTotalCompra
+                    , ':vlTotalFrete' => $data->vlTotalFrete
+                    , ':cdEmpresa' => $data->cdEmpresa
+                    , ':isTermoAceite' => $data->isTermoAceite
+        ]);
+        return $cdPedido;
+    }
+
+    public function savePedidoProdutos($data) {
+        $query = " INSERT INTO pedido_produtos ( id_pedido
+                                               , id_produto
+                                               , vl_produto
+                                               , vl_frete
+                                               , dt_datetime
+                                      ) values (
+                                               :cdPedido
+                                             , :cdProduto
+                                             , :vlProduto
+                                             , :vlFrete
+                                             , CURRENT_TIMESTAMP()); ";
+
+        $cdPedidoProduto = $this->_sql->insert($query, [
+            ':cdPedido' => $data->cdPedido
+            , ':cdProduto' => $data->cdProduto
+            , ':vlProduto' => $data->vlProduto
+            , ':vlFrete' => $data->vlFrete
+        ]);
+        return $cdPedidoProduto;
+    }
+
+    public function savePedidoCarteiraFinanceira($data) {
+        $query = " INSERT INTO pedido_carteira_financeira ( id_pedido
+                                                          , id_usuario_patrocinador
+                                                          , vl_sponsor_me
+                                                          , dt_datetime
+                                      ) values (
+                                               :cdPedido
+                                             , :cdUsuarioPatrocinador
+                                             , :vlSponsorMe
+                                             , CURRENT_TIMESTAMP()); ";
+
+        $cdPedidoProduto = $this->_sql->insert($query, [
+            ':cdPedido' => $data->cdPedido
+            , ':cdUsuarioPatrocinador' => $data->cdUsuarioPatrocinador
+            , ':vlSponsorMe' => $data->vlSponsorMe
+        ]);
+
+        return $cdPedidoProduto;
+    }
+
+    public function updatePedidoRecebido($data) {
+        $query = " UPDATE pedidos SET id_usuario_recebido = :cdUsuario
+                                    , dt_recebido = CURRENT_TIMESTAMP()
+                                    , tx_justificativa = :txJustificativa
+                                WHERE id = :cdPedido";
+
+        $this->_sql->query($query, [':cdPedido' => (int) $data->cdPedido
+            , ':cdUsuario' => (int) $data->cdUsuario
+            , ':txJustificativa' => $data->txJustificativa]);
+    }
+
+    public function getBegin() {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit() {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback() {
+        return $this->_sql->rollback();
+    }
+
+    public function getSqlTransaction() {
+        return $this->_sql;
+    }
 
 }

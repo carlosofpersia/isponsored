@@ -45,7 +45,7 @@ export class ComprarPage implements OnInit {
   public imgSemFoto: string = '../../assets/icon/ionic.png';
   public urlImagemEmpresa = this.lojaService.urlService.getUrl();
 
-  @ViewChild('sliderImage', {static: true}) sliderImage: any;
+  @ViewChild('sliderImage', { static: true }) sliderImage: any;
   public slideOpts = {
     initialSlide: 1,
     speed: 400
@@ -331,64 +331,39 @@ export class ComprarPage implements OnInit {
 
     const urlService = this.lojaService.urlService;
     const navController = this.navController;
-    setTimeout(() => {
-      (urlService).presentAlert('Sucesso!', 'Visualizar pedido.');
-      return (navController).navigateRoot('carrinho-compras');
-    }, 1000);
 
-    /*
-        let data: any;
-        data = (JSON.parse(JSON.stringify(this.params)));
-        data.produtos = (JSON.parse(JSON.stringify(this.listProdutos)));
-        data.produtos.map(
-          obj => {
-            delete obj.codigo
-            delete obj.codigo_barras,
-              delete obj.descricao,
-              delete obj.imagem,
-              delete obj.ncm,
-              delete obj.nome,
-              delete obj.resumo,
-              delete obj.situacao,
-              delete obj.valor
-          }
-        );
-        console.log(data);
-        let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
-        console.log(cdUsuario);
-        const url: string = this.campanhasService.urlService.getUrl() + 'vitrine/save-novo.php?cdUsuario=' + cdUsuario;
-        console.log(url);
-        console.log(JSON.stringify(data));
-        //new Promise((resolve, reject) => {
-        this.campanhasService.http.post(url, JSON.stringify(data)).subscribe((result: any) => {
-          console.log('sucesso!');
-          console.log(result.json());
+    let data: any = {};
+    data = this.lojaService.params.pedido;
 
-          const success = result.json();
+    data.vlTotalProduto = parseFloat((UtilsService.getBrToEn(data.vlTotalProduto)).toString());
+    data.vlTotalFrete = parseFloat((UtilsService.getBrToEn(data.vlTotalFrete)).toString());
 
-          console.log(success.list[0].cdPedido);
+    data.cdEmpresa = this.params.empresa.cdEmpresa;
+    data.cdUsuario = this.passIdService.getPassId().cdUsuario;
+    console.log(data);
 
-          this.campanhasService.params = this.params;
-          this.campanhasService.isReturnSuccess = true;
-          this.campanhasService.params.listPedidos = success.list;
+    urlService.exibirLoading('Carregando...');
 
-          this.campanhasService.urlService.presentAlert('Sucesso!', success.message);
-          return this.navController.navigateRoot('home');
+    const url: string = urlService.getUrl() + 'vitrine/gerar-pedido/user/' + data.cdUsuario;
+    console.log(url);
 
-          //resolve(result.json());
-        },
-          (error) => {
-            console.log('error!');
-            console.log(error.json());
-            const success = error.json();
-            this.campanhasService.urlService.presentAlert('Error!', success.message);
-            //reject(error.json());
-          });
-        //});
-        //return this.navController.navigateForward('home');
-        */
+    this.lojaService.http.post(url, data).subscribe((result: any) => {
+      console.log(result);
+      if (result.success) {
+        urlService.presentAlert('Success!', result.message);
+        navController.navigateForward('/campanhas-tabs/meus-pedidos');
+      } else {
+        urlService.presentAlert('Atention!', result.message);
+      }
+      urlService.fecharLoding();
+    }, (error: any) => {
+      urlService.fecharLoding();
+      urlService.presentAlert('Error!', error.message);
+      console.error(error);
+    }, () => {
+      console.error('fim!');
+    });
   }
-
 
   private onCoordinatesCurrentPosition() {
     console.info('onCurrentPosition');
@@ -399,7 +374,7 @@ export class ComprarPage implements OnInit {
 
   public onSponsorme(produto: any) {
 
-    this.lojaService.params.produto = produto;
+    this.lojaService.params.pedido.formComprar = [produto];
     return this.navController.navigateRoot('sponsorme');
   }
 

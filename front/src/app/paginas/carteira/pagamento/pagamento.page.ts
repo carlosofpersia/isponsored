@@ -178,6 +178,7 @@ export class PagamentoPage implements AfterViewInit {
    * botao confirmar
    */
   async onDoCheckout() {
+    console.log('onDoCheckout');
 
     this.loadings.disabledBtnCheckout = true;
 
@@ -204,6 +205,7 @@ export class PagamentoPage implements AfterViewInit {
 
       const pagSeguro = await this.getCreateCardToken();
       if (pagSeguro === false) {
+        console.log('await this.getCreateCardToken == false');
         return;
       }
       this.loadings.isBtnPagar = true;

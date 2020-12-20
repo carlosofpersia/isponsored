@@ -41,9 +41,10 @@
     <ion-card-content>
 
       <ion-item style="margin-top: 1em;">
-        <ion-icon slot="start" name="cart"></ion-icon>
+        <ion-icon slot="start" name="gift"></ion-icon>
         <ion-label>Lojas / Ofertas</ion-label>
-        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onVitrineLoja()" fill="outline">
+        <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onVitrineLoja()"
+          fill="outline">
           <ion-icon name="eye"></ion-icon>
         </ion-button>
       </ion-item>
@@ -51,13 +52,15 @@
       <ion-item style="margin-top: 1em;">
         <ion-icon slot="start" name="cash"></ion-icon>
         <ion-label>Saldo</ion-label>
-        <ion-badge color="tertiary" slot="end" (click)="onListVlTotalStatus()">R$ {{pagSeguro.vlSaldoLiquido}}</ion-badge>
+        <ion-badge color="tertiary" slot="end" (click)="onListVlTotalStatus()">R$ {{pagSeguro.vlSaldoLiquido}}
+        </ion-badge>
       </ion-item>
 
       <ion-item style="margin-top: 1em;">
         <ion-icon slot="start" name="wallet-outline"></ion-icon>
         <ion-label>Carteira</ion-label>
-        <ion-button slot="end" style="margin: 0px;margin-left: 1em;padding: 0px; cursor: pointer;" (click)="onAddFundos()" fill="outline">
+        <ion-button slot="end" style="margin: 0px;margin-left: 1em;padding: 0px; cursor: pointer;"
+          (click)="onAddFundos()" fill="outline">
           <ion-icon name="eye"></ion-icon>
         </ion-button>
       </ion-item>
@@ -70,18 +73,19 @@
   <ion-card>
     <ion-card-header style="padding-bottom:2px;padding-top:10px;">
       <ion-item>
-        <ion-icon slot="start" name="gift"></ion-icon>
+        <ion-icon slot="start" name="cart"></ion-icon>
         <ion-label>Carrinho</ion-label>
         <!--ion-icon name="contact"></ion-icon-->
       </ion-item>
     </ion-card-header>
-    
+
     <ion-card-content>
 
       <ion-item>
         <ion-badge slot="start" color="warning"> 8 </ion-badge>
         <ion-label>Salva Nóix</ion-label>
-        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()" fill="outline">
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onSalvaNoix()"
+          fill="outline">
           <ion-icon color="secondary" name="eye"></ion-icon>
         </ion-button>
       </ion-item>
@@ -96,7 +100,8 @@
       <ion-item>
         <ion-badge slot="start" color="success"> 3 </ion-badge>
         <ion-label>Me Salva</ion-label>
-        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()" fill="outline">
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeSalva()"
+          fill="outline">
           <ion-icon color="secondary" name="eye"></ion-icon>
         </ion-button>
       </ion-item>
@@ -110,7 +115,8 @@
       <ion-item>
         <ion-badge slot="start" color="warning"> 2 </ion-badge>
         <ion-label>Meus pedidos</ion-label>
-        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeusPedidos()" fill="outline">
+        <ion-button color="secondary" style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onMeusPedidos()"
+          fill="outline">
           <ion-icon color="secondary" name="eye"></ion-icon>
         </ion-button>
       </ion-item>

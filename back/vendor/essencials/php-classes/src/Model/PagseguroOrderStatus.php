@@ -17,7 +17,7 @@ class PagseguroOrderStatus extends Model {
 
     const TIPO_GASTO_RECEITA = 1;
     const TIPO_GASTO_DESPESA = 2;
-
+    
     public static function getListStatusByUsuario($cdUsuario)
     {
         $query = "WITH tbl_status AS (SELECT MAX(dt_datetime) AS dt_datetime, tx_reference
@@ -59,7 +59,9 @@ class PagseguroOrderStatus extends Model {
         return $results;
     }
     
-    const QUERY_VALOR_SALDO = " WITH tbl_status AS ( SELECT MAX(dt_datetime) AS dt_datetime
+    public static function getValorTotalByUsuario($cdUsuario)
+    {
+        $query = " WITH tbl_status AS ( SELECT MAX(dt_datetime) AS dt_datetime
                                              , tx_reference
                                           FROM pagseguro_order_status 
                                          WHERE id_usuario = :cdUsuario
@@ -79,10 +81,6 @@ class PagseguroOrderStatus extends Model {
                 INNER JOIN tbl_status tblStt ON (tblStt.tx_reference = stt.tx_reference AND tblStt.dt_datetime = stt.dt_datetime)
                      WHERE valor.id_usuario = :cdUsuario
                        AND stt.id_pagseguro_status = " . PagseguroOrderStatus::STATUS_PAGA;
-    
-    public static function getValorTotalByUsuario($cdUsuario)
-    {
-        $query = SELF::QUERY_VALOR_SALDO;
 
         $sql = new Sql();
         $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);

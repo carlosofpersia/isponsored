@@ -132,7 +132,7 @@
 
               <ion-col style="padding: 0;">
 
-                <ion-item>
+                <ion-item *ngIf="produto.cdPedidoFormaCompra === 1 || produto.cdPedidoFormaCompra === 3">
                   <ion-label color="medium">Comprar </ion-label>
                   <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto)">
                   </ion-checkbox>
@@ -145,8 +145,9 @@
                   </ion-text>
                 </ion-item>
                 <ion-button style="text-align: center;color:#c75117;"
-                  *ngIf="produto.cdPedidoFormaCompra === 2 && !params.pedido.hasPedido" size="small"
-                  (click)="onSponsorme(produto)" color="danger" shape="round" fill="outline">Sponsor-ME!</ion-button>
+                  *ngIf="(produto.cdPedidoFormaCompra === 2 || produto.cdPedidoFormaCompra === 3) && !params.pedido.hasPedido"
+                  size="small" (click)="onSponsorme(produto)" color="danger" shape="round" fill="outline">Sponsor-ME!
+                </ion-button>
               </ion-col>
             </ion-row>
 
@@ -178,7 +179,6 @@
     <ion-badge color="secondary" slot="end">[{{produtosLength}}]</ion-badge>
   </ion-item>
   <ion-toolbar>
-    <ion-button expand="block" (click)="onClickSalvar()" type="submit">Pagar! :)
-    </ion-button>
+    <ion-button expand="block" (click)="onClickSalvar()" type="submit">- Encaminhar Pedido -</ion-button>
   </ion-toolbar>
 </ion-footer>

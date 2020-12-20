@@ -173,6 +173,16 @@
             </ion-label>
           </ion-list-header>
 
+          <ion-item>
+            <ion-label>Categoria</ion-label>
+            <ion-select multiple="true" formControlName="arrCategorias" name="fillCategorias"
+              [(ngModel)]="arrCategoriasIds">
+              <ion-select-option *ngFor="let categoria of listCategorias; let i = index"
+                [value]="categoria.cdCategoria">
+                {{categoria.noCategoria}}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
 
           <ion-item>
             <ion-label>Tipo Venda {{produto.cdPedidoFormaCompra}} </ion-label>
@@ -186,14 +196,9 @@
           </ion-item>
 
           <ion-item>
-            <ion-label>Categoria</ion-label>
-            <ion-select multiple="true" formControlName="arrCategorias" name="fillCategorias"
-              [(ngModel)]="arrCategoriasIds">
-              <ion-select-option *ngFor="let categoria of listCategorias; let i = index"
-                [value]="categoria.cdCategoria">
-                {{categoria.noCategoria}}
-              </ion-select-option>
-            </ion-select>
+            <ion-label position="stacked">Entrada minima Sponsor-ME em %:</ion-label>
+            <ion-input formControlName="vlEntradaMinima" type="text" [(ngModel)]="produto.vlEntradaMinima"
+              clearInput></ion-input>
           </ion-item>
 
         </ion-list>
