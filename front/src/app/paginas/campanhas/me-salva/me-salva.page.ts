@@ -10,6 +10,8 @@ import { OverlayEventDetail } from '@ionic/core';
 import { map } from 'rxjs/operators';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
+import { UrlService } from 'src/app/provider/url.service';
+import { ConditionalExpr } from '@angular/compiler';
 
 @Component({
   selector: 'app-me-salva',
@@ -26,6 +28,9 @@ export class MeSalvaPage implements OnInit {
   listPatrocinadores: any[];
   patrocinadoresLength: number;
 
+  public urlImg = this.urlService.url;
+  public imgSemFoto: string = '../../assets/icon/ionic.png';
+
   transfereFundos: {
     vlCaixa: any,
     vlPatrocinar: any,
@@ -37,7 +42,8 @@ export class MeSalvaPage implements OnInit {
     private campanhasService: CampanhasService,
     private modalController: ModalController,
     private passIdService: PassIdService,
-    private pagSeguroService: PagSeguroService
+    private pagSeguroService: PagSeguroService,
+    private urlService: UrlService
   ) {
 
     console.log('MeSalvaPage.constructor.andamento.pedido');
@@ -76,10 +82,11 @@ export class MeSalvaPage implements OnInit {
 
       console.log(data);
 
-      if(data.success == true) {
+      if (data.success == true) {
 
+        this.listPedidos = data.data;
       } else {
-
+        this.campanhasService.urlService.presentAlert('Error!', data.message);
       }
       this.campanhasService.urlService.fecharLoding();
     }, (error: any) => {
@@ -92,64 +99,56 @@ export class MeSalvaPage implements OnInit {
     // }
   }
 
-  public onListProdutos(pedido) {
-    console.log('onListProdutos');
-    console.log(pedido);
-    this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-    const cdPedido = pedido.cdPedido;
-    const cdEmpresa = pedido.cdEmpresa;
-    const url: string = this.campanhasService.urlService.getUrl() +
-      'pedidos/list-produtos.php?cdEmpresa=' +
-      cdEmpresa + '&cdPedido=' + cdPedido;
+  public onListPatrocinadores(cdPedido: any, listPatrocinadores: any) {
 
-    this.campanhasService.http.get(url).subscribe((listDados: any) => {
-
-      this.campanhasService.urlService.fecharLoding();
-      this.listProdutos = listDados;
-      this.produtosLength = listDados.length;
-      if (listDados.length > 0) {
-        this.presentModalProdutos(listDados);
-      } else {
-        return this.campanhasService.urlService.presentAlert('Atenção!',
-          'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
-      }
-    });
+    if (listPatrocinadores != undefined && listPatrocinadores.length > 0) {
+      this.presentModalPatrocinadores(listPatrocinadores);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!',
+        'Não existe nenhum valor relacionado ao pedido: ' + cdPedido.padStart(6, 0) + '!');
+    }
   }
 
-  async onDelete(cdPedido) {
+
+  async onDelete(cdPedido: any) {
+    console.log('onDelete: ' + cdPedido);
+
     const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja realmente remover o pedido?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
+
       if (data.data === true) {
         this.campanhasService.urlService.exibirLoading('Removendo Pedido...');
-        const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/delete.php?cdPedido=' + cdPedido;
+        const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/delete/cd-pedido/' + cdPedido;
         this.campanhasService.http.delete(url).subscribe((result: any) => {
           this.campanhasService.urlService.fecharLoding();
-          const success = result.json();
-
           return new Promise((resolve, reject) => {
             this.campanhasService.isReturnSuccess = false;
             this.getPedidos();
           }).then(() => {
-            this.campanhasService.urlService.presentAlert('Sucesso!', success.message);
+            this.campanhasService.urlService.presentAlert('Sucesso!', result.message);
           });
         },
           (error) => {
             console.log('error!');
-            console.log(error.json());
-            const success = error.json();
-            this.campanhasService.urlService.presentAlert('Error!', success.message);
+            console.log(error);
+            this.campanhasService.urlService.presentAlert('Error!', error.message);
           });
       }
     });
   }
 
+  async onRecebido(pedido: any) {
+    console.log('onRecebido');
+    console.log(pedido);
 
-  async onRecebido(pedido) {
     const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');
     alertResult.present();
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) {
+
+        /*
+
         this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
         const cdUsuario = this.passIdService.getPassId().cdUsuario;
         const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/recebido.php?cdUsuario=' + cdUsuario;
@@ -167,6 +166,8 @@ export class MeSalvaPage implements OnInit {
               const success = error.json();
               this.campanhasService.urlService.presentAlert('Error!', success.message);
             });
+
+            */
       } else {
         pedido.isRecebido = false;
       }
@@ -181,9 +182,10 @@ export class MeSalvaPage implements OnInit {
     this.presentModalTransfereFundos();
   }
 
-  public onViewPerfil() {
-    return this.navController.navigateRoot('usuario-tabs');
+  public onViewPerfil(cdUsuario: number) {
+    this.navController.navigateForward('usuario-tabs/detalhes/usuario/' + cdUsuario);
   }
+
 
   async presentModalTransfereFundos() {
     const valores = 0;
@@ -202,8 +204,8 @@ export class MeSalvaPage implements OnInit {
     return await modal.present();
   }
 
-  async presentModalProdutos(listProdutos) {
-    const listPatrocinadores = listProdutos;
+  async presentModalPatrocinadores(listPatrocinadores: any) {
+
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalPatrocinadoresPage,
       componentProps: {
@@ -218,13 +220,4 @@ export class MeSalvaPage implements OnInit {
     return await modal.present();
   }
 
-  private setParams(params: any[]) {
-    params.map(
-      (obj: any) => {
-        obj.cdPedido = (obj.cdPedido).padStart(6, 0);
-        obj.isRecebido = obj.isRecebido > 0 ? true : false;
-      }
-    );
-    return params;
-  }
 }

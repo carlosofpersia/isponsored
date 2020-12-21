@@ -12,10 +12,27 @@
 
 -- ********************************** -- -- ********************************** -- -- ********************************** -- 
 
+
+
+
 WITH total_patrocinado AS (
        SELECT id_pedido, SUM(vl_sponsor_me) vl_total_patrocinado
        FROM u573575673_ispon.pedido_carteira_financeira
-) SELECT pedidos.id as id_pedido,
+), frete AS (
+
+SELECT pedido.id_pedido
+, no_frete
+, CAST((nu_percente / 100) as DECIMAL(10,2)) as nu_percente
+, true as is_frete
+, pedido.dt_datetime
+FROM pedido_frete pedido
+INNER JOIN andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+ORDER BY pedido.dt_datetime DESC
+LIMIT 1
+
+)
+
+SELECT pedidos.id as id_pedido,
        pedidos.id_pedido_forma_compra as id_forma_compra,
        pedido_forma_compra.no_forma_compra,
        pedidos.id_usuario_solicitante,
@@ -29,6 +46,7 @@ WITH total_patrocinado AS (
        -- 2
        pedidos.is_ativo,
        pedidos.dt_datetime,
+	   frete.nu_percente as nu_percente_frete,
 	   -- 3
        pedidos.id_usuario_recebido,
        usuario_recebido.no_nome as no_usuario_recebido,
@@ -41,6 +59,7 @@ INNER JOIN u573575673_ispon.usuario usuario_solicitante ON usuario_solicitante.i
 LEFT OUTER JOIN u573575673_ispon.usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
 LEFT OUTER JOIN u573575673_ispon.usuario_imagem usu_img ON usu_img.id_usuario = usuario_solicitante.id
 LEFT OUTER JOIN u573575673_ispon.imagem img ON img.id = usu_img.id_imagem
+LEFT OUTER JOIN frete ON frete.id_pedido = pedidos.id
 WHERE 1 = 1 
 AND pedidos.id_usuario_solicitante = 14 
 AND pedidos.id_pedido_forma_compra = 2
@@ -49,6 +68,8 @@ ORDER BY pedidos.id DESC;
 
 
 -- **************************************** -- 
+
+
 
 
 SELECT 
@@ -60,7 +81,13 @@ pedido_produtos.vl_frete,
 produto.nu_codigo,
 produto.no_produto,
 produto.ds_produto,
-produto.nu_estoque
+produto.nu_estoque,
+
+( select img.tx_path
+from u573575673_ispon.produto_imagem prod_img
+INNER JOIN u573575673_ispon.imagem img ON img.id = prod_img.id_imagem limit 1
+) as tx_path 
+
 FROM u573575673_ispon.pedido_produtos 
 INNER JOIN u573575673_ispon.produto ON produto.id = pedido_produtos.id_produto
 WHERE pedido_produtos.id_pedido = 124
@@ -84,6 +111,23 @@ INNER JOIN u573575673_ispon.usuario usu ON carteira.id_usuario_patrocinador = us
 LEFT OUTER JOIN u573575673_ispon.usuario_imagem usu_img ON usu_img.id_usuario = usu.id
 LEFT OUTER JOIN u573575673_ispon.imagem img ON img.id = usu_img.id_imagem
 WHERE carteira.id_pedido = 124;
+
+
+-- **************************************** -- 
+
+
+
+
+SELECT no_frete, CAST((nu_percente / 100) as DECIMAL(10,2)) as nu_percente
+, true as is_frete
+, pedido.dt_datetime
+FROM u573575673_ispon.pedido_frete pedido
+INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+WHERE pedido.id_pedido = 124
+ORDER BY pedido.dt_datetime DESC;
+
+
+
 
 
 

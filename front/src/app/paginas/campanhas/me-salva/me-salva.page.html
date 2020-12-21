@@ -1,30 +1,23 @@
 <ion-content>
 
 
-  <ion-toolbar color="danger">
-    <ion-title>Salva Nóix - Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-  </ion-toolbar>
-  <ion-img src="../../assets/icon/construcao.png"></ion-img>
-  <!--ion-toolbar color="warning">
-    <ion-title>Warning - </ion-title>
-  </ion-toolbar-->
 
   <ion-list>
-    
 
-    <ion-list-header>
-      <ion-label color="primary">
-        Me Salva!
-      </ion-label>
+    <ion-list-header color="secondary">
+      <ion-title>
+        Me Salva <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-title>
     </ion-list-header>
 
-    <ion-card *ngFor="let pedido of listPedidos">
+    <ion-card *ngFor="let data of listPedidos">
       <ion-card-header style="padding-bottom:2px;padding-top:10px;">
 
         <ion-item>
           <ion-icon name="gift" slot="start"></ion-icon>
-          <ion-label>Sponsorship: {{pedido.cdPedido}} </ion-label>
-          <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
+          <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
+          <ion-button fill="outline" slot="end"
+            (click)="onListPatrocinadores(data.pedidos.cdPedido, data.patrocinadores);">
             <ion-icon name="person-circle-outline"></ion-icon>
           </ion-button>
         </ion-item>
@@ -33,15 +26,9 @@
       <ion-card-content>
 
         <ion-item>
-          <ion-avatar slot="start">
-            <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-          </ion-avatar>
-          <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-        </ion-item>
-
-        <ion-item>
           <!-- Default Progressbar with 50 percent -->
-          <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
+          <ion-progress-bar color="success" value="{{data.pedidos.nuPercenteTotalPatrocinado / 100}}">
+          </ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
           <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
@@ -49,50 +36,52 @@
           </ion-button>
         </ion-item>
 
-        <ion-item>
-          <ion-thumbnail slot="start">
-            <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-          </ion-thumbnail>
-          <ion-label>Shape Gringo</ion-label>
-          <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-        </ion-item>
+        <ion-list *ngFor="let dataProdutos of data.produtos">
 
-        <ion-item>
-          <ion-label>Frete</ion-label>
-          <ion-badge class="ion-text-end" color="warning">R$ 20,00</ion-badge>
-        </ion-item>
+          <ion-item>
+            <ion-thumbnail slot="start">
+              <ion-img [src]="urlImg + dataProdutos.txPath"></ion-img>
+            </ion-thumbnail>
+            <ion-label>{{dataProdutos.noProduto}}</ion-label>
+            <ion-badge class="ion-text-end" color="success">R$ {{dataProdutos.vlProduto}}</ion-badge>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Frete</ion-label>
+            <ion-badge class="ion-text-end" color="warning">R$ {{dataProdutos.vlFrete}}</ion-badge>
+          </ion-item>
+        </ion-list>
 
         <ion-item>
           <!-- Default Progressbar with 50 percent -->
-          <ion-progress-bar color="warning" value="0.3"></ion-progress-bar>
+          <ion-progress-bar color="warning" value="{{data.pedidos.nuPercenteFrete}}"></ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
-          <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-            <ion-icon name="nutrition-outline"></ion-icon>
-          </ion-button>
+          <ion-icon name="earth-outline"></ion-icon>
         </ion-item>
 
-        <ion-item *ngIf="!pedido.isRecebido">
+        <ion-item>
           <ion-label>Recebido</ion-label>
-          <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}"
-            (click)="onRecebido(pedido)"></ion-toggle>
-          <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.cdPedido)">
+          <ion-toggle color="success" [(ngModel)]="data.pedidos.isRecebido"
+            disabled="{{!((data.pedidos.nuPercenteTotalPatrocinado) > 90)}}" (click)="onRecebido(data.pedidos)">
+          </ion-toggle>
+
+          <ion-button expand="block" color="danger" slot="end"
+            disabled="{{(data.pedidos.nuPercenteTotalPatrocinado) > 10}}" (click)="onDelete(data.pedidos.cdPedido)">
             <ion-icon name="trash"></ion-icon>
           </ion-button>
         </ion-item>
 
-        <ion-item *ngIf="pedido.isRecebido">
+        <!--ion-item *ngIf="data.pedidos.isRecebido">
           <div>
-            Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+            Recebido por: {{data.pedidos.noUsuarioRecebido}} em {{data.pedidos.dtRecebido}}
           </div>
-          <div *ngIf="pedido.isRecebido && pedido.nuDiasAtraso > 1">
+          <div *ngIf="data.pedidos.isRecebido && pedido.nuDiasAtraso > 1">
             <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
           </div>
-        </ion-item>
+        </ion-item-->
 
-
-
-        <ion-list class="feedbackRadios">
+        <!--ion-list class="feedbackRadios" *ngIf="data.pedidos.isRecebido">
           <ion-list-header>
             <ion-label color="primary">
               Feedback Compra
@@ -116,9 +105,7 @@
               <ion-radio value="3"></ion-radio>
             </ion-item>
           </ion-radio-group>
-        </ion-list>
-
-
+        </ion-list-->
 
       </ion-card-content>
     </ion-card>

@@ -1,9 +1,14 @@
 
-3. meus pedidos
-    andamento correios
+
+* Ajustar currículo para startup *
+
+
 
 4. me salva
     andamento do sponsor-me
+    andamento correios
+
+3. meus pedidos
     andamento correios
 
 5. salva noix

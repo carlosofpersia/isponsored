@@ -11,14 +11,16 @@
 
 <ion-content>
 
-  <!-- List of Text Items -->
-  <ion-list *ngFor="let patrocinador of listPatrocinadores">
+  <ion-list *ngFor="let data of listPatrocinadores">
+
     <ion-item>
-      <ion-badge slot="end" color="secondary">QTD: {{patrocinador.nuQuantidade}}</ion-badge>
-      <ion-label>
-        ({{patrocinador.codigo}}) {{patrocinador.nome}}
-      </ion-label>
+      <ion-avatar slot="start">
+        <ion-img *ngIf="!!data.txPath" [src]="urlImg + data.txPath"></ion-img>
+        <ion-img *ngIf="!!!data.txPath" [src]="imgSemFoto"></ion-img>
+      </ion-avatar>
+      <ion-label (click)="onViewPerfil(data.cdUsuario)">{{data.noNome}}</ion-label>
     </ion-item>
+
   </ion-list>
 
 </ion-content>
