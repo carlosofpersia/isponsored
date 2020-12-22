@@ -4,21 +4,22 @@
 
   <ion-list>
 
-    <ion-list-header color="secondary">
+    <ion-list-header>
       <ion-title>
         Me Salva <ion-icon name="person-circle-outline"></ion-icon>
       </ion-title>
     </ion-list-header>
 
-    <ion-card *ngFor="let data of listPedidos">
+    <ion-card *ngFor="let data of listPedidos; let i = index;"
+      style="margin-top:2em; border-bottom: 2px solid #0CD1E8;border-right: 1px solid #0CD1E8;">
       <ion-card-header style="padding-bottom:2px;padding-top:10px;">
 
-        <ion-item>
+        <ion-item color="medium">
           <ion-icon name="gift" slot="start"></ion-icon>
           <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
-          <ion-button fill="outline" slot="end"
+          <ion-button color="light" fill="outline" slot="end"
             (click)="onListPatrocinadores(data.pedidos.cdPedido, data.patrocinadores);">
-            <ion-icon name="person-circle-outline"></ion-icon>
+            <ion-icon name="people-circle-outline"></ion-icon>
           </ion-button>
         </ion-item>
 
@@ -31,25 +32,24 @@
           </ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
-          <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
+          <ion-button *ngIf="data.pedidos.nuPercenteTotalPatrocinado < 100" color="success"
+            style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
             <ion-icon name="nutrition-outline"></ion-icon>
           </ion-button>
         </ion-item>
 
         <ion-list *ngFor="let dataProdutos of data.produtos">
-
           <ion-item>
             <ion-thumbnail slot="start">
               <ion-img [src]="urlImg + dataProdutos.txPath"></ion-img>
             </ion-thumbnail>
             <ion-label>{{dataProdutos.noProduto}}</ion-label>
-            <ion-badge class="ion-text-end" color="success">R$ {{dataProdutos.vlProduto}}</ion-badge>
+            <ion-badge slot="end" color="success">R$ {{data.pedidos.vlTotalGeral}}</ion-badge>
           </ion-item>
-
-          <ion-item>
+          <!--ion-item>
             <ion-label>Frete</ion-label>
             <ion-badge class="ion-text-end" color="warning">R$ {{dataProdutos.vlFrete}}</ion-badge>
-          </ion-item>
+          </ion-item-->
         </ion-list>
 
         <ion-item>
@@ -57,15 +57,19 @@
           <ion-progress-bar color="warning" value="{{data.pedidos.nuPercenteFrete}}"></ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
-          <ion-icon name="earth-outline"></ion-icon>
+
+          <ion-button color="warning" fill="outline" slot="end" *ngIf="!(data.pedidos.nuPercenteFrete > 10)"
+            (click)="onListAndamentoFrete(data.pedidos.cdPedido, data.andamentoFrete);">
+            <ion-icon color="warning" name="earth-outline"></ion-icon>
+          </ion-button>
         </ion-item>
 
         <ion-item>
           <ion-label>Recebido</ion-label>
-          <ion-toggle color="success" [(ngModel)]="data.pedidos.isRecebido"
-            disabled="{{!((data.pedidos.nuPercenteTotalPatrocinado) > 90)}}" (click)="onRecebido(data.pedidos)">
+          <ion-toggle color="medium" [(ngModel)]="data.pedidos.isRecebido"
+            disabled="{{!((data.pedidos.nuPercenteTotalPatrocinado) > 90)}}"
+            (click)="onRecebido(i, data.pedidos.cdPedido)">
           </ion-toggle>
-
           <ion-button expand="block" color="danger" slot="end"
             disabled="{{(data.pedidos.nuPercenteTotalPatrocinado) > 10}}" (click)="onDelete(data.pedidos.cdPedido)">
             <ion-icon name="trash"></ion-icon>
@@ -118,7 +122,7 @@
   <br />
 
   <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
-      <ion-fab-button (click)="onLancarPedido()">
+      <ion-fab-button (click)="onGerarPedido()">
         <ion-icon name="add-circle"></ion-icon>
       </ion-fab-button>
     </ion-fab-->

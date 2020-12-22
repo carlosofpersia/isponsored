@@ -23,10 +23,11 @@ class ApiPedidos {
         $pedido->cdEmpresa = $rsPedido['id_empresa'];
         $pedido->vlTotalCompra = $rsPedido['vl_total_compra'];
         $pedido->vlTotalFrete = $rsPedido['vl_total_frete'];
+        $pedido->vlTotalGeral = number_format(($rsPedido['vl_total_compra'] + $rsPedido['vl_total_frete']), 2, ',', '.');
         $pedido->vlTotalPatrocinado = $rsPedido['vl_total_patrocinado'];
         $pedido->nuPercenteTotalPatrocinado = (float) $rsPedido['nu_percente_total_patrocinado'];
         $pedido->nuPercenteFrete = (float) $rsPedido['nu_percente_frete'];
-        $pedido->isRecebido = ((int) $rsPedido['id_usuario_recebido']) > 0 ? true: false;
+        $pedido->isRecebido = ($rsPedido['id_usuario_recebido']) > 0 ? true: false;
         $pedido->idUsuarioRecebido = $rsPedido['id_usuario_recebido'];
         $pedido->noUsuarioRecebido = $rsPedido['no_usuario_recebido'];
         $pedido->dtRecebido = $rsPedido['dt_recebido'];
@@ -128,6 +129,53 @@ $app->get('/api-pedidos/me-salva/cd-usuario/{cdUsuario}', function($req, $res, $
 });
 
 
+
+/**
+ * Usuário receber o pedido
+ * @link https://luzicity.com.br/api-pedidos/receber-pedido/cd-pedido/124
+ */
+$app->put('/api-pedidos/receber-pedido/cd-pedido/{cdPedido}', function($req, $res, $args) use ($app) {
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
+    try {
+        $cdPedido = null;
+        if (isset($args['cdPedido'])) {
+            $cdPedido = (int) $args['cdPedido'];
+        } else {
+            throw new Exception("Pedido Obrigatório!");
+        }
+
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $data = new stdClass();
+        $data->cdPedido = $cdPedido;
+        $data->cdUsuario = $objData->cdUsuario ? (int) $objData->cdUsuario : null;
+        $data->txJustificativa = $objData->txJustificativa;
+
+        $dataNow = new \DateTime();
+        $timestampNow = $dataNow->getTimestamp();
+        $dtRecebido = date("Y-m-d H:i:s", $timestampNow);
+        $data->dtRecebido = $objData->cdUsuario ? $dtRecebido : null;
+
+        $objPedido->updatePedidoRecebido($data);
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $data,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Obrigado pela confiança e aproveite.'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
 /**
  * Me Salva
  * @link https://luzicity.com.br/app-sponsored/api-pedidos/delete/cd-pedido/124
@@ -146,7 +194,7 @@ $app->delete('/api-pedidos/delete/cd-pedido/{cdPedido}', function($req, $res, $a
         $objPedido->getCommit();
         echo json_encode([
             'success' => true,
-            'data' => [$cdPedido],
+            'data' => [],
             'environment' => Config::getEnvironment(),
             'message' => 'OK'
         ]);

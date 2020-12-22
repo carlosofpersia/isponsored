@@ -109,6 +109,9 @@ export class MeSalvaPage implements OnInit {
     }
   }
 
+  public onListAndamentoFrete(cdPedido: any, listAndamentoFrete: any) {
+    this.campanhasService.urlService.presentAlert('Atenção!', 'Em construção');
+  }
 
   async onDelete(cdPedido: any) {
     console.log('onDelete: ' + cdPedido);
@@ -138,43 +141,43 @@ export class MeSalvaPage implements OnInit {
     });
   }
 
-  async onRecebido(pedido: any) {
-    console.log('onRecebido');
-    console.log(pedido);
+  async onRecebido(index: number, cdPedido: number) {
+    console.log('onRecebido - ' + index + ' - cdPedido:' + cdPedido);
+    const isRecebido = !(this.listPedidos[index].pedidos.isRecebido);
+    const cdUsuario = this.passIdService.getPassId().cdUsuario;
+    const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/receber-pedido/cd-pedido/' + cdPedido;
 
-    const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');
-    alertResult.present();
-    alertResult.onDidDismiss().then((data) => {
-      if (data.data === true) {
+    this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
 
-        /*
-
-        this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
-        const cdUsuario = this.passIdService.getPassId().cdUsuario;
-        const url: string = this.campanhasService.urlService.getUrl() + 'pedidos/recebido.php?cdUsuario=' + cdUsuario;
-        this.campanhasService.http.put(url, JSON.stringify({ cdPedido: pedido.cdPedido, isRecebido: pedido.isRecebido }))
-          .subscribe((result: any) => {
-            this.campanhasService.urlService.fecharLoding();
-            const success = result.json();
-            this.campanhasService.isReturnSuccess = false;
-            this.getPedidos();
-            this.campanhasService.urlService.presentAlert('Sucesso!', success.message);
-          },
-            (error) => {
-              console.log('error!');
-              console.log(error.json());
-              const success = error.json();
-              this.campanhasService.urlService.presentAlert('Error!', success.message);
-            });
-
-            */
+    let data: any = {};
+    data.txJustificativa = null;
+    data.cdPedido = cdPedido;
+    data.cdUsuario = isRecebido ? cdUsuario : null;
+    this.campanhasService.http.put(url, data).subscribe((result: any) => {
+      console.log(result);
+      if (result.success == true) {
+        this.listPedidos[index].pedidos.isRecebido = isRecebido;
+        if (result.data.cdUsuario) {
+          this.campanhasService.urlService.presentAlert('Sucesso!', result.message);
+        }
       } else {
-        pedido.isRecebido = false;
+        this.listPedidos[index].pedidos.isRecebido = !isRecebido;
+        this.campanhasService.urlService.presentAlert('Atenção!', result.message);
       }
-    });
+
+      this.campanhasService.urlService.fecharLoding();
+    },
+      (error: any) => {
+        this.listPedidos[index].pedidos.isRecebido = !isRecebido;
+        console.log('error!');
+        console.log(error);
+        this.campanhasService.urlService.presentAlert('Error!', error.message);
+        this.campanhasService.urlService.fecharLoding();
+      });
+
   }
 
-  public onLancarPedido() {
+  public onGerarPedido() {
     return this.navController.navigateRoot('vitrine-loja/empresa/all');
   }
 
@@ -205,7 +208,6 @@ export class MeSalvaPage implements OnInit {
   }
 
   async presentModalPatrocinadores(listPatrocinadores: any) {
-
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalPatrocinadoresPage,
       componentProps: {

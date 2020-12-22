@@ -229,13 +229,25 @@ class Pedidos extends Model {
 
     public function updatePedidoRecebido($data) {
         $query = " UPDATE pedidos SET id_usuario_recebido = :cdUsuario
-                                    , dt_recebido = CURRENT_TIMESTAMP()
+                                    , dt_recebido = :dtRecebido
                                     , tx_justificativa = :txJustificativa
                                 WHERE id = :cdPedido";
 
-        $this->_sql->query($query, [':cdPedido' => (int) $data->cdPedido
-            , ':cdUsuario' => (int) $data->cdUsuario
+        $this->_sql->query($query, [':cdPedido' => $data->cdPedido
+            , ':cdUsuario' => $data->cdUsuario
+            , ':dtRecebido' => $data->dtRecebido
             , ':txJustificativa' => $data->txJustificativa]);
+    }
+
+    public function updateUsuarioEmpresaFinalizado($data) {
+        $query = " UPDATE pedidos SET id_usuario_empresa_finalizado = :cdUsuarioEmpresaFinalizado
+                                    , dt_usuario_empresa_finalizado = CURRENT_TIMESTAMP()
+                                    , tx_usuario_empresa_finalizado = :txUsuarioEmpresaFinalizado
+                                WHERE id = :cdPedido";
+
+        $this->_sql->query($query, [':cdPedido' => (int) $data->cdPedido
+            , ':cdUsuarioEmpresaFinalizado' => (int) $data->cdUsuarioEmpresaFinalizado
+            , ':txUsuarioEmpresaFinalizado' => $data->txUsuarioEmpresaFinalizado]);
     }
 
     public function deletePedido($cdPedido) {

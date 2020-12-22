@@ -1,5 +1,9 @@
 
 
+https://ionicframework.com/blog/announcing-ionicons-5/
+
+
+
 * Ajustar currículo para startup *
 
 
@@ -390,3 +394,11 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
     $this->setData($results[0]);
   }
 */
+
+
+
+// confirmação
+    const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja receber o pedido?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data) => {
+      if (data.data === true) { } });
