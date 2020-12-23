@@ -3,7 +3,7 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ModalTransfereFundosPage } from './modal-transfere-fundos.page';
 
-describe('ModalProdutosPage', () => {
+describe('ModalTransfereFundosPage', () => {
   let component: ModalTransfereFundosPage;
   let fixture: ComponentFixture<ModalTransfereFundosPage>;
 

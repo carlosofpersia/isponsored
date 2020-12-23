@@ -56,7 +56,7 @@ class ApiPedidos {
         $patrocinadores->cdPedidoCarteiraFinanceira = $rsPatrocinadores['id_pedido_carteira_financeira'];
         $patrocinadores->cdUsuario = $rsPatrocinadores['id_usuario'];
         $patrocinadores->noNome = $rsPatrocinadores['no_nome'];
-        $patrocinadores->vlSponsorMe = $rsPatrocinadores['vl_sponsor_me'];
+        $patrocinadores->vlSponsorMe = number_format($rsPatrocinadores['vl_sponsor_me'], 2, ',', '.');
         $patrocinadores->cdImagem = $rsPatrocinadores['id_imagem'];
         $patrocinadores->txPath = $rsPatrocinadores['tx_path'];
 
@@ -64,9 +64,10 @@ class ApiPedidos {
     }
 
     public static function objAndamentoFrete($data) {
+        $date = new \DateTime($data['dt_datetime']);
         $obj = new stdClass();
         $obj->cdPedido = $data['id_pedido'];
-        $obj->dtDatetime = $data['dt_datetime'];
+        $obj->dtDatetime = $date->format('d/m/Y H:i:s');
         $obj->noFrete = $data['no_frete'];
         $obj->nuPercente = $data['nu_percente'];
         return $obj;
@@ -128,8 +129,6 @@ $app->get('/api-pedidos/me-salva/cd-usuario/{cdUsuario}', function($req, $res, $
     }
 });
 
-
-
 /**
  * Usuário receber o pedido
  * @link https://luzicity.com.br/api-pedidos/receber-pedido/cd-pedido/124
@@ -165,6 +164,65 @@ $app->put('/api-pedidos/receber-pedido/cd-pedido/{cdPedido}', function($req, $re
             'data' => $data,
             'environment' => Config::getEnvironment(),
             'message' => 'Obrigado pela confiança e aproveite.'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+
+/**
+ * Usuário receber o pedido
+ * @link https://luzicity.com.br/api-pedidos/add-sponsor-me/cd-pedido/124
+ */
+$app->post('/api-pedidos/add-sponsor-me/cd-pedido/{cdPedido}', 
+        function($req, $res, $args) use ($app) {
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
+    try {
+        $cdPedido = null;
+        if (isset($args['cdPedido'])) {
+            $cdPedido = (int) $args['cdPedido'];
+        } else {
+            throw new Exception("Pedido Obrigatório!");
+        }
+
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $data = new stdClass();
+        $data->cdPedido = $cdPedido;
+        $data->cdUsuario = (int) $objData->cdUsuario;
+        $data->vlSponsorMe = (float) $objData->vlSponsorMe;
+
+        $cdPedidoCarteiraFinanceira = $objPedido->saveSponsorMe($data);
+
+        $data = [];
+
+        $pedido = new stdClass();
+        $rsPedido = $objPedido->getByPedido($cdPedido);
+        if(array_key_exists(0, $rsPedido)) {
+            $rsPedido = $rsPedido[0];
+            $pedido->vlTotalPatrocinado = $rsPedido['vl_total_patrocinado'];
+            $pedido->nuPercenteTotalPatrocinado = (float) $rsPedido['nu_percente_total_patrocinado'];
+            $data['pedido'] = $pedido;
+        }
+        $rsPatrocinador = $objPedido->getByPedidoCarteiraFinanceira($cdPedidoCarteiraFinanceira);
+        if(array_key_exists(0, $rsPatrocinador) ) {
+            $rsPatrocinador = $rsPatrocinador[0];
+            $data['patrocinador'] = ApiPedidos::objPatrocinadores($rsPatrocinador);
+        }
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $data,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Valor adicionado com sucesso, vc é 10+.'
         ]);
     } catch (\Exception $ex) {
         $objPedido->getRollback();

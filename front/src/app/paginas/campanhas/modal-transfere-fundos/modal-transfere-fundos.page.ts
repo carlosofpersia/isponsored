@@ -4,6 +4,7 @@ import { NavParams, ModalController } from '@ionic/angular';
 import { CarteiraService } from '../../carteira/carteira.service';
 import { UtilsService } from '../../../provider/utils.service';
 import { CampanhasService } from '../campanhas.service';
+import { PassIdService } from 'src/app/provider/pass-id.service';
 
 @Component({
   selector: 'modal-transfere-fundos-page',
@@ -19,6 +20,7 @@ export class ModalTransfereFundosPage implements OnInit {
     private navParams: NavParams,
     private modalCtrl: ModalController,
     private campanhasService: CampanhasService,
+    private passIdService: PassIdService,
     private carteiraService: CarteiraService
   ) {
     // componentProps can also be accessed at construction time using NavParams
@@ -27,26 +29,58 @@ export class ModalTransfereFundosPage implements OnInit {
 
   ngOnInit() { }
 
-  public onAddRemoverFundos(isTransfereFundos) {
+  public onAddRemoverFundos(isTransfereFundos: any) {
     console.log('onAddRemoverFundos');
     console.log(this.transfereFundos.vlPatrocinar);
     this.transfereFundos.vlPatrocinar = this.carteiraService.onAddRemoverFundos(isTransfereFundos, this.transfereFundos.vlPatrocinar);
   }
 
   async onSalvarFundos() {
-
-    let alertResult = await this.campanhasService.urlService.presentAlertConfirm('Tem certeza que deseja transferir o valor?');
-    alertResult.present();
-    alertResult.onDidDismiss().then((data) => {
-      if (data.data === true) {
-
-        this.carteiraService.pagSeguroVlTotalAux = 0;
-        this.transfereFundos.vlPatrocinar = UtilsService.getEnToBr(0);
-
-        this.campanhasService.urlService.presentAlert('Sucesso!', 'Patrocinado com sucesso.');
-        this.modalCtrl.dismiss();
+    console.log('onSalvarFundos');
+    let data: any = {};
+    data.cdPedido = this.transfereFundos.cdPedido;
+    data.cdUsuario = this.transfereFundos.cdUsuario;
+    data.vlSponsorMe = UtilsService.getBrToEn(this.transfereFundos.vlPatrocinar);
+    console.log(data);
+    console.log(this.carteiraService.pagSeguroVlTotalAux);
+    const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/add-sponsor-me/cd-pedido/' + data.cdPedido;
+    this.campanhasService.urlService.exibirLoading('Recebendo Pedido...');
+    this.campanhasService.http.post(url, data).subscribe((result: any) => {
+      console.log(result);
+      if (result.success == true) {
+        this.campanhasService.urlService.presentAlert('Sucesso!', result.message);
+        this.closeModal(result);
+      } else {
+        this.campanhasService.urlService.presentAlert('Atenção!', result.message);
       }
-    });
+      this.campanhasService.urlService.fecharLoding();
+    },
+      (error: any) => {
+        console.log('error!');
+        console.log(error);
+        this.campanhasService.urlService.presentAlert('Error!', error.message);
+        this.campanhasService.urlService.fecharLoding();
+      });
+
+
+
+
+
+
+    /*
+        let alertResult = await this.campanhasService.urlService.presentAlertConfirm('Tem certeza que deseja transferir o valor?');
+        alertResult.present();
+        alertResult.onDidDismiss().then((data) => {
+          if (data.data === true) {
+    
+            this.carteiraService.pagSeguroVlTotalAux = 0;
+            this.transfereFundos.vlPatrocinar = UtilsService.getEnToBr(0);
+        
+            this.campanhasService.urlService.presentAlert('Sucesso!', 'Patrocinado com sucesso.');
+            this.modalCtrl.dismiss();
+          }
+        });
+    */
 
     /*
       console.log('onSalvarFundos');
@@ -58,12 +92,12 @@ export class ModalTransfereFundosPage implements OnInit {
     */
   }
 
-  public closeModal() {
+  public closeModal(data: any) {
     console.log('closeModal');
 
     this.carteiraService.pagSeguroVlTotalAux = 0;
     this.transfereFundos.vlPatrocinar = UtilsService.getEnToBr(0);
 
-    this.modalCtrl.dismiss();
+    this.modalCtrl.dismiss(data);
   }
 }

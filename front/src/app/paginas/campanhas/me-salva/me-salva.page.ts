@@ -3,6 +3,8 @@ import { NavController, ModalController } from '@ionic/angular';
 
 import { ModalTransfereFundosPage } from '../modal-transfere-fundos/modal-transfere-fundos.page';
 import { ModalPatrocinadoresPage } from '../modal-patrocinadores/modal-patrocinadores.page';
+import { ModalAndamentoFretePage } from '../modal-andamento-frete/modal-andamento-frete.page';
+
 import { CampanhasService } from '../campanhas.service';
 import { PassIdService } from '../../../provider/pass-id.service';
 
@@ -34,7 +36,9 @@ export class MeSalvaPage implements OnInit {
   transfereFundos: {
     vlCaixa: any,
     vlPatrocinar: any,
-    vlSaldoLiquido: any
+    vlSaldoLiquido: any,
+    cdPedido: number,
+    cdUsuario: number
   };
 
   constructor(
@@ -51,7 +55,9 @@ export class MeSalvaPage implements OnInit {
     this.transfereFundos = {
       vlCaixa: '0,00',
       vlPatrocinar: '0,00',
-      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
+      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido),
+      cdPedido: null,
+      cdUsuario: null
     };
   }
 
@@ -110,7 +116,12 @@ export class MeSalvaPage implements OnInit {
   }
 
   public onListAndamentoFrete(cdPedido: any, listAndamentoFrete: any) {
-    this.campanhasService.urlService.presentAlert('Atenção!', 'Em construção');
+    if (listAndamentoFrete != undefined && listAndamentoFrete.length > 0) {
+      this.presentModalAndamentoFrete(listAndamentoFrete);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!'
+        , 'Não existe andamento do frete relativo ao seu pedido: ' + cdPedido.padStart(6, 0) + '!');
+    }
   }
 
   async onDelete(cdPedido: any) {
@@ -181,17 +192,19 @@ export class MeSalvaPage implements OnInit {
     return this.navController.navigateRoot('vitrine-loja/empresa/all');
   }
 
-  public onTransfereFundos() {
-    this.presentModalTransfereFundos();
+  public onTransfereFundos(index: number, cdPedido: number) {
+    this.presentModalTransfereFundos(index, cdPedido);
   }
 
   public onViewPerfil(cdUsuario: number) {
     this.navController.navigateForward('usuario-tabs/detalhes/usuario/' + cdUsuario);
   }
 
-
-  async presentModalTransfereFundos() {
+  async presentModalTransfereFundos(index: number, cdPedido: number) {
     const valores = 0;
+    this.transfereFundos.cdPedido = cdPedido;
+    this.transfereFundos.cdUsuario = this.passIdService.getPassId().cdUsuario;
+
     const transfereFundos = this.transfereFundos;
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalTransfereFundosPage,
@@ -202,6 +215,9 @@ export class MeSalvaPage implements OnInit {
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
         console.log('The result:', detail);
+        this.listPedidos[index].pedidos.vlTotalPatrocinado = detail.data.data.pedido.vlTotalPatrocinado;
+        this.listPedidos[index].pedidos.nuPercenteTotalPatrocinado = detail.data.data.pedido.nuPercenteTotalPatrocinado;
+        this.listPedidos[index].patrocinadores.push(detail.data.data.patrocinador);
       }
     });
     return await modal.present();
@@ -221,5 +237,23 @@ export class MeSalvaPage implements OnInit {
     });
     return await modal.present();
   }
+
+  async presentModalAndamentoFrete(listAndamentoFrete: any) {
+    const modal: HTMLIonModalElement = await this.modalController.create({
+      component: ModalAndamentoFretePage,
+      componentProps: {
+        listAndamentoFrete
+      }
+    });
+    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
+      if (detail !== null) {
+        console.log('The result:', detail);
+      }
+    });
+    return await modal.present();
+  }
+
+
+
 
 }

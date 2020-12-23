@@ -6,16 +6,19 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { ModalPatrocinadoresPageModule } from './modal-patrocinadores/modal-patrocinadores.module';
 import { ModalTransfereFundosPageModule } from './modal-transfere-fundos/modal-transfere-fundos.module';
+import { ModalAndamentoFretePageModule } from './modal-andamento-frete/modal-andamento-frete.module';
 
 @NgModule({
   imports: [
     ModalPatrocinadoresPageModule,
-    ModalTransfereFundosPageModule
+    ModalTransfereFundosPageModule,
+    ModalAndamentoFretePageModule
   ],
   declarations: [],
   exports: [
     ModalPatrocinadoresPageModule,
-    ModalTransfereFundosPageModule
+    ModalTransfereFundosPageModule,
+    ModalAndamentoFretePageModule
   ]
 })
 export class CampanhasPageModule {}

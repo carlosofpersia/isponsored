@@ -35,7 +35,7 @@ class Pedidos extends Model {
     }
 
     public function listByUsuario(int $cdUsuario, int $cdPedidoFormaCompra) {
-
+    
         $query = " 
 
               SELECT pedidos.id as id_pedido
@@ -81,6 +81,52 @@ class Pedidos extends Model {
                                        , ':cdPedidoFormaCompra' => $cdPedidoFormaCompra]);
         return $results;
     }
+    
+    public function getByPedido(int $cdPedido) {
+
+        $query = " 
+
+              SELECT pedidos.id as id_pedido
+                   , pedidos.id_pedido_forma_compra as id_forma_compra
+                   , pedido_forma_compra.no_forma_compra
+                   , pedidos.id_usuario_solicitante
+                   , usuario_solicitante.no_nome as no_usuario_solicitante
+                   , img.tx_path
+                   , pedidos.id_empresa
+                   , pedidos.vl_total_compra
+                   , pedidos.vl_total_frete
+                   , ( SELECT SUM(carteira.vl_sponsor_me) 
+                         FROM pedido_carteira_financeira carteira 
+                        WHERE carteira.id_pedido = pedidos.id ) as vl_total_patrocinado
+                   , CAST((( ( SELECT SUM(carteira.vl_sponsor_me) 
+                                 FROM pedido_carteira_financeira carteira 
+                                WHERE carteira.id_pedido = pedidos.id) * 100) / (pedidos.vl_total_compra + pedidos.vl_total_frete) ) as DECIMAL(10,2)) as nu_percente_total_patrocinado
+                   , pedidos.is_ativo
+                   , pedidos.dt_datetime
+                   , (SELECT CAST((nu_percente / 100) as DECIMAL(10,2)) 
+                        FROM u573575673_ispon.pedido_frete pedido 
+                  INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+                       WHERE pedido.id_pedido = pedidos.id
+                    ORDER BY pedido.dt_datetime DESC 
+                       LIMIT 1) AS nu_percente_frete
+                   , pedidos.id_usuario_recebido
+                   , usuario_recebido.no_nome as no_usuario_recebido
+                   , pedidos.dt_recebido
+                   , pedidos.tx_justificativa
+                FROM pedidos 
+          INNER JOIN pedido_forma_compra ON pedido_forma_compra.id = pedidos.id_pedido_forma_compra
+          INNER JOIN usuario usuario_solicitante ON usuario_solicitante.id = pedidos.id_usuario_solicitante
+     LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
+     LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usuario_solicitante.id
+     LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+               WHERE 1 = 1 
+                 AND pedidos.id = :cdPedido
+                 AND pedidos.is_ativo = true
+            ORDER BY pedidos.id DESC; ";
+
+        $results = $this->_sql->select($query, [':cdPedido' => $cdPedido]);
+        return $results;
+    }
 
     public static function hasPedido(int $cdUsuario) {
         $sql = new Sql();
@@ -121,6 +167,25 @@ class Pedidos extends Model {
         return $results;
     }
 
+    
+    public function getByPedidoCarteiraFinanceira(int $cdPedidoCarteiraFinanceira) {
+        $query = " SELECT carteira.id AS id_pedido_carteira_financeira
+                        , usu.id as id_usuario
+                        , usu.no_nome
+                        , carteira.vl_sponsor_me
+                        , img.id as id_imagem
+                        , img.tx_path
+                     FROM pedido_carteira_financeira carteira
+               INNER JOIN usuario usu ON carteira.id_usuario_patrocinador = usu.id
+          LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usu.id
+          LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+                    WHERE carteira.id = :cdPedidoCarteiraFinanceira
+                 ORDER BY carteira.dt_datetime DESC;";
+
+        $results = $this->_sql->select($query, [':cdPedidoCarteiraFinanceira' => $cdPedidoCarteiraFinanceira]);
+        return $results;
+    }
+    
     public function listPatrocinadores(int $cdPedido) {
         $query = " SELECT carteira.id AS id_pedido_carteira_financeira
                         , usu.id as id_usuario
@@ -239,6 +304,22 @@ class Pedidos extends Model {
             , ':txJustificativa' => $data->txJustificativa]);
     }
 
+    public function saveSponsorMe($data) {
+        $query = " INSERT INTO pedido_carteira_financeira (id_pedido
+            , id_usuario_patrocinador
+            , vl_sponsor_me
+            , dt_datetime 
+            ) VALUES (:cdPedido
+                    , :cdUsuario
+                    , :vlSponsorMe
+                    , CURRENT_TIMESTAMP() )";
+
+        $id = $this->_sql->insert($query, [':cdPedido' => $data->cdPedido
+                , ':cdUsuario' => $data->cdUsuario
+                , ':vlSponsorMe' => $data->vlSponsorMe]);
+        return $id;
+    }
+    
     public function updateUsuarioEmpresaFinalizado($data) {
         $query = " UPDATE pedidos SET id_usuario_empresa_finalizado = :cdUsuarioEmpresaFinalizado
                                     , dt_usuario_empresa_finalizado = CURRENT_TIMESTAMP()

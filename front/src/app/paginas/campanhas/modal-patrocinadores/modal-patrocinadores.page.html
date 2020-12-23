@@ -4,7 +4,7 @@
     <ion-button fill="light" slot="end" (click)="closeModal()">
       <ion-icon name="arrow-back-outline"></ion-icon> Voltar
     </ion-button>
-    <ion-title>Patrocinadores - Sponsors</ion-title>
+    <ion-title>Patrocinadores</ion-title>
   </ion-toolbar>
 
 </ion-header>
@@ -18,7 +18,12 @@
         <ion-img *ngIf="!!data.txPath" [src]="urlImg + data.txPath"></ion-img>
         <ion-img *ngIf="!!!data.txPath" [src]="imgSemFoto"></ion-img>
       </ion-avatar>
-      <ion-label (click)="onViewPerfil(data.cdUsuario)">{{data.noNome}}</ion-label>
+      <ion-label (click)="onViewPerfil(data.cdUsuario)">
+        <p>{{data.noNome}}</p>
+        <ion-text color="secondary" style="text-align: right;">
+          <p>R$ {{data.vlSponsorMe}}</p>
+        </ion-text>
+      </ion-label>
     </ion-item>
 
   </ion-list>

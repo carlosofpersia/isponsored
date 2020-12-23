@@ -33,7 +33,7 @@
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
           <ion-button *ngIf="data.pedidos.nuPercenteTotalPatrocinado < 100" color="success"
-            style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
+            style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos(i, data.pedidos.cdPedido)" fill="outline">
             <ion-icon name="nutrition-outline"></ion-icon>
           </ion-button>
         </ion-item>
