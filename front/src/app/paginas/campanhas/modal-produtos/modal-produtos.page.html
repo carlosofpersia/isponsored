@@ -12,20 +12,19 @@
 <ion-content>
 
   <!-- List of Text Items -->
-  <ion-list *ngFor="let produto of listProdutos">
-    <ion-item>
-      <ion-label>
-        {{produto.nome}}
-      </ion-label>
-      <ion-badge slot="end" color="primary">R$ {{produto.valor}}</ion-badge>
-    </ion-item>
 
+  <ion-list *ngFor="let data of listProdutos">
     <ion-item>
-        <ion-label>
-          Frete: 
-        </ion-label>
-        <ion-badge slot="end" color="secondary">R$ {{produto.vlFrete}}</ion-badge>
-      </ion-item>
+      <ion-thumbnail slot="start">
+        <ion-img [src]="urlImg + data.txPathProduto"></ion-img>
+      </ion-thumbnail>
+      <ion-label>{{data.noProduto}}</ion-label>
+      <ion-badge slot="end" color="success">R$ {{data.vlProduto}}</ion-badge>
+    </ion-item>
+    <ion-item>
+      <ion-label>Frete</ion-label>
+      <ion-badge class="ion-text-end" color="warning">R$ {{data.vlFrete}}</ion-badge>
+    </ion-item>
   </ion-list>
 
 

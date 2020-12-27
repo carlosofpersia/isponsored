@@ -43,7 +43,13 @@ class Pedidos extends Model {
                    , pedido_forma_compra.no_forma_compra
                    , pedidos.id_usuario_solicitante
                    , usuario_solicitante.no_nome as no_usuario_solicitante
-                   , img.tx_path
+
+, (SELECT img.tx_path FROM usuario_imagem usu_img
+LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+WHERE usu_img.id_usuario = pedidos.id_usuario_solicitante 
+ORDER BY usu_img.dt_datetime ASC 
+LIMIT 1) as tx_path_usuario
+
                    , pedidos.id_empresa
                    , pedidos.vl_total_compra
                    , pedidos.vl_total_frete
@@ -69,8 +75,6 @@ class Pedidos extends Model {
           INNER JOIN pedido_forma_compra ON pedido_forma_compra.id = pedidos.id_pedido_forma_compra
           INNER JOIN usuario usuario_solicitante ON usuario_solicitante.id = pedidos.id_usuario_solicitante
      LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
-     LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usuario_solicitante.id
-     LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
                WHERE 1 = 1 
                  AND pedidos.id_usuario_solicitante = :cdUsuario
                  AND pedidos.id_pedido_forma_compra = :cdPedidoFormaCompra
@@ -79,6 +83,63 @@ class Pedidos extends Model {
 
         $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario
                                        , ':cdPedidoFormaCompra' => $cdPedidoFormaCompra]);
+        return $results;
+    }
+    
+    public function listByOthersUsuario($objData, int $cdPedidoFormaCompra) {
+        
+        $query = " 
+
+              SELECT pedidos.id as id_pedido
+                   , pedidos.id_pedido_forma_compra as id_forma_compra
+                   , pedido_forma_compra.no_forma_compra
+                   , pedidos.id_usuario_solicitante
+                   , usuario_solicitante.no_nome as no_usuario_solicitante
+
+, (SELECT img.tx_path FROM usuario_imagem usu_img
+LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+WHERE usu_img.id_usuario = pedidos.id_usuario_solicitante 
+ORDER BY usu_img.dt_datetime ASC 
+LIMIT 1) as tx_path_usuario
+
+                   , pedidos.id_empresa
+                   , pedidos.vl_total_compra
+                   , pedidos.vl_total_frete
+                   , ( SELECT SUM(carteira.vl_sponsor_me) 
+                         FROM pedido_carteira_financeira carteira 
+                        WHERE carteira.id_pedido = pedidos.id ) as vl_total_patrocinado
+                   , CAST((( ( SELECT SUM(carteira.vl_sponsor_me) 
+                                 FROM pedido_carteira_financeira carteira 
+                                WHERE carteira.id_pedido = pedidos.id) * 100) / (pedidos.vl_total_compra + pedidos.vl_total_frete) ) as DECIMAL(10,2)) as nu_percente_total_patrocinado
+                   , pedidos.is_ativo
+                   , pedidos.dt_datetime
+                   , (SELECT CAST((nu_percente / 100) as DECIMAL(10,2)) 
+                        FROM u573575673_ispon.pedido_frete pedido 
+                  INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+                       WHERE pedido.id_pedido = pedidos.id
+                    ORDER BY pedido.dt_datetime DESC 
+                       LIMIT 1) AS nu_percente_frete
+                   , pedidos.id_usuario_recebido
+                   , usuario_recebido.no_nome as no_usuario_recebido
+                   , pedidos.dt_recebido
+                   , pedidos.tx_justificativa
+                   , SQRT(POW((69.1 * (endereco.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (endereco.tx_longitude - :txLongitude)), 2)) AS distance 
+                FROM pedidos 
+          INNER JOIN pedido_forma_compra ON pedido_forma_compra.id = pedidos.id_pedido_forma_compra
+          INNER JOIN usuario usuario_solicitante ON usuario_solicitante.id = pedidos.id_usuario_solicitante
+     LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
+     LEFT OUTER JOIN endereco AS endereco ON endereco.id_usuario = usuario_solicitante.id
+               WHERE 1 = 1 
+                 AND pedidos.id_usuario_solicitante != :cdUsuario
+                 AND pedidos.id_pedido_forma_compra = :cdPedidoFormaCompra
+                 AND pedidos.is_ativo = true
+            ORDER BY distance ASC, pedidos.id DESC; ";
+
+        $results = $this->_sql->select($query, [
+            ':cdUsuario' => $objData->cdUsuario
+                , ':txLatitude' => $objData->txEnderecoLatitude
+                , ':txLongitude' => $objData->txEnderecoLongitude
+                , ':cdPedidoFormaCompra' => $cdPedidoFormaCompra]);
         return $results;
     }
     
@@ -91,7 +152,13 @@ class Pedidos extends Model {
                    , pedido_forma_compra.no_forma_compra
                    , pedidos.id_usuario_solicitante
                    , usuario_solicitante.no_nome as no_usuario_solicitante
-                   , img.tx_path
+
+, (SELECT img.tx_path FROM usuario_imagem usu_img
+LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+WHERE usu_img.id_usuario = pedidos.id_usuario_solicitante 
+ORDER BY usu_img.dt_datetime ASC 
+LIMIT 1) as tx_path_usuario
+
                    , pedidos.id_empresa
                    , pedidos.vl_total_compra
                    , pedidos.vl_total_frete
@@ -117,8 +184,6 @@ class Pedidos extends Model {
           INNER JOIN pedido_forma_compra ON pedido_forma_compra.id = pedidos.id_pedido_forma_compra
           INNER JOIN usuario usuario_solicitante ON usuario_solicitante.id = pedidos.id_usuario_solicitante
      LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
-     LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usuario_solicitante.id
-     LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
                WHERE 1 = 1 
                  AND pedidos.id = :cdPedido
                  AND pedidos.is_ativo = true
@@ -156,8 +221,9 @@ class Pedidos extends Model {
                         , produto.nu_estoque
                         , (SELECT img.tx_path FROM produto_imagem prod_img 
                        INNER JOIN imagem img ON img.id = prod_img.id_imagem 
+                            WHERE prod_img.id_produto = produto.id
                          ORDER BY prod_img.dt_datetime ASC 
-                            LIMIT 1) as tx_path 
+                            LIMIT 1) as tx_path_produto 
                      FROM pedido_produtos
                INNER JOIN produto ON produto.id = pedido_produtos.id_produto
                     WHERE pedido_produtos.id_pedido = :cdPedido
@@ -173,12 +239,15 @@ class Pedidos extends Model {
                         , usu.id as id_usuario
                         , usu.no_nome
                         , carteira.vl_sponsor_me
-                        , img.id as id_imagem
-                        , img.tx_path
+
+, (SELECT img.tx_path FROM usuario_imagem usu_img
+LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+WHERE usu_img.id_usuario = carteira.id_usuario_patrocinador 
+ORDER BY usu_img.dt_datetime ASC 
+LIMIT 1) as tx_path_usuario
+
                      FROM pedido_carteira_financeira carteira
                INNER JOIN usuario usu ON carteira.id_usuario_patrocinador = usu.id
-          LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usu.id
-          LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
                     WHERE carteira.id = :cdPedidoCarteiraFinanceira
                  ORDER BY carteira.dt_datetime DESC;";
 
@@ -191,12 +260,15 @@ class Pedidos extends Model {
                         , usu.id as id_usuario
                         , usu.no_nome
                         , carteira.vl_sponsor_me
-                        , img.id as id_imagem
-                        , img.tx_path
+
+, (SELECT img.tx_path FROM usuario_imagem usu_img
+LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
+WHERE usu_img.id_usuario = carteira.id_usuario_patrocinador
+ORDER BY usu_img.dt_datetime ASC 
+LIMIT 1) as tx_path_patrocinador
+
                      FROM pedido_carteira_financeira carteira
                INNER JOIN usuario usu ON carteira.id_usuario_patrocinador = usu.id
-          LEFT OUTER JOIN usuario_imagem usu_img ON usu_img.id_usuario = usu.id
-          LEFT OUTER JOIN imagem img ON img.id = usu_img.id_imagem
                     WHERE carteira.id_pedido = :cdPedido
                  ORDER BY carteira.dt_datetime DESC;";
 

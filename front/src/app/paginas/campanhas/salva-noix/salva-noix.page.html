@@ -1,296 +1,82 @@
-
 <ion-content>
-  
-    <ion-toolbar color="danger">
-        <ion-title>Salva Nóix - Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-      </ion-toolbar>
-      <ion-img src="../../assets/icon/construcao.png"></ion-img>
-      <!--ion-toolbar color="warning">
-        <ion-title>Warning - </ion-title>
-      </ion-toolbar-->
 
-      <ion-list>
+  <ion-list>
 
-        <ion-list-header>
-          <ion-label color="primary">
-            Salva NOIX!
-          </ion-label>
-        </ion-list-header>
+    <ion-list-header color="light">
+      <ion-title>
+        Salva NÓIX <ion-icon name="people-circle-outline"></ion-icon>
+      </ion-title>
+    </ion-list-header>
 
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 1 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
+    <ion-card *ngFor="let data of listPedidos; let i = index;"
+      style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
+      <ion-card-header style="padding-bottom:2px;padding-top:10px;">
 
+        <ion-item color="tertiary">
+          <ion-icon name="gift" slot="start"></ion-icon>
+          <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
+          <ion-button color="light" fill="outline" slot="end"
+            (click)="onListPatrocinadores(data.pedidos.cdPedido, data.patrocinadores);">
+            <ion-icon name="people-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
 
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 2 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
+      </ion-card-header>
+      <ion-card-content>
 
+        <ion-item>
+          <!-- Default Progressbar with 50 percent -->
+          <ion-progress-bar color="{{(data.pedidos.nuPercenteTotalPatrocinado < 95) ? 'warning' : 'success'}}"
+            value="{{data.pedidos.nuPercenteTotalPatrocinado / 100}}">
+          </ion-progress-bar>
+          <ion-badge slot="end" color="{{(data.pedidos.nuPercenteTotalPatrocinado < 95) ? 'warning' : 'success'}}">
+            &nbsp;R$ {{data.pedidos.vlTotalPatrocinadoBr}}&nbsp;</ion-badge>
+          &nbsp;
+          <ion-button *ngIf="data.pedidos.nuPercenteTotalPatrocinado < 100" color="success"
+            style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos(i, data.pedidos.cdPedido)"
+            fill="outline">
+            <ion-icon name="nutrition-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
 
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <ion-img [src]="urlImg + data.pedidos.txPathUsuario"></ion-img>
+          </ion-thumbnail>
+          <ion-label>{{data.pedidos.noUsuarioSolicitante}}</ion-label>
+        </ion-item>
 
+        <ion-list *ngFor="let dataProdutos of data.produtos">
+          <ion-item>
+            <ion-thumbnail slot="start">
+              <ion-img [src]="urlImg + dataProdutos.txPathProduto"></ion-img>
+            </ion-thumbnail>
+            <ion-label>{{dataProdutos.noProduto}}</ion-label>
+            <ion-badge slot="end" color="success">&nbsp;R$ {{data.pedidos.vlTotalGeral}}&nbsp;</ion-badge>
+          </ion-item>
+          <!--ion-item>
+            <ion-label>Frete</ion-label>
+            <ion-badge class="ion-text-end" color="warning">R$ {{dataProdutos.vlFrete}}</ion-badge>
+          </ion-item-->
+        </ion-list>
 
+      </ion-card-content>
+    </ion-card>
 
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 3 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
+  </ion-list>
 
+  <br />
+  <br />
+  <br />
+  <br />
 
-
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 4 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
-
-
-
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 5 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
-
-
-
-        <ion-card>
-          <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-    
-            <ion-item>
-              <ion-icon name="gift" slot="start"></ion-icon>
-              <ion-label>Sponsorship: 6 </ion-label>
-              <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-                <ion-icon name="person-circle-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-          </ion-card-header>
-          <ion-card-content>
-    
-            <ion-item>
-              <ion-avatar slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-avatar>
-              <ion-label (click)="onViewPerfil()">Carlos Eduardo dos Santos</ion-label>
-            </ion-item>
-    
-            <ion-item>
-              <!-- Default Progressbar with 50 percent -->
-              <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
-              <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
-              &nbsp;
-              <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" (click)="onTransfereFundos()" fill="outline">
-                <ion-icon name="nutrition-outline"></ion-icon>
-              </ion-button>
-            </ion-item>
-    
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-img src="https://gravatar.com/avatar/dba6bae8c566f9d4041fb9cd9ada7741?d=identicon&f=y"></ion-img>
-              </ion-thumbnail>
-              <ion-label>Shape Gringo</ion-label>
-              <ion-badge class="ion-text-end" color="success">R$ 80,00</ion-badge>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-    
-
-
-
-      </ion-list>
-
-
-
-
-
+  <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="onGerarPedido()">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-->
 
 </ion-content>
-
 
 <ion-footer>
   <ion-toolbar>

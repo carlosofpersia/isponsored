@@ -1,71 +1,66 @@
-
 <ion-content>
-
-
-
-  <ion-toolbar color="danger">
-    <ion-title>Salva Nóix - Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-  </ion-toolbar>
-  <ion-img src="../../assets/icon/construcao.png"></ion-img>
-  <!--ion-toolbar color="warning">
-    <ion-title>Warning - </ion-title>
-  </ion-toolbar-->
 
   <ion-list>
 
-    <ion-list-header>
-      <ion-label color="primary">
-        Meus Pedidos
-      </ion-label>
+    <ion-list-header color="light">
+      <ion-title>
+        Meus pedidos <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-title>
     </ion-list-header>
 
-    <ion-card *ngFor="let pedido of listPedidos">
+    <ion-card *ngFor="let data of listPedidos; let i = index;"
+      style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
       <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-        <ion-item>
+
+        <ion-item color="medium">
           <ion-icon name="cart" slot="start"></ion-icon>
-          <ion-label>Pedido: {{pedido.cdPedido}} </ion-label>
-          <ion-button fill="outline" slot="end" (click)="onListProdutos(pedido);">
-            <ion-icon name="list"></ion-icon>
+          <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
+          <ion-button color="light" fill="outline" slot="end"
+            (click)="onListProdutos(data.pedidos.cdPedido, data.produtos);">
+            <ion-icon name="list-outline"></ion-icon>
           </ion-button>
         </ion-item>
+
       </ion-card-header>
       <ion-card-content>
 
         <ion-item>
-          <ion-label>Status: {{pedido.status}}!</ion-label>
+          <ion-label>Total geral da compra</ion-label>
+          <ion-badge class="ion-text-end" color="success">R$ {{data.pedidos.vlTotalGeral}}</ion-badge>
         </ion-item>
 
         <ion-item>
           <!-- Default Progressbar with 50 percent -->
-          <ion-progress-bar color="success" value="0.7"></ion-progress-bar>
+          <ion-progress-bar color="warning" value="{{data.pedidos.nuPercenteFrete}}"></ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
+          &nbsp;
+          <ion-button color="warning" fill="outline" slot="end" *ngIf="!(data.pedidos.nuPercenteFrete > 10)"
+            (click)="onListAndamentoFrete(data.pedidos.cdPedido, data.andamentoFrete);">
+            <ion-icon color="warning" name="earth-outline"></ion-icon>
+          </ion-button>
         </ion-item>
 
         <ion-item>
-            <ion-label>Valor total da compra</ion-label>
-            <ion-badge class="ion-text-end">R$ 240,00</ion-badge>
-        </ion-item>
-
-        <ion-item *ngIf="!pedido.isRecebido">
           <ion-label>Recebido</ion-label>
-          <ion-toggle color="success" [(ngModel)]="pedido.isRecebido" disabled="{{pedido.isRecebido}}" (click)="onRecebido(pedido)"></ion-toggle>
-          <ion-button expand="block" color="danger" slot="end" (click)="onDelete(pedido.cdPedido)">
+          <ion-toggle color="medium" [(ngModel)]="data.pedidos.isRecebido"
+            disabled="{{!((data.pedidos.nuPercenteFrete) > 90)}}" (click)="onRecebido(i, data.pedidos.cdPedido)">
+          </ion-toggle>
+          <ion-button expand="block" color="danger" slot="end" disabled="{{(data.pedidos.nuPercenteFrete * 100) > 10}}"
+            (click)="onDelete(data.pedidos.cdPedido)">
             <ion-icon name="trash"></ion-icon>
           </ion-button>
         </ion-item>
 
-        <ion-item *ngIf="pedido.isRecebido">
+        <!--ion-item *ngIf="data.pedidos.isRecebido">
           <div>
-            Recebido por: {{pedido.noRecebido}} em {{pedido.dtRecebido}}
+            Recebido por: {{data.pedidos.noUsuarioRecebido}} em {{data.pedidos.dtRecebido}}
           </div>
-          <div *ngIf="pedido.isRecebido && pedido.nuDiasAtraso > 1">
+          <div *ngIf="data.pedidos.isRecebido && pedido.nuDiasAtraso > 1">
             <ion-icon name="alarm"></ion-icon> {{pedido.nuDiasAtraso}} dias de atraso.
           </div>
-        </ion-item>
+        </ion-item-->
 
-
-
-        <ion-list class="feedbackRadios">
+        <!--ion-list class="feedbackRadios" *ngIf="data.pedidos.isRecebido">
           <ion-list-header>
             <ion-label color="primary">
               Feedback Compra
@@ -89,26 +84,23 @@
               <ion-radio value="3"></ion-radio>
             </ion-item>
           </ion-radio-group>
-        </ion-list>
-
-
+        </ion-list-->
 
       </ion-card-content>
     </ion-card>
 
-
   </ion-list>
 
-  <br/>
-  <br/>
-  <br/>
-  <br/>
+  <br />
+  <br />
+  <br />
+  <br />
 
   <!--ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button (click)="onLancarPedido()">
-      <ion-icon name="add-circle"></ion-icon>
-    </ion-fab-button>
-  </ion-fab-->
+      <ion-fab-button (click)="onGerarPedido()">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-->
 
 </ion-content>
 

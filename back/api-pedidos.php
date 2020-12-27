@@ -19,12 +19,13 @@ class ApiPedidos {
         $pedido->noFormaCompra = $rsPedido['no_forma_compra'];
         $pedido->cdUsuarioSolicitante = $rsPedido['id_usuario_solicitante'];
         $pedido->noUsuarioSolicitante = $rsPedido['no_usuario_solicitante'];
-        $pedido->txPath = $rsPedido['tx_path'];
+        $pedido->txPathUsuario = $rsPedido['tx_path_usuario'];
         $pedido->cdEmpresa = $rsPedido['id_empresa'];
         $pedido->vlTotalCompra = $rsPedido['vl_total_compra'];
         $pedido->vlTotalFrete = $rsPedido['vl_total_frete'];
         $pedido->vlTotalGeral = number_format(($rsPedido['vl_total_compra'] + $rsPedido['vl_total_frete']), 2, ',', '.');
         $pedido->vlTotalPatrocinado = $rsPedido['vl_total_patrocinado'];
+        $pedido->vlTotalPatrocinadoBr = number_format($rsPedido['vl_total_patrocinado'], 2, ',', '.');
         $pedido->nuPercenteTotalPatrocinado = (float) $rsPedido['nu_percente_total_patrocinado'];
         $pedido->nuPercenteFrete = (float) $rsPedido['nu_percente_frete'];
         $pedido->isRecebido = ($rsPedido['id_usuario_recebido']) > 0 ? true: false;
@@ -40,13 +41,14 @@ class ApiPedidos {
         $produto->cdPedidoProdutos = $rsProduto['id_pedido_produtos'];
         $produto->cdPedido = $rsProduto['id_pedido'];
         $produto->cdProduto = $rsProduto['id_produto'];
-        $produto->vlProduto = $rsProduto['vl_produto'];
-        $produto->vlFrete = $rsProduto['vl_frete'];
+        $produto->vlProduto = number_format($rsProduto['vl_produto'], 2, ',', '.');
+        $produto->vlFrete = number_format($rsProduto['vl_frete'], 2, ',', '.');
         $produto->nuCodigo = $rsProduto['nu_codigo'];
         $produto->noProduto = $rsProduto['no_produto'];
         $produto->dsProduto = $rsProduto['ds_produto'];
         $produto->nuEstoque = $rsProduto['nu_estoque'];
-        $produto->txPath = $rsProduto['tx_path'];
+        $produto->txPathProduto = $rsProduto['tx_path_produto'];
+        
         return $produto;
     }
     
@@ -57,8 +59,7 @@ class ApiPedidos {
         $patrocinadores->cdUsuario = $rsPatrocinadores['id_usuario'];
         $patrocinadores->noNome = $rsPatrocinadores['no_nome'];
         $patrocinadores->vlSponsorMe = number_format($rsPatrocinadores['vl_sponsor_me'], 2, ',', '.');
-        $patrocinadores->cdImagem = $rsPatrocinadores['id_imagem'];
-        $patrocinadores->txPath = $rsPatrocinadores['tx_path'];
+        $patrocinadores->txPathPatrocinador = $rsPatrocinadores['tx_path_patrocinador'];
 
         return $patrocinadores;
     }
@@ -109,6 +110,109 @@ $app->get('/api-pedidos/me-salva/cd-usuario/{cdUsuario}', function($req, $res, $
             $listAndamentoFrete = $objPedido->listAndamentoFrete($pedido->cdPedido);
             foreach($listAndamentoFrete as $keyFrete=> $arrAndamentoFrete) {
                 $data[$key]['andamentoFrete'][$keyFrete] = ApiPedidos::objAndamentoFrete($arrAndamentoFrete);
+            }
+        }
+
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $data,
+            'environment' => Config::getEnvironment(),
+            'message' => 'OK'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+/**
+ * Me Salva
+ * @link https://luzicity.com.br/app-sponsored/pedidos/me-salva/cd-usuario/14
+ */
+$app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $res, $args) use ($app) {
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
+    try {
+        $cdUsuario = null;
+        if (isset($args['cdUsuario'])) {
+            $cdUsuario = (int) $args['cdUsuario'];
+        } else {
+            throw new Exception("Usuário Obrigatório!");
+        }
+
+        $data = [];
+        $rsPedido = $objPedido->listByUsuario($cdUsuario, ApiPedidos::PEDIDO_FORMA_COMPRA_MEUS_PEDIDOS);
+        foreach($rsPedido as $key => $arrPedido) {
+
+            $pedido = ApiPedidos::objPedidos($arrPedido);
+            $data[$key]['pedidos'] = $pedido;
+
+            $listProdutos = $objPedido->listProdutos($pedido->cdPedido);
+            foreach($listProdutos as $keyProd => $arrProduto) {
+                $data[$key]['produtos'][$keyProd] = ApiPedidos::objProdutos($arrProduto);
+            }
+
+            $listAndamentoFrete = $objPedido->listAndamentoFrete($pedido->cdPedido);
+            foreach($listAndamentoFrete as $keyFrete=> $arrAndamentoFrete) {
+                $data[$key]['andamentoFrete'][$keyFrete] = ApiPedidos::objAndamentoFrete($arrAndamentoFrete);
+            }
+        }
+
+        $objPedido->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $data,
+            'environment' => Config::getEnvironment(),
+            'message' => 'OK'
+        ]);
+    } catch (\Exception $ex) {
+        $objPedido->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});
+
+/**
+ * Me Salva
+ * @link https://luzicity.com.br/app-sponsored/pedidos/salva-noix/cd-usuario/14
+ */
+$app->post('/api-pedidos/salva-noix/cd-usuario/{cdUsuario}', function($req, $res, $args) use ($app) {
+    $objPedido = new Pedidos();
+    $objPedido->getBegin();
+    try {
+        $cdUsuario = null;
+        if (isset($args['cdUsuario'])) {
+            $cdUsuario = (int) $args['cdUsuario'];
+        } else {
+            throw new Exception("Usuário Obrigatório!");
+        }
+
+        $allPostPutVars = $req->getParsedBody();
+        $objData = (object) $allPostPutVars;
+
+        $data = [];
+        $rsPedido = $objPedido->listByOthersUsuario($objData, ApiPedidos::PEDIDO_FORMA_COMPRA_ME_SALVA);
+        foreach($rsPedido as $key => $arrPedido) {
+
+            $pedido = ApiPedidos::objPedidos($arrPedido);
+            $data[$key]['pedidos'] = $pedido;
+
+            $listProdutos = $objPedido->listProdutos($pedido->cdPedido);
+            foreach($listProdutos as $keyProd => $arrProduto) {
+                $data[$key]['produtos'][$keyProd] = ApiPedidos::objProdutos($arrProduto);
+            }
+
+            $listPatrocinadores = $objPedido->listPatrocinadores($pedido->cdPedido);
+            foreach($listPatrocinadores as $keyPatroc=> $arrPatrocinador) {
+                $data[$key]['patrocinadores'][$keyPatroc] = ApiPedidos::objPatrocinadores($arrPatrocinador);
             }
         }
 
@@ -209,6 +313,7 @@ $app->post('/api-pedidos/add-sponsor-me/cd-pedido/{cdPedido}',
         if(array_key_exists(0, $rsPedido)) {
             $rsPedido = $rsPedido[0];
             $pedido->vlTotalPatrocinado = $rsPedido['vl_total_patrocinado'];
+            $pedido->vlTotalPatrocinadoBr = number_format($rsPedido['vl_total_patrocinado'], 2, ',', '.');
             $pedido->nuPercenteTotalPatrocinado = (float) $rsPedido['nu_percente_total_patrocinado'];
             $data['pedido'] = $pedido;
         }

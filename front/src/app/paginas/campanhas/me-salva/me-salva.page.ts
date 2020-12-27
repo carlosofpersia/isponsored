@@ -215,9 +215,11 @@ export class MeSalvaPage implements OnInit {
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
         console.log('The result:', detail);
-        this.listPedidos[index].pedidos.vlTotalPatrocinado = detail.data.data.pedido.vlTotalPatrocinado;
-        this.listPedidos[index].pedidos.nuPercenteTotalPatrocinado = detail.data.data.pedido.nuPercenteTotalPatrocinado;
-        this.listPedidos[index].patrocinadores.push(detail.data.data.patrocinador);
+        if (detail.data != undefined && detail.data != null) {
+          this.listPedidos[index].pedidos.vlTotalPatrocinado = detail.data.data.pedido.vlTotalPatrocinado;
+          this.listPedidos[index].pedidos.nuPercenteTotalPatrocinado = detail.data.data.pedido.nuPercenteTotalPatrocinado;
+          this.listPedidos[index].patrocinadores.push(detail.data.data.patrocinador);
+        }
       }
     });
     return await modal.present();

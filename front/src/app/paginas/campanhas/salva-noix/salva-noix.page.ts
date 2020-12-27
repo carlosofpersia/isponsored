@@ -8,6 +8,7 @@ import { ModalTransfereFundosPage } from '../modal-transfere-fundos/modal-transf
 
 import { OverlayEventDetail } from '@ionic/core';
 import { ModalPatrocinadoresPage } from '../modal-patrocinadores/modal-patrocinadores.page';
+import { UrlService } from 'src/app/provider/url.service';
 
 @Component({
   selector: 'app-salva-noix',
@@ -16,17 +17,24 @@ import { ModalPatrocinadoresPage } from '../modal-patrocinadores/modal-patrocina
 })
 export class SalvaNoixPage implements OnInit {
 
-  public transfereFundos: {
-    vlCaixa:any,
-    vlPatrocinar:any,
-    vlSaldoLiquido:any
-  }
+  pedido: any = {};
+  listPedidos: any[];
+  pedidosLength: number;
+  listProdutos: any[];
+  produtosLength: number;
+  listPatrocinadores: any[];
+  patrocinadoresLength: number;
 
-  public pedido: any;
+  public urlImg = this.campanhasService.urlService.url;
+  public imgSemFoto: string = '../../assets/icon/ionic.png';
 
-  public listProdutos: any;
-  public produtosLength: number;
-
+  transfereFundos: {
+    vlCaixa: any,
+    vlPatrocinar: any,
+    vlSaldoLiquido: any,
+    cdPedido: number,
+    cdUsuario: number
+  };
 
   constructor(
     private navController: NavController,
@@ -36,79 +44,72 @@ export class SalvaNoixPage implements OnInit {
     private pagSeguroService: PagSeguroService
   ) {
 
-    console.log('SalvaNoixPage.constructor.andamento.pedido.galera' + this.pagSeguroService.vlSaldoLiquido);
+    console.log('SalvaNoix.constructor.andamento.pedido');
+    console.log(this.pagSeguroService);
     this.transfereFundos = {
       vlCaixa: '0,00',
       vlPatrocinar: '0,00',
-      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
-    }
+      vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido),
+      cdPedido: null,
+      cdUsuario: null
+    };
   }
 
-  
 
   ngOnInit() {
-    if (this.passIdService.isLogin() == false) {
+    if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
-
-      this.pedido = {
-        cdPedido: '000095',
-        cdEmpresa: 2
-      };
+      this.listPedidos = [];
+      this.getPedidos();
     }
   }
 
-  public onViewPerfil() {
-    console.log('onViewPerfil');
-  }
+  public getPedidos() {
+    console.log('getPedidos');
 
-  public onTransfereFundos() {
-    this.presentModalTransfereFundos();
-  }
-
-  async presentModalTransfereFundos() {
-    const valores = 0;
-    const transfereFundos = this.transfereFundos;
-    const modal: HTMLIonModalElement = await this.modalController.create({
-      component: ModalTransfereFundosPage,
-      componentProps: {
-        transfereFundos
-      }
-    });
-    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
-      if (detail !== null) {
-        console.log('The result:', detail);
-      }
-    });
-    return await modal.present();
-  }
-
-
-
-  public onListProdutos(pedido) {
     this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-    const cdPedido = pedido.cdPedido;
-    const cdEmpresa = pedido.cdEmpresa;
-    const url: string = this.campanhasService.urlService.getUrl() +
-    'pedidos/list-produtos.php?cdEmpresa=' +
-    cdEmpresa + '&cdPedido=' + cdPedido;
+    const cdUsuario = this.passIdService.getPassId().cdUsuario;
+    const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/salva-noix/cd-usuario/' + cdUsuario;
+    console.info(url);
 
-    this.campanhasService.http.get(url).subscribe((listDados: any) => {
+    let data: any = {};
+    let txEndereco: any = this.passIdService.getPassId().txEndereco;
+    data.cdUsuario = cdUsuario;
+    data.txEnderecoLatitude = txEndereco.txLatitude;
+    data.txEnderecoLongitude = txEndereco.txLongitude;
 
-          this.campanhasService.urlService.fecharLoding();
-          this.listProdutos = listDados;
-          this.produtosLength = listDados.length;
-          if (listDados.length > 0) {
-            this.presentModalProdutos(listDados);
-          } else {
-            return this.campanhasService.urlService.presentAlert('Atenção!',
-            'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + '!');
-          }
-        });
+    this.campanhasService.http.post(url, data).subscribe((data: any) => {
+
+      console.log(data);
+
+      if (data.success == true) {
+
+        this.listPedidos = data.data;
+      } else {
+        this.campanhasService.urlService.presentAlert('Error!', data.message);
+      }
+      this.campanhasService.urlService.fecharLoding();
+    }, (error: any) => {
+      this.campanhasService.urlService.fecharLoding();
+      this.campanhasService.urlService.presentAlert('Error!', error.message);
+      console.error(error);
+    }, () => {
+      console.error('fim!');
+    });
   }
 
-  async presentModalProdutos(listProdutos) {
-    const listPatrocinadores = listProdutos;
+  public onListPatrocinadores(cdPedido: any, listPatrocinadores: any) {
+
+    if (listPatrocinadores != undefined && listPatrocinadores.length > 0) {
+      this.presentModalPatrocinadores(listPatrocinadores);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!',
+        'Não existe nenhum valor relacionado ao pedido: ' + cdPedido.padStart(6, 0) + '!');
+    }
+  }
+
+  async presentModalPatrocinadores(listPatrocinadores: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalPatrocinadoresPage,
       componentProps: {
@@ -123,5 +124,38 @@ export class SalvaNoixPage implements OnInit {
     return await modal.present();
   }
 
+  public onTransfereFundos(index: number, cdPedido: number) {
+    this.presentModalTransfereFundos(index, cdPedido);
+  }
+
+  async presentModalTransfereFundos(index: number, cdPedido: number) {
+    const valores = 0;
+    this.transfereFundos.cdPedido = cdPedido;
+    this.transfereFundos.cdUsuario = this.passIdService.getPassId().cdUsuario;
+
+    const transfereFundos = this.transfereFundos;
+    const modal: HTMLIonModalElement = await this.modalController.create({
+      component: ModalTransfereFundosPage,
+      componentProps: {
+        transfereFundos
+      }
+    });
+    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
+      if (detail !== null) {
+        console.log('The result:', detail);
+        if (detail.data != undefined && detail.data != null) {
+          this.listPedidos[index].pedidos.vlTotalPatrocinado = detail.data.data.pedido.vlTotalPatrocinado;
+          this.listPedidos[index].pedidos.nuPercenteTotalPatrocinado = detail.data.data.pedido.nuPercenteTotalPatrocinado;
+          if (this.listPedidos[index].patrocinadores == undefined) {
+            this.listPedidos[index].patrocinadores = [detail.data.data.patrocinador];
+          } else {
+            this.listPedidos[index].patrocinadores.push(detail.data.data.patrocinador);
+          }
+
+        }
+      }
+    });
+    return await modal.present();
+  }
 
 }

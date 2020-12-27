@@ -1,20 +1,18 @@
 <ion-content>
 
-
-
   <ion-list>
 
-    <ion-list-header>
+    <ion-list-header color="light">
       <ion-title>
         Me Salva <ion-icon name="person-circle-outline"></ion-icon>
       </ion-title>
     </ion-list-header>
 
     <ion-card *ngFor="let data of listPedidos; let i = index;"
-      style="margin-top:2em; border-bottom: 2px solid #0CD1E8;border-right: 1px solid #0CD1E8;">
+      style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
       <ion-card-header style="padding-bottom:2px;padding-top:10px;">
 
-        <ion-item color="medium">
+        <ion-item color="tertiary">
           <ion-icon name="gift" slot="start"></ion-icon>
           <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
           <ion-button color="light" fill="outline" slot="end"
@@ -28,7 +26,7 @@
 
         <ion-item>
           <!-- Default Progressbar with 50 percent -->
-          <ion-progress-bar color="success" value="{{data.pedidos.nuPercenteTotalPatrocinado / 100}}">
+          <ion-progress-bar color="{{(data.pedidos.nuPercenteTotalPatrocinado < 95) ? 'warning' : 'success'}}" value="{{data.pedidos.nuPercenteTotalPatrocinado / 100}}">
           </ion-progress-bar>
           <!--ion-progress-bar color="secondary" value="0.5"></ion-progress-bar-->
           &nbsp;
@@ -41,7 +39,7 @@
         <ion-list *ngFor="let dataProdutos of data.produtos">
           <ion-item>
             <ion-thumbnail slot="start">
-              <ion-img [src]="urlImg + dataProdutos.txPath"></ion-img>
+              <ion-img [src]="urlImg + dataProdutos.txPathProduto"></ion-img>
             </ion-thumbnail>
             <ion-label>{{dataProdutos.noProduto}}</ion-label>
             <ion-badge slot="end" color="success">R$ {{data.pedidos.vlTotalGeral}}</ion-badge>

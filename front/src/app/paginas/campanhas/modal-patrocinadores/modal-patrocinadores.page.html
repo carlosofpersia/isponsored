@@ -15,8 +15,8 @@
 
     <ion-item>
       <ion-avatar slot="start">
-        <ion-img *ngIf="!!data.txPath" [src]="urlImg + data.txPath"></ion-img>
-        <ion-img *ngIf="!!!data.txPath" [src]="imgSemFoto"></ion-img>
+        <ion-img *ngIf="!!data.txPathPatrocinador" [src]="urlImg + data.txPathPatrocinador"></ion-img>
+        <ion-img *ngIf="!!!data.txPathPatrocinador" [src]="imgSemFoto"></ion-img>
       </ion-avatar>
       <ion-label (click)="onViewPerfil(data.cdUsuario)">
         <p>{{data.noNome}}</p>
