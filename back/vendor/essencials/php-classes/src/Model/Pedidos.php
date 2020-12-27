@@ -133,6 +133,7 @@ LIMIT 1) as tx_path_usuario
                  AND pedidos.id_usuario_solicitante != :cdUsuario
                  AND pedidos.id_pedido_forma_compra = :cdPedidoFormaCompra
                  AND pedidos.is_ativo = true
+              HAVING nu_percente_total_patrocinado < 100 
             ORDER BY distance ASC, pedidos.id DESC; ";
 
         $results = $this->_sql->select($query, [

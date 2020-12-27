@@ -57,6 +57,7 @@ class Empresa extends Model {
                             , emp.nu_cnpj_cpf
                             , emp.nu_prazo_maximo
                             , emp.vl_minimo
+                            , emp.is_ativo
                             , emp.tx_inscricao as tx_resumo
                             , emp.ds_email_xml as tx_descricao
                          FROM empresa emp 
@@ -356,7 +357,41 @@ class Empresa extends Model {
         }
     }
 
+    public function elementosEmpresa(int $cdEmpresa) {
+        
+        $query = " SELECT 
+            (SELECT count(id_empresa) 
+               FROM pedidos WHERE id_empresa = empresa.id) as pedidos
 
+          , (SELECT count(id_empresa) 
+               FROM empresa_endereco 
+              WHERE id_empresa = empresa.id) as enderecos
+          
+          , (SELECT count(id_empresa) 
+               FROM empresa_imagem where id_empresa = empresa.id) as imagens
+           
+          , (SELECT count(id_empresa) 
+               FROM empresa_telefone where id_empresa = empresa.id) as telefones
+
+          , (SELECT count(id_empresa) 
+               FROM produto where id_empresa = empresa.id) as produtos
+
+               FROM empresa WHERE id = :cdEmpresa; ";
+
+        $results = $this->_sql->select($query, [':cdEmpresa' => $cdEmpresa]);
+        return array_key_exists(0, $results)? $results[0]: [];
+    }
+
+    public function deleteEmpresa ($cdEmpresa) {
+        try {
+            $query = " DELETE FROM empresa WHERE id = :cdEmpresa; ";
+            $this->_sql->query($query, [
+                ':cdEmpresa' => $cdEmpresa
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
     
     public function getBegin()
     {

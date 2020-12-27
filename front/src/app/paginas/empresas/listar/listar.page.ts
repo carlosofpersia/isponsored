@@ -78,10 +78,34 @@ export class ListarPage implements OnInit {
     this.navController.navigateForward('empresa-cadastrar');
   }
 
-  public onExcluir(cdEmpresa: number) {
+  async onExcluir(index: number, cdEmpresa: number) {
+    console.log('empresas.onExcluir: ' + cdEmpresa);
 
-    this.empresasService.urlService.presentAlert('Atenção!', 'Em desenvolvimento!');
+    const alertResult = await this.empresasService.urlService.presentAlertConfirm('Deseja realmente excluir a empresa?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data) => {
 
+      this.empresasService.urlService.exibirLoading('Excluindo empresa...');
+
+      const cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+      const url: string = this.empresasService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa;
+      console.info(url);
+      this.empresasService.http.delete(url).subscribe((listDados: any) => {
+        if (listDados.success == true) {
+
+          this.empresasList.splice(index, 1);
+        } else {
+          this.empresasService.urlService.presentAlert('Atenção!', listDados.message);
+        }
+        this.empresasService.urlService.fecharLoding();
+      },
+        (error) => {
+          console.log('error!');
+          console.log(error);
+          this.empresasService.urlService.presentAlert('Error!', error.message);
+          this.empresasService.urlService.fecharLoding();
+        });
+    });
   }
 
 }

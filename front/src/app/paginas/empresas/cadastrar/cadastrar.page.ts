@@ -15,6 +15,8 @@ export class CadastrarPage {
 
   public objEmpresa: any;
 
+  public cdTelefone: string;
+
   public empresaForm: any;
   public registerForm: FormGroup;
   public submitted = false;

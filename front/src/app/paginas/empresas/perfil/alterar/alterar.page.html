@@ -157,7 +157,7 @@
               <ion-label *ngIf="i > 0">
                 Telefone
               </ion-label>
-              <ion-button *ngIf="i > 0" (click)="onDeleteFormTelefones(i, objTelefone)">
+              <ion-button *ngIf="(objEmpresa.isAtivo == false) ? true : (i > 0)" (click)="onDeleteFormTelefones(i, objTelefone)">
                 <ion-icon name="trash-outline"></ion-icon>
               </ion-button>
             </ion-card-header>
@@ -181,7 +181,7 @@
               <ion-label>
                 Endereço
               </ion-label>
-              <ion-button *ngIf="i > 0" (click)="onDeleteFormEnderecos(i, objEndereco)">
+              <ion-button *ngIf="(objEmpresa.isAtivo == false) ? true : (i > 0)" (click)="onDeleteFormEnderecos(i, objEndereco)">
                 <ion-icon name="trash-outline"></ion-icon>
               </ion-button>
             </ion-card-header>

@@ -13,13 +13,13 @@
 <ion-content>
 
   <div *ngIf="empresasLength > 0">
-    <ion-card *ngFor="let empresa of empresasList">
+    <ion-card *ngFor="let empresa of empresasList; let i = index;">
       <ion-item>
         <ion-label>{{empresa.noFantasia}}</ion-label>
         <ion-button (click)="onDetalhes(empresa.cdEmpresa)" fill="outline">
           <ion-icon name="list-outline"></ion-icon>
         </ion-button>
-        <ion-button (click)="onExcluir(empresa.cdEmpresa)" fill="outline" color="danger">
+        <ion-button *ngIf="(empresa.isAtivo == false) ? true : false" (click)="onExcluir(i, empresa.cdEmpresa)" fill="outline" color="danger">
           <ion-icon name="trash-outline"></ion-icon>
         </ion-button>
       </ion-item>

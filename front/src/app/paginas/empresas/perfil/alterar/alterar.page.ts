@@ -22,6 +22,8 @@ export class AlterarPage implements OnInit {
   public imageResponse: any = [];
   public objEmpresa: any;
 
+  public cdTelefone: any;
+
   public empresaForm: any;
   public registerForm: FormGroup;
   public submitted = false;

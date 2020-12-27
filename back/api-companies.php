@@ -41,6 +41,7 @@ $app->get('/companies/list/user/{cdUser}'
                 'nuPrazoMaximo' => $arr["nu_prazo_maximo"],
                 'vlMinimo' => $arr["vl_minimo"],
                 'txResumo' => $arr["tx_resumo"],
+                'isAtivo' => $arr["is_ativo"],
                 'txDescricao' => $arr["tx_descricao"],
             ];
         }, $empresas);
@@ -540,3 +541,57 @@ $app->delete('/companies/delete/empresa/{cdEmpresa}/imagem/{cdImagem}'
     }
 });
 
+
+/**
+ * Excluir Empresa
+ * @link https://luzicity.com.br/app-sponsored/companies/delete/empresa/2
+ */
+$app->delete('/companies/delete/empresa/{cdEmpresa}'
+        , function($request, $response, $args) use ($app) {
+
+    $objEmpresa = new Empresa();
+    $objEmpresa->getBegin();
+    try {
+
+        $cdEmpresa = $args['cdEmpresa'];
+        if (isset($args['cdEmpresa'])) {
+            $cdEmpresa = (int) $args['cdEmpresa'];
+        }
+
+        $result = (object) $objEmpresa->elementosEmpresa($cdEmpresa);
+        
+        if($result->pedidos > 0) {
+            throw new Exception("Essa empresa já possuí pedidos, contate um administrador para mais detalhes.");
+        }
+        if($result->produtos > 0) {
+            throw new Exception("Inative a empresa e remova todos os produtos desta.");
+        }
+        if($result->imagens > 0) {
+            throw new Exception("Inative a empresa e remova todas as imagens desta.");
+        }
+        if($result->enderecos > 0) {
+            throw new Exception("Inative a empresa e remova todos os endereços desta.");
+        }
+        if($result->telefones > 0) {
+            throw new Exception("Inative a empresa e remova todos os telefones desta.");
+        }        
+
+        $objEmpresa->deleteEmpresa($cdEmpresa);
+
+        $message = 'Excluído com sucesso.';
+        $objEmpresa->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $result,
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (\Exception $ex) {
+        $objEmpresa->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});

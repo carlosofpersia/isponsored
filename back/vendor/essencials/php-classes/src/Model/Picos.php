@@ -53,7 +53,7 @@ class Picos extends Model {
                          , 1 as is_visibilidade
                          , SQRT(POW((69.1 * (tx_latitude - :txLatitude)) , 2 ) + POW((53 * (tx_longitude - :txLongitude)), 2)) AS distance 
                       FROM picos 
-
+                     WHERE is_ativo = 1
               ) UNION ( 
 
                     SELECT pi.id_usuario as id
@@ -67,8 +67,9 @@ class Picos extends Model {
                          , SQRT(POW((69.1 * (pi.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (pi.tx_longitude - :txLongitude)), 2)) AS distance 
                       FROM picos_usuarios pi
                 INNER JOIN usuario ON usuario.id = pi.id_usuario
-                     WHERE usuario.id <> :cdUsuario
-                       AND pi.is_visibilidade <> false
+                     WHERE usuario.id <> :cdUsuario 
+                       AND usuario.is_ativo = 1 
+                       AND pi.is_visibilidade <> false 
 
               ) UNION ( 
 
@@ -83,7 +84,8 @@ class Picos extends Model {
                          , SQRT(POW((69.1 * (pi.tx_latitude - :txLatitude)) , 2 ) + POW((53 * (pi.tx_longitude - :txLongitude)), 2)) AS distance 
                       FROM picos_usuarios pi
                 INNER JOIN usuario ON usuario.id = pi.id_usuario
-                WHERE pi.id_usuario = :cdUsuario )
+                WHERE pi.id_usuario = :cdUsuario 
+                  AND usuario.is_ativo = 1 )
 
             ) SELECT * FROM sponsorme ORDER BY id_pico_tipo ASC, distance ASC ";
         

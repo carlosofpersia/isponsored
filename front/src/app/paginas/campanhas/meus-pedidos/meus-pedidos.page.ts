@@ -88,7 +88,7 @@ export class MeusPedidosPage implements OnInit {
     console.log('onListProdutos' + cdPedido);
     console.log(produtos);
 
-    if (produtos.length > 0) {
+    if (produtos != undefined && produtos.length > 0) {
       this.presentModalProdutos(produtos);
     } else {
       return this.campanhasService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
