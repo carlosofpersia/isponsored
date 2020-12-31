@@ -1,10 +1,11 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { PagamentoPage } from './pagamento.page';
 import { BrMaskerModule } from 'br-mask';
+import { IonicStorageModule } from '@ionic/storage';
 
 const routes: Routes = [
   {
@@ -17,10 +18,18 @@ const routes: Routes = [
   imports: [
     CommonModule,
     FormsModule,
+    ReactiveFormsModule.withConfig({ warnOnNgModelWithFormControl: 'never' }),
     IonicModule,
     RouterModule.forChild(routes),
+    IonicStorageModule.forRoot(),
     BrMaskerModule
   ],
-  declarations: [PagamentoPage]
+  providers: [
+  ],
+  declarations: [PagamentoPage],
+  exports: [
+    FormsModule,
+    ReactiveFormsModule]
 })
-export class PagamentoPageModule {}
+
+export class PagamentoPageModule { }

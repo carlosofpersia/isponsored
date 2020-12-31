@@ -5,11 +5,11 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 * Ajustar currículo para startup *
 
-7. Deletar empresas que ainda não possuem pedidos.
+7. Crud novos picos.
 
-6. Crud novos picos (pagando?).
+8. Cobrar das empresas.
 
-8. Pagar para cadastrar nova empresa.
+9. Relatórios pagamentos das empresas, saque dinheiro.
 
 
 
@@ -19,25 +19,28 @@ https://app.diagrams.net/
 
 -----------------------------------------------------
 
-1. build prod - apontar as variaveis de ambiente
+Gerar Build Google Development
+
+1. coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
+-- esse só faz uma vez para gerar a chave. e ela está em: /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/
+$ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
+
+
+2. build prod - apontar as variaveis de ambiente
 sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
-
-1. coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
-$ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
-
-2. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
+3. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 $ no diretorio java...
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk luzicity
 > Senha: skater
 
-3. alinha para producao
+4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.14.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.22.apk
 
 
 ---------------------------------------------

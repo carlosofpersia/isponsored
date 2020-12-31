@@ -113,14 +113,13 @@ $app->post('/auth/usuario/login', function(Request $request, Response $response,
                     'txPath' => $imagem['tx_path']
                 ];
             }
-            $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
-            $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
-            $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
-            $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
+            
+            $pagSeguroOrderStatus = new PagseguroOrderStatus();
+            $valorTotalByUsuario = $pagSeguroOrderStatus->getValorTotalByUsuario($cdUsuario);
             $result['vlSaldo'] = [
-                'vlCreditoPago' => $vlCreditoPago,
-                'vlGastoCarteira' => $vlGastoCarteira,
-                'vlSaldoLiquido' => $vlSaldoLiquido,
+                'vlCreditoPago' => $valorTotalByUsuario['vl_credito_pago'],
+                'vlGastoCarteira' => $valorTotalByUsuario['vl_gasto_carteira'],
+                'vlSaldoLiquido' => $valorTotalByUsuario['vl_saldo_liquido']
             ];
             $succes = true;
             $message = 'Usuario OK!';            
@@ -242,7 +241,8 @@ $app->post('/auth/usuario/perfil', function(Request $request, Response $response
                     'txPath' => $imagem['tx_path']
                 ];
             }
-            $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+            $pagseguroOrderStatus = new PagseguroOrderStatus();
+            $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
             $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
             $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
             $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];

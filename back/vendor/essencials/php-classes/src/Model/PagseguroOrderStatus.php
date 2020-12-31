@@ -17,8 +17,18 @@ class PagseguroOrderStatus extends Model {
 
     const TIPO_GASTO_RECEITA = 1;
     const TIPO_GASTO_DESPESA = 2;
-    
-    public static function getListStatusByUsuario($cdUsuario)
+
+    const SUCCESS = "ORDER-SUCCESS";
+    const ERROR = "ORDER-ERROR";
+
+    private $_sql;
+
+    public function __construct($sql = null)
+    {
+        $this->_sql = ($sql != null) ? $sql: new Sql();
+    }
+
+    public function getListStatusByUsuario($cdUsuario)
     {
         $query = " SELECT ostatus.id_pagseguro_order
                         , ostatus.tx_reference
@@ -63,13 +73,12 @@ class PagseguroOrderStatus extends Model {
                        WHERE ostatus.id_usuario = :cdUsuario
                     ORDER BY ostatus.dt_datetime DESC;";
 
-        $sql = new Sql();
-        $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
+        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
 
         return $results;
     }
     
-    public static function getValorTotalByUsuario($cdUsuario)
+    public function getValorTotalByUsuario($cdUsuario)
     {
         $query = " SELECT CAST(sum(valor.vlgrossamount) as DECIMAL(10,2) ) as vl_credito_pago
                         , (SELECT CAST(SUM(carteira.vl_sponsor_me) as DECIMAL(10,2) )
@@ -94,9 +103,25 @@ class PagseguroOrderStatus extends Model {
                               WHERE valor.id_usuario = :cdUsuario
                                 AND stt.id_pagseguro_status = " . PagseguroOrderStatus::STATUS_PAGA . ";";
 
-        $sql = new Sql();
-        $results = $sql->select($query, [':cdUsuario' => $cdUsuario]);
-
+        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
         return $results[0];
     }
+    
+    
+    public function getBegin() {
+        return $this->_sql->transactionBegin();
+    }
+
+    public function getCommit() {
+        return $this->_sql->commit();
+    }
+
+    public function getRollback() {
+        return $this->_sql->rollback();
+    }
+
+    public function getSqlTransaction() {
+        return $this->_sql;
+    }
+
 }

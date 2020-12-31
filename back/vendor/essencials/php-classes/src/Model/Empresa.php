@@ -18,7 +18,7 @@ class Empresa extends Model {
 
     public function __construct($sql = null)
     {
-        $this->_sql = new Sql();
+        $this->_sql = ($sql != null) ? $sql: new Sql();
     }
     
     public static function listAll() {

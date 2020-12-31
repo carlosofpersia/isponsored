@@ -138,7 +138,8 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         //Finaliza.
         $result = Transporter::setTransaction($payment, $cdUsuario);
 
-        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $pagseguroOrderStatus = new PagseguroOrderStatus();
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
         $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
         $result['vlSaldoLiquido'] = $vlSaldoLiquido;
         
@@ -273,8 +274,8 @@ $app->post('/wallet/pag-seguro/checkout/boleto',
         //Finaliza.
         $result = Transporter::setTransaction($payment, $cdUsuarioLogado, $vlTotal);
 
-        //
-        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $pagseguroOrderStatus = new PagseguroOrderStatus();
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
         $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
         $result['vlSaldoLiquido'] = $vlSaldoLiquido;
         
@@ -337,12 +338,10 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
             function($request, $response, $params) 
             use ($app) {
     try {
-
         $cdUsuario = (int) $params['cdUsuario'];
-
-        $listStatus = PagseguroOrderStatus::getListStatusByUsuario($cdUsuario);
-
-        $valorTotalByUsuario = PagseguroOrderStatus::getValorTotalByUsuario($cdUsuario);
+        $pagseguroOrderStatus = new PagseguroOrderStatus();
+        $listStatus = $pagseguroOrderStatus->getListStatusByUsuario($cdUsuario);
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
         $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
         $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
         $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];

@@ -5,6 +5,7 @@ import { UrlService } from '../../provider/url.service';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../provider/utils.service';
 import { isNumber } from 'util';
+import { Validators } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +32,25 @@ export class CarteiraService {
     public http: HttpClient
   ) {
     this.pagSeguroVlTotalAux = 0;
+  }
+
+  public validateValorForm: any = {
+    pagSeguroVlTotal: [Validators.required],
+  }
+
+  public validateBoletoForm: any = {
+    boletoDocumentoCpf: [Validators.required],
+    boletoDtNascimento: [Validators.required],
+    boletoTelefone: [Validators.required]
+  }
+
+  public validateCreditCardForm: any = {
+    creditCardCardNumber: [Validators.required],
+    creditCardNome: [Validators.required],
+    creditCardDocumentoCpf: [Validators.required],
+    creditCardDtMesAnoExp: [Validators.required],
+    creditCardCvv: [Validators.required],
+    parcela: []
   }
 
   public onAddRemoverFundos(isAddFundos: boolean, vlTotal: any) {
