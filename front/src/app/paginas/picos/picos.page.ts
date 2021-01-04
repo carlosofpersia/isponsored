@@ -160,9 +160,9 @@ export class PicosPage implements OnInit {
         break;
     }
 
-    let picoOriginal = '';
+    let picoDescricao = coordinates.txDescricao;
     if( coordinates.cdPicoTipo == 1 ||  coordinates.cdPicoTipo == 2 ) {
-      picoOriginal = '<hr/>' + coordinates.noUsuario;
+      picoDescricao = picoDescricao + '<hr/>' + coordinates.noUsuario;
     }
     const markerOptions: MarkerOptions = {
       cdPico: coordinates.cdPico,
@@ -170,7 +170,7 @@ export class PicosPage implements OnInit {
       position: coordinates.coordinate,
       icon: { url: urlImagem },
       title: coordinates.noNome,
-      snippet: coordinates.txDescricao  + picoOriginal,
+      snippet: picoDescricao,
       draggable: false
     };
     this.map.addMarker(markerOptions).then((markerAux: Marker) => {
