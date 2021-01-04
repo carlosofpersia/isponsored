@@ -319,6 +319,25 @@ class Empresa extends Model {
             throw new \Exception($ex->getMessage());
         }        
     }
+    
+    
+    public function saveEmpresaTipoProduto ($cdEmpresa, $cdTipoProduto) {
+        try {
+            $query = " INSERT INTO empresa_tipo_produto (id_empresa
+                                                       , id_tipo_produto
+                                                       , dt_datetime
+                       ) values (:cdEmpresa
+                               , :cdTipoProduto
+                               , CURRENT_TIMESTAMP()); ";
+
+            $this->_sql->insert($query, [
+                    ':cdEmpresa'   => (int) $cdEmpresa
+                  , ':cdTipoProduto' => (int) $cdTipoProduto
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }        
+    }
 
     public function updateImagemPhotoCapa ($cdEmpresa, $cdImagem) {
         try {
@@ -381,6 +400,17 @@ class Empresa extends Model {
         $results = $this->_sql->select($query, [':cdEmpresa' => $cdEmpresa]);
         return array_key_exists(0, $results)? $results[0]: [];
     }
+    
+    public function deleteEmpresaTipoProduto ($cdEmpresa) {
+        try {
+            $query = " DELETE FROM empresa_tipo_produto WHERE id_empresa = :cdEmpresa; ";
+            $this->_sql->query($query, [
+                ':cdEmpresa' => $cdEmpresa
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
 
     public function deleteEmpresa ($cdEmpresa) {
         try {
@@ -392,7 +422,7 @@ class Empresa extends Model {
             throw new \Exception($ex->getMessage());
         }
     }
-    
+        
     public function getBegin()
     {
         return $this->_sql->transactionBegin();

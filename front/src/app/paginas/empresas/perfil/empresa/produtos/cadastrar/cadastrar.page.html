@@ -179,7 +179,7 @@
             <ion-label>Tipo Venda</ion-label>
             <ion-select formControlName="cdPedidoFormaCompra" [(ngModel)]="produto.cdPedidoFormaCompra">
               <ion-select-option *ngFor="let pedidoFormaCompra of listPedidoFormaCompras"
-                [value]="pedidoFormaCompra.cdPedidoFormaCompra" title="{{pedidoFormaCompra.noPedidoFormaCompra}}">
+                [value]="pedidoFormaCompra.cdPedidoFormaCompra">
                 {{pedidoFormaCompra.noPedidoFormaCompra}}</ion-select-option>
             </ion-select>
           </ion-item>
@@ -188,6 +188,15 @@
             <ion-label position="stacked">Entrada minima Sponsor-ME em %:</ion-label>
             <ion-input formControlName="vlEntradaMinima" type="text" [(ngModel)]="produto.vlEntradaMinima" clearInput>
             </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Tipo de produto</ion-label>
+            <ion-select formControlName="cdTipoProduto" [(ngModel)]="produto.cdTipoProduto">
+              <ion-select-option *ngFor="let tipoProduto of listTipoProduto" [value]="tipoProduto.cdTipoProduto">
+                {{tipoProduto.noTipoProduto}}
+              </ion-select-option>
+            </ion-select>
           </ion-item>
 
         </ion-list>

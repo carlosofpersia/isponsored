@@ -22,6 +22,7 @@ export class AlterarPage implements OnInit {
   public registerForm: FormGroup;
   public listCategorias: any[] = [];
   public listPedidoFormaCompras: any;
+  public listTipoProduto: any;
   public indexSignupSlider: any = null;
 
   public arrCategoriasIds: string[] = [];
@@ -47,6 +48,7 @@ export class AlterarPage implements OnInit {
     this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
     this.listCategorias = this.empresasService.params.categorias;
     this.listPedidoFormaCompras = this.empresasService.params.pedidoFormaCompras;
+    this.listTipoProduto = this.empresasService.params.tipoProduto;
     this.produto.arrCategorias.forEach((objCat: any) => {
       this.arrCategoriasIds.push(objCat.cdCategoria);
     });
@@ -98,6 +100,10 @@ export class AlterarPage implements OnInit {
 
     if (this.produto.cdPedidoFormaCompra === '' || this.produto.cdPedidoFormaCompra == 0) {
       return this.empresasService.urlService.presentAlert('Atencao!', 'Informe o Tipo da forma da Venda.');
+    }
+  
+    if (this.produto.cdTipoProduto === '' || this.produto.cdTipoProduto == 0) {
+      return this.empresasService.urlService.presentAlert('Atencao!', 'Informe o Tipo produto.');
     }
 
     if (this.arrCategoriasIds.length === 0) {

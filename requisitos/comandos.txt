@@ -5,11 +5,13 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 * Ajustar currículo para startup *
 
-7. Crud novos picos.
+7. Crud novos picos 50%.
 
-8. Cobrar das empresas.
+8. Arrumar venda para vender somente se o usário tiver saldo.
 
-9. Relatórios pagamentos das empresas, saque dinheiro.
+9. Cobrar das empresas.
+
+10. Relatórios pagamentos das empresas, saque dinheiro.
 
 
 

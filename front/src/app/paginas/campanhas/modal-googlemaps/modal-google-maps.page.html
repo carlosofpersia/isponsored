@@ -1,0 +1,30 @@
+<ion-header>
+
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+    </ion-button>
+    <ion-title>XXXX</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <div #map id="map" style="height: 100%;"></div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+
+    <ion-label position="fixed">
+      <ion-button expand="block" slot="start" (click)="onPinCurrentPosition()">
+        <ion-icon name="navigate-outline"></ion-icon>
+      </ion-button>
+    </ion-label>
+    <ion-input clearInput placeholder="PIN Google Maps" [(ngModel)]="objPico">
+    </ion-input>
+
+  </ion-toolbar>
+</ion-footer>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { map } from 'rxjs/operators';
 
 import { ModalController, NavParams, NavController } from '@ionic/angular';
@@ -11,6 +11,9 @@ import { CampanhasService } from '../campanhas.service';
 import { PagSeguroService } from 'src/app/provider/pag-seguro.service';
 import { UtilsService } from 'src/app/provider/utils.service';
 import { ModalAndamentoFretePage } from '../modal-andamento-frete/modal-andamento-frete.page';
+import { GoogleMapsService } from 'src/app/provider/google.maps.service';
+import { ModalGoogleMapsPage } from '../modal-googlemaps/modal-google-maps.page';
+import { ModalManterPicoPage } from '../modal-manter-pico/modal-manter-pico.page';
 
 @Component({
   selector: 'app-meus-pedidos',
@@ -24,6 +27,8 @@ export class MeusPedidosPage implements OnInit {
   listProdutos: any[];
   produtosLength: number;
 
+  public cdTipoProdutoPico: number = 2;
+
   public urlImg = this.campanhasService.urlService.url;
   public imgSemFoto: string = '../../assets/icon/ionic.png';
 
@@ -34,7 +39,6 @@ export class MeusPedidosPage implements OnInit {
   };
 
   constructor(
-    private http: HttpClient,
     private navController: NavController,
     private campanhasService: CampanhasService,
     private modalController: ModalController,
@@ -47,65 +51,49 @@ export class MeusPedidosPage implements OnInit {
       vlPatrocinar: '0,00',
       vlSaldoLiquido: UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido)
     };
+    console.log(this.campanhasService.params);
+    this.listPedidos = [];
   }
 
   ngOnInit() {
+    console.log('ngOnInit');
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
-      this.listPedidos = [];
-      this.getPedidos();
+      let promise = this.getPedidos();
     }
   }
 
-  public getPedidos() {
-
-    this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
-    const cdUsuario = this.passIdService.getPassId().cdUsuario;
-    const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/meus-pedidos/cd-usuario/' + cdUsuario;
-    console.info(url);
-    this.campanhasService.http.get(url).subscribe((data: any) => {
-
-      console.log(data);
-
-      if (data.success == true) {
-
-        this.listPedidos = data.data;
-      } else {
-        this.campanhasService.urlService.presentAlert('Error!', data.message);
-      }
-      this.campanhasService.urlService.fecharLoding();
-    }, (error: any) => {
-      this.campanhasService.urlService.fecharLoding();
-      this.campanhasService.urlService.presentAlert('Error!', error.message);
-      console.error(error);
-    }, () => {
-      console.error('fim!');
+  async getPedidos() {
+    let promise = await new Promise((resolve, reject) => {
+      this.campanhasService.urlService.exibirLoading('Buscando Pedidos...');
+      const cdUsuario = this.passIdService.getPassId().cdUsuario;
+      const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/meus-pedidos/cd-usuario/' + cdUsuario;
+      console.info(url);
+      this.campanhasService.http.get(url).subscribe((data: any) => {
+        console.log(data);
+        if (data.success == true) {
+          this.listPedidos = data.data;
+          resolve(this.listPedidos);
+        } else {
+          this.campanhasService.urlService.presentAlert('Atenção!', data.message);
+          reject(data);
+        }
+        this.campanhasService.urlService.fecharLoding();
+      }, (error: any) => {
+        this.campanhasService.urlService.fecharLoding();
+        this.campanhasService.urlService.presentAlert('Error!', error.message);
+        console.error(error);
+        reject(error);
+      }, () => {
+        console.info('fim!');
+      });
     });
-  }
-
-  public onListProdutos(cdPedido: any, produtos: any) {
-    console.log('onListProdutos' + cdPedido);
-    console.log(produtos);
-
-    if (produtos != undefined && produtos.length > 0) {
-      this.presentModalProdutos(produtos);
-    } else {
-      return this.campanhasService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
-    }
-  }
-
-  public onListAndamentoFrete(cdPedido: any, listAndamentoFrete: any) {
-    if (listAndamentoFrete != undefined && listAndamentoFrete.length > 0) {
-      this.presentModalAndamentoFrete(listAndamentoFrete);
-    } else {
-      return this.campanhasService.urlService.presentAlert('Atenção!'
-        , 'Não existe andamento do frete relativo ao seu pedido: ' + cdPedido.padStart(6, 0) + '!');
-    }
+    return promise;
   }
 
 
-  async onDelete(cdPedido: any) {
+  async onDelete(index: number, cdPedido: any) {
     console.log('onDelete: ' + cdPedido);
 
     const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja realmente remover o pedido?');
@@ -116,13 +104,17 @@ export class MeusPedidosPage implements OnInit {
         this.campanhasService.urlService.exibirLoading('Removendo Pedido...');
         const url: string = this.campanhasService.urlService.getUrl() + 'api-pedidos/delete/cd-pedido/' + cdPedido;
         this.campanhasService.http.delete(url).subscribe((result: any) => {
+          console.log(result);
           this.campanhasService.urlService.fecharLoding();
-          return new Promise((resolve, reject) => {
-            this.campanhasService.isReturnSuccess = false;
-            this.getPedidos();
-          }).then(() => {
+
+          if (result.success == true) {
             this.campanhasService.urlService.presentAlert('Sucesso!', result.message);
-          });
+            this.campanhasService.isReturnSuccess = false;
+
+            this.listPedidos.splice(index, 1);
+          } else {
+            this.campanhasService.urlService.presentAlert('Atenção!', result.message);
+          }
         },
           (error) => {
             console.log('error!');
@@ -161,8 +153,8 @@ export class MeusPedidosPage implements OnInit {
     },
       (error: any) => {
         this.listPedidos[index].pedidos.isRecebido = !isRecebido;
-        console.log('error!');
-        console.log(error);
+        console.error('error!');
+        console.error(error);
         this.campanhasService.urlService.presentAlert('Error!', error.message);
         this.campanhasService.urlService.fecharLoding();
       });
@@ -173,6 +165,19 @@ export class MeusPedidosPage implements OnInit {
   public onLancarPedido() {
     return this.navController.navigateRoot('vitrine-loja/empresa/all');
   }
+
+
+  public onListProdutos(cdPedido: any, produtos: any) {
+    console.log('onListProdutos: ' + cdPedido);
+    console.log(produtos);
+
+    if (produtos != undefined && produtos.length > 0) {
+      this.presentModalProdutos(produtos);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!', 'Não existe produto relacionado ao pedido ' + cdPedido.padStart(6, 0) + "!");
+    }
+  }
+
 
   async presentModalProdutos(listProdutos: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
@@ -190,11 +195,47 @@ export class MeusPedidosPage implements OnInit {
   }
 
 
+  public onListAndamentoFrete(cdPedido: any, listAndamentoFrete: any) {
+    if (listAndamentoFrete != undefined && listAndamentoFrete.length > 0) {
+      this.presentModalAndamentoFrete(listAndamentoFrete);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!'
+        , 'Não existe andamento do frete relativo ao seu pedido: ' + cdPedido.padStart(6, 0) + '!');
+    }
+  }
+
   async presentModalAndamentoFrete(listAndamentoFrete: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalAndamentoFretePage,
       componentProps: {
         listAndamentoFrete
+      }
+    });
+    modal.onDidDismiss().then((detail: OverlayEventDetail) => {
+      if (detail !== null) {
+        console.log('The result:', detail);
+      }
+    });
+    return await modal.present();
+  }
+
+  public onManterPico(cdPedido: any, pico: any) {
+    console.log('MeusPedidosPage.onManterPico');
+
+    if (pico != undefined && pico.cdPico > 0) {
+      this.presentModalManterPico(pico);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!'
+        , 'Não existe Pico para seu pedido: ' + cdPedido.padStart(6, 0) + '!');
+    }
+  }
+
+  async presentModalManterPico(objPico: any) {
+    console.log('MeusPedidosPage.presentModalManterPico');
+    const modal: HTMLIonModalElement = await this.modalController.create({
+      component: ModalManterPicoPage,
+      componentProps: {
+        objPico: objPico
       }
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {

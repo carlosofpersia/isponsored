@@ -22,7 +22,7 @@
         </ion-item>
 
       </ion-card-header>
-      <ion-card-content>
+      <ion-card-content class="ion-no-margin ion-no-padding">
 
         <ion-item>
           <ion-label>Total geral da compra</ion-label>
@@ -40,13 +40,24 @@
           </ion-button>
         </ion-item>
 
+        <ion-list *ngFor="let pico of data.picos; let i = index;">
+          <ion-item>
+
+            <ion-icon name="pin-outline"></ion-icon>
+            <ion-label>Vale pico: {{pico.noPico}}</ion-label>
+            <ion-button color="medium" slot="end" (click)="onManterPico(data.pedidos.cdPedido, pico);">
+              <ion-icon name="create-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+
         <ion-item>
           <ion-label>Recebido</ion-label>
           <ion-toggle color="medium" [(ngModel)]="data.pedidos.isRecebido"
             disabled="{{!((data.pedidos.nuPercenteFrete) > 90)}}" (click)="onRecebido(i, data.pedidos.cdPedido)">
           </ion-toggle>
           <ion-button expand="block" color="danger" slot="end" disabled="{{(data.pedidos.nuPercenteFrete * 100) > 10}}"
-            (click)="onDelete(data.pedidos.cdPedido)">
+            (click)="onDelete(i, data.pedidos.cdPedido)">
             <ion-icon name="trash"></ion-icon>
           </ion-button>
         </ion-item>

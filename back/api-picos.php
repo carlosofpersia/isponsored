@@ -47,11 +47,13 @@ $app->get("/picos/cd-usuario/{cdUsuario}/tx-latitude/{txLatitude}/tx-longitude/{
             return [
                 'cdPico' => (int) $arr["id"],
                 'cdPicoTipo' => (int) $arr["id_pico_tipo"],
-                'noNome' => $arr["no_nome"],
+                'noPico' => $arr["no_pico"],
                 'txDescricao' => $arr["tx_descricao"],
                 'txLatitude' => $arr["tx_latitude"],
                 'txLongitude' => $arr["tx_longitude"],
                 'dtDatetime' => $arr["dt_datetime"],
+                'cdUsuario' => $arr["id_usuario"],
+                'noUsuario' => $arr["no_usuario"],
                 'isVisibilidade' => ($arr["is_visibilidade"] == 1) ? 'on' : false,
                 'distance' => $arr["distance"]
             ];
@@ -70,15 +72,13 @@ $app->get("/picos/cd-usuario/{cdUsuario}/tx-latitude/{txLatitude}/tx-longitude/{
  * @link https://luzicity.com.br/app-sponsored/picos/cd-usuario/14
  */
 $app->put("/picos/cd-usuario/{cdUsuario}", function(Request $request, Response $response, $args) use ($app) {
-    try {
-
-        $parsedBody = $request->getParsedBody();
-        $isVisibilidade = 0;
-        if(isset($parsedBody['isVisibilidade'])) {
+    
+    $parsedBody = $request->getParsedBody();
+    $isVisibilidade = 0;
+    if(isset($parsedBody['isVisibilidade'])) {
             $isVisibilidade = (int) $parsedBody['isVisibilidade'];
-        } else {
-            throw new Exception("Visibilidade Obrigatório!");
-        }
+    }
+    try {
 
         $cdUsuario = 0;
         if (isset($args['cdUsuario'])) {

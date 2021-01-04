@@ -15,10 +15,14 @@ use \Essencials\Model\Empresa;
 use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
 use \Essencials\Model\Imagem;
+use \Essencials\Model\Picos;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
 class ApiVitrine {
+    
+    const TIPO_PRODUTO_FISICO = 1;
+    const TIPO_PRODUTO_PICO = 2;
 
     public static function arrProdutos($arr) {
         return [
@@ -28,6 +32,8 @@ class ApiVitrine {
             'cdUsuario' => (int) $arr["id_usuario"],
             'cdPedidoFormaCompra' => (int) $arr["id_pedido_forma_compra"],
             'noPedidoFormaCompra' => $arr["no_forma_compra"],
+            'cdTipoProduto' => (int) $arr["id_tipo_produto"],
+            'noTipoProduto' => $arr["no_tipo_produto"],
             'noProduto' => $arr["no_produto"],
             'txResumo' => $arr["tx_resumo"],
             'txDescricao' => $arr["ds_produto"],
@@ -58,6 +64,12 @@ class ApiVitrine {
             'noCategoria' => $arr["no_categoria"]
         ];
     }
+    public static function arrTipoProduto($arr) {
+        return [
+            'cdTipoProduto' => (int) $arr["id_tipo_produto"],
+            'noTipoProduto' => $arr["no_tipo_produto"]
+        ];
+    }
 }
 
 /**
@@ -66,8 +78,10 @@ class ApiVitrine {
  */
 $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitude}/tx-longitude/{txLongitude}/pagina/{numPagina}'
         , function($req, $res, $args) use ($app) {
+    $objProduto = new Produtos();
     try {
 
+        
         $cdUsuario = 0;
         if (isset($args['cdUsuario'])) {
             $cdUsuario = (int) $args['cdUsuario'];
@@ -136,7 +150,7 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
         
         foreach( $arrProdutos as $keyProduto=>$value ) {
             $cdProduto = $value['cdProduto'];
-            $imagens = Produtos::listByImagens($cdProduto);
+            $imagens = $objProduto->listByImagens($cdProduto);
             $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
                 return ApiVitrine::arrImagens($arr);
             }, $imagens);
@@ -200,6 +214,7 @@ $app->get('/vitrine/combo-categorias/cd-empresa/{cdEmpresa}', function($request,
  * 
  */
 $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $response, $params) use ($app) {
+    $objProduto = new Produtos();
     try {
         $cdEmpresa = (int) $params['cdEmpresa'];
         $produtos = Produtos::listByEmpresa($cdEmpresa);
@@ -209,7 +224,7 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
 
         foreach( $arrProdutos as $key=>$value ) {
             $cdProduto = $value['cdProduto'];
-            $imagens = Produtos::listByImagens($cdProduto);
+            $imagens = $objProduto->listByImagens($cdProduto);
             $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
                 return ApiVitrine::arrImagens($arr);
             }, $imagens);
@@ -224,6 +239,15 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
             }, $categorias);
             $arrProdutos[$key]['arrCategorias'] = $arrCategorias[$cdProduto];
         }
+
+        foreach( $arrProdutos as $key=>$value ) {
+            $listTipoProduto = Produtos::listTipoProduto($cdEmpresa);
+            $arrTipoProduto[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrTipoProduto($arr);
+            }, $listTipoProduto);
+            $arrProdutos[$key]['arrTipoProduto'] = $arrTipoProduto[$cdProduto];
+        }
+        
         echo json_encode($arrProdutos);
     } catch (Exception $ex) {
         echo json_encode("Exception: " . $ex->getMessage());
@@ -235,6 +259,8 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
  * 
  */
 $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request, $response, $params) use ($app) {
+    
+    $objProduto = new Produtos();
     try {
         $cdCategoria = (int) $params['cdCategoria'];
         $produtos = Produtos::listByCategoria($cdCategoria);
@@ -244,7 +270,7 @@ $app->get('/vitrine/list-produtos/cd-categoria/{cdCategoria}', function($request
 
         foreach( $arrProdutos as $key=>$value ) {
             $cdProduto = $value['cdProduto'];
-            $imagens = Produtos::listByImagens($cdProduto);
+            $imagens = $objProduto->listByImagens($cdProduto);
             $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
                 return ApiVitrine::arrImagens($arr);
             }, $imagens);
@@ -294,7 +320,27 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
             $produto->vlFrete = $arrProduto['vlFrete'];
             $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
             $data['pedidoProduto'][] = $cdPedidoProduto;
+
+            if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_PICO) {
+                $objPico = new stdClass();
+                $objPico->noNome = '';
+                $objPico->txDescricao = '';
+                $objPico->txLatitude = '';
+                $objPico->txLongitude = '';
+                $objPico->cdUsuario = $cdUser;
+                $objPico->cdPedido = $cdPedido;
+                $objPico->isAtivo = 0;
+                $pico = new Picos($objPedido->getSqlTransaction());
+                $pico->savePico($objPico);
+            }
         }
+
+        $arrPedidoCarteiraFinanceira = new stdClass();
+        $arrPedidoCarteiraFinanceira->vlSponsorMe = ($objData->vlTotalProduto + $objData->vlTotalFrete);
+        $arrPedidoCarteiraFinanceira->cdUsuarioPatrocinador = $cdUser;
+        $arrPedidoCarteiraFinanceira->cdPedido = $cdPedido;
+        $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($arrPedidoCarteiraFinanceira);
+        $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;
 
         $objPedido->getCommit();
         echo json_encode([

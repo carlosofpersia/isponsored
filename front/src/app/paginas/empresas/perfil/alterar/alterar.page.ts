@@ -80,10 +80,7 @@ export class AlterarPage implements OnInit {
       this.navController.navigateRoot('login');
     } else {
 
-
-
       let validateEmpresaForm = this.empresaService.validateEmpresaForm;
-
       validateEmpresaForm.arrTelefones = this.formBuilder.array([]);
       validateEmpresaForm.arrEnderecos = this.formBuilder.array([]);
       this.registerForm = this.formBuilder.group(validateEmpresaForm);
@@ -125,33 +122,35 @@ export class AlterarPage implements OnInit {
     alertResult.present();
     alertResult.onDidDismiss().then((data: any) => {
 
-      let cdTelefone: number = objTelefone.controls.cdTelefone.value;
-      let cdEmpresa: number = this.objEmpresa.cdEmpresa;
-      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+      if (data.data === true) {
+        let cdTelefone: number = objTelefone.controls.cdTelefone.value;
+        let cdEmpresa: number = this.objEmpresa.cdEmpresa;
+        let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
 
-      console.log(cdTelefone + cdEmpresa + ' - ' + cdUsuario);
+        console.log(cdTelefone + cdEmpresa + ' - ' + cdUsuario);
 
-      if (objTelefone != null && cdTelefone > 0) {
-        this.empresaService.urlService.exibirLoading('Removendo...');
-        const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/telefone/' + cdTelefone;
-        console.log(url);
-        this.empresaService.http.delete(url).subscribe((result: any) => {
-          if (result.success == true) {
-            this.arrTelefones.removeAt(index);
-            console.warn(this.registerForm.getRawValue());
-            this.empresaService.urlService.presentAlert('Sucesso!', result.message);
-          } else {
-            this.empresaService.urlService.presentAlert('Error!', result.message);
-          }
-          this.empresaService.urlService.fecharLoding();
-        }, (error: any) => {
-          this.empresaService.urlService.presentAlert('Atencao!', error);
-        }, () => {
-          this.empresaService.urlService.fecharLoding();
-        });
-      } else {
-        this.arrTelefones.removeAt(index);
-        console.warn(this.registerForm.getRawValue());
+        if (objTelefone != null && cdTelefone > 0) {
+          this.empresaService.urlService.exibirLoading('Removendo...');
+          const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/telefone/' + cdTelefone;
+          console.log(url);
+          this.empresaService.http.delete(url).subscribe((result: any) => {
+            if (result.success == true) {
+              this.arrTelefones.removeAt(index);
+              console.warn(this.registerForm.getRawValue());
+              this.empresaService.urlService.presentAlert('Sucesso!', result.message);
+            } else {
+              this.empresaService.urlService.presentAlert('Error!', result.message);
+            }
+            this.empresaService.urlService.fecharLoding();
+          }, (error: any) => {
+            this.empresaService.urlService.presentAlert('Atencao!', error);
+          }, () => {
+            this.empresaService.urlService.fecharLoding();
+          });
+        } else {
+          this.arrTelefones.removeAt(index);
+          console.warn(this.registerForm.getRawValue());
+        }
       }
     });
   }
@@ -170,35 +169,34 @@ export class AlterarPage implements OnInit {
     const alertResult = await this.empresaService.urlService.presentAlertConfirm('Deseja remover o endereço?');
     alertResult.present();
     alertResult.onDidDismiss().then((data: any) => {
+      if (data.data === true) {
+        let cdEndereco: number = objEndereco.controls.cdEndereco.value;
+        let cdEmpresa: number = this.objEmpresa.cdEmpresa;
+        let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
+        console.log(cdEndereco + cdEmpresa + ' - ' + cdUsuario);
+        if (objEndereco != null && cdEndereco > 0) {
 
-      let cdEndereco: number = objEndereco.controls.cdEndereco.value;
-      let cdEmpresa: number = this.objEmpresa.cdEmpresa;
-      let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
-
-      console.log(cdEndereco + cdEmpresa + ' - ' + cdUsuario);
-
-      if (objEndereco != null && cdEndereco > 0) {
-
-        this.empresaService.urlService.exibirLoading('Removendo...');
-        const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/endereco/' + cdEndereco;
-        console.log(url);
-        this.empresaService.http.delete(url).subscribe((result: any) => {
-          if (result.success == true) {
-            this.arrEnderecos.removeAt(index);
-            console.warn(this.registerForm.getRawValue());
-            this.empresaService.urlService.presentAlert('Sucesso!', result.message);
-          } else {
-            this.empresaService.urlService.presentAlert('Error!', result.message);
-          }
-          this.empresaService.urlService.fecharLoding();
-        }, (error: any) => {
-          this.empresaService.urlService.presentAlert('Atencao!', error);
-        }, () => {
-          this.empresaService.urlService.fecharLoding();
-        });
-      } else {
-        this.arrEnderecos.removeAt(index);
-        console.warn(this.registerForm.getRawValue());
+          this.empresaService.urlService.exibirLoading('Removendo...');
+          const url: string = this.empresaService.urlService.getUrl() + 'companies/delete/empresa/' + cdEmpresa + '/endereco/' + cdEndereco;
+          console.log(url);
+          this.empresaService.http.delete(url).subscribe((result: any) => {
+            if (result.success == true) {
+              this.arrEnderecos.removeAt(index);
+              console.warn(this.registerForm.getRawValue());
+              this.empresaService.urlService.presentAlert('Sucesso!', result.message);
+            } else {
+              this.empresaService.urlService.presentAlert('Error!', result.message);
+            }
+            this.empresaService.urlService.fecharLoding();
+          }, (error: any) => {
+            this.empresaService.urlService.presentAlert('Atencao!', error);
+          }, () => {
+            this.empresaService.urlService.fecharLoding();
+          });
+        } else {
+          this.arrEnderecos.removeAt(index);
+          console.warn(this.registerForm.getRawValue());
+        }
       }
     });
   }
@@ -315,7 +313,7 @@ export class AlterarPage implements OnInit {
     */
   }
 
-  async presentModalGoogleMaps(id, objEmpresa: any) {
+  async presentModalGoogleMaps(id: number, objEmpresa: any) {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalGoogleMapsPage,
       componentProps: {}

@@ -14,13 +14,16 @@ class Produtos extends Model {
 
     public function __construct($sql = null)
     {
-        $this->_sql = new Sql();
+        $this->_sql = ($sql != null) ? $sql: new Sql();
     }
     
     private static $_SQL_PRODUTO = " SELECT produto.id as id_produto, 
                                             produto.id_empresa,
                                             produto.id_usuario,
                                             produto.id_pedido_forma_compra,
+                                            pedido_forma_compra.no_forma_compra,
+                                            produto.id_tipo_produto,
+                                            tipo_produto.no_tipo_produto,
                                             produto.nu_codigo,
                                             produto.no_produto,
                                             produto.tx_resumo,
@@ -35,10 +38,10 @@ class Produtos extends Model {
                                             produto.nu_altura,
                                             produto.nu_comprimento,
                                             produto.nu_peso,
-                                            produto.is_ativo,
-                                            pedido_forma_compra.no_forma_compra
+                                            produto.is_ativo
                                        FROM produto 
-                            LEFT OUTER JOIN pedido_forma_compra ON pedido_forma_compra.id = produto.id_pedido_forma_compra ";
+                            LEFT OUTER JOIN pedido_forma_compra ON pedido_forma_compra.id = produto.id_pedido_forma_compra 
+                            LEFT OUTER JOIN tipo_produto ON tipo_produto.id = produto.id_tipo_produto ";
 
     public static function listAll($numPagina = 0) {
         $query = self::$_SQL_PRODUTO . " WHERE produto.is_ativo = true ORDER BY produto.no_produto ASC LIMIT 10 OFFSET {$numPagina} ";
@@ -88,19 +91,18 @@ class Produtos extends Model {
         return $results;
     }
 
-    public static function listByImagens(int $cdProduto) {
+    public function listByImagens($cdProduto)
+    {
         $query = "SELECT produto_imagem.id as id_produto_imagem,
                          produto_imagem.id_produto
                        , produto_imagem.id_imagem
                        , produto_imagem.is_capa
                        , imagem.tx_path
                     FROM produto_imagem
-              INNER JOIN imagem ON produto_imagem.id_imagem = imagem.id";
+              INNER JOIN imagem ON produto_imagem.id_imagem = imagem.id
+                   WHERE produto_imagem.id_produto = :cdProduto; ";
 
-        $sql = new Sql();
-        $results = $sql->select(
-                $query .= " WHERE produto_imagem.id_produto = :cdProduto
-		          ", [':cdProduto' => $cdProduto]);
+        $results = $this->_sql->select($query, [':cdProduto' => $cdProduto]);
         return $results;
     }
 
@@ -111,6 +113,7 @@ class Produtos extends Model {
             $query = " INSERT INTO produto (id_empresa
                                           , id_usuario
                                           , id_pedido_forma_compra
+                                          , id_tipo_produto
                                           , nu_codigo
                                           , no_produto
                                           , nu_ncm
@@ -133,6 +136,7 @@ class Produtos extends Model {
                                             :id_empresa
                                           , :id_usuario
                                           , :id_pedido_forma_compra
+                                          , :id_tipo_produto
                                           , :nu_codigo
                                           , :no_produto
                                           , :nu_ncm
@@ -156,6 +160,7 @@ class Produtos extends Model {
                           ':id_empresa'             => (int) $cdEmpresa
                         , ':id_usuario'             => (int) $cdUsuario
                         , ':id_pedido_forma_compra' => (int) $arrProduto['cdPedidoFormaCompra']
+                        , ':id_tipo_produto'        => (int) $arrProduto['cdTipoProduto']
                         , ':nu_codigo'              => $arrProduto['cdProduto']
                         , ':no_produto'             => $arrProduto['noProduto']
                         , ':nu_ncm'                 => ''
@@ -223,6 +228,7 @@ class Produtos extends Model {
             $query = " UPDATE produto SET id_empresa = :cdEmpresa
                                         , id_usuario = :cdUsuario
                                         , id_pedido_forma_compra = :cdPedidoFormaCompra
+                                        , id_tipo_produto = :cdTipoProduto
                                         , nu_codigo = :nuCodigo
                                         , no_produto = :noProduto
                                         , nu_ncm = null
@@ -261,6 +267,7 @@ class Produtos extends Model {
                     , ':nuCodigo' => $objProduto->nuCodigo
                     , ':noProduto' => $objProduto->noProduto
                     , ':cdPedidoFormaCompra' => (int) $objProduto->cdPedidoFormaCompra
+                    , ':cdTipoProduto' => (int) $objProduto->cdTipoProduto
                     , ':vlProduto' => (float) $objProduto->vlProduto
                     , ':vlPromocional' => (float) $objProduto->vlPromocional
                     , ':vlFrete' => (float) $objProduto->vlFrete
@@ -321,7 +328,42 @@ class Produtos extends Model {
         }
     }
 
+    public function deleteProduto ($cdEmpresa, $cdProduto) {
+        try {
+            $query = " DELETE FROM produto 
+                             WHERE id_empresa = :cdEmpresa
+                               AND id = :cdProduto 
+                               AND is_ativo = 0; ";
 
+            $this->_sql->query($query, [
+                ':cdEmpresa' => (int) $cdEmpresa,
+                ':cdProduto' => (int) $cdProduto
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public static function listTipoProduto(int $cdEmpresa) {
+
+        $query = " SELECT tipo_produto.id as id_tipo_produto
+                       , tipo_produto.no_tipo_produto
+                    FROM tipo_produto
+              INNER JOIN empresa_tipo_produto ON (empresa_tipo_produto.id_tipo_produto = tipo_produto.id)
+                   WHERE empresa_tipo_produto.id_empresa = :cdEmpresa; ";
+        $sql = new Sql();
+        $results = $sql->select($query, [':cdEmpresa' => $cdEmpresa]);
+        return $results;
+    }
+
+    public function listPedidoProduto(int $cdProduto)
+    {
+        $query = " SELECT id_pedido, id_produto 
+                     FROM pedido_produtos 
+                    WHERE id_produto = :cdProduto; ";
+        $results = $this->_sql->select($query, [':cdProduto' => $cdProduto]);
+        return $results;
+    }
 
     public function getBegin()
     {

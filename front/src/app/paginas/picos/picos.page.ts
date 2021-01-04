@@ -107,9 +107,10 @@ export class PicosPage implements OnInit {
             objPico.cdPico = element.cdPico;
             objPico.cdPicoTipo = element.cdPicoTipo;
             objPico.coordinate = new LatLng(element.txLatitude, element.txLongitude);
-            objPico.noNome = element.noNome;
+            objPico.noNome = element.noPico;
             objPico.txDescricao = element.txDescricao;
             objPico.isVisibilidade = element.isVisibilidade;
+            objPico.noUsuario = element.noUsuario;
             arrCoordinates.push(objPico);
           });
           if (isUsuarioLocal === true) {
@@ -120,7 +121,8 @@ export class PicosPage implements OnInit {
               coordinate: new LatLng(res.coords.latitude, res.coords.longitude),
               noNome: 'Eu! - ' + this.picosService.passIdService.getPassId().noNome,
               txDescricao: 'LOCAL!',
-              isVisibilidade: false
+              isVisibilidade: false,
+              noUsuario: ''
             }
             arrCoordinates.push(objEu);
           }
@@ -157,13 +159,18 @@ export class PicosPage implements OnInit {
       default: urlImagem = "";
         break;
     }
+
+    let picoOriginal = '';
+    if( coordinates.cdPicoTipo == 1 ||  coordinates.cdPicoTipo == 2 ) {
+      picoOriginal = '<hr/>' + coordinates.noUsuario;
+    }
     const markerOptions: MarkerOptions = {
       cdPico: coordinates.cdPico,
       cdPicoTipo: coordinates.cdPicoTipo,
       position: coordinates.coordinate,
       icon: { url: urlImagem },
       title: coordinates.noNome,
-      snippet: coordinates.txDescricao,
+      snippet: coordinates.txDescricao  + picoOriginal,
       draggable: false
     };
     this.map.addMarker(markerOptions).then((markerAux: Marker) => {

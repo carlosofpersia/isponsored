@@ -94,6 +94,7 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->cdEmpresa = $cdEmpresa;
         $objProduto->cdProduto = $cdProduto;
         $objProduto->cdPedidoFormaCompra = $objData->produto['cdPedidoFormaCompra'];
+        $objProduto->cdTipoProduto = $objData->produto['cdTipoProduto'];
         $objProduto->isAtivo = $objData->produto['isAtivo'] == true ? 1 : 0;
         $objProduto->isDestaque = $objData->produto['isDestaque'] == true ? 1 : 0;
         $objProduto->noProduto = $objData->produto['noProduto'];
@@ -204,4 +205,58 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/imagem/excluir',
     }
 });
 
+/**
+ * Excluir Imagem do Servidor.
+ * @link https://luzicity.com.br/app-sponsored/produtos/empresa/1/produto/13425/excluir
+ */
+$app->delete('/produtos/empresa/{cdEmpresa}/produto/{cdProduto}/excluir', 
+        function(Request $request, Response $response, $args) use ($app) {
 
+    $produtos = new Produtos();
+    $produtos->getBegin();
+    try {
+
+        $cdEmpresa = 0;
+        if (isset($args['cdEmpresa'])) {
+            $cdEmpresa = (int) $args['cdEmpresa'];
+        } else {
+            throw new Exception("Empresa Obrigatório!");
+        }
+
+        $cdProduto = 0;
+        if (isset($args['cdProduto'])) {
+            $cdProduto = (int) $args['cdProduto'];
+        } else {
+            throw new Exception("Produto Obrigatório!");
+        }
+
+        $listImage = $produtos->listByImagens($cdProduto);
+        if(count($listImage) > 0 ) {
+            throw new \Exception("Favor excluir todas as imagens deste produto.");
+        }
+
+        $listPedidoProduto = $produtos->listPedidoProduto($cdProduto);
+        if(count($listPedidoProduto) > 0 ) {
+            throw new \Exception("Esse produto não pode ser excluido, pois já possui pedido, deixe o produto inativo e ninguém mais poderá comprá-lo.");
+        }
+
+        $produtos->deleteProdutoCategoria($cdProduto);
+        $produtos->deleteProduto($cdEmpresa, $cdProduto);
+
+        $message = 'Excluido com sucesso.';
+        $produtos->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => [],
+            'environment' => Config::getEnvironment(),
+            'message' => $message
+        ]);
+    } catch (Exception $ex) {
+        $produtos->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+});

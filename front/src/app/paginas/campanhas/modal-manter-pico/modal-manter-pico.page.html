@@ -1,0 +1,66 @@
+<ion-header>
+
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+    </ion-button>
+    <ion-title><ion-icon name="pin-outline"></ion-icon> Manter PICO</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+
+  <ion-card>
+
+    <ion-card-header>
+      Manter PICO
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <form [formGroup]="registerForm" class="ion-no-margin ion-no-padding">
+
+        <ion-item>
+          <ion-label position="fixed">
+            <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition()">
+              <ion-icon name="navigate-outline"></ion-icon>
+            </ion-button>
+          </ion-label>
+          <ion-input formControlName="txCurrentPosition" required placeholder="PIN Google Maps">
+          </ion-input>
+          <ion-button (click)="onModalGoogleMaps()" slot="end" style="margin: 0 auto;">
+            <ion-icon name="pin"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="fixed">Nome pico:</ion-label>
+          <ion-input required clearInput formControlName="noPico" placeholder="Titulo...">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Resumo:</ion-label>
+          <ion-textarea required clearOnEdit="true" formControlName="txDescricao" placeholder="Resumo...">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+          <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
+        </ion-button>
+
+
+      </form>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button fill="light" slot="end" (click)="closeModal()">
+      <ion-icon name="arrow-back-outline"></ion-icon> Voltar
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

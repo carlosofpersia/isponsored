@@ -197,9 +197,20 @@
 
           <ion-item>
             <ion-label position="stacked">Entrada minima Sponsor-ME em %:</ion-label>
-            <ion-input formControlName="vlEntradaMinima" type="text" [(ngModel)]="produto.vlEntradaMinima"
-              clearInput></ion-input>
+            <ion-input formControlName="vlEntradaMinima" type="text" [(ngModel)]="produto.vlEntradaMinima" clearInput>
+            </ion-input>
           </ion-item>
+
+          <ion-item>
+            <ion-label>Tipo de produto </ion-label>
+            <ion-select name="nameTipoProduto"  formControlName="cdTipoProduto" [(ngModel)]="produto.cdTipoProduto">
+              <ion-select-option *ngFor="let tipoProduto of listTipoProduto; let i = index"
+                [value]="tipoProduto.cdTipoProduto">
+                {{tipoProduto.noTipoProduto}}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
 
         </ion-list>
 

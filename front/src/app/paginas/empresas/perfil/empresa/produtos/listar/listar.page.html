@@ -2,7 +2,7 @@
 </ion-header>
 <ion-content fullscreen scroll-y="true" scroll-x="false">
   <ion-list>
-    <ion-card *ngFor="let produto of listProdutos" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE;">
+    <ion-card *ngFor="let produto of listProdutos; let indexP = index" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE;">
       <ion-card-header>
         <ion-card-subtitle>
           {{produto.cdProduto}} {{produto.isAtivo === true ? ' - Ativo' : ' - Inativo'}}
@@ -104,9 +104,9 @@
           <ion-grid>
             <ion-row style="text-align: center;">
               <ion-col>
-                <!--ion-button (click)="onExcluir(produto)" fill="outline">
+                <ion-button color="danger" *ngIf="produto.isAtivo == false" (click)="onExcluir(indexP, produto.cdEmpresa, produto.cdProduto)" fill="outline">
                   <ion-icon name="trash"></ion-icon>
-                </ion-button-->
+                </ion-button>
               </ion-col>
               <ion-col>
                 <ion-button (click)="onAlterar(produto)" fill="outline">

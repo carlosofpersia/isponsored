@@ -6,6 +6,7 @@
 
 use \Essencials\PagSeguro\Config;
 use \Essencials\Model\Pedidos;
+use \Essencials\Model\Picos;
 
 class ApiPedidos {
 
@@ -38,11 +39,12 @@ class ApiPedidos {
     
     public static function objProdutos($rsProduto) {
         $produto = new stdClass();
-        $produto->cdPedidoProdutos = $rsProduto['id_pedido_produtos'];
-        $produto->cdPedido = $rsProduto['id_pedido'];
-        $produto->cdProduto = $rsProduto['id_produto'];
+        $produto->cdPedidoProdutos = (int) $rsProduto['id_pedido_produtos'];
+        $produto->cdPedido = (int) $rsProduto['id_pedido'];
+        $produto->cdProduto = (int) $rsProduto['id_produto'];
         $produto->vlProduto = number_format($rsProduto['vl_produto'], 2, ',', '.');
         $produto->vlFrete = number_format($rsProduto['vl_frete'], 2, ',', '.');
+        $produto->cdTipoProduto = (int) $rsProduto['id_tipo_produto'];
         $produto->nuCodigo = $rsProduto['nu_codigo'];
         $produto->noProduto = $rsProduto['no_produto'];
         $produto->dsProduto = $rsProduto['ds_produto'];
@@ -71,6 +73,18 @@ class ApiPedidos {
         $obj->dtDatetime = $date->format('d/m/Y H:i:s');
         $obj->noFrete = $data['no_frete'];
         $obj->nuPercente = $data['nu_percente'];
+        return $obj;
+    }
+    
+    public static function objPicos($data) {
+        $date = new \DateTime($data['dt_datetime']);
+        $obj = new stdClass();
+        $obj->cdPico = $data['id_pico'];
+        $obj->dtDatetime = $date->format('d/m/Y H:i:s');
+        $obj->noPico = $data['no_nome'];
+        $obj->txDescricao = $data['tx_descricao'];
+        $obj->txLatitude = $data['tx_latitude'];
+        $obj->txLongitude = $data['tx_longitude'];
         return $obj;
     }
 }
@@ -131,8 +145,8 @@ $app->get('/api-pedidos/me-salva/cd-usuario/{cdUsuario}', function($req, $res, $
 });
 
 /**
- * Me Salva
- * @link https://luzicity.com.br/app-sponsored/pedidos/me-salva/cd-usuario/14
+ * Meus pedidos
+ * @link https://luzicity.com.br/app-sponsored/pedidos/meus-pedidos/cd-usuario/14
  */
 $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $res, $args) use ($app) {
     $objPedido = new Pedidos();
@@ -161,6 +175,12 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
             foreach($listAndamentoFrete as $keyFrete=> $arrAndamentoFrete) {
                 $data[$key]['andamentoFrete'][$keyFrete] = ApiPedidos::objAndamentoFrete($arrAndamentoFrete);
             }
+            
+            $picos = new Picos($objPedido->getSqlTransaction());
+            $listPicos = $picos->listPicosByPedido($pedido->cdPedido);
+            foreach($listPicos as $keyPicos=> $arrPicos) {
+                $data[$key]['picos'][$keyPicos] = ApiPedidos::objPicos($arrPicos);
+            }
         }
 
         $objPedido->getCommit();
@@ -181,7 +201,7 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
 });
 
 /**
- * Me Salva
+ * Salva nóix
  * @link https://luzicity.com.br/app-sponsored/pedidos/salva-noix/cd-usuario/14
  */
 $app->post('/api-pedidos/salva-noix/cd-usuario/{cdUsuario}', function($req, $res, $args) use ($app) {
@@ -234,7 +254,7 @@ $app->post('/api-pedidos/salva-noix/cd-usuario/{cdUsuario}', function($req, $res
 });
 
 /**
- * Usuário receber o pedido
+ * Usuário diz que recebeu o pedido
  * @link https://luzicity.com.br/api-pedidos/receber-pedido/cd-pedido/124
  */
 $app->put('/api-pedidos/receber-pedido/cd-pedido/{cdPedido}', function($req, $res, $args) use ($app) {
@@ -281,7 +301,7 @@ $app->put('/api-pedidos/receber-pedido/cd-pedido/{cdPedido}', function($req, $re
 
 
 /**
- * Usuário receber o pedido
+ * Sponsor-ME
  * @link https://luzicity.com.br/api-pedidos/add-sponsor-me/cd-pedido/124
  */
 $app->post('/api-pedidos/add-sponsor-me/cd-pedido/{cdPedido}', 
@@ -359,7 +379,7 @@ $app->delete('/api-pedidos/delete/cd-pedido/{cdPedido}', function($req, $res, $a
             'success' => true,
             'data' => [],
             'environment' => Config::getEnvironment(),
-            'message' => 'OK'
+            'message' => 'Pedido removido com sucesso'
         ]);
     } catch (\Exception $ex) {
         $objPedido->getRollback();

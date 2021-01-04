@@ -10,7 +10,7 @@ import { Validators } from '@angular/forms';
 
 export class EmpresasService {
 
-  public params: any;
+  public params: any = {};
   public isReturnSuccess: boolean;
 
   public objEmpresa = {
@@ -49,7 +49,9 @@ export class EmpresasService {
     arrCategorias: [],
     arrImagem: [],
     cdPedidoFormaCompra: 0,
-    noPedidoFormaCompra: ''
+    noPedidoFormaCompra: '',
+    cdTipoProduto: 0,
+    noTipoProduto: ''
   };
 
   public validateProdutoForm: any = {
@@ -76,6 +78,7 @@ export class EmpresasService {
     arrCategorias: [],
     arrImagem: [],
     cdPedidoFormaCompra: [Validators.required],
+    cdTipoProduto: [Validators.required],
   }
 
   public validateEmpresaForm: any = {
@@ -166,6 +169,8 @@ export class EmpresasService {
     this.objProduto.arrImagem = [];
     this.objProduto.cdPedidoFormaCompra = 0;
     this.objProduto.noPedidoFormaCompra = '';
+    this.objProduto.cdTipoProduto = 0;
+    this.objProduto.noTipoProduto = '';
     return this.objProduto;
   }
 }

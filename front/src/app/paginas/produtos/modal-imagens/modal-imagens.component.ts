@@ -10,6 +10,7 @@ export class ModalImagensComponent implements OnInit {
 
   // Data passed in by componentProps -> parametros
   @Input() produto: any;
+  @Input() img: any;
   @Input() urlImagemProduto: string;
 
   public imageTime: string;
@@ -20,13 +21,16 @@ export class ModalImagensComponent implements OnInit {
     console.log('constructor');
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('produto'));
+    console.log(navParams.get('img'));
     console.log(navParams.get('urlImagemProduto'));
     this.imageTime = '';
   }
 
   ngOnInit() {
     console.log('ngOnInit');
-    this.imageTime = this.urlImagemProduto + this.produto.imagem;
+    console.log(this.img.txPath);
+    this.imageTime = this.urlImagemProduto + this.img.txPath;
+    console.log(this.imageTime);
     console.log(this.navParams);
   }
 

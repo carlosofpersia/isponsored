@@ -18,7 +18,7 @@ export class ListarPage implements OnInit {
   listProdutos: any;
   listProdutosLength: number;
 
-  @ViewChild('sliderImage', {static: true}) sliderImage: any;
+  @ViewChild('sliderImage', { static: true }) sliderImage: any;
 
   public urlImagemProduto = this.empresasService.urlService.getUrl();
 
@@ -33,7 +33,7 @@ export class ListarPage implements OnInit {
     public passIdService: PassIdService,
     private navController: NavController,
     public utilsService: UtilsService
-  ) {}
+  ) { }
 
   ngOnInit() {
     if (this.passIdService.isLogin() === false) {
@@ -93,8 +93,35 @@ export class ListarPage implements OnInit {
     this.navController.navigateRoot('empresa-tabs/produto-alterar');
   }
 
-  public onExcluir(produto: any) {
-    this.empresasService.urlService.presentAlert('Atencao!', 'Deseja excluir');
+  async onExcluir(index: number, cdEmpresa: any, cdProduto: any) {
+    const alertResult = await this.empresasService.urlService.presentAlertConfirm('Deseja realmente excluir o produto?');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data) => {
+
+      console.log(data.data);
+      if (data.data === true) {
+        this.empresasService.urlService.exibirLoading('Excluindo produto...');
+        const url: string = this.empresasService.urlService.getUrl() + 'produtos/empresa/' + cdEmpresa + '/produto/' + cdProduto + '/excluir';
+        console.info(url);
+        this.empresasService.http.delete(url).subscribe((listDados: any) => {
+          if (listDados.success == true) {
+            this.listProdutos.splice(index, 1);
+            this.empresasService.urlService.presentAlert('Sucesso!', listDados.message);
+          } else {
+            this.empresasService.urlService.presentAlert('Atenção!', listDados.message);
+          }
+          this.empresasService.urlService.fecharLoding();
+        },
+          (error) => {
+            console.log('error!');
+            console.log(error);
+            this.empresasService.urlService.presentAlert('Error!', error.message);
+            this.empresasService.urlService.fecharLoding();
+          });
+      }
+    });
   }
+
+
 
 }

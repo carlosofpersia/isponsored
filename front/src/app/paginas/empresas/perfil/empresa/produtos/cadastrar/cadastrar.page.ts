@@ -23,6 +23,7 @@ export class CadastrarPage implements OnInit {
 
   public listCategorias: any;
   public listPedidoFormaCompras: any;
+  public listTipoProduto: any;
 
   public indexSignupSlider: any = null;
 
@@ -49,6 +50,7 @@ export class CadastrarPage implements OnInit {
       this.registerForm = formBuilder.group(this.empresasService.validateProdutoForm);
       this.listCategorias = this.empresasService.params.categorias;
       this.listPedidoFormaCompras = this.empresasService.params.pedidoFormaCompras;
+      this.listTipoProduto = this.empresasService.params.tipoProduto;
   }
 
   ngOnInit() {
@@ -73,6 +75,10 @@ export class CadastrarPage implements OnInit {
 
     if( this.produto.arrCategorias.length == 0 ) {
       return this.empresasService.urlService.presentAlert('Atencao!', 'Informe pelo menos uma categoria.');
+    }
+
+    if( this.produto.cdTipoProduto ==  '' || this.produto.cdTipoProduto == 0 ) {
+      return this.empresasService.urlService.presentAlert('Atencao!', 'Informe pelo menos uma tipo de produto.');
     }
 
     if( this.photoService.arrPhoto.length == 0 ) {

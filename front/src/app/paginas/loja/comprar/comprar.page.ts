@@ -97,13 +97,15 @@ export class ComprarPage implements OnInit {
     slides.startAutoplay();
   }
 
-  async onProdutoDetalhes(produto: any) {
-    const urlImagemEmpresa: any = this.urlImagemEmpresa;
+  async onProdutoDetalhes(produto: any, img: any) {
+    console.log(this.urlImagemEmpresa);
+    const urlImagemProduto: any = this.urlImagemEmpresa;
     const modal = await this.modalCtrl.create({
       component: ModalImagensComponent,
       componentProps: {
-        urlImagemEmpresa,
+        urlImagemProduto,
         produto,
+        img
       }
     });
 
@@ -351,7 +353,7 @@ export class ComprarPage implements OnInit {
       console.log(result);
       if (result.success) {
         urlService.presentAlert('Success!', result.message);
-        navController.navigateForward('/campanhas-tabs/meus-pedidos');
+        navController.navigateRoot('/campanhas-tabs/meus-pedidos');
       } else {
         urlService.presentAlert('Atention!', result.message);
       }

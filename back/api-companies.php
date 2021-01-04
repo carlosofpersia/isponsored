@@ -13,7 +13,12 @@ use \Essencials\Model\Enderecos;
 use \Essencials\Model\Telefones;
 use \Essencials\Model\Imagem;
 use \Essencials\Model\Categoria;
+use \Essencials\Model\Produtos;
 use \Essencials\Model\PedidoFormaCompra;
+
+class ApiCompanies {
+    const TIPO_PRODUTO_FISICO = 1;
+}
 
 /**
  * Lista as empresas que o usuário pode visualizar.
@@ -164,6 +169,13 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
             $arrPedidoFormaCompra[$key]['noPedidoFormaCompra'] = $pedidoFormaCompra['no_forma_compra'];
             $arrPedidoFormaCompra[$key]['dsPedidoFormaCompra'] = $pedidoFormaCompra['ds_forma_compra'];
         }
+        
+        $listTipoProduto = Produtos::listTipoProduto($cdCompany);
+        $arrTipoProduto = [];
+        foreach ($listTipoProduto as $key => $tipoProduto) {
+            $arrTipoProduto[$key]['cdTipoProduto'] = (int) $tipoProduto['id_tipo_produto'];
+            $arrTipoProduto[$key]['noTipoProduto'] = $tipoProduto['no_tipo_produto'];
+        }
 
         $arrEmpresa = ['detail' => $arrDetail
             , 'telefones' => $arrTelefones
@@ -171,6 +183,7 @@ $app->get('/companies/view/{cdCompany}/user/{cdUser}'
             , 'imagens' => $arrImagens
             , 'categorias' => $arrCategorias
             , 'pedidoFormaCompras' => $arrPedidoFormaCompra
+            , 'tipoProduto' => $arrTipoProduto
         ];
         echo json_encode([
             'success' => true,
@@ -261,6 +274,7 @@ $app->post('/companies/new/user/{cdUser}'
         $cdEndereco = $objEnderecos->saveEndereco($arrEndereco);
 
         $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco);
+        $objEmpresa->saveEmpresaTipoProduto($cdEmpresa, ApiCompanies::TIPO_PRODUTO_FISICO);
 
         $objEmpresa->getCommit();
 
@@ -576,6 +590,8 @@ $app->delete('/companies/delete/empresa/{cdEmpresa}'
             throw new Exception("Inative a empresa e remova todos os telefones desta.");
         }        
 
+        $objEmpresa->deleteEmpresaTipoProduto($cdEmpresa);
+        
         $objEmpresa->deleteEmpresa($cdEmpresa);
 
         $message = 'Excluído com sucesso.';

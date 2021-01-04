@@ -216,6 +216,7 @@ LIMIT 1) as tx_path_usuario
                         , pedido_produtos.id_produto
                         , pedido_produtos.vl_produto
                         , pedido_produtos.vl_frete
+                        , produto.id_tipo_produto
                         , produto.nu_codigo
                         , produto.no_produto
                         , produto.ds_produto
@@ -408,6 +409,7 @@ LIMIT 1) as tx_path_patrocinador
         $query = "DELETE FROM pedido_produtos WHERE id_pedido = :cdPedido;
                   DELETE FROM pedido_carteira_financeira WHERE id_pedido = :cdPedido;
                   DELETE FROM pedido_frete WHERE id_pedido = :cdPedido;
+                  DELETE FROM picos WHERE id_pedido = :cdPedido;
                   DELETE FROM pedidos WHERE id = :cdPedido;";
 
         $this->_sql->query($query, [':cdPedido' => $cdPedido]);
