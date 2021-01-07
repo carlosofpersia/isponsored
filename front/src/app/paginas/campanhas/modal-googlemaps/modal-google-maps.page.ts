@@ -119,7 +119,7 @@ export class ModalGoogleMapsPage implements OnInit {
             this.map.addMarker(markerOptions).then((marker: Marker) => {
               console.log('Map is ready!');
               marker.on(GoogleMapsEvent.MARKER_CLICK).subscribe(
-                (data) => {
+                (data: any) => {
                   console.log("Marker MAP");
                   console.log(data);
                   marker.setVisible(false);
@@ -143,13 +143,10 @@ export class ModalGoogleMapsPage implements OnInit {
       this.map.clear();
       console.log(res.coords.latitude);
       console.log(res.coords.longitude);
-
       const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
-
       this.campanhasService.params.pinManual = coordinates;
       console.log('pinManual');
       console.log(this.campanhasService.params.pinManual);
-
       this.moveCamera(coordinates);
       const position = {
         target: coordinates,

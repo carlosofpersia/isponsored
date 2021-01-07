@@ -4,7 +4,9 @@
     <ion-button fill="light" slot="end" (click)="closeModal()">
       <ion-icon name="arrow-back-outline"></ion-icon> Voltar
     </ion-button>
-    <ion-title><ion-icon name="pin-outline"></ion-icon> Manter PICO</ion-title>
+    <ion-title>
+      <ion-icon name="pin-outline"></ion-icon> Manter PICO
+    </ion-title>
   </ion-toolbar>
 
 </ion-header>
@@ -46,7 +48,12 @@
           </ion-textarea>
         </ion-item>
 
-        <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+        <ion-item>
+          <ion-label slot="start">Ativo</ion-label>
+          <ion-toggle color="medium" slot="end" formControlName="isAtivo"></ion-toggle>
+        </ion-item>
+
+        <ion-button expand="block" (click)="onSave()" class="ion-no-margin">
           <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
         </ion-button>
 

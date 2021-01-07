@@ -219,18 +219,19 @@ export class MeusPedidosPage implements OnInit {
     return await modal.present();
   }
 
-  public onManterPico(cdPedido: any, pico: any) {
+  public onManterPico(index: number, indexPico: number, cdPedido: any, pico: any) {
     console.log('MeusPedidosPage.onManterPico');
 
     if (pico != undefined && pico.cdPico > 0) {
-      this.presentModalManterPico(pico);
+      pico.cdPedido = cdPedido;
+      this.presentModalManterPico(index, indexPico, pico);
     } else {
       return this.campanhasService.urlService.presentAlert('Atenção!'
         , 'Não existe Pico para seu pedido: ' + cdPedido.padStart(6, 0) + '!');
     }
   }
 
-  async presentModalManterPico(objPico: any) {
+  async presentModalManterPico(index: number, indexPico: number, objPico: any) {
     console.log('MeusPedidosPage.presentModalManterPico');
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalManterPicoPage,
@@ -240,7 +241,8 @@ export class MeusPedidosPage implements OnInit {
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       if (detail !== null) {
-        console.log('The result:', detail);
+        console.log('The result:', detail.data);
+        this.listPedidos[index].picos[indexPico] = detail.data;
       }
     });
     return await modal.present();

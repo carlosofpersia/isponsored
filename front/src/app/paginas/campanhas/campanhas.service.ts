@@ -17,7 +17,8 @@ export class CampanhasService {
   public validatePicoForm: any = {
     noPico: [Validators.required],
     txDescricao: [Validators.required],
-    txCurrentPosition: [Validators.required]
+    txCurrentPosition: [Validators.required],
+    isAtivo: []
   }
 
   constructor(

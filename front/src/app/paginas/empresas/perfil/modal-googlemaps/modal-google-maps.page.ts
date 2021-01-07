@@ -73,6 +73,9 @@ export class ModalGoogleMapsPage implements OnInit {
         console.log(res.coords.latitude);
         console.log(res.coords.longitude);
         const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+        this.empresasService.params.pinManual = coordinates;
+        console.log('pinManual');
+        console.log(this.empresasService.params.pinManual);
         this.moveCamera(coordinates);
         const position = {
           target: coordinates,
@@ -103,7 +106,6 @@ export class ModalGoogleMapsPage implements OnInit {
             console.log('Click Map');
             console.log(JSON.stringify(res));
             const coordinates: LatLng = new LatLng(res[0].lat, res[0].lng);
-            this.empresasService.params = {};
             this.empresasService.params.pinManual = coordinates;
             console.log('pinManual');
             console.log(this.empresasService.params.pinManual);
@@ -152,6 +154,9 @@ export class ModalGoogleMapsPage implements OnInit {
       console.log(res.coords.longitude);
 
       const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+      this.empresasService.params.pinManual = coordinates;
+      console.log('pinManual');
+      console.log(this.empresasService.params.pinManual);
       this.moveCamera(coordinates);
       const position = {
         target: coordinates,

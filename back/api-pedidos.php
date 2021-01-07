@@ -85,6 +85,7 @@ class ApiPedidos {
         $obj->txDescricao = $data['tx_descricao'];
         $obj->txLatitude = $data['tx_latitude'];
         $obj->txLongitude = $data['tx_longitude'];
+        $obj->isAtivo = (int) $data['is_ativo'];
         return $obj;
     }
 }

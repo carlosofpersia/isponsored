@@ -5,8 +5,6 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 * Ajustar currículo para startup *
 
-7. Crud novos picos 50%.
-
 8. Arrumar venda para vender somente se o usário tiver saldo.
 
 9. Cobrar das empresas.
@@ -42,7 +40,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.22.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.23.apk
 
 
 ---------------------------------------------

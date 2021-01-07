@@ -167,6 +167,7 @@ class Picos extends Model {
                          , tx_latitude
                          , tx_longitude
                          , dt_datetime 
+                         , is_ativo
                       FROM picos 
                       WHERE id_pedido = :cdPedido; ";
 
@@ -205,16 +206,19 @@ class Picos extends Model {
     }
 
     public function updatePico($data) {
-        $query = " UPDATE picos SET no_nome = :noNome
+        $query = " UPDATE picos SET no_nome = :noPico
                                   , tx_descricao = :txDescricao
                                   , tx_latitude = :txLatitude
                                   , tx_longitude = :txLongitude
                                   , is_ativo = :isAtivo
                                   , dt_datetime = CURRENT_TIMESTAMP()
-                              WHERE id = :cdPico; ";
+                              WHERE id = :cdPico
+                                AND id_pedido = :cdPedido; ";
 
         $this->_sql->query($query, [
-              ':noNome' => $data->noNome
+              ':cdPico' => $data->cdPico
+            , ':cdPedido' => $data->cdPedido
+            , ':noPico' => $data->noPico
             , ':txDescricao' => $data->txDescricao
             , ':txLatitude' => $data->txLatitude
             , ':txLongitude'=> $data->txLongitude

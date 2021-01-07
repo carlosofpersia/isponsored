@@ -19,7 +19,9 @@ use \Slim\Http\Response as Response;
 $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $res, $args) use ($app) {
     $arrFullPath = [];
     $produtos = new Produtos();
+    $produtos->getBegin();
     $imagem = new Imagem();
+
     try {
         $arrSuccess = [];
         $allPostPutVars = $req->getParsedBody();
@@ -30,7 +32,6 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $
         $arrCategorias = $arrProduto['arrCategorias'];
         unset($arrProduto['arrCategorias']);
 
-        $produtos->getBegin();
 
         $cdProduto = $produtos->saveProduto($arrProduto, $cdEmpresa, $cdUsuario);
         foreach($arrCategorias as $cdCategoria) {
@@ -83,7 +84,7 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
     $objData = (object) $allPostPutVars;
 
     $produtos = new Produtos();
-
+    $produtos->getBegin();
     try {
 
         $cdProduto = (int) $objData->produto['cdProduto'];
@@ -111,7 +112,7 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->vlFrete = $objData->produto['vlFrete']['key'];
         $objProduto->vlEntradaMinima = $objData->produto['vlEntradaMinima'];
 
-        $produtos->getBegin();
+        
 
         //
         $produtos->updateProduto( $objProduto );
@@ -168,12 +169,12 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/imagem/excluir',
         function(Request $request, Response $response, $args) use ($app) {
 
     $produtos = new Produtos();
+    $produtos->getBegin();
     try {
         
         $allPostPutVars = $request->getParsedBody();
         $objData = (object) $allPostPutVars;
 
-        $produtos->getBegin();
 
         $cdImagem = $objData->cdImagem;
         $imagem = new Imagem();

@@ -4,6 +4,8 @@
  * /pages/api-picos.php
  */
 
+use \Essencials\PagSeguro\Config;
+
 use \Slim\Http\Request as Request;
 use \Slim\Http\Response as Response;
 
@@ -105,7 +107,8 @@ $app->put("/picos/cd-usuario/{cdUsuario}", function(Request $request, Response $
  * Salva Localizacao atual!;
  * @link https://luzicity.com.br/app-sponsored/picos/salvar/cd-usuario/14
  */
-$app->post("/picos/salvar/cd-usuario/{cdUsuario}", function(Request $request, Response $response, $args) use ($app) {
+$app->post("/picos/salvar/cd-usuario/{cdUsuario}"
+        , function(Request $request, Response $response, $args) use ($app) {
     try {
 
         $parsedBody = $request->getParsedBody();
@@ -149,5 +152,55 @@ $app->post("/picos/salvar/cd-usuario/{cdUsuario}", function(Request $request, Re
             , 'isVisibilidade' => $isVisibilidade
             , 'message'=> 'Exception: ' . $ex->getMessage()]);
     }
+});
+
+
+/**
+ * Salva Localizacao atual!;
+ * @link https://luzicity.com.br/app-sponsored/picos/salvar/cd-pedido/2
+ */
+$app->post("/picos/salvar/cd-pedido/{cdPedido}"
+        , function(Request $request, Response $response, $args) use ($app) {
+
+    $pico = new Picos();
+    $pico->getBegin();
+    try {
+        $parsedBody = $request->getParsedBody();
+        $objPost = (object) $parsedBody;
+        $objPost->noPico;
+        $objPost->txDescricao;
+        if(array_key_exists('lat', $objPost->txCurrentPosition) ) {
+            $lat = substr($objPost->txCurrentPosition['lat'], 0, 10);
+            $lng = substr($objPost->txCurrentPosition['lng'], 0, 10);
+        } else {
+            $coordinates = [];
+            preg_match("/([-.0-9]*),\s?([-.0-9]*)/", $objPost->txCurrentPosition, $coordinates);
+            $lat = $coordinates[1];
+            $lng = $coordinates[2];
+        }
+        $objPost->txLatitude = $lat;
+        $objPost->txLongitude = $lng;
+        $objPost->cdUsuario = (int) $objPost->cdUsuario;
+        $objPost->cdPico = (int) $objPost->cdPico;
+        $objPost->cdPedido = (int) $objPost->cdPedido;
+        $objPost->isAtivo = (int) $objPost->isAtivo;
+
+        $pico->updatePico($objPost);
+        $pico->getCommit();
+        echo json_encode([
+            'success' => true,
+            'data' => $objPost,
+            'environment' => Config::getEnvironment(),
+            'message' => 'SHOW! Agora a galera vai curtir.'
+        ]);
+    } catch (\Exception $ex) {
+        $pico->getRollback();
+        echo json_encode([
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
+    }
+    
 });
 

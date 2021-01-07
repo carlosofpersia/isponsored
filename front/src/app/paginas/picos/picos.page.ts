@@ -162,7 +162,7 @@ export class PicosPage implements OnInit {
 
     let picoDescricao = coordinates.txDescricao;
     if( coordinates.cdPicoTipo == 1 ||  coordinates.cdPicoTipo == 2 ) {
-      picoDescricao = picoDescricao + '<hr/>' + coordinates.noUsuario;
+      picoDescricao = picoDescricao + ' - ' + coordinates.noUsuario;
     }
     const markerOptions: MarkerOptions = {
       cdPico: coordinates.cdPico,
