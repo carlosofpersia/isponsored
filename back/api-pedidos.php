@@ -7,6 +7,7 @@
 use \Essencials\PagSeguro\Config;
 use \Essencials\Model\Pedidos;
 use \Essencials\Model\Picos;
+use \Essencials\Model\Empresa;
 
 class ApiPedidos {
 
@@ -86,6 +87,16 @@ class ApiPedidos {
         $obj->txLatitude = $data['tx_latitude'];
         $obj->txLongitude = $data['tx_longitude'];
         $obj->isAtivo = (int) $data['is_ativo'];
+        return $obj;
+    }
+    
+    public static function objEmpresa($data) {
+        $obj = new stdClass();
+        $obj->cdEmpresa = $data['id_empresa'];
+        $obj->cdPedido = $data['id_pedido'];
+        $obj->noFantasia = $data['no_fantasia'];
+        $obj->noRazaoSocial = $data['no_razao_social'];
+        $obj->isAtivo = $data['is_ativo'];
         return $obj;
     }
 }
@@ -181,6 +192,12 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
             $listPicos = $picos->listPicosByPedido($pedido->cdPedido);
             foreach($listPicos as $keyPicos=> $arrPicos) {
                 $data[$key]['picos'][$keyPicos] = ApiPedidos::objPicos($arrPicos);
+            }
+
+            $empresa = new Empresa($objPedido->getSqlTransaction());
+            $listEmpresas = $empresa->listByPedido($pedido->cdPedido);
+            foreach($listEmpresas as $keyEmpresas => $arrEmpressas) {
+                $data[$key]['empresas'][$keyEmpresas] = ApiPedidos::objEmpresa($arrEmpressas);
             }
         }
 

@@ -23,6 +23,8 @@ class ApiVitrine {
     
     const TIPO_PRODUTO_FISICO = 1;
     const TIPO_PRODUTO_PICO = 2;
+    const TIPO_PRODUTO_EMPRESA = 3;
+
 
     public static function arrProdutos($arr) {
         return [
@@ -331,8 +333,26 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
                 $objPico->cdPedido = $cdPedido;
                 $objPico->isAtivo = 0;
                 $pico = new Picos($objPedido->getSqlTransaction());
-                $pico->savePico($objPico);
+                $cdPico = $pico->savePico($objPico);
+            } else if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_EMPRESA) {
+                
+                $data = [];
+                $data['cdUsuario'] = $cdUser;
+                $data['cdPedido'] = $cdPedido;
+                $data['noRazaoSocial'] = 'XXX';
+                $data['noFantasia'] = 'XXX';
+                $data['nuCnpjCpf'] = 'XXX';
+                $data['txInscricao'] = 'XXX';
+                $data['dsEmailXml'] = 'XXX';
+                $objEmpresa = new Empresa($objPedido->getSqlTransaction());
+                $cdEmpresa = $objEmpresa->saveEmpresa($data);
+                $objEmpresa->saveEmpresaTipoProduto($cdEmpresa, ApiCompanies::TIPO_PRODUTO_FISICO);
+
+            } else {
+                
             }
+            
+            
         }
 
         $arrPedidoCarteiraFinanceira = new stdClass();

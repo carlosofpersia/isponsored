@@ -221,12 +221,14 @@ $app->post('/companies/new/user/{cdUser}'
 
         $data = [];
         $data['cdUsuario'] = $cdUser;
+        $data['cdPedido'] = '';
         $data['noRazaoSocial'] = $objData->empresa['noRazaoSocial'];
         $data['noFantasia'] = $objData->empresa['noFantasia'];
         $data['nuCnpjCpf'] = preg_replace('/[^0-9]/', '', $objData->empresa['nuCnpjCpf']);
         $data['txInscricao'] = $objData->empresa['txInscricao'];
         $data['dsEmailXml'] = $objData->empresa['dsEmailXml'];
         $cdEmpresa = $objEmpresa->saveEmpresa($data);
+        $objEmpresa->saveEmpresaTipoProduto($cdEmpresa, ApiCompanies::TIPO_PRODUTO_FISICO);
 
         $arrTelefone = [];
         $txTelefoneCompleto = preg_replace("/[^0-9]/", '', $objData->telefones['txTelefoneFull']);
@@ -272,9 +274,7 @@ $app->post('/companies/new/user/{cdUser}'
 
         $objEnderecos = new Enderecos($objEmpresa->getSqlTransaction());
         $cdEndereco = $objEnderecos->saveEndereco($arrEndereco);
-
         $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco);
-        $objEmpresa->saveEmpresaTipoProduto($cdEmpresa, ApiCompanies::TIPO_PRODUTO_FISICO);
 
         $objEmpresa->getCommit();
 

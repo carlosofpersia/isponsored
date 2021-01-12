@@ -69,6 +69,21 @@ class Empresa extends Model {
         $results = $sql->select($query, [':cdUser' => $cdUser]);
         return $results;
     }
+    
+    public function listByPedido($cdPedido)
+    {
+        $query = "  SELECT emp.id as id_empresa
+                         , emp.id_pedido
+            	         , emp.no_fantasia
+                         , emp.no_razao_social
+                         , emp.is_ativo
+                      FROM empresa emp 
+                     WHERE 1=1
+                       AND emp.id_pedido = :cdPedido; ";
+
+        $results = $this->_sql->select($query, [':cdPedido' => $cdPedido]);
+        return $results;
+    }
 
     public static function getDetailById( $cdCompany ) {
         $sql = new Sql();
@@ -156,6 +171,7 @@ class Empresa extends Model {
         try {
 
             $query = " INSERT INTO empresa (id_usuario
+                                          , id_pedido
                                           , no_razao_social
                                           , no_fantasia
                                           , nu_cnpj_cpf
@@ -167,6 +183,7 @@ class Empresa extends Model {
                                           , is_ativo
                                           ) VALUES ( 
                                           :id_usuario
+                                        , :id_pedido
                                         , :no_razao_social
                                         , :no_fantasia
                                         , :nu_cnpj_cpf
@@ -179,6 +196,7 @@ class Empresa extends Model {
 
             $id = $this->_sql->insert($query, [
                 ':id_usuario' => (int) $data['cdUsuario']
+               , ':id_pedido' => $data['cdPedido']
                , ':no_razao_social' => $data['noRazaoSocial']
                , ':no_fantasia' => $data['noFantasia']
                , ':nu_cnpj_cpf' => $data['nuCnpjCpf']

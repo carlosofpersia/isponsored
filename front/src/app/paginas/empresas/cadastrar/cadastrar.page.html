@@ -47,6 +47,13 @@
           </ion-item>
 
           <ion-item>
+            <ion-checkbox disabled="true" checked="false" formControlName="isAtivo" [(ngModel)]="objEmpresa.isAtivo"
+              color="tertiary" slot="end">
+            </ion-checkbox>
+            <ion-label>Ativo?</ion-label>
+          </ion-item>
+          
+          <ion-item>
             <ion-label position="floating">Informacoes</ion-label>
             <ion-input required formControlName="txResumo" [(ngModel)]="objEmpresa.txResumo" type="text" clearInput>
             </ion-input>
@@ -55,13 +62,6 @@
           <ion-item>
             <ion-label position="floating">Observação</ion-label>
             <ion-textarea formControlName="txDescricao" [(ngModel)]="objEmpresa.txDescricao"></ion-textarea>
-          </ion-item>
-
-          <ion-item>
-            <ion-checkbox disabled="true" checked="false" formControlName="isAtivo" [(ngModel)]="objEmpresa.isAtivo"
-              color="tertiary" slot="end">
-            </ion-checkbox>
-            <ion-label>Ativo?</ion-label>
           </ion-item>
 
         </ion-list>

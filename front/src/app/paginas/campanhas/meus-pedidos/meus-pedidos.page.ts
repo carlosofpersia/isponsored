@@ -219,6 +219,14 @@ export class MeusPedidosPage implements OnInit {
     return await modal.present();
   }
 
+  public onManterEmpresa(empresa: any) {
+    if( empresa.isAtivo == true ) {
+      this.navController.navigateRoot('vitrine-loja/empresa/' + empresa.cdEmpresa);
+    } else {
+      return this.campanhasService.urlService.presentAlert('Atenção!', 'No menu Empresa, forneça as informações de sua nova empresa  e ative-a');
+    }
+  }
+
   public onManterPico(index: number, indexPico: number, cdPedido: any, pico: any) {
     console.log('MeusPedidosPage.onManterPico');
 
