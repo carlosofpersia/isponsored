@@ -30,6 +30,9 @@ export class ModalGoogleMapsPage implements OnInit {
 
   ngOnInit() {
     console.log(this.campanhasService.params);
+
+    this.objPico = this.navParams.get('objPico');
+
   }
 
   public onAddTelefone() {
@@ -68,10 +71,16 @@ export class ModalGoogleMapsPage implements OnInit {
     console.log('onPinMaps');
     this.initMap();
     this.map.one(GoogleMapsEvent.MAP_READY).then((data: any) => {
-      this.getLocation().then(res => {
+      this.getLocation().then((res: any) => {
         console.log(res.coords.latitude);
         console.log(res.coords.longitude);
-        const coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+
+
+        let coordinates: LatLng = new LatLng(res.coords.latitude, res.coords.longitude);
+
+        if( this.objPico.txLatitude != null && this.objPico.txLatitude != '' ) {
+          coordinates = new LatLng(this.objPico.txLatitude, this.objPico.txLongitude);
+        }
 
         this.campanhasService.params.pinManual = coordinates;
         console.log('pinManual');
@@ -86,7 +95,7 @@ export class ModalGoogleMapsPage implements OnInit {
         const markerOptions: MarkerOptions = {
           position: coordinates,
           // icon: "../../assets/images/icons8-Marker-64.png",
-          title: 'Our first POI'
+          // title: 'Our first POI'
         };
         const marker = this.map.addMarker(markerOptions).then((markerAux: Marker) => {
           markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {
@@ -101,7 +110,7 @@ export class ModalGoogleMapsPage implements OnInit {
 
           markerAux.showInfoWindow();
 
-          this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res) => {
+          this.map.on(GoogleMapsEvent.MAP_CLICK).subscribe((res: any) => {
 
             this.map.clear();
             console.log('Click Map');
@@ -113,11 +122,12 @@ export class ModalGoogleMapsPage implements OnInit {
             const markerOptions: MarkerOptions = {
               position: coordinates,
               // icon: "../../assets/images/icons8-Marker-64.png",
-              title: 'Our first POI'
+              // title: 'Our first POI'
             };
 
             this.map.addMarker(markerOptions).then((marker: Marker) => {
               console.log('Map is ready!');
+              /*
               marker.on(GoogleMapsEvent.MARKER_CLICK).subscribe(
                 (data: any) => {
                   console.log("Marker MAP");
@@ -126,6 +136,7 @@ export class ModalGoogleMapsPage implements OnInit {
                   marker.hideInfoWindow();
                 }
               );
+              */
             });
           });
         });
@@ -155,7 +166,7 @@ export class ModalGoogleMapsPage implements OnInit {
       this.map.animateCamera(position);
       const markerOptions: MarkerOptions = {
         position: coordinates,
-        title: 'Our first POI'
+        // title: 'Our first POI'
       };
       const marker = this.map.addMarker(markerOptions).then((markerAux: Marker) => {
         markerAux.on(GoogleMapsEvent.MARKER_CLICK).subscribe((e) => {

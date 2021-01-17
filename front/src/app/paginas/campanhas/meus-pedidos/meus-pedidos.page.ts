@@ -98,7 +98,7 @@ export class MeusPedidosPage implements OnInit {
 
     const alertResult = await this.campanhasService.urlService.presentAlertConfirm('Deseja realmente remover o pedido?');
     alertResult.present();
-    alertResult.onDidDismiss().then((data) => {
+    alertResult.onDidDismiss().then((data: any) => {
 
       if (data.data === true) {
         this.campanhasService.urlService.exibirLoading('Removendo Pedido...');

@@ -40,24 +40,26 @@ export class ModalManterPicoPage implements OnInit {
     // componentProps can also be accessed at construction time using NavParams
     console.log(navParams.get('objPico'));
 
-    this.objPico = navParams.get('objPico');
+    // this.objPico = navParams.get('objPico');
 
     this.registerForm = this.formBuilder.group(this.campanhasService.validatePicoForm);
+  }
+
+  ngOnInit() {
+    console.log('ngOnInit');
+
+    console.log(this.navParams.data);
+
     this.registerForm.patchValue({
       noPico: this.objPico.noPico,
       txDescricao: this.objPico.txDescricao,
       txCurrentPosition: this.objPico.txLatitude + ', ' + this.objPico.txLongitude,
       isAtivo: this.objPico.isAtivo
     });
+
   }
 
-  ngOnInit() {
-    console.log('ngOnInit');
-    console.log(this.navParams.data);
-  }
-
-  public closeModal()
-  {
+  public closeModal() {
     this.modalCtrl.dismiss(this.objPico);
   }
 
@@ -139,7 +141,9 @@ export class ModalManterPicoPage implements OnInit {
   async presentModalGoogleMaps() {
     const modal: HTMLIonModalElement = await this.modalController.create({
       component: ModalGoogleMapsPage,
-      componentProps: {}
+      componentProps: {
+        objPico: this.objPico
+      }
     });
     modal.onDidDismiss().then((detail: OverlayEventDetail) => {
       console.log('presentModalGoogleMaps.modal.onDidDismiss');

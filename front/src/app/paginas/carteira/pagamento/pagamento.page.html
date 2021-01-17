@@ -66,158 +66,163 @@
     </ion-card-content>
   </ion-card>
 
-  <div class="pagseguro" *ngIf="pagSeguro.isActive">
-    <ion-segment (ionChange)="onSegment()" color="primary" [(ngModel)]="loadings.paymentMethod">
+  <ion-card class="pagseguro" *ngIf="pagSeguro.isActive" style="padding: 0px; margin: 0 auto;">
+    <ion-card-content style="padding: 0px; margin: 0 auto;">
 
-      <ion-segment-button value="0">
-        <ion-icon name="barcode"></ion-icon>
-        <label>Boleto</label>
-      </ion-segment-button>
+      <ion-segment (ionChange)="onSegment()" color="primary" [(ngModel)]="loadings.paymentMethod">
 
-      <ion-segment-button value="1">
+        <ion-segment-button value="0">
+          <ion-icon name="barcode"></ion-icon>
+          <label>Boleto</label>
+        </ion-segment-button>
 
-        <ion-img style="margin:15px;" *ngIf="pagSeguro.creditCard.configs.brand.isActive"
-          src="{{pagSeguro.creditCard.configs.brand.image}}"></ion-img>
-        <ion-icon style="margin:13px;" *ngIf="!pagSeguro.creditCard.configs.brand.isActive" name="card"></ion-icon>
-        <label>{{pagSeguro.creditCard.configs.brand.name}}</label>
+        <ion-segment-button value="1">
 
-      </ion-segment-button>
+          <ion-img style="margin:15px;" *ngIf="pagSeguro.creditCard.configs.brand.isActive"
+            src="{{pagSeguro.creditCard.configs.brand.image}}"></ion-img>
+          <ion-icon style="margin:13px;" *ngIf="!pagSeguro.creditCard.configs.brand.isActive" name="card"></ion-icon>
+          <label>{{pagSeguro.creditCard.configs.brand.name}}</label>
 
-      <!--ion-segment-button value="debito">
+        </ion-segment-button>
+
+        <!--ion-segment-button value="debito">
         <ion-icon ios="ios-at-outline" md="md-at"></ion-icon>
       </ion-segment-button-->
-    </ion-segment>
+      </ion-segment>
 
-    <ion-slides #slider (ionSlideDidChange)="onSegmentChanged()">
+      <ion-slides #slider (ionSlideDidChange)="onSegmentChanged()" style="padding: 0px; margin: 0 auto;">
 
-      <ion-slide style="padding: 0px; margin: 0 auto;">
+        <ion-slide style="padding: 0px; margin: 0 auto;">
 
-        <form [formGroup]="registerBoletoForm" class="ion-no-margin ion-no-padding">
+          <form [formGroup]="registerBoletoForm" class="ion-no-margin ion-no-padding">
 
-          <!-- Formulario de boleto -->
-          <ion-card style="width: 100%;">
+            <!-- Formulario de boleto -->
+            <ion-card style="width: 100%;">
 
-            <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-              <ion-card-title>Boleto</ion-card-title>
-            </ion-card-header>
+              <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+                <ion-card-title>Boleto</ion-card-title>
+              </ion-card-header>
 
-            <ion-card-content>
+              <ion-card-content>
 
-              <ion-item>
-                <ion-label position="stacked">CPF do titular:</ion-label>
-                <ion-input required clearInput placeholder="999.999.999-99" formControlName="boletoDocumentoCpf"
-                  maxlength="14" [(ngModel)]="pagSeguro.boleto.documentoCpf" type="text" [brmasker]="{person: true}">
-                </ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">CPF do titular:</ion-label>
+                  <ion-input required clearInput placeholder="999.999.999-99" formControlName="boletoDocumentoCpf"
+                    maxlength="14" [(ngModel)]="pagSeguro.boleto.documentoCpf" type="text" [brmasker]="{person: true}">
+                  </ion-input>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="fixed">Data Nascimento:</ion-label>
-                <ion-datetime displayFormat="DD/MM/YYYY" formControlName="boletoDtNascimento"
-                  placeholder="pagSeguro.boleto.dtNascimento" [(ngModel)]="pagSeguro.boleto.dtNascimento">
-                </ion-datetime>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="fixed">Data Nascimento:</ion-label>
+                  <ion-datetime displayFormat="DD/MM/YYYY" formControlName="boletoDtNascimento"
+                    placeholder="pagSeguro.boleto.dtNascimento" [(ngModel)]="pagSeguro.boleto.dtNascimento">
+                  </ion-datetime>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="floating">Telefone</ion-label>
-                <ion-input required clearInput placeholder="(99)99999-9999" formControlName="boletoTelefone"
-                  [(ngModel)]="pagSeguro.boleto.telefone" type="text" [brmasker]="{phone: true}"></ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Telefone</ion-label>
+                  <ion-input required clearInput placeholder="(99)99999-9999" formControlName="boletoTelefone"
+                    [(ngModel)]="pagSeguro.boleto.telefone" type="text" [brmasker]="{phone: true}"></ion-input>
+                </ion-item>
 
-              <p>
-                <sub>
-                  Ao clicar em
-                  <ion-text color="danger">"Efetuar pagamento"</ion-text>, você receberá o boleto por e-mail. Seu
-                  serviço só ficará
-                  <ion-text color="primary">
-                    <i>visível publicamente</i>
-                  </ion-text>, após a confirmação de pagamento do boleto.
-                </sub>
-              </p>
+                <p>
+                  <sub>
+                    Ao clicar em
+                    <ion-text color="danger">"Efetuar pagamento"</ion-text>, você receberá o boleto por e-mail. Seu
+                    serviço só ficará
+                    <ion-text color="primary">
+                      <i>visível publicamente</i>
+                    </ion-text>, após a confirmação de pagamento do boleto.
+                  </sub>
+                </p>
 
-            </ion-card-content>
-          </ion-card>
+              </ion-card-content>
+            </ion-card>
 
-        </form>
+          </form>
 
-      </ion-slide>
+        </ion-slide>
 
 
-      <ion-slide style="padding: 0px; margin: 0 auto;">
+        <ion-slide style="padding: 0px; margin: 0 auto;">
 
-        <form [formGroup]="registerCreditCardForm" class="ion-no-margin ion-no-padding">
+          <form [formGroup]="registerCreditCardForm" class="ion-no-margin ion-no-padding">
 
-          <!-- Formulario de cartao de credito -->
-          <ion-card style="width: 100%;">
-            <ion-card-header style="padding-bottom:2px;padding-top:10px;">
-              <ion-card-title>Cartão de Crédito</ion-card-title>
-            </ion-card-header>
-            <ion-card-content>
+            <!-- Formulario de cartao de credito -->
+            <ion-card style="width: 100%;">
+              <ion-card-header style="padding-bottom:2px;padding-top:10px;">
+                <ion-card-title>Cartão de Crédito</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
 
-              <ion-item>
-                <ion-label position="floating">Número do cartão:</ion-label>
-                <ion-input formControlName="creditCardCardNumber" required [(ngModel)]="pagSeguro.creditCard.cardNumber"
-                  (keydown)="onBandeiraCartaoCredito($event)" type="text" placeholder="5127 0701 0212 7123"
-                  [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" clearInput></ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Número do cartão:</ion-label>
+                  <ion-input formControlName="creditCardCardNumber" required
+                    [(ngModel)]="pagSeguro.creditCard.cardNumber" (keydown)="onBandeiraCartaoCredito($event)"
+                    type="text" placeholder="5127 0701 0212 7123"
+                    [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" clearInput></ion-input>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="floating">Nome impresso no cartão:</ion-label>
-                <ion-input required formControlName="creditCardNome" [(ngModel)]="pagSeguro.creditCard.nome" type="text"
-                  maxlength="60" clearInput>
-                </ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Nome impresso no cartão:</ion-label>
+                  <ion-input required formControlName="creditCardNome" [(ngModel)]="pagSeguro.creditCard.nome"
+                    type="text" maxlength="60" clearInput>
+                  </ion-input>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="stacked">CPF do titular:</ion-label>
-                <ion-input required clearInput formControlName="creditCardDocumentoCpf" placeholder="999.999.999-99"
-                  maxlength="14" [(ngModel)]="pagSeguro.creditCard.documentoCpf" type="text"
-                  [brmasker]="{person: true}">
-                </ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="stacked">CPF do titular:</ion-label>
+                  <ion-input required clearInput formControlName="creditCardDocumentoCpf" placeholder="999.999.999-99"
+                    maxlength="14" [(ngModel)]="pagSeguro.creditCard.documentoCpf" type="text"
+                    [brmasker]="{person: true}">
+                  </ion-input>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="fixed">Val. Mês Ano:</ion-label>
-                <ion-datetime displayFormat="MM/YYYY" formControlName="creditCardDtMesAnoExp" [min]="loadings.dateMin"
-                  slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.dtMesAnoExp"></ion-datetime>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="fixed">Val. Mês Ano:</ion-label>
+                  <ion-datetime displayFormat="MM/YYYY" formControlName="creditCardDtMesAnoExp" [min]="loadings.dateMin"
+                    slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.creditCard.dtMesAnoExp"></ion-datetime>
+                </ion-item>
 
-              <ion-item>
-                <ion-label position="fixed">CVV:</ion-label>
-                <ion-input required placeholder="000" slot="end" formControlName="creditCardCvv"
-                  [(ngModel)]="pagSeguro.creditCard.cvv" type="tel"
-                  maxlength="{{pagSeguro.creditCard.configs.brand.cvvSize ? pagSeguro.creditCard.configs.brand.cvvSize : 6}}"
-                  clearInput></ion-input>
-              </ion-item>
+                <ion-item>
+                  <ion-label position="fixed">CVV:</ion-label>
+                  <ion-input required placeholder="000" slot="end" formControlName="creditCardCvv"
+                    [(ngModel)]="pagSeguro.creditCard.cvv" type="tel"
+                    maxlength="{{pagSeguro.creditCard.configs.brand.cvvSize ? pagSeguro.creditCard.configs.brand.cvvSize : 6}}"
+                    clearInput></ion-input>
+                </ion-item>
 
-              <ion-item>
+                <ion-item>
 
-                <ion-label>Parcelar {{pagSeguro.creditCard.configs.installments.length}}x</ion-label>
-                <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert"
-                  (ionChange)="onChangeInstallments($event)" multiple="false" placeholder="Parcelamento">
-                  <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments"
-                    [value]="parcela">
-                    {{parcela.quantity}}x
-                    {{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
-                  </ion-select-option>
-                </ion-select>
-              </ion-item>
+                  <ion-label>Parcelar {{pagSeguro.creditCard.configs.installments.length}}x</ion-label>
+                  <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert"
+                    (ionChange)="onChangeInstallments($event)" multiple="false" placeholder="Parcelamento">
+                    <ion-select-option *ngFor="let parcela of pagSeguro.creditCard.configs.installments"
+                      [value]="parcela">
+                      {{parcela.quantity}}x
+                      {{parcela.installmentAmount}}({{parcela.interestFree ? 'Sem Juros': parcela.totalAmount}})
+                    </ion-select-option>
+                  </ion-select>
+                </ion-item>
 
-            </ion-card-content>
+              </ion-card-content>
 
-            <ion-list style="width: 100%;padding-left: 1em;">
-              <ion-thumbnail style="float:left;" *ngFor="let item of pagSeguro.creditCard.configs.bandeirasAceitas">
-                <ion-img [alt]="item.name" [src]="item.image"></ion-img>
-              </ion-thumbnail>
-            </ion-list>
+              <ion-list style="width: 100%;padding-left: 1em;">
+                <ion-thumbnail style="float:left;" *ngFor="let item of pagSeguro.creditCard.configs.bandeirasAceitas">
+                  <ion-img [alt]="item.name" [src]="item.image"></ion-img>
+                </ion-thumbnail>
+              </ion-list>
 
-          </ion-card>
+            </ion-card>
 
-        </form>
-      </ion-slide>
+          </form>
+        </ion-slide>
 
-    </ion-slides>
+      </ion-slides>
 
-  </div>
+
+    </ion-card-content>
+  </ion-card>
 
 </ion-content>
 

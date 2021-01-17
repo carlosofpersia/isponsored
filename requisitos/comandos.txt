@@ -5,12 +5,15 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 * Ajustar currículo para startup *
 
-8. Arrumar venda para vender somente se o usário tiver saldo.
+8. Ajuste dos mapas manuais.
 
-9. Cobrar das empresas.
+9. Arrumar venda para vender somente se o usário tiver saldo.
 
-10. Relatórios pagamentos das empresas, saque dinheiro.
+10. em picos colocar lista de usuários mais próximo a vc
 
+11. Relatórios pagamentos das empresas, saque dinheiro.
+
+12. Criar relatorio para cobrar mensalmente as empresas, a partir da data que ela foi cadastrada.
 
 
 
@@ -40,7 +43,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.24.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.28.apk
 
 
 ---------------------------------------------
