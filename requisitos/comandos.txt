@@ -2,8 +2,9 @@
 
 https://ionicframework.com/blog/announcing-ionicons-5/
 
-
 * Ajustar currículo para startup *
+
+7. Google + Facebook Oauth2.
 
 8. Ajuste dos mapas manuais.
 
@@ -140,6 +141,7 @@ Comandos para rodar a apk do sistema:
 
 cordova run android --device
 ionic cordova run browser --livereload
+ionic cordova run browser --livereload --host=batatagringosk8.com.br
 
 ionic cordova compile android --device
 ionic cordova emulate android -lcs
@@ -173,6 +175,21 @@ ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps
 
 // https://stackoverflow.com/questions/43893599/move-camera-to-current-position-in-ionic-maps
 // https://www.techiediaries.com/ionic-geolocation-google-maps-places-api/
+
+Login Google
+
+  https://ionicthemes.com/tutorials/about/ionic-google-login
+  https://ionicthemes.com/tutorials/about/ionic-facebook-login
+  https://github.com/EddyVerbruggen/cordova-plugin-googleplus#5-installation-phonegap-build
+  https://github.com/EddyVerbruggen/cordova-plugin-googleplus#7-usage
+
+  // $ ionic cordova plugin remove cordova-plugin-googleplus
+
+  ionic cordova plugin add cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
+
+  cordova prepare
+
+  npm install --save @ionic-native/google-plus@beta
 
 ----------------------------------------------------------------------
 
