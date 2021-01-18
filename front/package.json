@@ -31,6 +31,7 @@
     "@ionic-native/file-transfer": "^5.23.0",
     "@ionic-native/geolocation": "^5.26.0",
     "@ionic-native/google-maps": "^5.5.0",
+    "@ionic-native/google-plus": "^5.22.0-beta-1",
     "@ionic-native/http": "^5.12.0",
     "@ionic-native/image-picker": "^5.27.0",
     "@ionic-native/in-app-browser": "^5.27.0",
@@ -139,7 +140,10 @@
         "API_KEY_FOR_ANDROID": "AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4"
       },
       "cordova-plugin-inappbrowser": {},
-      "cordova-plugin-appcenter-crashes": {}
+      "cordova-plugin-appcenter-crashes": {},
+      "cordova-plugin-googleplus": {
+        "REVERSED_CLIENT_ID": "893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com"
+      }
     },
     "platforms": [
       "browser",

@@ -9,6 +9,8 @@ import { FormGroup, FormBuilder } from '@angular/forms';
 import { UsuariosService } from 'src/app/provider/usuarios.service';
 import { DataService } from 'src/app/provider/data.service';
 
+import { GooglePlus } from '@ionic-native/google-plus/ngx';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -32,6 +34,7 @@ export class LoginPage implements OnInit {
   public registerForm: FormGroup;
 
   constructor(public http: HttpClient,
+    private googlePlus: GooglePlus,
     public urlService: UrlService,
     public navController: NavController,
     public loading: LoadingController,
@@ -76,7 +79,7 @@ this.usuario.txSenha = 'skater';
           if (data.data.isAtivo) {
             console.log(data);
 
-            
+
 
             /*
              * User localStorage
@@ -136,7 +139,19 @@ this.usuario.txSenha = 'skater';
      */
 
     this.initDefault();
-    this.navController.navigateRoot('login');
+
+    this.googlePlus.logout().then((res: any) => {
+      //user logged out so we will remove him from the NativeStorage
+
+      // this.nativeStorage.remove('google_user');
+      // this.router.navigate(["/login"]);
+
+      this.navController.navigateRoot('login');
+    }, (err: any) => {
+      console.log(err);
+    })
+
+
     // location.reload();
   }
 
@@ -152,4 +167,51 @@ this.usuario.txSenha = 'skater';
     this.passIdService.setPassId(null);
     this.pagSeguroService.vlSaldoLiquido = 0;
   }
+
+
+  async doGoogleLogin() {
+
+    this.urlService.exibirLoading('Login...');
+
+    this.googlePlus.login({
+
+      'scopes': 'carloseduardophp@gmail.com', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
+      'webClientId': '893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
+      'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
+
+    }).then((user: any) => {
+
+      this.urlService.fecharLoding();
+
+      console.log(user);
+      /*
+            this.nativeStorage.setItem('google_user', {
+              name: user.displayName,
+              email: user.email,
+              picture: user.imageUrl
+            })
+            .then(() =>{
+              this.router.navigate(["/user"]);
+            }, error =>{
+              console.log(error);
+            })
+            this.urlService.fecharLoding();
+          }, err =>{
+            console.log(err)
+            this.urlService.fecharLoding();
+          });
+      */
+    }, (err: any) => {
+      console.log(err)
+      this.urlService.fecharLoding();;
+    });
+  }
+
+  doFacebookLogin() {
+    this.urlService.presentAlert('Atenção!', "Em construção!");
+  }
+
+
+
+
 }
