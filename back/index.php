@@ -34,6 +34,7 @@ require_once("api-usuario.php");
 require_once("api-picos.php");
 require_once("api-politica.php");
 require_once("api-site.php");
+require_once("api-login.php");
 //require_once("admin.php");
 //require_once("site.php");
 //require_once("admin-users.php");

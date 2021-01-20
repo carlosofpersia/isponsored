@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.ionic.sponsorme" version="2.0.31" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="io.ionic.sponsorme" version="2.0.32" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>SponsorMe</name>
     <description>SponsorME for FUN Sk8board!.</description>
     <author email="carloseduardophp@gmail.com" href="https://luzicity.com.br/">Carlos Eduardo dos Santos</author>
@@ -122,6 +122,5 @@
         <variable name="WEB_APPLICATION_CLIENT_ID" value="893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com" />
     </plugin>
     <allow-navigation href="http://localhost:8100" sessionid="12577a69" />
-    <allow-navigation href="http://localhost:8101" sessionid="392a9e5d" />
-    <allow-navigation href="http://batatagringosk8.com.br:8100" sessionid="12577a69" />
+    <allow-navigation href="http://batatagringosk8.com.br:8100" sessionid="12577a70" />
 </widget>

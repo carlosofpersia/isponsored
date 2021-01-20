@@ -2,7 +2,7 @@
 
 https://ionicframework.com/blog/announcing-ionicons-5/
 
-* Ajustar currículo para startup *
+
 
 7. Google + Facebook Oauth2.
 
@@ -178,6 +178,7 @@ ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps
 
 Login Google
 
+https://developers.facebook.com/docs/games_payments/
   https://ionicthemes.com/tutorials/about/ionic-google-login
   https://ionicthemes.com/tutorials/about/ionic-facebook-login
   https://github.com/EddyVerbruggen/cordova-plugin-googleplus#5-installation-phonegap-build
@@ -190,6 +191,23 @@ Login Google
   cordova prepare
 
   npm install --save @ionic-native/google-plus@beta
+
+
+----------------------------------------------------------------------
+
+https://developers.facebook.com/apps/3244527088984286/add/
+
+let permissions = new Array<string>();
+
+//the permissions your facebook app needs from the user
+permissions = ["public_profile", "email"];
+
+Replace APP_ID and APP_NAME variables with your Facebook app values
+$ ionic cordova plugin add cordova-plugin-facebook4 --variable APP_ID="3244527088984286" --variable APP_NAME="Sponsor-ME"
+
+$ npm install --save @ionic-native/facebook
+
+
 
 ----------------------------------------------------------------------
 

@@ -10,6 +10,8 @@ import { UsuariosService } from 'src/app/provider/usuarios.service';
 import { DataService } from 'src/app/provider/data.service';
 
 import { GooglePlus } from '@ionic-native/google-plus/ngx';
+import { Facebook, FacebookLoginResponse } from '@ionic-native/facebook/ngx';
+
 
 @Component({
   selector: 'app-login',
@@ -35,15 +37,16 @@ export class LoginPage implements OnInit {
 
   constructor(public http: HttpClient,
     private googlePlus: GooglePlus,
-    public urlService: UrlService,
-    public navController: NavController,
-    public loading: LoadingController,
+    private fb: Facebook,
+    private urlService: UrlService,
+    private navController: NavController,
+    private loading: LoadingController,
     private passIdService: PassIdService,
     private pagSeguroService: PagSeguroService,
     private router: Router,
-    public usuarioService: UsuariosService,
-    public formBuilder: FormBuilder,
-    public dataService: DataService) {
+    private usuarioService: UsuariosService,
+    private formBuilder: FormBuilder,
+    private dataService: DataService) {
 
     /*
 this.usuario.txEmail = 'c26377573866200400986@sandbox.pagseguro.com.br';
@@ -70,7 +73,7 @@ this.usuario.txSenha = 'skater';
     }
 
     this.urlService.exibirLoading('Verificando Login...');
-    const url: string = this.urlService.getUrl() + 'auth/usuario/login';
+    const url: string = this.urlService.getUrl() + 'api-login/usuario/login';
     const params: any = { email: this.usuarioForm.txEmail.value, password: this.usuarioForm.txSenha.value };
     this.http.post(url, params).subscribe(
       (data: any) => {
@@ -128,33 +131,6 @@ this.usuario.txSenha = 'skater';
   }
   */
 
-  public onLogout() {
-
-    /*
-     * Implementar com localStorage depois!
-     * localStorage.removeItem('user_logado');
-     * localStorage.setItem('deslogado', 'sim');
-     * localStorage.clear();
-     * location.reload();
-     */
-
-    this.initDefault();
-
-    this.googlePlus.logout().then((res: any) => {
-      //user logged out so we will remove him from the NativeStorage
-
-      // this.nativeStorage.remove('google_user');
-      // this.router.navigate(["/login"]);
-
-      this.navController.navigateRoot('login');
-    }, (err: any) => {
-      console.log(err);
-    })
-
-
-    // location.reload();
-  }
-
   public onCriarConta() {
     this.navController.navigateRoot('usuario-cadastrar');
   }
@@ -184,6 +160,14 @@ this.usuario.txSenha = 'skater';
       this.urlService.fecharLoding();
 
       console.log(user);
+
+      const url: string = this.urlService.getUrl() + 'api-login/usuario/google';
+      this.http.post(url, user).subscribe(
+        (response: any) => {
+
+          console.log(response);
+        });
+
       /*
             this.nativeStorage.setItem('google_user', {
               name: user.displayName,
@@ -208,10 +192,92 @@ this.usuario.txSenha = 'skater';
   }
 
   doFacebookLogin() {
-    this.urlService.presentAlert('Atenção!', "Em construção!");
+    // this.urlService.presentAlert('Atenção!', "Em construção!");
+
+    let permissions = new Array<string>();
+
+    //the permissions your facebook app needs from the user
+    permissions = ["public_profile", "email"];
+
+    this.fb.login(permissions)
+      .then((response: any) => {
+        let userId = response.authResponse.userID;
+
+        //Getting name and gender properties
+        this.fb.api("/me?fields=name,email", permissions)
+          .then(user => {
+            user.picture = "https://graph.facebook.com/" + userId + "/picture?type=large";
+
+            console.log(user);
+
+            const url: string = this.urlService.getUrl() + 'api-login/usuario/facebook';
+            this.http.post(url, user).subscribe(
+              (response: any) => {
+
+                console.log(response);
+              });
+
+            
+            //now we have the users info, let's save it in the NativeStorage
+            /*
+            this.nativeStorage.setItem('facebook_user', {
+                name: user.name,
+                email: user.email,
+                picture: user.picture
+              })
+              .then(() => {
+                // this.router.navigate(["/user"]);
+                this.urlService.fecharLoding();
+              }, error => {
+                console.log(error);
+                this.urlService.fecharLoding();
+              });
+              */
+             this.urlService.fecharLoding();
+          });
+      }, (error: any) => {
+        console.log(error);
+        this.urlService.fecharLoding();
+      });
+
   }
 
 
 
+  public onLogout() {
+
+    /*
+     * Implementar com localStorage depois!
+     * localStorage.removeItem('user_logado');
+     * localStorage.setItem('deslogado', 'sim');
+     * localStorage.clear();
+     * location.reload();
+     */
+
+    this.initDefault();
+
+    this.googlePlus.logout().then((res: any) => {
+      //user logged out so we will remove him from the NativeStorage
+
+      // this.nativeStorage.remove('google_user');
+      // this.router.navigate(["/login"]);
+
+      this.navController.navigateRoot('login');
+    }, (err: any) => {
+      console.log(err);
+    });
+
+		this.fb.logout()
+		.then(res =>{
+			//user logged out so we will remove him from the NativeStorage
+			// this.nativeStorage.remove('facebook_user');
+			// this.router.navigate(["/login"]);
+		}, error =>{
+			console.log(error);
+		});
+
+
+    // location.reload();
+  }
 
 }
