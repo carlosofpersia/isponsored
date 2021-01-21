@@ -205,16 +205,16 @@ this.usuario.txSenha = 'skater';
 
         //Getting name and gender properties
         this.fb.api("/me?fields=name,email", permissions)
-          .then(user => {
+          .then((user: any) => {
             user.picture = "https://graph.facebook.com/" + userId + "/picture?type=large";
 
             console.log(user);
 
             const url: string = this.urlService.getUrl() + 'api-login/usuario/facebook';
             this.http.post(url, user).subscribe(
-              (response: any) => {
+              (data: any) => {
 
-                console.log(response);
+                console.log(data);
               });
 
             
