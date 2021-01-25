@@ -27,6 +27,8 @@ $app->post('/api-login/usuario/login', function(Request $request, Response $resp
 
         $allPostPutVars = $request->getParsedBody();
         $objData = (object) $allPostPutVars;
+        
+        file_put_contents('./arquivo.log', print_r($_SERVER, true));
 
         $rsUsuario = Usuarios::getLogin($objData->email, $objData->password);
 
@@ -162,7 +164,8 @@ $app->post('/api-login/usuario/facebook', function(Request $request, Response $r
         $allPostPutVars = $request->getParsedBody();
         $objData = (object) $allPostPutVars;
 
-        file_put_contents('./arquivo.log', print_r($allPostPutVars, true));
+        // file_put_contents('./arquivo.log', print_r($allPostPutVars, true));
+        file_put_contents('./arquivo.log', 'facebook');
 
         echo json_encode([
             'success' => true,
@@ -193,7 +196,15 @@ $app->post('/api-login/usuario/google', function(Request $request, Response $res
         $allPostPutVars = $request->getParsedBody();
         $objData = (object) $allPostPutVars;
 
-        file_put_contents('./arquivo.log', print_r($allPostPutVars, true));
+        
+        $data = new stdClass();
+        $data->noUsuario = $objData->displayName;
+        $data->txResumo = $objData->userId;
+        
+        file_put_contents('./arquivo.log', $objData->displayName);
+        
+        // file_put_contents('./arquivo.log', print_r($allPostPutVars, true));
+        // file_put_contents('./arquivo.log', 'google');
 
         echo json_encode([
             'success' => true,

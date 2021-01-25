@@ -151,7 +151,7 @@ this.usuario.txSenha = 'skater';
 
     this.googlePlus.login({
 
-      'scopes': 'carloseduardophp@gmail.com', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
+      'scopes': '', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
       'webClientId': '893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
       'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
 
@@ -166,6 +166,7 @@ this.usuario.txSenha = 'skater';
         (response: any) => {
 
           console.log(response);
+          this.urlService.presentAlert('Atenção.Then', 'Bora porra - google!');
         });
 
       /*
@@ -186,7 +187,19 @@ this.usuario.txSenha = 'skater';
           });
       */
     }, (err: any) => {
-      console.log(err)
+      console.log('err');
+      console.log(err);
+      this.urlService.presentAlert('Error!', 'Fudeu - google!');
+      this.urlService.presentAlert('Error!', err);
+      this.urlService.fecharLoding();;
+    }).catch((error: any) => {
+      console.log('catch');
+      this.urlService.presentAlert('Catch!', 'Fudeu - google!');
+      this.urlService.presentAlert('Catch!', error);
+      this.urlService.fecharLoding();;
+    }).finally(() => {
+      console.log('finally');
+      this.urlService.presentAlert('Finally!', 'OK - google!');
       this.urlService.fecharLoding();;
     });
   }
@@ -215,6 +228,7 @@ this.usuario.txSenha = 'skater';
               (data: any) => {
 
                 console.log(data);
+                this.urlService.presentAlert('Atenção', 'Bora porra - facebook!');
               });
 
             
@@ -237,6 +251,7 @@ this.usuario.txSenha = 'skater';
           });
       }, (error: any) => {
         console.log(error);
+        this.urlService.presentAlert('Error', 'Fudeu - facebook!');
         this.urlService.fecharLoding();
       });
 
