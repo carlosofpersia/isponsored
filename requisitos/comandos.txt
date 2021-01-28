@@ -21,13 +21,19 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 https://app.diagrams.net/
 
 
+
+
 -----------------------------------------------------
 
 Gerar Build Google Development
 
+
 1. coloco o nome da empresa (luzicity) pq posso assinar varios app com essa mesma chave.
 -- esse só faz uma vez para gerar a chave. e ela está em: /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
+
+1.1. Google Oauth2
+keytool -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore -list -v
 
 
 2. build prod - apontar as variaveis de ambiente
@@ -35,6 +41,10 @@ sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
+
+export PATH=$PATH:/home/carloss/Android/Sdk/tools
+export PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
+
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
 3. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
@@ -44,7 +54,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.37.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.43.apk
 
 
 ---------------------------------------------
@@ -94,6 +104,9 @@ $ ionic cordova build android --release --verbose
 export ANDROID_HOME=/home/carloss/Android/Sdk
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+
+Escolher o java
+sudo update-alternatives --config javac
 
 /******************************************/
 
@@ -176,6 +189,10 @@ ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps
 // https://stackoverflow.com/questions/43893599/move-camera-to-current-position-in-ionic-maps
 // https://www.techiediaries.com/ionic-geolocation-google-maps-places-api/
 
+
+Firebase
+https://console.firebase.google.com/u/0/
+
 Login Google
 
 https://developers.facebook.com/docs/games_payments/
@@ -192,6 +209,9 @@ https://developers.facebook.com/docs/games_payments/
 
   npm install --save @ionic-native/google-plus@beta
 
+
+problem oauth android
+https://medium.com/@akashmahali/facebook-login-google-sign-in-not-working-on-android-app-in-production-5febd9537f92
 
 ----------------------------------------------------------------------
 
@@ -432,5 +452,3 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
       if (data.data === true) { } });
 
 
-      Escolher o java
-      sudo update-alternatives --config javac

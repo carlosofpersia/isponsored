@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.ionic.sponsorme" version="2.0.35" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="io.ionic.sponsorme" version="2.0.43" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>SponsorMe</name>
     <description>SponsorME for FUN Sk8board!.</description>
     <author email="carloseduardophp@gmail.com" href="https://luzicity.com.br/">Carlos Eduardo dos Santos</author>
@@ -118,8 +118,13 @@
     <plugin name="cordova-plugin-ionic-webview" spec="^4.0.0" />
     <plugin name="cordova-plugin-ionic-keyboard" spec="^2.0.5" />
     <plugin name="cordova-plugin-googleplus" source="npm">
-        <variable name="REVERSED_CLIENT_ID" value="893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com" />
+        <variable name="REVERSED_CLIENT_ID" value="893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com" />
+        <variable name="server_client_id" value="893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com" />
         <variable name="WEB_APPLICATION_CLIENT_ID" value="893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com" />
+    </plugin>
+    <plugin name="cordova-plugin-facebook4">
+        <variable name="APP_ID" value="413090299748878" />
+        <variable name="APP_NAME" value="Sponsor-ME" />
     </plugin>
     <allow-navigation href="http://localhost:8100" sessionid="12577a69" />
     <allow-navigation href="http://batatagringosk8.com.br:8100" sessionid="12577a70" />

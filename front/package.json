@@ -1,6 +1,6 @@
 {
-  "name": "luzicity.sponsorme",
-  "version": "2.0.1",
+  "name": "io.ionic.sponsorme",
+  "version": "2.0.43",
   "author": "Carlos Eduardo dos Santos",
   "homepage": "https://luzicity.com.br",
   "scripts": {
@@ -45,7 +45,6 @@
     "com-badrit-base64": "0.2.0",
     "cordova": "^10.0.0",
     "cordova-androidx-build": "^1.0.3",
-    "cordova-browser": "^6.0.0",
     "cordova-plugin-advanced-http": "^2.5.1",
     "cordova-plugin-camera": "^4.1.0",
     "cordova-plugin-crop": "^0.4.0",
@@ -86,6 +85,7 @@
     "@types/node": "^13.13.11",
     "codelyzer": "^5.2.2",
     "cordova-android": "^9.0.0",
+    "cordova-browser": "^6.0.0",
     "cordova-plugin-appcenter-crashes": "^0.5.1",
     "cordova-plugin-appcenter-shared": "^0.5.1",
     "cordova-plugin-device": "^2.0.2",
@@ -144,18 +144,19 @@
       "cordova-plugin-inappbrowser": {},
       "cordova-plugin-appcenter-crashes": {},
       "cordova-plugin-googleplus": {
-        "REVERSED_CLIENT_ID": "893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com"
+        "REVERSED_CLIENT_ID": "893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com",
+        "WEB_APPLICATION_CLIENT_ID": "893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com"
       },
       "cordova-plugin-facebook4": {
-        "APP_ID": "3244527088984286",
+        "APP_ID": "413090299748878",
         "APP_NAME": "Sponsor-ME",
         "FACEBOOK_HYBRID_APP_EVENTS": "false",
         "FACEBOOK_ANDROID_SDK_VERSION": "5.13.0"
       }
     },
     "platforms": [
-      "browser",
-      "android"
+      "android",
+      "browser"
     ]
   }
 }

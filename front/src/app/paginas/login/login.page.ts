@@ -152,7 +152,7 @@ this.usuario.txSenha = 'skater';
     this.googlePlus.login({
 
       'scopes': '', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
-      'webClientId': '893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
+      'webClientId': '893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
       'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
 
     }).then((user: any) => {
@@ -199,7 +199,6 @@ this.usuario.txSenha = 'skater';
       this.urlService.fecharLoding();;
     }).finally(() => {
       console.log('finally');
-      this.urlService.presentAlert('Finally!', 'OK - google!');
       this.urlService.fecharLoding();;
     });
   }
@@ -231,7 +230,7 @@ this.usuario.txSenha = 'skater';
                 this.urlService.presentAlert('Atenção', 'Bora porra - facebook!');
               });
 
-            
+
             //now we have the users info, let's save it in the NativeStorage
             /*
             this.nativeStorage.setItem('facebook_user', {
@@ -247,12 +246,20 @@ this.usuario.txSenha = 'skater';
                 this.urlService.fecharLoding();
               });
               */
-             this.urlService.fecharLoding();
+            this.urlService.fecharLoding();
           });
       }, (error: any) => {
-        console.log(error);
-        this.urlService.presentAlert('Error', 'Fudeu - facebook!');
-        this.urlService.fecharLoding();
+        this.urlService.presentAlert('Error!', 'Fudeu - facebook!');
+        this.urlService.presentAlert('Error!', error);
+        this.urlService.fecharLoding();;
+      }).catch((error: any) => {
+        console.log('catch');
+        this.urlService.presentAlert('Catch!', 'Fudeu - facebook!');
+        this.urlService.presentAlert('Catch!', error);
+        this.urlService.fecharLoding();;
+      }).finally(() => {
+        console.log('finally');
+        this.urlService.fecharLoding();;
       });
 
   }
@@ -282,14 +289,14 @@ this.usuario.txSenha = 'skater';
       console.log(err);
     });
 
-		this.fb.logout()
-		.then(res =>{
-			//user logged out so we will remove him from the NativeStorage
-			// this.nativeStorage.remove('facebook_user');
-			// this.router.navigate(["/login"]);
-		}, error =>{
-			console.log(error);
-		});
+    this.fb.logout()
+      .then(res => {
+        //user logged out so we will remove him from the NativeStorage
+        // this.nativeStorage.remove('facebook_user');
+        // this.router.navigate(["/login"]);
+      }, error => {
+        console.log(error);
+      });
 
 
     // location.reload();
