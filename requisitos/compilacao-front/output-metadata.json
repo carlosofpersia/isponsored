@@ -10,8 +10,8 @@
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 20043,
-      "versionName": "2.0.43",
+      "versionCode": 20044,
+      "versionName": "2.0.44",
       "outputFile": "app-release-unsigned.apk"
     }
   ]
