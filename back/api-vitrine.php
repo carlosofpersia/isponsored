@@ -49,6 +49,7 @@ class ApiVitrine {
             'nuLargura' => (int) $arr["nu_largura"],
             'nuAltura' => (int) $arr["nu_altura"],
             'nuComprimento' => (int) $arr["nu_comprimento"],
+            'txEmailOnlyUser' => $arr["tx_email_only_user"],
             'nuPeso' => (int) $arr["nu_peso"]
         ];
     }
@@ -145,7 +146,7 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
         $cdEmpresa = $arrEmpresas[0]['cdEmpresa'];
         
         //produtos
-        $produtos = Produtos::listByEmpresa($cdEmpresa);
+        $produtos = Produtos::listByEmpresa($cdEmpresa, $cdUsuario);
         $arrProdutos = array_map(function($arr) use ($numPagina) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
@@ -219,7 +220,7 @@ $app->get('/vitrine/list-produtos/cd-empresa/{cdEmpresa}', function($request, $r
     $objProduto = new Produtos();
     try {
         $cdEmpresa = (int) $params['cdEmpresa'];
-        $produtos = Produtos::listByEmpresa($cdEmpresa);
+        $produtos = Produtos::listAllByEmpresa($cdEmpresa);
         $arrProdutos = array_map(function($arr) use ($cdEmpresa) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);

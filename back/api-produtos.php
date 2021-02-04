@@ -107,12 +107,11 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->nuPeso = $objData->produto['nuPeso'];
         $objProduto->txDescricao = $objData->produto['txDescricao'];
         $objProduto->txResumo = $objData->produto['txResumo'];
+        $objProduto->txEmailOnlyUser = $objData->produto['txEmailOnlyUser'];
         $objProduto->vlProduto = $objData->produto['vlProduto']['key'];
         $objProduto->vlPromocional = $objData->produto['vlPromocional']['key'];
         $objProduto->vlFrete = $objData->produto['vlFrete']['key'];
         $objProduto->vlEntradaMinima = $objData->produto['vlEntradaMinima'];
-
-        
 
         //
         $produtos->updateProduto( $objProduto );

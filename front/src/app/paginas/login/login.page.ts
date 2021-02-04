@@ -152,7 +152,7 @@ this.usuario.txSenha = 'skater';
     this.googlePlus.login({
 
       'scopes': '', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
-      'webClientId': '893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
+      'webClientId': 'AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
       'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
 
     }).then((user: any) => {

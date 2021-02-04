@@ -20,7 +20,10 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 https://app.diagrams.net/
 
+-----------------------------------------------------
 
+https://politicaprivacidade.com/
+https://luzicity.com.br/app-sponsored/politicas/privacidade.php
 
 
 -----------------------------------------------------
@@ -54,7 +57,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.43.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.46.apk
 
 
 ---------------------------------------------
@@ -195,7 +198,7 @@ https://console.firebase.google.com/u/0/
 
 Login Google
 
-https://developers.facebook.com/docs/games_payments/
+  https://developers.facebook.com/docs/games_payments/
   https://ionicthemes.com/tutorials/about/ionic-google-login
   https://ionicthemes.com/tutorials/about/ionic-facebook-login
   https://github.com/EddyVerbruggen/cordova-plugin-googleplus#5-installation-phonegap-build
@@ -204,6 +207,8 @@ https://developers.facebook.com/docs/games_payments/
   // $ ionic cordova plugin remove cordova-plugin-googleplus
 
   ionic cordova plugin add cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
+
+cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com --variable WEB_APPLICATION_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
 
   cordova prepare
 

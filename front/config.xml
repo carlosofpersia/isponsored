@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.ionic.sponsorme" version="2.0.44" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="io.ionic.sponsorme" version="2.0.47" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>SponsorMe</name>
     <description>SponsorME for FUN Sk8board!.</description>
     <author email="carloseduardophp@gmail.com" href="https://luzicity.com.br/">Carlos Eduardo dos Santos</author>
@@ -23,6 +23,7 @@
     <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />
+    <preference name="YouTubeDataApiKey" value="AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI" />
     <platform name="android">
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application" xmlns:android="http://schemas.android.com/apk/res/android">
             <application android:networkSecurityConfig="@xml/network_security_config" />
@@ -119,11 +120,10 @@
     <plugin name="cordova-plugin-ionic-keyboard" spec="^2.0.5" />
     <plugin name="cordova-plugin-googleplus" source="npm">
         <variable name="REVERSED_CLIENT_ID" value="893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com" />
-        <variable name="server_client_id" value="893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com" />
         <variable name="WEB_APPLICATION_CLIENT_ID" value="893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com" />
     </plugin>
     <plugin name="cordova-plugin-facebook4">
-        <variable name="APP_ID" value="413090299748878" />
+        <variable name="APP_ID" value="3244527088984286" />
         <variable name="APP_NAME" value="Sponsor-ME" />
     </plugin>
     <allow-navigation href="http://localhost:8100" sessionid="12577a69" />

@@ -45,6 +45,7 @@ export class EmpresasService {
     txDescricao: '',
     nuEstoque: '',
     isDestaque: false,
+    txEmailOnlyUser: '',
     isAtivo: false,
     arrCategorias: [],
     arrImagem: [],
@@ -74,6 +75,7 @@ export class EmpresasService {
       , Validators.pattern('.+')])],
     nuEstoque: [Validators.required],
     isDestaque: [],
+    txEmailOnlyUser: [],
     isAtivo: [],
     arrCategorias: [],
     arrImagem: [],
@@ -164,6 +166,7 @@ export class EmpresasService {
     this.objProduto.txDescricao = '';
     this.objProduto.nuEstoque = '';
     this.objProduto.isDestaque = false;
+    this.objProduto.txEmailOnlyUser = '';
     this.objProduto.isAtivo = false;
     this.objProduto.arrCategorias = [];
     this.objProduto.arrImagem = [];

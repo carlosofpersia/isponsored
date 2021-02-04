@@ -1,22 +1,12 @@
-<ion-header>
-    <ion-toolbar>
-      <ion-title>Vídeos</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  
-  <ion-content>
-    
-  
-  
-      <ion-toolbar color="danger">
-          <ion-title>Videos - Em Construção <ion-icon name="construct"></ion-icon></ion-title>
-        </ion-toolbar>
-        <ion-img src="../../assets/icon/construcao.png"></ion-img>
-        <!--ion-toolbar color="warning">
-          <ion-title>Warning - </ion-title>
-        </ion-toolbar-->
-  </ion-content>
-  
+<ion-content>
 
-<ion-footer>
-  </ion-footer>
+  <div class="videowrapper">
+    <iframe [src]="updateVideoUrl(videoId)" frameborder="0" allowfullscreen width="100%" height="550">
+    </iframe>
+  </div>
+  <button (click)="watch_on_youtube(videoId)" ion-button small color="danger">
+    <ion-icon name="logo-youtube"></ion-icon>
+    Or Watch On Youtube
+  </button>
+
+</ion-content>

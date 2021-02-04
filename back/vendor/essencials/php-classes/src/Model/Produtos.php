@@ -38,6 +38,7 @@ class Produtos extends Model {
                                             produto.nu_altura,
                                             produto.nu_comprimento,
                                             produto.nu_peso,
+                                            produto.tx_email_only_user,
                                             produto.is_ativo
                                        FROM produto 
                             LEFT OUTER JOIN pedido_forma_compra ON pedido_forma_compra.id = produto.id_pedido_forma_compra 
@@ -57,16 +58,35 @@ class Produtos extends Model {
         $this->setData($results[0]);
     }
 
-    public static function listByEmpresa(int $cdEmpresa) {
+    public static function listByEmpresa(int $cdEmpresa, int $cdUsuario = 0) {
         $query = self::$_SQL_PRODUTO;
 
         $sql = new Sql();
         $results = $sql->select(
                 $query .= " WHERE produto.id_empresa = :cdEmpresa
-		          ", [':cdEmpresa' => $cdEmpresa]);
+                              AND ( produto.tx_email_only_user IN (
+                                                SELECT tx_email 
+                                                  FROM acesso_emails 
+                                                WHERE id_usuario = :cdUsuario
+                                                                    )
+                                 OR produto.id_usuario = :cdUsuario
+                                 OR produto.tx_email_only_user is null );
+		          ", [':cdEmpresa' => $cdEmpresa
+                            , ':cdUsuario' => $cdUsuario]);
         return $results;
     }
 
+    
+    public static function listAllByEmpresa(int $cdEmpresa) {
+        $query = self::$_SQL_PRODUTO;
+
+        $sql = new Sql();
+        $results = $sql->select(
+                $query .= " WHERE produto.id_empresa = :cdEmpresa;"
+                         , [':cdEmpresa' => $cdEmpresa]);
+        return $results;
+    }
+    
     public static function listByCategoria(int $cdCategoria) {
         $query = self::$_SQL_PRODUTO;
         $sql = new Sql();
@@ -131,6 +151,7 @@ class Produtos extends Model {
                                           , nu_peso
                                           , nu_estoque
                                           , is_destaque
+                                          , tx_email_only_user
                                           , is_ativo 
                                     ) VALUES (
                                             :id_empresa
@@ -154,6 +175,7 @@ class Produtos extends Model {
                                           , :nu_peso
                                           , :nu_estoque
                                           , :is_destaque
+                                          , :tx_email_only_user
                                           , :is_ativo )";
             
             $id = $this->_sql->insert($query, [
@@ -178,6 +200,7 @@ class Produtos extends Model {
                         , ':nu_peso'                => 0
                         , ':nu_estoque'             => (int) $arrProduto['nuEstoque']
                         , ':is_destaque'            => $arrProduto['isDestaque']
+                        , ':tx_email_only_user'     => $arrProduto['txEmailOnlyUser']
                         , ':is_ativo'               => $arrProduto['isAtivo']
             ]);
             return $id;
@@ -246,6 +269,7 @@ class Produtos extends Model {
                                         , nu_peso = :nuPeso
                                         , nu_estoque = :nuEstoque
                                         , is_destaque = :isDestaque
+                                        , tx_email_only_user = :txEmailOnlyUser
                                         , is_ativo = :isAtivo
                                         , dt_datetime = CURRENT_TIMESTAMP()
                                     WHERE 1=1
@@ -272,6 +296,7 @@ class Produtos extends Model {
                     , ':vlPromocional' => (float) $objProduto->vlPromocional
                     , ':vlFrete' => (float) $objProduto->vlFrete
                     , ':vlEntradaMinima' => (float) $objProduto->vlEntradaMinima
+                    , ':txEmailOnlyUser' => $objProduto->txEmailOnlyUser
                 ]);
 
         } catch (\Exception $ex) {

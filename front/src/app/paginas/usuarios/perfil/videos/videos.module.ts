@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { VideosPage } from './videos.page';
 import { TabsPageRoutingModule } from '../tabs-routing.module';
+import { YoutubeVideoPlayer } from '@ionic-native/youtube-video-player/ngx';
 
 /*
 const routes: Routes = [
@@ -25,6 +26,9 @@ const routes: Routes = [
     /*RouterModule.forChild(routes),*/
     TabsPageRoutingModule
   ],
-  declarations: [VideosPage]
+  declarations: [VideosPage],
+  providers: [
+    YoutubeVideoPlayer
+  ]
 })
 export class VideosPageModule {}

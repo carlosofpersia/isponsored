@@ -120,7 +120,7 @@ export class ComprarPage implements OnInit {
 
   async getEmpresas() {
     this.params.isPico = false;
-    console.log('getEmpresas');
+    console.log('Loja.getEmpresas');
     this.produtosLength = 0;
     const urlService = this.lojaService.urlService;
     urlService.exibirLoading('Buscando empresas...');
@@ -132,6 +132,7 @@ export class ComprarPage implements OnInit {
     const url: string = urlService.getUrl() + 'vitrine/combo-empresas/cd-usuario/'
       + cdUsuario + '/tx-latitude/' + txLatitude + '/tx-longitude/' + txLongitude + '/pagina/0';
 
+    console.log(url);
     let promise = new Promise((resolve, reject) => {
       this.lojaService.http.get(url, {})
         .subscribe(
