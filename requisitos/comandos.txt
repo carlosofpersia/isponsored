@@ -6,9 +6,9 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 7. Google + Facebook Oauth2.
 
-8. Ajuste dos mapas manuais.
+8. Arrumar venda para vender somente se o usário tiver saldo.
 
-9. Arrumar venda para vender somente se o usário tiver saldo.
+9. Ajuste dos mapas manuais.
 
 10. em picos colocar lista de usuários mais próximo a vc
 
@@ -25,6 +25,11 @@ https://app.diagrams.net/
 https://politicaprivacidade.com/
 https://luzicity.com.br/app-sponsored/politicas/privacidade.php
 
+
+-----------------------------------------------------
+
+Api - youtube - ionic
+https://devdactic.com/ionic-youtube-rest-api/
 
 -----------------------------------------------------
 
@@ -57,7 +62,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.46.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.47.apk
 
 
 ---------------------------------------------

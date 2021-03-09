@@ -11,6 +11,7 @@ import { IonicStorageModule } from '@ionic/storage';
 
 import { GooglePlus } from '@ionic-native/google-plus/ngx';
 import { Facebook } from '@ionic-native/facebook/ngx';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 const routes: Routes = [
   {
@@ -21,12 +22,9 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    HttpClientModule,
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule.withConfig({ warnOnNgModelWithFormControl: 'never' }),
-    IonicModule,
+    SharedModule,
     RouterModule.forChild(routes),
+    ReactiveFormsModule.withConfig({ warnOnNgModelWithFormControl: 'never' }),
     IonicStorageModule.forRoot()
   ],
   providers: [
@@ -34,9 +32,6 @@ const routes: Routes = [
     Facebook
   ],
   declarations: [LoginPage],
-  exports: [
-    FormsModule,
-    ReactiveFormsModule
-  ]
+  exports: []
 })
 export class LoginPageModule { }
