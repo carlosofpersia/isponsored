@@ -1,0 +1,59 @@
+import { Component, OnInit } from '@angular/core';
+
+import { BarcodeScanner ,BarcodeScannerOptions } from '@ionic-native/barcode-scanner/ngx';
+import { NavController } from '@ionic/angular';
+import { UrlService } from 'src/app/provider/url.service';
+
+@Component({
+  selector: 'app-barcode',
+  templateUrl: './barcode.page.html',
+  styleUrls: ['./barcode.page.scss'],
+})
+export class BarcodePage implements OnInit {
+
+  scanData: {};
+  encodeData: string;
+  encodedData: {};
+  options: BarcodeScannerOptions;
+  
+  constructor(public barcodeScanner: BarcodeScanner
+    , public urlService: UrlService
+    , private navController: NavController) {
+    this.options = {
+      showTorchButton: true,// or false
+      resultDisplayDuration: 100
+    }
+  }
+
+  ngOnInit() {}
+
+  onScan() {
+    this.options = {
+        prompt : "Scan your barcode "
+    }
+    this.barcodeScanner.scan(this.options).then((barcodeData: any) => {
+
+        console.log(barcodeData);
+        this.scanData = barcodeData;
+        this.urlService.presentAlert('Dados:', barcodeData.text + " - " + barcodeData.format);
+    }, (err: any) => {
+        console.log("Error occured : " + err);
+    });
+  }
+
+  onEncodeText(){
+    this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE,this.encodeData)
+    .then((encodedData: any) => {
+
+        console.log(encodedData);
+        this.encodedData = encodedData;
+        this.urlService.presentAlert('Dados:', encodedData.toString());
+    }, (err: any) => {
+        console.log("Error occured: " + err);
+    });                 
+  }
+
+  onVoltar() {
+    this.navController.navigateRoot('login');
+  }
+}
