@@ -11,10 +11,10 @@ import { UrlService } from 'src/app/provider/url.service';
 })
 export class BarcodePage implements OnInit {
 
-  scanData: {};
-  encodeData: string;
-  encodedData: {};
-  options: BarcodeScannerOptions;
+  public scanData: any;
+  public encodeData: string;
+  public encodedData: {};
+  public options: BarcodeScannerOptions;
   
   constructor(public barcodeScanner: BarcodeScanner
     , public urlService: UrlService

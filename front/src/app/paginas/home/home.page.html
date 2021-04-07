@@ -65,7 +65,14 @@
         </ion-button>
       </ion-item>
 
-
+      <ion-item>
+        <ion-button slot="start" shape="round" fill="outline" (click)="doBarcode()">
+          <ion-icon color="danger" name="barcode-outline"></ion-icon>
+        </ion-button>
+        <ion-button shape="round" fill="outline" slot="end" (click)="doQrcode()">
+          <ion-icon color="primary" name="qr-code-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
 
     </ion-card-content>
   </ion-card>

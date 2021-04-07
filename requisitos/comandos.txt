@@ -49,9 +49,11 @@ sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
-
+export ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/21.0.6113669
 export PATH=$PATH:/home/carloss/Android/Sdk/tools
 export PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
+
+
 
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
@@ -62,7 +64,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.47.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.48.apk
 
 
 ---------------------------------------------
@@ -467,5 +469,77 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
 -----------------------------------------
 
 
+install qrcode
+ionic cordova plugin add cordova-plugin-qrscanner --save
+npm install @ionic-native/qr-scanner --save
+
+install barcode
+ionic cordova plugin add phonegap-plugin-barcodescanner --save
+npm install @ionic-native/barcode-scanner
+
+-----------------------------------------
+
+
+
+uses-permission#android.permission.CAMERA
+uses-feature#android.hardware.camera
+
+
+
+-----------------------------------------
+
 ionic g page paginas/loja/barcode
 ionic g page paginas/loja/qrcode
+
+npm uninstall -g cordova cordova-browser cordova-android
+npm install -g cordova@latest
+
+npm install -g cordova-plugin-androidx --save
+
+npm install -g cordova@latest cordova-browser@latest cordova-android@latest
+
+
+cordova platform add android@latest
+cordova platform add browser@latest
+
+
+npm uninstall -g ionic
+
+npm i -g @ionic/cli
+
+
+ ionic cordova prepare --no-build
+
+ ionic cordova platform add android
+ ionic cordova platform add browser
+
+
+
+ --------------------------------------
+
+
+
+
+
+ I had the sane issue with cordova-plugin-camera and phonegap-plugin-barcodescanner. My fix:
+
+ionic cordova platform rm android 
+ionic cordova platform rm browser
+ionic cordova plugin rm phonegap-plugin-barcodescanner
+rm -r plugins
+rm -r node_modules
+rm package-lock.json
+Next remove the phonegap-plugin-barcodescanner of the package.json. Run:
+
+npm install
+ionic cordova platform add android
+ionic cordova platform add browser
+Next do a new build:
+
+ionic cordova run android
+
+Next add the plugin again:
+
+ionic cordova plugin add phonegap-plugin-barcodescanner
+
+@ctpaula

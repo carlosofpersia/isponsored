@@ -301,13 +301,4 @@ this.usuario.txSenha = 'skater';
 
     // location.reload();
   }
-
-  doBarcode() {
-    this.navController.navigateRoot('loja/barcode');
-  }
-
-  doQrcode() {
-    this.navController.navigateRoot('loja/qrcode');
-  }
-
 }
