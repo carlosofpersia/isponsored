@@ -471,20 +471,25 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
 
 install qrcode
 ionic cordova plugin add cordova-plugin-qrscanner --save
-npm install @ionic-native/qr-scanner --save
+npm install @ionic-native/qr-scanner@latest --save
 
 install barcode
 ionic cordova plugin add phonegap-plugin-barcodescanner --save
-npm install @ionic-native/barcode-scanner
+npm install @ionic-native/barcode-scanner@latest --save
 
 -----------------------------------------
 
+
+ionic cordova plugin remove cordova-plugin-qrscanner --save
+ionic cordova plugin remove phonegap-plugin-barcodescanner --save
 
 
 uses-permission#android.permission.CAMERA
 uses-feature#android.hardware.camera
 
 
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/src/main/res/xml/config.xml
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/cordova/Api.js
 
 -----------------------------------------
 
@@ -519,27 +524,28 @@ npm i -g @ionic/cli
 
 
 
-
+BUG Resolved barcode -> camera duplicate
 
  I had the sane issue with cordova-plugin-camera and phonegap-plugin-barcodescanner. My fix:
 
-ionic cordova platform rm android 
+ionic cordova platform rm android
 ionic cordova platform rm browser
 ionic cordova plugin rm phonegap-plugin-barcodescanner
 rm -r plugins
 rm -r node_modules
 rm package-lock.json
-Next remove the phonegap-plugin-barcodescanner of the package.json. Run:
 
+Next remove the phonegap-plugin-barcodescanner of the package.json. Run:
 npm install
-ionic cordova platform add android
-ionic cordova platform add browser
+ionic cordova platform add android --save
+ionic cordova platform add browser --save
 Next do a new build:
 
 ionic cordova run android
 
 Next add the plugin again:
+ionic cordova plugin add phonegap-plugin-barcodescanner --save
 
-ionic cordova plugin add phonegap-plugin-barcodescanner
-
-@ctpaula
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/*" xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.CAMERA" />
+        </edit-config>
