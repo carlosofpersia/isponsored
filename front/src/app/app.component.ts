@@ -23,16 +23,6 @@ export class AppComponent {
       icon: 'wallet-outline'
     },
     {
-      title: 'Barcode',
-      url: 'loja/barcode',
-      icon: 'barcode-outline'
-    },
-    {
-      title: 'QRcode',
-      url: 'loja/qrcode',
-      icon: 'qr-code-outline'
-    },
-    {
       title: 'Lojas / Ofertas',
       url: '/vitrine-loja/empresa/all',
       icon: 'gift'

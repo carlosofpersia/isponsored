@@ -85,14 +85,6 @@ const routes: Routes = [
   {
     path: 'picos',
     loadChildren: () => import('./paginas/picos/picos.module').then( m => m.PicosPageModule)
-  },
-  {
-    path: 'loja/barcode',
-    loadChildren: () => import('./paginas/loja/barcode/barcode.module').then( m => m.BarcodePageModule)
-  },
-  {
-    path: 'loja/qrcode',
-    loadChildren: () => import('./paginas/loja/qrcode/qrcode.module').then( m => m.QrcodePageModule)
   }
 ];
 
