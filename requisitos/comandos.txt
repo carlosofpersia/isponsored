@@ -55,6 +55,9 @@ export PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
 
 
 
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64 ANDROID_SDK_ROOT=/home/carloss/Android/Sdk ANDROID_HOME=/home/carloss/Android/Sdk ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/21.0.6113669 PATH=$PATH:/home/carloss/Android/Sdk/tools PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
+
+
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
 
 3. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
@@ -496,12 +499,29 @@ uses-feature#android.hardware.camera
 ionic g page paginas/loja/barcode
 ionic g page paginas/loja/qrcode
 
-npm uninstall -g cordova cordova-browser cordova-android
+
+npm uninstall cordova cordova-browser cordova-android
+npm install cordova@latest cordova-browser@latest cordova-android@latest --save
+
+
+npm uninstall cordova platform remove android browser
+npm install cordova platform add android@latest browser@latest--save
+
+
+
+
 npm install -g cordova@latest
 
-npm install -g cordova-plugin-androidx --save
+npm install cordova-plugin-androidx@latest --save
 
-npm install -g cordova@latest cordova-browser@latest cordova-android@latest
+
+
+npm install cordova@latest 
+npm install cordova-android@latest
+npm install cordova-browser@latest 
+
+
+
 
 
 cordova platform add android@latest
@@ -549,3 +569,22 @@ ionic cordova plugin add phonegap-plugin-barcodescanner --save
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/*" xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.CAMERA" />
         </edit-config>
+
+
+
+
+<preference name="android-targetSdkVersion" value="29" />
+<preference name="android-ndkVersion" value="22.0.7026061" />
+
+
+
+
+git diff tsconfig.json
+-    "target": "es5",
++    "target": "es2015",
+
+
+
+
+
+servidores site https://dnschecker.org/#NS/luzicity.com.br

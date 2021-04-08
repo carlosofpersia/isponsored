@@ -1,0 +1,25 @@
+<ion-header>
+    <ion-title>QR Scanner v1.0 </ion-title>
+</ion-header>
+
+<ion-content>
+
+  <ion-item>
+
+    <ion-button fill="solid" 
+                style="height: auto;margin: 0 auto;" 
+                (click)="qrCode()" 
+                color="secondary">
+      Ligar QRCode: <ion-icon name="qr-code-outline"></ion-icon>
+    </ion-button>
+
+  </ion-item>
+
+
+  <ion-item>
+    <ion-button shape="round" fill="outline" slot="end" (click)="onVoltar()">
+      <ion-icon color="primary" name="home"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+</ion-content>
