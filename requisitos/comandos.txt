@@ -45,6 +45,7 @@ keytool -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/r
 
 
 2. build prod - apontar as variaveis de ambiente
+
 sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
@@ -53,12 +54,9 @@ export ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/21.0.6113669
 export PATH=$PATH:/home/carloss/Android/Sdk/tools
 export PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
 
-
-
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64 ANDROID_SDK_ROOT=/home/carloss/Android/Sdk ANDROID_HOME=/home/carloss/Android/Sdk ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/21.0.6113669 PATH=$PATH:/home/carloss/Android/Sdk/tools PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
-
-
 ionic cordova build android --prod --verbose --release --project-id=io.ionic.sponsorme --type=ionic-angular
+
+
 
 3. assinando apk - verifica a assinatura - luzicity no final e o mesmo nome da keystore (luzicity.keystore)
 $ no diretorio java...
@@ -67,7 +65,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.48.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.49.apk
 
 
 ---------------------------------------------
@@ -166,6 +164,7 @@ Sk8456Mudar
 Comandos para rodar a apk do sistema:
 
 cordova run android --device
+ionic cordova run browser --livereload
 ionic cordova run browser --livereload --external
 ionic cordova run browser --livereload --host=batatagringosk8.com.br
 
@@ -265,7 +264,7 @@ apt-get install npm
 npm install node -g
 
 -- zerar tudo
-$ rm -rf node_modules/ package-lock.json plugins/ platforms/
+$ rm -rf node_modules/ package-lock.json platforms/
 
 $ ionic repair
 
@@ -501,11 +500,14 @@ ionic g page paginas/loja/qrcode
 
 
 npm uninstall cordova cordova-browser cordova-android
-npm install cordova@latest cordova-browser@latest cordova-android@latest --save
+npm install cordova@latest --save
+npm install cordova-android@latest --save
+npm install cordova-browser@latest --save
 
 
-npm uninstall cordova platform remove android browser
-npm install cordova platform add android@latest browser@latest--save
+ionic cordova platform remove android browser
+ionic cordova platform add android 
+ionic cordova platform add browser
 
 
 
@@ -516,9 +518,7 @@ npm install cordova-plugin-androidx@latest --save
 
 
 
-npm install cordova@latest 
-npm install cordova-android@latest
-npm install cordova-browser@latest 
+
 
 
 
@@ -571,6 +571,17 @@ ionic cordova plugin add phonegap-plugin-barcodescanner --save
         </edit-config>
 
 
+add no config.xml
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="android-targetSdkVersion" value="29" />
+    <preference name="android-ndkVersion" value="22.0.7026061" />
+
+        tirar os repetidos dessas pastas:
+        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/src/main/AndroidManifest.xml
+        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/plugin.xml
+        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/cordova-plugin-qrscanner/plugin.xml
+
+
 
 
 <preference name="android-targetSdkVersion" value="29" />
@@ -588,3 +599,4 @@ git diff tsconfig.json
 
 
 servidores site https://dnschecker.org/#NS/luzicity.com.br
+
