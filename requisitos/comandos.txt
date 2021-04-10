@@ -465,25 +465,41 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
     alertResult.onDidDismiss().then((data) => {
       if (data.data === true) { } });
 
+-----------------------------------------
+
+1. install barcode
+ionic cordova plugin add phonegap-plugin-barcodescanner
+npm install @ionic-native/barcode-scanner
+
+2. Rodar o build para testar.
+
+3. install qrcode
+ionic cordova plugin add cordova-plugin-qrscanner
+npm install @ionic-native/qr-scanner
+
+4. tirar os repetidos dessas pastas:
+
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/plugin.xml
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/cordova-plugin-qrscanner/plugin.xml
+
+5. adicionar em baixo de dependencies:
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/src/android/barcodescanner.gradle
+
+cordova platform remove android
+configurations {
+    compile.exclude group: 'com.google.zxing'
+}
+cordova platform add android
 
 
+6. veriricar em AndroidManifest
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/src/main/AndroidManifest.xml
 
 -----------------------------------------
 
 
-install qrcode
-ionic cordova plugin add cordova-plugin-qrscanner --save
-npm install @ionic-native/qr-scanner@latest --save
-
-install barcode
-ionic cordova plugin add phonegap-plugin-barcodescanner --save
-npm install @ionic-native/barcode-scanner@latest --save
-
------------------------------------------
-
-
-ionic cordova plugin remove cordova-plugin-qrscanner --save
-ionic cordova plugin remove phonegap-plugin-barcodescanner --save
+ionic cordova plugin remove cordova-plugin-qrscanner
+ionic cordova plugin remove phonegap-plugin-barcodescanner
 
 
 uses-permission#android.permission.CAMERA
@@ -557,14 +573,14 @@ rm package-lock.json
 
 Next remove the phonegap-plugin-barcodescanner of the package.json. Run:
 npm install
-ionic cordova platform add android --save
-ionic cordova platform add browser --save
+ionic cordova platform add android
+ionic cordova platform add browser
 Next do a new build:
 
 ionic cordova run android
 
 Next add the plugin again:
-ionic cordova plugin add phonegap-plugin-barcodescanner --save
+ionic cordova plugin add phonegap-plugin-barcodescanner
 
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/*" xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.CAMERA" />
@@ -572,18 +588,15 @@ ionic cordova plugin add phonegap-plugin-barcodescanner --save
 
 
 add no config.xml
-    <preference name="AndroidXEnabled" value="true" />
-    <preference name="android-targetSdkVersion" value="29" />
-    <preference name="android-ndkVersion" value="22.0.7026061" />
-
-        tirar os repetidos dessas pastas:
-        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/src/main/AndroidManifest.xml
-        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/plugin.xml
-        /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/cordova-plugin-qrscanner/plugin.xml
+<preference name="AndroidXEnabled" value="true" />
+<preference name="android-targetSdkVersion" value="29" />
+<preference name="android-ndkVersion" value="22.0.7026061" />
 
 
 
 
+
+<preference name="AndroidXEnabled" value="true" />
 <preference name="android-targetSdkVersion" value="29" />
 <preference name="android-ndkVersion" value="22.0.7026061" />
 
@@ -600,3 +613,15 @@ git diff tsconfig.json
 
 servidores site https://dnschecker.org/#NS/luzicity.com.br
 
+
+
+      <uses-permission android:name="android.permission.CAMERA" android:required="false" />
+      <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+
+
+
+
+            <uses-permission android:name="android.permission.CAMERA"/>
+      <uses-permission android:name="android.permission.FLASHLIGHT"/>
+      <uses-feature android:name="android.hardware.camera" android:required="true"/>
