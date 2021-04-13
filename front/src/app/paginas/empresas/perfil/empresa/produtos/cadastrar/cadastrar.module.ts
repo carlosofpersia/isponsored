@@ -10,6 +10,7 @@ import { BrMaskerModule } from 'br-mask';
 import { PhotoService } from '../../../../../../provider/photo.service';
 
 import { Storage, IonicStorageModule } from '@ionic/storage';
+import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 const routes: Routes = [
   {
@@ -30,6 +31,7 @@ const routes: Routes = [
   ],
   declarations: [CadastrarPage],
   providers: [
+    BarcodeScanner
   ],
   exports: [
     FormsModule,

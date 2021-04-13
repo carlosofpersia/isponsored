@@ -26,6 +26,8 @@ class Produtos extends Model {
                                             tipo_produto.no_tipo_produto,
                                             produto.nu_codigo,
                                             produto.no_produto,
+                                            produto.nu_ncm,
+                                            produto.nu_codigo_barras,
                                             produto.tx_resumo,
                                             produto.ds_produto,
                                             produto.vl_produto,
@@ -185,8 +187,8 @@ class Produtos extends Model {
                         , ':id_tipo_produto'        => (int) $arrProduto['cdTipoProduto']
                         , ':nu_codigo'              => $arrProduto['cdProduto']
                         , ':no_produto'             => $arrProduto['noProduto']
-                        , ':nu_ncm'                 => ''
-                        , ':nu_codigo_barras'       => ''
+                        , ':nu_ncm'                 => $arrProduto['nuNcm']
+                        , ':nu_codigo_barras'       => $arrProduto['nuCodigoBarras']
                         , ':tx_referencia'          => $arrProduto['cdProduto']
                         , ':tx_resumo'              => $arrProduto['txResumo']
                         , ':ds_produto'             => $arrProduto['txDescricao']
@@ -254,8 +256,8 @@ class Produtos extends Model {
                                         , id_tipo_produto = :cdTipoProduto
                                         , nu_codigo = :nuCodigo
                                         , no_produto = :noProduto
-                                        , nu_ncm = null
-                                        , nu_codigo_barras = null
+                                        , nu_ncm = :nuNcm
+                                        , nu_codigo_barras = :nuCodigoBarras
                                         , tx_referencia = :nuCodigo
                                         , tx_resumo = :txResumo
                                         , ds_produto = :txDescricao
@@ -290,6 +292,8 @@ class Produtos extends Model {
                     , ':txResumo' => $objProduto->txResumo
                     , ':nuCodigo' => $objProduto->nuCodigo
                     , ':noProduto' => $objProduto->noProduto
+                    , ':nuNcm' => $objProduto->nuNcm
+                    , ':nuCodigoBarras' => $objProduto->nuCodigoBarras
                     , ':cdPedidoFormaCompra' => (int) $objProduto->cdPedidoFormaCompra
                     , ':cdTipoProduto' => (int) $objProduto->cdTipoProduto
                     , ':vlProduto' => (float) $objProduto->vlProduto

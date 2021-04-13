@@ -31,6 +31,10 @@ https://luzicity.com.br/app-sponsored/politicas/privacidade.php
 Api - youtube - ionic
 https://devdactic.com/ionic-youtube-rest-api/
 
+outro player de vídeo
+https://enappd.com/blog/adding-video-player-in-ionic-4-app/64/
+
+
 -----------------------------------------------------
 
 Gerar Build Google Development
@@ -65,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.49.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.52.apk
 
 
 ---------------------------------------------
@@ -73,7 +77,7 @@ zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requi
 // se der pau no keytool tentar consertar o ionic:
 $ ionic doctor check
 
-    $ npm uninstall --save npm
+    $ npm uninstall --save
     $ ionic config set -g doctor.issues.npm-installed-locally.ignored true (ignore this issue in the future)
     $ ionic doctor treat npm-installed-locally (attempt to fix this issue)
     $ ionic config set -g doctor.issues.git-not-used.ignored true
@@ -81,7 +85,9 @@ $ ionic doctor check
     $ npm uninstall -g cordova
     $ npm install -g cordova@latest
     $ ionic cordova platform rm android
+    $ ionic cordova platform rm browser
     $ ionic cordova platform add android
+    $ ionic cordova platform add browser
 
     //package.json
     "cordova-plugin-image-picker": "1.1.3",
@@ -469,12 +475,12 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
 
 1. install barcode
 ionic cordova plugin add phonegap-plugin-barcodescanner
-npm install @ionic-native/barcode-scanner
+npm install @ionic-native/barcode-scanner@latest --save
 
 2. Rodar o build para testar.
 
 3. install qrcode
-ionic cordova plugin add cordova-plugin-qrscanner
+ionic cordova plugin add cordova-plugin-qrscanner --save
 npm install @ionic-native/qr-scanner
 
 4. tirar os repetidos dessas pastas:
@@ -483,6 +489,7 @@ npm install @ionic-native/qr-scanner
 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/cordova-plugin-qrscanner/plugin.xml
 
 5. adicionar em baixo de dependencies:
+https://forum.ionicframework.com/t/barcodescanner-facebook4-plugins-not-compatible/127680/4
 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/src/android/barcodescanner.gradle
 
 cordova platform remove android
@@ -494,6 +501,12 @@ cordova platform add android
 
 6. veriricar em AndroidManifest
 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/src/main/AndroidManifest.xml
+
+
+https://ionicframework.com/docs/v3/native/barcode-scanner/
+https://enappd.com/blog/ionic-4-qr-code-barcode-scanning/82/
+https://enappd.com/blog/ionic-complete-guide-barcode-qrcode-scan/140/
+https://ionicframework.com/docs/v3/native/qr-scanner/
 
 -----------------------------------------
 
@@ -522,7 +535,7 @@ npm install cordova-browser@latest --save
 
 
 ionic cordova platform remove android browser
-ionic cordova platform add android 
+ionic cordova platform add android
 ionic cordova platform add browser
 
 
@@ -601,6 +614,9 @@ add no config.xml
 <preference name="android-ndkVersion" value="22.0.7026061" />
 
 
+configurations {
+    compile.exclude group: 'com.google.zxing'
+}
 
 
 git diff tsconfig.json
@@ -625,3 +641,11 @@ servidores site https://dnschecker.org/#NS/luzicity.com.br
             <uses-permission android:name="android.permission.CAMERA"/>
       <uses-permission android:name="android.permission.FLASHLIGHT"/>
       <uses-feature android:name="android.hardware.camera" android:required="true"/>
+
+
+
+
+      Could not run phased build action using Gradle distribution 'https://services.gradle.org/distributions/gradle-6.3-bin.zip'.
+Script '/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/CordovaLib/cordova.gradle' line: 112
+A problem occurred evaluating project ':app'.
+Unable to determine Android SDK directory.

@@ -37,6 +37,8 @@ class ApiVitrine {
             'cdTipoProduto' => (int) $arr["id_tipo_produto"],
             'noTipoProduto' => $arr["no_tipo_produto"],
             'noProduto' => $arr["no_produto"],
+            'nuNcm' => $arr["nu_ncm"],
+            'nuCodigoBarras' => $arr["nu_codigo_barras"],
             'txResumo' => $arr["tx_resumo"],
             'txDescricao' => $arr["ds_produto"],
             'vlProduto' => (float) ($arr["vl_produto"] ? $arr["vl_produto"] : 0.0),

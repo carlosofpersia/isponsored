@@ -5,6 +5,8 @@ import { NavController, LoadingController, AlertController } from '@ionic/angula
 import { PhotoService } from '../../../../../../provider/photo.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/provider/utils.service';
+import { BarcodeService } from 'src/app/provider/barcode.service';
+import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 @Component({
   selector: 'app-alterar',
@@ -39,6 +41,8 @@ export class AlterarPage implements OnInit {
   };
 
   constructor(private empresasService: EmpresasService,
+    public barcodeService: BarcodeService,
+    public barcodeScanner: BarcodeScanner,
     private navController: NavController,
     public photoService: PhotoService,
     public passIdService: PassIdService,
@@ -269,6 +273,18 @@ console.log(this.empresasService.params);
     this.cdImagemPhotoCapaAux = this.arrImagem[indexPhotoCapa].cdImagem;
     console.log(this.arrImagem);
   }
+
+
+  onScan() {
+
+    this.barcodeScanner.scan(this.barcodeService.options).then((barcodeData: any) => {
+        console.log(barcodeData);
+        this.produto.nuCodigoBarras = barcodeData.text;
+    }, (err: any) => {
+        console.log("Error occured : " + err);
+    });
+  }
+
 
   onVoltar() {
     this.navController.navigateBack('/empresa-tabs/produtos');

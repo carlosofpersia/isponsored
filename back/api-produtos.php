@@ -50,7 +50,6 @@ $app->post('/produtos/empresa/{cdEmpresa}/produto/novo/salvar', function($req, $
             ];
         }
 
-        
         $message = 'Alterado com sucesso!';
         
         $produtos->getCommit();
@@ -99,6 +98,8 @@ $app->put('/produtos/empresa/{cdEmpresa}/update',
         $objProduto->isAtivo = $objData->produto['isAtivo'] == true ? 1 : 0;
         $objProduto->isDestaque = $objData->produto['isDestaque'] == true ? 1 : 0;
         $objProduto->noProduto = $objData->produto['noProduto'];
+        $objProduto->nuNcm = $objData->produto['nuNcm'];
+        $objProduto->nuCodigoBarras = $objData->produto['nuCodigoBarras'];
         $objProduto->nuAltura = $objData->produto['nuAltura'];
         $objProduto->nuCodigo = $objData->produto['nuCodigo'];
         $objProduto->nuComprimento = $objData->produto['nuComprimento'];

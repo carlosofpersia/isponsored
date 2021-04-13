@@ -37,6 +37,8 @@ export class EmpresasService {
     cdProduto: '',
     nuCodigo: '',
     noProduto: '',
+    nuNcm: '',
+    nuCodigoBarras: '',
     vlProduto: '',
     vlPromocional: '',
     vlFrete: '',
@@ -62,6 +64,8 @@ export class EmpresasService {
       , Validators.minLength(3)
       , Validators.maxLength(80)
       , Validators.pattern('.+')])],
+    nuNcm: [],
+    nuCodigoBarras: [],
     vlProduto: ['', Validators.required],
     vlPromocional: [],
     vlFrete: [],
@@ -158,6 +162,8 @@ export class EmpresasService {
     this.objProduto.cdProduto = '';
     this.objProduto.nuCodigo = '';
     this.objProduto.noProduto = '';
+    this.objProduto.nuNcm = '';
+    this.objProduto.nuCodigoBarras = '';
     this.objProduto.vlProduto = '';
     this.objProduto.vlPromocional = '';
     this.objProduto.vlFrete = '';

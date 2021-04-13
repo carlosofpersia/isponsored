@@ -5,6 +5,8 @@ import { NavController, LoadingController, AlertController } from '@ionic/angula
 import { PhotoService } from '../../../../../../provider/photo.service';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { UtilsService } from 'src/app/provider/utils.service';
+import { BarcodeService } from 'src/app/provider/barcode.service';
+import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 @Component({
   selector: 'app-cadastrar',
@@ -36,7 +38,9 @@ export class CadastrarPage implements OnInit {
     speed: 400
   };
 
-  constructor(private empresasService: EmpresasService,
+  constructor( public barcodeService: BarcodeService,
+              public barcodeScanner: BarcodeScanner,
+              private empresasService: EmpresasService,
               private navController: NavController,
               public photoService: PhotoService,
               private navCtrl: NavController,
@@ -161,6 +165,16 @@ export class CadastrarPage implements OnInit {
     this.signupSlider.slidePrev();
     this.signupSlider.getActiveIndex().then((value: any) => {
       this.indexSignupSlider = value;
+    });
+  }
+
+  onScan() {
+
+    this.barcodeScanner.scan(this.barcodeService.options).then((barcodeData: any) => {
+        console.log(barcodeData);
+        this.produto.nuCodigoBarras = barcodeData.text;
+    }, (err: any) => {
+        console.log("Error occured : " + err);
     });
   }
 

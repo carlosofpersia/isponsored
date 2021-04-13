@@ -84,7 +84,12 @@
             <div *ngIf="submitted && produtoForm.nuCodigo.errors" class="invalid-feedback">
               <div *ngIf="produtoForm.nuCodigo.errors.required">Obrigatorio!</div>
             </div>
+          </ion-item>
 
+          <ion-item>
+            <ion-label position="floating">Código Barras:</ion-label>
+            <ion-input formControlName="nuCodigoBarras" [(ngModel)]="produto.nuCodigoBarras" type="text" clearInput></ion-input>
+            <ion-icon name="barcode" (click)="onScan()" slot="start"></ion-icon>
           </ion-item>
 
           <ion-item>
