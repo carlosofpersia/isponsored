@@ -73,4 +73,8 @@ export class HomePage implements OnInit {
     this.navController.navigateRoot('carteira-saldo');
   }
 
+  onBarcode() {
+    this.navController.navigateRoot('loja/barcode');
+  }
+
 }

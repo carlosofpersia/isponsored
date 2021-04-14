@@ -23,7 +23,7 @@
     <preference name="SplashShowOnlyFirstTime" value="false" />
     <preference name="SplashScreen" value="screen" />
     <preference name="SplashScreenDelay" value="3000" />
-    <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+    <preference name="AndroidPersistentFileLocation" value="Internal" />
     <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />

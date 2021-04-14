@@ -15,10 +15,13 @@ export class BarcodePage implements OnInit {
   public encodeData: string;
   public encodedData: {};
   public options: BarcodeScannerOptions;
+  public urlImage: any;
   
   constructor(public barcodeScanner: BarcodeScanner
     , public urlService: UrlService
     , private navController: NavController) {
+
+    this.encodeData = "https://luzicity.com.br/";
     this.options = {
       showTorchButton: true,// or false
       resultDisplayDuration: 100
@@ -42,15 +45,19 @@ export class BarcodePage implements OnInit {
   }
 
   onEncodeText(){
+    console.log('onEncodeText');
     this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE,this.encodeData)
     .then((encodedData: any) => {
 
-        console.log(encodedData);
+      this.urlImage = encodedData.file;
+        console.log(JSON.stringify(encodedData));
         this.encodedData = encodedData;
-        this.urlService.presentAlert('Dados:', encodedData.toString());
+        this.urlService.presentAlert('Dados:', JSON.stringify(encodedData));
     }, (err: any) => {
         console.log("Error occured: " + err);
-    });                 
+    }), () => {
+      console.log("VOOU: ");
+    };                 
   }
 
   onVoltar() {

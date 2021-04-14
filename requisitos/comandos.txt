@@ -54,7 +54,7 @@ sudo vi /etc/environment
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64
 export ANDROID_SDK_ROOT=/home/carloss/Android/Sdk
 export ANDROID_HOME=/home/carloss/Android/Sdk
-export ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/21.0.6113669
+export ANDROID_NDK_HOME=/home/carloss/Android/Sdk/ndk/22.0.7026061
 export PATH=$PATH:/home/carloss/Android/Sdk/tools
 export PATH=$PATH:/home/carloss/Android/Sdk/platform-tools
 
@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.52.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.54.apk
 
 
 ---------------------------------------------
@@ -475,7 +475,7 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
 
 1. install barcode
 ionic cordova plugin add phonegap-plugin-barcodescanner
-npm install @ionic-native/barcode-scanner@latest --save
+npm install @ionic-native/barcode-scanner@latest
 
 2. Rodar o build para testar.
 

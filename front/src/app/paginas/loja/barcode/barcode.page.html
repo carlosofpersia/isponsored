@@ -18,16 +18,16 @@
   </ion-item>
 
   <ion-item>
-    <ion-button expand="block" 
-                fill="solid" 
-                style="height: auto;margin: 0 auto;" 
-                (click)="onEncodeText()" 
-                color="secondary">
-      Encode Text: <ion-icon name="barcode-sharp"></ion-icon>
-    </ion-button>
-  </ion-item>
-  <ion-item>
+    <h1>Click To Generate QR Code</h1>
+
     <ion-input type="text" [(ngModel)]="encodeData" ></ion-input>
+
+    <ion-button color="secondary" (click)="onEncodeText()">Encode Text</ion-button>
+    
+    {{urlImage}}
+
+    <img src="{{urlImage}}">
+
   </ion-item>
 
 
