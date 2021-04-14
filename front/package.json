@@ -1,6 +1,6 @@
 {
   "name": "io.ionic.sponsorme",
-  "version": "2.0.54",
+  "version": "2.0.55",
   "author": "Carlos Eduardo dos Santos",
   "homepage": "https://luzicity.com.br",
   "scripts": {
@@ -47,7 +47,7 @@
     "br-mask": "0.0.7",
     "com-badrit-base64": "0.2.0",
     "cordova": "^9.0.0",
-    "cordova-android": "^9.0.0",
+    "cordova-android": "^9.1.0",
     "cordova-androidx-build": "^1.0.3",
     "cordova-browser": "^6.0.0",
     "cordova-plugin-advanced-http": "^2.5.1",
@@ -172,8 +172,7 @@
       }
     },
     "platforms": [
-      "android",
-      "browser"
+      "android"
     ]
   }
 }
