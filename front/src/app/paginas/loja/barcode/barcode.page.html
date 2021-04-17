@@ -1,41 +1,101 @@
 <ion-header>
-  <ion-title>Barcode/QR Scanner v1.0 </ion-title>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Carrinho compras</ion-title>
+  </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content fullscreen>
 
-  <ion-item style="margin : 1em;padding: 1em;">
-    <ion-button expand="block" fill="solid" style="height: auto;margin: 0 auto;"
-      (click)="onScan()" color="primary">
-      Scan <ion-icon name="barcode-sharp"></ion-icon>
-    </ion-button>
-  </ion-item>
-  <ion-item style="margin : 1em;padding: 1em;">
-    <div *ngIf="scanData">
-      <p>Scanned Text: {{scanData.text}}</p>
-      <p>Scanned Format: {{scanData.format}}</p>
-    </div>
-  </ion-item>
+  <ion-list style="margin-bottom: 5em;">
 
-  <ion-item>
-    <h1>Click To Generate QR Code</h1>
+    <ion-list-header color="medium">
+      <ion-icon color="light" name="barcode-outline"></ion-icon>
+    </ion-list-header>
 
-    <ion-input type="text" [(ngModel)]="encodeData" ></ion-input>
-
-    <ion-button color="secondary" (click)="onEncodeText()">Encode Text</ion-button>
-    
-    {{urlImage}}
-
-    <img src="{{urlImage}}">
-
-  </ion-item>
+    <ion-card 
+        *ngFor="let data of listPedidos; let indexData = index;" 
+        style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
+      <ion-card-header style="padding-bottom:2px;padding-top:10px;" color="light">
+        <ion-label><ion-icon name="barcode-outline"></ion-icon> {{data.noProduto}}</ion-label>
+      </ion-card-header>
+      <ion-card-content class="ion-no-margin ion-no-padding">
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <ion-img src="{{urlFull + data.arrImagem[0].txPath}}"></ion-img>
+          </ion-thumbnail>
+          <div>
+            <p>{{data.txResumo}}</p>
+          </div>
 
 
+          <ion-badge *ngIf="data.vlPromocional == 0" slot="end">R$ {{data.vlProduto}}</ion-badge>
+          <ion-badge *ngIf="data.vlPromocional > 0" slot="end">
 
-  <ion-item>
-    <ion-button shape="round" fill="outline" slot="end" (click)="onVoltar()">
-      <ion-icon color="primary" name="home"></ion-icon>
-    </ion-button>
-  </ion-item>
+            <ion-text>
+              <h4>Promoção!</h4>
+              <h4><sub>R$ {{data.vlProduto}}</sub></h4>
+            </ion-text>
+            <ion-text><h1><i>R$ {{data.vlPromocional}}</i></h1></ion-text>
+          </ion-badge>
+
+        </ion-item>
+        <ion-item>
+          <ion-button (click)="onDelete(indexData)" expand="block" color="danger" slot="end">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+
+    <!-- ion-card style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
+      <ion-card-header style="padding-bottom:2px;padding-top:10px;" color="light">
+        <ion-label><ion-icon name="barcode-outline"></ion-icon> Brahma Duplo Malte</ion-label>
+      </ion-card-header>
+      <ion-card-content class="ion-no-margin ion-no-padding">
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <ion-img src="{{urlFull}}/assets/templates/bhrama.jpg"></ion-img>
+          </ion-thumbnail>
+          <div *ngIf="scanData">
+            <p>Scanned Text: {{scanData.text}}</p>
+            <p>Scanned Format: {{scanData.format}}</p>
+          </div>
+          <ion-badge slot="end">R$ 36,00</ion-badge>
+        </ion-item>
+        <ion-item>
+          <ion-button expand="block" color="danger" slot="end">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-card-content>
+    </ion-card -->
+
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onScan()">
+      <ion-icon name="barcode-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 
 </ion-content>
+
+<ion-footer>
+
+  <ion-toolbar style="padding-left: 2em;padding-right: 2em;">
+    <ion-label>Total geral da compra</ion-label>
+    <ion-badge slot="end">R$ 78,00</ion-badge>
+  </ion-toolbar>
+
+  <ion-toolbar style="padding-bottom: 1em;">
+    <ion-button expand="block" color="primary" size="large" class="ion-no-margin" style="margin: 1em; border: 1px solid #0086d9;">
+      <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
+      <ion-spinner name="dots"></ion-spinner>
+    </ion-button>
+  </ion-toolbar>
+
+</ion-footer>

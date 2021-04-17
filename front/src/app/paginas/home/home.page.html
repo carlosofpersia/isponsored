@@ -14,6 +14,9 @@
 
     <ion-slides>
       <ion-slide>
+        <ion-img (click)="onEncodeText()" src="{{urlFull}}/assets/templates/banner-qrcode-scaled.png"></ion-img>
+      </ion-slide>
+      <ion-slide>
         <ion-img src="{{urlFull}}/assets/templates/home.png"></ion-img>
       </ion-slide>
       <ion-slide>
@@ -127,6 +130,12 @@
     </ion-card-content>
 
   </ion-card>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onBarcode()">
+      <ion-icon name="barcode-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button (click)="onBarcode()">

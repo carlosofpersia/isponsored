@@ -60,6 +60,14 @@ class Produtos extends Model {
         $this->setData($results[0]);
     }
 
+    public function getByCodBarras(string $nuCodigoBarras)
+    {
+        $query = self::$_SQL_PRODUTO . " WHERE produto.is_ativo = true AND produto.nu_codigo_barras = :nuCodigoBarras LIMIT 1 OFFSET 0; ";
+
+        $results = $this->_sql->select($query, [':nuCodigoBarras' => $nuCodigoBarras]);
+        return $results[0];
+    }
+
     public static function listByEmpresa(int $cdEmpresa, int $cdUsuario = 0) {
         $query = self::$_SQL_PRODUTO;
 

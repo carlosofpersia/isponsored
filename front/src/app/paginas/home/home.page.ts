@@ -4,6 +4,7 @@ import { PassIdService } from '../../provider/pass-id.service';
 import { PagSeguroService } from '../../provider/pag-seguro.service';
 import { UtilsService } from '../../provider/utils.service';
 import { UrlService } from 'src/app/provider/url.service';
+import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 @Component({
   selector: 'app-home',
@@ -13,6 +14,9 @@ import { UrlService } from 'src/app/provider/url.service';
 export class HomePage implements OnInit {
 
   public urlFull: any = this.urlService.getUrl();
+
+  public encodeData: string;
+  public encodedData: {};
 
   public usuario: {
     noNome: string,
@@ -30,6 +34,7 @@ export class HomePage implements OnInit {
     public navController: NavController,
     private passIdService: PassIdService,
     private urlService: UrlService,
+    private barcodeScanner: BarcodeScanner,
     private pagSeguroService: PagSeguroService
   ) {
     this.pagSeguro = {
@@ -47,6 +52,19 @@ export class HomePage implements OnInit {
       console.log(this.pagSeguro.vlSaldoLiquido);
       // this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
     }
+  }
+
+  onEncodeText() {
+    console.log('onEncodeText');
+    this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE, this.usuario.noNome)
+    .then((encodedData: any) => {
+        console.log(encodedData);
+        this.encodedData = encodedData;
+    }, (err: any) => {
+        console.log("Error occured: " + err);
+    }), () => {
+      console.log("VOOU: ");
+    };                 
   }
 
   onAddFundos() {
