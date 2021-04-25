@@ -9,6 +9,7 @@ import { Injectable } from '@angular/core';
 export class BarcodeService {
 
     public scanData: any;
+    public scanDataManual: string;
     public encodeData: string;
     public encodedData: {};
 

@@ -8,13 +8,13 @@ export class UtilsService {
 
   constructor() {}
 
-  public static getBrToEn(valor) {
+  public static getBrToEn(valor: any): number {
     valor = (valor !== 0) ? ((valor).replace('.', '')).replace(',', '.') : 0;
     return parseFloat(valor);
     // return valor.toLocaleString('en-US', { style: 'currency', currency: 'USD', timeZone: 'UTC', minimumFractionDigits: 2 });
   }
 
-  public static getEnToBr(valor: any) {
+  public static getEnToBr(valor: any): any {
     try {
       // return valor.toLocaleString('pt-BR', { currency: 'BRL', timeZone: 'UTC', minimumFractionDigits: 2 });
       const rsValor: any = (parseFloat(valor)).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
@@ -28,9 +28,9 @@ export class UtilsService {
   /**
    * https://gist.github.com/joaohcrangel/8bd48bcc40b9db63bef7201143303937
    */
-  public static isValidCPF( valor: any ) {
-    let sum;
-    let rest;
+  public static isValidCPF( valor: any ):Boolean {
+    let sum: number;
+    let rest: number;
     sum = 0;
     if (valor === '00000000000') {
       return false;

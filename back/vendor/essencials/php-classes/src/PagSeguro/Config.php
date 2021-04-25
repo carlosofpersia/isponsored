@@ -21,6 +21,7 @@ class Config {
     const SANDBOX_URL_IMG = "https://stc.pagseguro.uol.com.br";
 
     const SANDBOX_SESSIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/sessions";
+    const SANDBOX_CHECKOUT = "https://ws.sandbox.pagseguro.uol.com.br/v2/checkout";
     const SANDBOX_TRANSACTIONS = "https://ws.sandbox.pagseguro.uol.com.br/v2/transactions";
     const SANDBOX_URL_TRANSACTION = "https://ws.sandbox.pagseguro.uol.com.br/v3/transactions/notifications";
     
@@ -34,6 +35,7 @@ class Config {
     const PRODUCTION_URL_IMG_SMALL = "https://stc.pagseguro.uol.com.br/public/img/payment-methods-flags/42x20/";
     
     const PRODUCTION_SESSIONS = "https://ws.pagseguro.uol.com.br/v2/sessions";
+    const PRODUCTION_CHECKOUT = "https://ws.pagseguro.uol.com.br/v2/checkout";
     const PRODUCTION_TRANSACTIONS = "https://ws.pagseguro.uol.com.br/v2/transactions";
     const PRODUCTION_URL_TRANSACTION = "https://ws.pagseguro.uol.com.br/v3/transactions/notifications";
     
@@ -64,6 +66,10 @@ class Config {
 
     public static function getTransactions(): string {
         return (Config::SANDBOX === true) ? Config::SANDBOX_TRANSACTIONS : Config::PRODUCTION_TRANSACTIONS;
+    }
+
+    public static function getCheckout(): string {
+        return (Config::SANDBOX === true) ? Config::SANDBOX_CHECKOUT : Config::PRODUCTION_CHECKOUT;
     }
 
     public static function getMaxInstallmentNoInterest() {

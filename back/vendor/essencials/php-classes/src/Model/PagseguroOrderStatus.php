@@ -30,48 +30,82 @@ class PagseguroOrderStatus extends Model {
 
     public function getListStatusByUsuario($cdUsuario)
     {
-        $query = " SELECT ostatus.id_pagseguro_order
-                        , ostatus.tx_reference
-                        , pstatus.cd_status
-                        , pstatus.no_status
-                        , valor.vlgrossamount
-                        , valor.vlfeeamount
-                        , valor.vlnetamount
-                        , (
-                        SELECT CAST( SUM(valor.vlgrossamount) AS DECIMAL(10,2) )
-                          FROM pagseguro_order_valor valor
-                    INNER JOIN pagseguro_order_status stt ON valor.tx_reference = stt.tx_reference
-                    INNER JOIN (
-                        SELECT MAX(dt_datetime) AS dt_datetime
-                             , tx_reference
-                          FROM pagseguro_order_status 
-                         WHERE id_usuario = :cdUsuario
-                      GROUP BY tx_reference
-                      ORDER BY dt_datetime DESC
-                      ) tblStt ON (tblStt.tx_reference = stt.tx_reference 
-                              AND tblStt.dt_datetime = stt.dt_datetime)
-                            WHERE valor.id_usuario = :cdUsuario
-                              AND stt.id_pagseguro_status = ".PagseguroOrderStatus::STATUS_PAGA.") as vl_credito_pago
-                              , (SELECT CAST(SUM(carteira.vl_sponsor_me) AS DECIMAL(10,2) ) AS vl_gasto_carteira 
-                                   FROM pedido_carteira_financeira carteira 
-                                  WHERE carteira.id_usuario_patrocinador = :cdUsuario) as vl_gasto_carteira
-                                      , valor.id as id_pagseguro_valor
-                                      , valor.despaymentlink
-                        FROM pagseguro_order_status ostatus 
-                  INNER JOIN pagseguro_status pstatus 
-                          ON ostatus.id_pagseguro_status = pstatus.cd_status 
-                  INNER JOIN ( SELECT MAX(dt_datetime) AS dt_datetime
-                                    , tx_reference
-                                 FROM pagseguro_order_status 
-                                WHERE id_usuario = :cdUsuario
-                             GROUP BY tx_reference
-                             ORDER BY dt_datetime DESC
-                             ) st ON (st.dt_datetime = ostatus.dt_datetime 
-                                 AND ostatus.tx_reference = st.tx_reference)
-                  INNER JOIN pagseguro_order_valor valor 
-                          ON ostatus.tx_reference = valor.tx_reference
-                       WHERE ostatus.id_usuario = :cdUsuario
-                    ORDER BY ostatus.dt_datetime DESC;";
+        $query = " SELECT 
+
+          ostatus.id_pagseguro_order
+        , ostatus.tx_reference
+        , ( SELECT id_pagseguro_status 
+              FROM pagseguro_order_status ostatusAux 
+             WHERE ostatusAux.tx_reference = ostatus.tx_reference
+          ORDER BY ostatusAux.id DESC 
+             LIMIT 1) as cd_status
+
+        , (SELECT no_status 
+             FROM pagseguro_status pstatus 
+            WHERE pstatus.id = ( 
+            SELECT id_pagseguro_status 
+              FROM pagseguro_order_status ostatusAux 
+             WHERE ostatusAux.tx_reference = ostatus.tx_reference 
+          ORDER BY ostatusAux.id DESC 
+             LIMIT 1 )) as no_status
+
+
+       , ( SELECT dt_datetime 
+              FROM pagseguro_order_status ostatusAux 
+             WHERE ostatusAux.tx_reference = ostatus.tx_reference
+          ORDER BY ostatusAux.id DESC 
+             LIMIT 1) as dt_status
+
+        , valor.vlgrossamount
+
+        , valor.vlfeeamount
+
+        , valor.vlnetamount
+        
+        , ( SELECT CAST( SUM(valor.vlgrossamount) AS DECIMAL(10,2) )
+              FROM pagseguro_order_valor valor
+        INNER JOIN pagseguro_order_status stt 
+                            ON valor.tx_reference = stt.tx_reference
+        INNER JOIN ( SELECT MAX(dt_datetime) AS dt_datetime
+                          , tx_reference
+                       FROM pagseguro_order_status 
+                      WHERE id_usuario = :cdUsuario 
+                   GROUP BY tx_reference 
+                   ORDER BY dt_datetime DESC ) tblStt 
+                                ON ( tblStt.tx_reference = stt.tx_reference 
+                                 AND tblStt.dt_datetime = stt.dt_datetime) 
+                WHERE valor.id_usuario = :cdUsuario 
+        AND ( stt.id_pagseguro_status = ".PagseguroOrderStatus::STATUS_PAGA."
+     || stt.id_pagseguro_status = ".PagseguroOrderStatus::STATUS_DISPONIVEL." ) 
+         ) as vl_credito_pago
+
+        , (SELECT CAST(SUM(carteira.vl_sponsor_me) AS DECIMAL(10,2) ) 
+             FROM pedido_carteira_financeira carteira 
+            WHERE carteira.id_usuario_patrocinador = :cdUsuario
+            ) as vl_gasto_carteira
+
+        , valor.id as id_pagseguro_valor
+        , valor.despaymentlink
+        
+ 
+
+            FROM pagseguro_order_status ostatus 
+
+        INNER JOIN pagseguro_status pstatus 
+              ON ostatus.id_pagseguro_status = pstatus.cd_status 
+
+        INNER JOIN ( SELECT MAX(dt_datetime) AS dt_datetime
+                        , tx_reference
+                     FROM pagseguro_order_status 
+                    WHERE id_usuario = :cdUsuario
+                 GROUP BY tx_reference
+                 ORDER BY dt_datetime DESC
+                 ) st ON (st.dt_datetime = ostatus.dt_datetime 
+                                AND ostatus.tx_reference = st.tx_reference)
+        INNER JOIN pagseguro_order_valor valor 
+              ON ostatus.tx_reference = valor.tx_reference
+           WHERE ostatus.id_usuario = :cdUsuario
+        ORDER BY ostatus.dt_datetime DESC;";
 
         $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
 
@@ -81,7 +115,7 @@ class PagseguroOrderStatus extends Model {
     public function getValorTotalByUsuario($cdUsuario)
     {
         $query = " SELECT CAST(sum(valor.vlgrossamount) as DECIMAL(10,2) ) as vl_credito_pago
-                        , (SELECT CAST(SUM(carteira.vl_sponsor_me) as DECIMAL(10,2) )
+            , (SELECT CAST(SUM(carteira.vl_sponsor_me) as DECIMAL(10,2) )
                              FROM pedido_carteira_financeira carteira
                             WHERE carteira.id_usuario_patrocinador = :cdUsuario) AS vl_gasto_carteira
                         , ( CAST( sum(valor.vlgrossamount) - ( 
@@ -101,7 +135,8 @@ class PagseguroOrderStatus extends Model {
                                  ON (tblStt.tx_reference = stt.tx_reference 
                                 AND tblStt.dt_datetime = stt.dt_datetime)
                               WHERE valor.id_usuario = :cdUsuario
-                                AND stt.id_pagseguro_status = " . PagseguroOrderStatus::STATUS_PAGA . ";";
+                                AND (stt.id_pagseguro_status = " . PagseguroOrderStatus::STATUS_PAGA . "
+           || stt.id_pagseguro_status = " . PagseguroOrderStatus::STATUS_DISPONIVEL . ");";
 
         $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
         return $results[0];

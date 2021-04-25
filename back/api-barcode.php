@@ -10,14 +10,16 @@ use \Slim\Http\Response as Response;
 use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
 
+use \Essencials\Model\PagseguroOrder;
 use Essencials\Facade\ApiVitrine;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
 /**
- * https://luzicity.com.br/app-sponsored/barcode/add-produto-barcode/cd-usuario/14
+ * https://luzicity.com.br/app-sponsored/barcode/produto-barcode/cd-usuario/14
  */
-$app->post('/barcode/add-produto-barcode/cd-usuario/{cdUsuario}', function($request, $response, $params) use ($app) {
+$app->post('/barcode/produto-barcode/cd-usuario/{cdUsuario}'
+        , function($request, $response, $params) use ($app) {
     
     $objProduto = new Produtos();
     try {
@@ -27,15 +29,18 @@ $app->post('/barcode/add-produto-barcode/cd-usuario/{cdUsuario}', function($requ
         $objData = (object) $allPostPutVars;
 
         $nuCodigoBarras = $objData->nuCodigoBarras;
-        $produtos = $objProduto->getByCodBarras($nuCodigoBarras);
-        $data = ApiVitrine::arrProdutos($produtos);
-
-        $cdProduto = $data['cdProduto'];
-        $imagens = $objProduto->listByImagens($cdProduto);
-        $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
-            return ApiVitrine::arrImagens($arr);
-        }, $imagens);
-        $data['arrImagem'] = $arrImagens[$cdProduto];
+        $rsProdutos = $objProduto->getByCodBarras($nuCodigoBarras);
+        if($rsProdutos != null) {
+            $data = ApiVitrine::arrProdutos($rsProdutos);
+            $cdProduto = $data['cdProduto'];
+            $imagens = $objProduto->listByImagens($cdProduto);
+            $arrImagens[$cdProduto] = array_map(function($arr) use ($cdProduto) {
+                return ApiVitrine::arrImagens($arr);
+            }, $imagens);
+            $data['arrImagem'] = $arrImagens[$cdProduto];
+        } else {
+            throw new Exception('Produto nao encontrado.');
+        }
 
         echo json_encode([
             'success' => true,
@@ -52,25 +57,24 @@ $app->post('/barcode/add-produto-barcode/cd-usuario/{cdUsuario}', function($requ
     }
 });
 
-
-
 /**
  * Salvar pedido.
  * @link https://luzicity.com.br/app-sponsored/vitrine/new/user/14
  */
-$app->get('/barcode/gerar-pedido-barcode/cd-usuario/{cdUsuario}', function($req, $res, $args) use ($app) {
+$app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
+        , function($req, $res, $args) use ($app) {
 
     $objPedido = new Pedidos();
     $objPedido->getBegin();
     try {
-        $cdUser = null;
-        if (isset($args['cdUser'])) {
-            $cdUser = (int) $args['cdUser'];
+        $cdUsuario = null;
+        if (isset($args['cdUsuario'])) {
+            $cdUsuario = (int) $args['cdUsuario'];
         }
 
         $allPostPutVars = $req->getParsedBody();
         $objData = (object) $allPostPutVars;
-        $data = [];
+        $data = ['cdUsuario'=>$cdUsuario];
 
         /*
         $pedido = new stdClass();
@@ -99,14 +103,14 @@ $app->get('/barcode/gerar-pedido-barcode/cd-usuario/{cdUsuario}', function($req,
         $arrPedidoCarteiraFinanceira->cdPedido = $cdPedido;
         $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($arrPedidoCarteiraFinanceira);
         $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;
-        
+
         */
 
         $objPedido->getCommit();
 
         echo json_encode([
             'success' => true,
-            'data' => [$objData, $data],
+            'data' => ['status' => PagseguroOrder::SUCCESS, $objData, $data],
             'environment' => Config::getEnvironment(),
             'message' => 'Pedido gerado e finalizado com sucesso.'
         ]);

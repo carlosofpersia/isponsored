@@ -136,7 +136,7 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $payment->setCreditCard($creditCard);
         
         //Finaliza.
-        $result = Transporter::setTransaction($payment, $cdUsuario);
+        $result = Transporter::setTransactions($payment, $cdUsuario);
 
         $pagseguroOrderStatus = new PagseguroOrderStatus();
         $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
@@ -272,7 +272,7 @@ $app->post('/wallet/pag-seguro/checkout/boleto',
         $payment->setBoleto();
 
         //Finaliza.
-        $result = Transporter::setTransaction($payment, $cdUsuarioLogado, $vlTotal);
+        $result = Transporter::setTransactions($payment, $cdUsuarioLogado, $vlTotal);
 
         $pagseguroOrderStatus = new PagseguroOrderStatus();
         $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
@@ -352,6 +352,7 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
                 'txReference' => $arr["tx_reference"],
                 'cdStatus' => $arr["cd_status"],
                 'noStatus' => $arr["no_status"],
+                'dtStatus' => date_format(date_create($arr["dt_status"]), 'd/m/Y H:i:s'),
                 'vlgrossamount' => $arr["vlgrossamount"],
                 'vlfeeamount' => $arr["vlfeeamount"],
                 'vlnetamount' => $arr["vlnetamount"],

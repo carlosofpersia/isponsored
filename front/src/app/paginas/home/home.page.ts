@@ -5,6 +5,7 @@ import { PagSeguroService } from '../../provider/pag-seguro.service';
 import { UtilsService } from '../../provider/utils.service';
 import { UrlService } from 'src/app/provider/url.service';
 import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
+import { BarcodeService } from 'src/app/provider/barcode.service';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +16,7 @@ export class HomePage implements OnInit {
 
   public urlFull: any = this.urlService.getUrl();
 
+  public scanDataManual: string;
   public encodeData: string;
   public encodedData: {};
 
@@ -34,6 +36,7 @@ export class HomePage implements OnInit {
     public navController: NavController,
     private passIdService: PassIdService,
     private urlService: UrlService,
+    public barcodeService: BarcodeService,
     private barcodeScanner: BarcodeScanner,
     private pagSeguroService: PagSeguroService
   ) {
@@ -93,6 +96,15 @@ export class HomePage implements OnInit {
 
   onBarcode() {
     this.navController.navigateRoot('loja/barcode');
+  }
+
+  onBarcodeManual() {
+
+    this.barcodeService.scanDataManual = this.scanDataManual;
+
+    this.navController.navigateRoot('loja/barcode', {
+      
+    });
   }
 
 }

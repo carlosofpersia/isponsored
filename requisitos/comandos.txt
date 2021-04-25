@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.54.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.58.apk
 
 
 ---------------------------------------------
@@ -480,7 +480,7 @@ npm install @ionic-native/barcode-scanner@latest
 2. Rodar o build para testar.
 
 3. install qrcode
-ionic cordova plugin add cordova-plugin-qrscanner --save
+ionic cordova plugin add cordova-plugin-qrscanner
 npm install @ionic-native/qr-scanner
 
 4. tirar os repetidos dessas pastas:
@@ -564,8 +564,8 @@ npm i -g @ionic/cli
 
  ionic cordova prepare --no-build
 
- ionic cordova platform add android
- ionic cordova platform add browser
+ cordova platform add android
+ cordova platform add browser
 
 
 

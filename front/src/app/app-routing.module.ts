@@ -20,6 +20,10 @@ const routes: Routes = [
     loadChildren: () => import('./paginas/login/login.module').then(m => m.LoginPageModule)
   },
   {
+    path: 'carteira/barcode',
+    loadChildren: () => import('./paginas/carteira/pagamento/pagamento.module').then(m => m.PagamentoPageModule)
+  },
+  {
     path: 'carteira',
     loadChildren: () => import('./paginas/carteira/pagamento/pagamento.module').then(m => m.PagamentoPageModule)
   },

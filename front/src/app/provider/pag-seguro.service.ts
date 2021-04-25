@@ -5,7 +5,58 @@ import { Injectable } from '@angular/core';
 })
 export class PagSeguroService {
 
-  public pagSeguro: any;
+  public pagSeguro: any = {
+    servico: {
+      isBarcode: false,
+      isLoja: false,
+      isCarteira: true,
+    },
+    vlSaldoLiquidoBr: 0,
+    isActive: false,
+    vlTotal: 0,
+    vlTotalAux: 0,
+    vlTotalSaldoFundos: 0,
+    listProdutos: [],
+    listProdutosBarcode: [],
+    debito: {},
+    boleto: {
+      isActive: false,
+      code: '',
+      documentoCpf: '',
+      dtNascimento: '',
+      telefone: ''
+    },
+    creditCard: {
+      cdUsuarioLogado: 0,
+      isActive: true,
+      cardNumber: '',
+      nome: '',
+      documentoCpf: '',
+      dtMesAnoExp: '',
+      cvv: '',
+      token: '',
+      hash: '',
+      parcelas: {
+        installmentAmount: 0,
+        interestFree: false,
+        quantity: 0,
+        totalAmount: 0
+      },
+      configs: {
+        bandeirasAceitas: [],
+        installments: [],
+        brand: {
+          isActive: false,
+          name: 'Cartão',
+          image: '',
+          bin: '',
+          cvvSize: 0,
+          expirable: false,
+          validationAlgorithm: ''
+        }
+      }
+    }
+  };
 
   public vlSaldoLiquido: any;
 
@@ -51,4 +102,59 @@ export class PagSeguroService {
       noTipoPedido: 'Campanha Sponsor-ME!'
     }
   ];
+
+  public cleanAndInit(isResume: boolean) {
+    console.log('pag-seguro.service.cleanAndInit');
+
+    if (isResume) {
+      this.pagSeguro.creditCard.configs.installments = [];
+      this.pagSeguro.creditCard.configs.brand.isActive = false;
+      this.pagSeguro.creditCard.configs.brand.name = 'Cartão';
+      return;
+    }
+    const vlTotal = this.pagSeguro.vlTotal;
+    const date: Date = new Date(Date.now());
+
+    this.pagSeguro.debito = {};
+
+    this.pagSeguro.boleto = {
+      isActive: false,
+      code: '',
+      documentoCpf: '',
+      dtNascimento: date.toISOString(),
+      telefone: ''
+    };
+
+    this.pagSeguro.creditCard = {
+      cdUsuarioLogado: 0,
+      isActive: false,
+      cardNumber: '',
+      nome: '',
+      documentoCpf: '',
+      dtMesAnoExp: date.toISOString(),
+      cvv: '',
+      token: '',
+      hash: '',
+    };
+
+    this.pagSeguro.creditCard.parcelas = {
+      installmentAmount: 0,
+      interestFree: false,
+      quantity: 0,
+      totalAmount: 0
+    };
+
+    this.pagSeguro.creditCard.configs = {}
+    this.pagSeguro.creditCard.configs.installments = [];
+    this.pagSeguro.creditCard.configs.bandeirasAceitas = [];
+    this.pagSeguro.creditCard.configs.brand = {
+      isActive: false,
+      name: 'Cartão',
+      image: '',
+      bin: '',
+      cvvSize: 0,
+      expirable: false,
+      validationAlgorithm: ''
+    }
+  }
 }

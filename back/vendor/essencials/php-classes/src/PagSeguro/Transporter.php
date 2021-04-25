@@ -20,11 +20,13 @@ class Transporter {
         return ((string)$xml->id);
     }
 
-    public static function setTransaction(Payment $payment, int $cdUsuario, $vlTotalBoleto = 0)
+    public static function setTransactions(Payment $payment
+            , int $cdUsuario, $vlTotalBoleto = 0)
     {
         $client = new Client();
-        $response = $client->request('POST', Config::getTransactions() . "?" .
-                http_build_query(Config::getAuthentication()), [
+        $queryUrl = Config::getTransactions() . "?" . http_build_query(Config::getAuthentication());
+
+        $response = $client->request('POST', $queryUrl, [
                     'verify' => false,
                     'headers' => [
                         'Content-Type'=>'application/xml'
@@ -134,6 +136,8 @@ class Transporter {
         $reference = (string) $xml->reference;
         $idStatus = (int) $xml->status;
 
+        file_put_contents('./arquivo.log', "carloss::" . $xml->reference);
+        
         $txReference = explode('.', base64_decode($reference));
         $idUsuario = $txReference[2];
 

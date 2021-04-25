@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 
-import { BarcodeScanner ,BarcodeScannerOptions } from '@ionic-native/barcode-scanner/ngx';
+import { BarcodeScanner, BarcodeScannerOptions } from '@ionic-native/barcode-scanner/ngx';
 import { NavController } from '@ionic/angular';
 import { UrlService } from 'src/app/provider/url.service';
 import { LojaService } from '../loja.service';
 import { PassIdService } from 'src/app/provider/pass-id.service';
+import { UtilsService } from 'src/app/provider/utils.service';
+import { PagSeguroService } from 'src/app/provider/pag-seguro.service';
+import { BarcodeService } from 'src/app/provider/barcode.service';
 
 @Component({
   selector: 'app-barcode',
@@ -14,20 +17,31 @@ import { PassIdService } from 'src/app/provider/pass-id.service';
 export class BarcodePage implements OnInit {
 
   public scanData: any;
+  public scanDataManual: string;
   public encodeData: string;
   public encodedData: {};
   public options: BarcodeScannerOptions;
 
-  public listPedidos: any[] = [];
+  public objPedidos: any = {};
   public listProdutos: any[] = [];
 
+  public pagSeguro: any = {
+    vlSaldoLiquidoBr: UtilsService.getEnToBr('' + this.pagSeguroService.vlSaldoLiquido)
+  }
+
   public urlFull: any = this.lojaService.urlService.getUrl();
-  
+
   constructor(public barcodeScanner: BarcodeScanner
     , public lojaService: LojaService
+    , public barcodeService: BarcodeService
+    , private pagSeguroService: PagSeguroService
     , private passIdService: PassIdService
     , private navController: NavController) {
 
+    this.pagSeguro.data = this.pagSeguroService.pagSeguro;
+
+    this.objPedidos.vlTotalBr = 0;
+    this.objPedidos.vlTotal = 0;
     this.encodeData = "https://luzicity.com.br/";
     this.options = {
       showTorchButton: true,// or false
@@ -35,56 +49,58 @@ export class BarcodePage implements OnInit {
     }
   }
 
-  ngOnInit() {
-    this.onScan();
+  async ngOnInit() {
+    if (this.passIdService.isLogin() === false) {
+      this.navController.navigateRoot('login');
+    } else {
+      if (this.barcodeService.scanDataManual != null) {
+        this.onScanManual(this.barcodeService.scanDataManual);
+      } else {
+        this.onScan();
+      }
+    }
   }
 
   async onScan() {
     this.options = {
-        prompt : "Escaneie o produto."
+      prompt: "Escaneie o produto."
     }
     this.barcodeScanner.scan(this.options).then((barcodeData: any) => {
 
-        console.log(barcodeData);
-        this.scanData = barcodeData;
+      console.log(barcodeData);
+      this.scanData = barcodeData;
 
-        let data: any = {};
-        data.cdUsuario = this.passIdService.getPassId().cdUsuario;
-        data.nuCodigoBarras = barcodeData.text;
-
-        const url: string = this.lojaService.urlService.getUrl() + 'barcode/add-produto-barcode/cd-usuario/' + data.cdUsuario;
-        this.lojaService.http.post(url, data).subscribe((objResult: any) => {
-
-          console.log(objResult);
-
-          if (objResult.success == true) {
-
-            this.listPedidos.push(objResult.data);
-
-            // this.lojaService.urlService.presentAlert(objResult.data.status, objResult.message);
-            // return this.navController.navigateRoot('carteira-saldo');
-          } else {
-            this.lojaService.urlService.presentAlert('Atenção!', objResult.message);
-          }
-        },
-          (objResult: any) => {
-            this.lojaService.urlService.presentAlert('Error!', objResult.message);
-          }, () => {
-  
-          });
-        // this.urlService.presentAlert('Dados:', barcodeData.text + " - " + barcodeData.format);
+      let data: any = {};
+      data.nuCodigoBarras = barcodeData.text;
+      this.servicoObterCodigoBarras(data);
     }, (err: any) => {
-        console.log("Error occured : " + err);
+      console.log("Error occured : " + err);
     });
   }
 
-  async onDelete(index: number) {
-    const alertResult = await this.lojaService.urlService.presentAlertConfirm('Deseja realmente excluir o produto do seu carrinho de compras?');
+  async onScanManual(nuCodigoBarras: any) {
+    console.log('onScanManual: ' + nuCodigoBarras);
+    if (nuCodigoBarras != undefined || nuCodigoBarras != null) {
+
+      let data: any = {};
+      data.nuCodigoBarras = nuCodigoBarras;
+      this.servicoObterCodigoBarras(data);
+    } else {
+      this.onScan();
+    }
+  }
+
+  async onDelete(index: number, vlProduto: number) {
+    const alertResult = await this.lojaService.urlService.presentAlertConfirm(
+      'Deseja realmente excluir o produto do seu carrinho de compras?');
     alertResult.present();
     alertResult.onDidDismiss().then((data: any) => {
       if (data.data === true) {
-        this.listPedidos.splice(index, 1);
-        this.lojaService.urlService.presentAlert('Atenção', 'Produto retirado do carrinho de compras');
+
+        this.subtrairPedidoValorTotal(vlProduto);
+        this.listProdutos.splice(index, 1);
+        this.lojaService.urlService.presentAlert(
+          'Atenção', 'Produto retirado da lista de compras');
       }
     });
   }
@@ -98,21 +114,82 @@ export class BarcodePage implements OnInit {
       <ion-button color="secondary" (click)="onEncodeText()">Encode Text</ion-button>
     </ion-item>
     */
-  onEncodeText(){
+  onEncodeText() {
 
     console.log('onEncodeText');
-    this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE,this.encodeData)
-    .then((encodedData: any) => {
-      console.log(encodedData);
-      this.encodedData = encodedData;
-      this.lojaService.urlService.presentAlert('Dados:', encodedData.file);
-    }, (err: any) => {
+    this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE, this.encodeData)
+      .then((encodedData: any) => {
+        console.log(encodedData);
+        this.encodedData = encodedData;
+        this.lojaService.urlService.presentAlert('Dados:', encodedData.file);
+      }, (err: any) => {
         console.log("Error occured: " + err);
-    }), () => {
-      console.log("VOOU: ");
-    };                 
+      }), () => {
+        console.log("VOOU: ");
+      };
   }
 
+  onEfetuarPagamento(vlTotal: number): void {
 
+    console.log(vlTotal);
+    console.log(this.pagSeguroService.vlSaldoLiquido);
+
+    this.pagSeguroService.pagSeguro.servico.isBarcode = true;
+    this.pagSeguroService.pagSeguro.servico.isCarteira = false;
+
+    this.pagSeguroService.pagSeguro.isActive = true;
+
+    this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
+    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+
+    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+
+    this.navController.navigateForward('carteira/barcode');
+  }
+
+  private somarPedidoValorTotal(data: any): void {
+
+    if (data.vlPromocional > 0) {
+      this.objPedidos.vlTotal = this.objPedidos.vlTotal + data.vlPromocional;
+    } else {
+      this.objPedidos.vlTotal = this.objPedidos.vlTotal + data.vlProduto;
+    }
+    this.objPedidos.vlTotalBr = UtilsService.getEnToBr(parseFloat(this.objPedidos.vlTotal));
+  }
+
+  private subtrairPedidoValorTotal(vlProduto: number): void {
+    this.objPedidos.vlTotal = this.objPedidos.vlTotal - vlProduto;
+    this.objPedidos.vlTotalBr = UtilsService.getEnToBr(parseFloat(this.objPedidos.vlTotal));
+  }
+
+  private servicoObterCodigoBarras(data: any): void {
+    data.cdUsuario = this.passIdService.getPassId().cdUsuario;
+    const url: string = this.lojaService.urlService.getUrl() + 'barcode/produto-barcode/cd-usuario/' + data.cdUsuario;
+    this.lojaService.http.post(url, data).subscribe((objResult: any) => {
+
+      console.log(objResult);
+
+      if (objResult.success == true) {
+        (objResult.data).vlProdutoBr = UtilsService.getEnToBr(parseFloat((objResult.data).vlProduto));
+        (objResult.data).vlFreteBr = UtilsService.getEnToBr(parseFloat((objResult.data).vlFrete));
+        (objResult.data).vlPromocionalBr = UtilsService.getEnToBr(parseFloat((objResult.data).vlPromocional));
+
+        this.somarPedidoValorTotal(objResult.data);
+        this.listProdutos.push(objResult.data);
+
+        // this.lojaService.urlService.presentAlert(objResult.data.status, objResult.message);
+        // return this.navController.navigateRoot('carteira-saldo');
+      } else {
+        this.lojaService.urlService.presentAlert('Atenção!', objResult.message);
+      }
+    }, (objError: any) => {
+      this.lojaService.urlService.presentAlert('Error!', objError.message);
+    }, () => {
+
+      console.log('servicoObterCodigoBarras.finally');
+      this.barcodeService.scanDataManual = null;
+      this.scanDataManual = null;
+    });
+  }
 
 }
