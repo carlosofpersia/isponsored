@@ -74,43 +74,42 @@ $app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
 
         $allPostPutVars = $req->getParsedBody();
         $objData = (object) $allPostPutVars;
-        $data = ['cdUsuario'=>$cdUsuario];
+        $data = [];
 
-        /*
         $pedido = new stdClass();
-        $pedido->cdPedidoFormaCompra = 1;
-        $pedido->cdUsuarioSolicitante = $cdUser;
-        $pedido->cdEmpresa = $objData->cdEmpresa;
+        $pedido->cdPedidoFormaCompra = Pedidos::PEDIDO_FORMA_COMPRA_BARCODE;
+        $pedido->cdUsuarioSolicitante = $cdUsuario;
         $pedido->vlTotalCompra = $objData->vlTotalProduto;
-        $pedido->vlTotalFrete = $objData->vlTotalFrete;
+        $pedido->vlTotalFrete = 0;
+        $pedido->cdEmpresa = $objData->cdEmpresa;
         $cdPedido = (int) $objPedido->savePedido($pedido);
-        $data['pedido'] = $cdPedido;
+        $data['pedido'] = $cdPedido;   
+
         foreach ( $objData->formComprar as $arrProduto ) {
             $produto = new stdClass();
             $produto->cdPedido = $cdPedido;
             $produto->cdProduto = (int) $arrProduto['cdProduto'];
             $vlProduto = ( array_key_exists('vlPromocional', $arrProduto) 
-                    && $arrProduto['vlPromocional'] > 0) 
-                    ? $arrProduto['vlPromocional'] : $arrProduto['vlProduto'];
+                && $arrProduto['vlPromocional'] > 0) 
+                ? $arrProduto['vlPromocional'] : $arrProduto['vlProduto'];
             $produto->vlProduto = $vlProduto;
             $produto->vlFrete = $arrProduto['vlFrete'];
             $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
             $data['pedidoProduto'][] = $cdPedidoProduto;
         }
+        
         $arrPedidoCarteiraFinanceira = new stdClass();
-        $arrPedidoCarteiraFinanceira->vlSponsorMe = ($objData->vlTotalProduto + $objData->vlTotalFrete);
-        $arrPedidoCarteiraFinanceira->cdUsuarioPatrocinador = $cdUser;
+        $arrPedidoCarteiraFinanceira->vlSponsorMe = $objData->vlTotalProduto;
+        $arrPedidoCarteiraFinanceira->cdUsuarioPatrocinador = $cdUsuario;
         $arrPedidoCarteiraFinanceira->cdPedido = $cdPedido;
         $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($arrPedidoCarteiraFinanceira);
-        $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;
-
-        */
+        $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;        
 
         $objPedido->getCommit();
 
         echo json_encode([
             'success' => true,
-            'data' => ['status' => PagseguroOrder::SUCCESS, $objData, $data],
+            'data' => ['status' => PagseguroOrder::SUCCESS, $objData, $data, $pedido],
             'environment' => Config::getEnvironment(),
             'message' => 'Pedido gerado e finalizado com sucesso.'
         ]);

@@ -159,14 +159,13 @@ export class PagamentoPage implements AfterViewInit {
     });
   }
 
-  onChangeValueAfter(vlTotal: any)
-  {
-    console.log('PagamentoPage.onChangeValueAfter: ' + this.pagSeguro.isActive + ' vlTotal:' + vlTotal) ;
+  onChangeValueAfter(vlTotal: any) {
+    console.log('PagamentoPage.onChangeValueAfter: ' + this.pagSeguro.isActive + ' vlTotal:' + vlTotal);
 
     if (this.pagSeguro.isActive && this.pagSeguro.servico.isCarteira) {
       console.log('Before: ');
       console.log(vlTotal);
-      if(vlTotal === undefined || vlTotal === '') {
+      if (vlTotal === undefined || vlTotal === '') {
         let vlTotalAux = this.pagSeguro.vlTotalAux;
         this.pagSeguro.vlTotal = vlTotalAux > 10 ? UtilsService.getEnToBr(vlTotalAux) : '0,00';
         return;
@@ -174,7 +173,7 @@ export class PagamentoPage implements AfterViewInit {
       vlTotal = UtilsService.getBrToEn(vlTotal);
       console.log('After: ');
       console.log(vlTotal);
-      if(vlTotal === NaN || vlTotal <= 10) {
+      if (vlTotal === NaN || vlTotal <= 10) {
         let vlTotalAux = this.pagSeguro.vlTotalAux;
         this.pagSeguro.vlTotal = vlTotalAux > 10 ? UtilsService.getEnToBr(vlTotalAux) : '0,00';
         console.log(this.pagSeguro.vlTotal);
@@ -296,22 +295,20 @@ export class PagamentoPage implements AfterViewInit {
 
             let dataPedido: any = {};
             dataPedido.cdUsuario = cdUsuario;
-            dataPedido.vlTotal = pagSeguroAux.vlTotalAux;
+            dataPedido.vlTotalProduto = pagSeguroAux.vlTotalAux;
             this.gerarPedido(dataPedido);
 
-            // return this.navController.navigateRoot('carteira-saldo');
           } else {
             this.carteiraService.urlService.presentAlert('Atenção!', objResult.message);
           }
-        },
-          (objResult: any) => {
-            this.carteiraService.urlService.presentAlert('Error!', objResult.message);
-          }, () => { });
+        }, (objResult: any) => {
+          this.carteiraService.urlService.presentAlert('Error!', objResult.message);
+        }, () => { });
 
       } else {
 
         let dataPedido: any = {};
-        dataPedido.vlTotal = this.pagSeguro.vlTotalAux;
+        dataPedido.vlTotalProduto = this.pagSeguro.vlTotalAux;
         dataPedido.cdUsuario = cdUsuario;
         this.gerarPedido(dataPedido);
       }
@@ -378,8 +375,8 @@ export class PagamentoPage implements AfterViewInit {
   }
 
 
-  private gerarPedido(data: any) {
-    console.log(data);
+  private gerarPedido(data: any): void {
+    console.log('PagamentoPage.gerarPedido');
 
     if (!this.pagSeguro.servico.isCarrinho) {
 
@@ -392,27 +389,29 @@ export class PagamentoPage implements AfterViewInit {
       } else if (this.pagSeguro.servico.isBarcode) {
         console.log('isBarcode');
 
-        /*
-         * @todo carloss, parei aqui!
-         * finalizar a compra do carrinho...
-         */
+        data.cdEmpresa = this.pagSeguroService.pagSeguro.cdEmpresa;
+        data.formComprar = this.pagSeguroService.pagSeguro.listProdutosBarcode;
 
+        console.log(data);
         const url: string = this.carteiraService.urlService.getUrl() + 'barcode/gerar-pedido/cd-usuario/' + data.cdUsuario;
         this.carteiraService.http.post(url, data).subscribe((objResult: any) => {
           console.log(objResult);
           if (objResult.success == true) {
             this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
-            // return this.navController.navigateRoot('carteira-saldo');
+            this.navController.navigateRoot('nota-fiscal');
           } else {
             this.carteiraService.urlService.presentAlert('Atenção!', objResult.message);
           }
-        },
-          (objResult: any) => {
-            this.carteiraService.urlService.presentAlert('Error!', objResult.message);
-          }, () => { });
+        }, (objResult: any) => {
+          this.carteiraService.urlService.presentAlert('Error!', objResult.message);
+        }, () => {
+
+        });
       } else {
 
       }
+    } else {
+      this.navController.navigateRoot('vitrine-loja/empresa/all');
     }
   }
 
@@ -483,7 +482,7 @@ export class PagamentoPage implements AfterViewInit {
       this.pagSeguro.isActive = false;
       this.loadings.isBtnContinuar = true;
 
-      if(vlTotal === undefined || vlTotal === '') {
+      if (vlTotal === undefined || vlTotal === '') {
         this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
         this.carteiraService.urlService.presentAlert('Atenção', 'Valor mínimo: R$ 10,00');
         return;
@@ -718,7 +717,7 @@ export class PagamentoPage implements AfterViewInit {
 
   onListVlTotalStatus() {
     console.log('PagamentoPage.onListVlTotalStatus');
-    this.navController.navigateRoot('carteira-saldo');
+    // this.navController.navigateRoot('carteira-saldo');
   }
 
   async onUsarSaldo($event: any) {

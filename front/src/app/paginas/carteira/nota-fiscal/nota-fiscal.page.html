@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Nota Fiscal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <h1 style="margin: 1em;">Deseja imprimir a nota fiscal?</h1>
+
+  <ion-item>
+    <ion-button slot="end" fill="outline" (click)="onGerarNotaFiscal()">
+      <ion-icon name="clipboard"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+
+</ion-content>

@@ -10,6 +10,10 @@ class Pedidos extends Model {
     const SUCCESS = "ORDER-SUCCESS";
     const ERROR = "ORDER-ERROR";
 
+    const PEDIDO_FORMA_COMPRA_LOJA = 1;
+    const PEDIDO_FORMA_COMPRA_SPONSORME = 2;
+    const PEDIDO_FORMA_COMPRA_BARCODE = 4;
+
     private $_sql;
 
     public function __construct($sql = null) {

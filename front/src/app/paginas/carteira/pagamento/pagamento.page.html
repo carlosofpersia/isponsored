@@ -19,12 +19,9 @@
         </ion-card-title>
         <ion-badge color="tertiary" slot="end" (click)="onListVlTotalStatus()">
           Saldo: R$ {{pagSeguro.vlSaldoLiquidoBr}}</ion-badge>
-
       </ion-item>
     </ion-card-header>
     <ion-card-content>
-
-
       <form [formGroup]="registerForm" class="ion-no-margin ion-no-padding">
 
         <ion-item *ngIf="pagSeguro.isBtnSaldo">
@@ -36,11 +33,8 @@
           <ion-label position="fixed">
             * Add Valor:</ion-label>
           <ion-input required formControlName="pagSeguroVlTotal" placeholder="0,00"
-            (change)="onChangeValueAfter(pagSeguro.vlTotal)" 
-            [readonly]="!pagSeguro.servico.isCarteira" 
-            type="text" 
-            [brmasker]="{money:true}"
-            [(ngModel)]="pagSeguro.vlTotal"></ion-input>
+            (change)="onChangeValueAfter(pagSeguro.vlTotal)" [readonly]="!pagSeguro.servico.isCarteira"
+            [brmasker]="{money:true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
         </ion-item>
 
         <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
@@ -156,7 +150,7 @@
         <ion-slide style="padding: 0px; margin: 0 auto;" class="ion-no-margin ion-no-padding">
 
           <!-- Formulario de cartao de credito -->
-          <ion-card style="width: 100%;" [disabled]="isFormCardCreditNoDisabled()" >
+          <ion-card style="width: 100%;" [disabled]="isFormCardCreditNoDisabled()">
             <ion-card-header style="padding-bottom:2px;padding-top:10px;">
               <ion-card-title>Cartão de Crédito</ion-card-title>
             </ion-card-header>
@@ -167,8 +161,8 @@
 
                 <ion-item>
                   <ion-label position="floating">Número do cartão:</ion-label>
-                  <ion-input formControlName="creditCardCardNumber" 
-                    required [(ngModel)]="pagSeguro.data.creditCard.cardNumber" (keydown)="onBandeiraCartaoCredito($event)"
+                  <ion-input formControlName="creditCardCardNumber" required
+                    [(ngModel)]="pagSeguro.data.creditCard.cardNumber" (keydown)="onBandeiraCartaoCredito($event)"
                     type="text" placeholder="5127 0701 0212 7123"
                     [brmasker]="{mask:'0000 0000 0000 0000', len:19, type:'cardNumber'}" clearInput></ion-input>
                 </ion-item>
@@ -190,14 +184,14 @@
 
                 <ion-item>
                   <ion-label position="fixed">Val. Mês/Ano:</ion-label>
-                  <ion-datetime  displayFormat="MM/YYYY" formControlName="creditCardDtMesAnoExp" [min]="loadings.dateMin"
+                  <ion-datetime displayFormat="MM/YYYY" formControlName="creditCardDtMesAnoExp" [min]="loadings.dateMin"
                     slot="end" [max]="loadings.dateMax" [(ngModel)]="pagSeguro.data.creditCard.dtMesAnoExp">
                   </ion-datetime>
                 </ion-item>
 
                 <ion-item>
                   <ion-label position="fixed">CVV:</ion-label>
-                  <ion-input  required placeholder="000" slot="end" formControlName="creditCardCvv"
+                  <ion-input required placeholder="000" slot="end" formControlName="creditCardCvv"
                     [(ngModel)]="pagSeguro.data.creditCard.cvv" type="tel"
                     maxlength="{{pagSeguro.data.creditCard.configs.brand.cvvSize ? pagSeguro.data.creditCard.configs.brand.cvvSize : 6}}"
                     clearInput></ion-input>
@@ -206,8 +200,7 @@
                 <ion-item>
 
                   <ion-label>Parcelar {{pagSeguro.data.creditCard.configs.installments.length}}x</ion-label>
-                  <ion-select 
-                  [interfaceOptions]="customActionSheetOptions" interface="alert"
+                  <ion-select [interfaceOptions]="customActionSheetOptions" interface="alert"
                     (ionChange)="onChangeInstallments($event)" multiple="false" placeholder="Parcelamento">
                     <ion-select-option *ngFor="let parcela of pagSeguro.data.creditCard.configs.installments"
                       [value]="parcela">

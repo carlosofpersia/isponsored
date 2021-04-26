@@ -8,8 +8,8 @@ const routes: Routes = [
     pathMatch: 'full'
   },
   {
-      path: 'home',
-      loadChildren: () => import('./paginas/home/home.module').then(m => m.HomePageModule)
+    path: 'home',
+    loadChildren: () => import('./paginas/home/home.module').then(m => m.HomePageModule)
   },
   {
     path: 'login',
@@ -51,7 +51,8 @@ const routes: Routes = [
     path: 'esqueci-senha',
     loadChildren: () => import('./paginas/usuarios/esqueci-senha/esqueci-senha.module').then(m => m.EsqueciSenhaPageModule)
   },
-  { path: 'empresas-listar',
+  {
+    path: 'empresas-listar',
     loadChildren: () => import('./paginas/empresas/listar/listar.module').then(m => m.ListarPageModule)
   },
   {
@@ -60,11 +61,11 @@ const routes: Routes = [
   },
   {
     path: 'empresa-cadastrar',
-    loadChildren: () => import('./paginas/empresas/cadastrar/cadastrar.module').then( m => m.CadastrarPageModule)
+    loadChildren: () => import('./paginas/empresas/cadastrar/cadastrar.module').then(m => m.CadastrarPageModule)
   },
   {
     path: 'empresa-alterar',
-    loadChildren: () => import('./paginas/empresas/perfil/alterar/alterar.module').then( m => m.AlterarPageModule)
+    loadChildren: () => import('./paginas/empresas/perfil/alterar/alterar.module').then(m => m.AlterarPageModule)
   },
   {
     path: 'contato',
@@ -80,19 +81,23 @@ const routes: Routes = [
   },
   {
     path: 'servicos',
-    loadChildren: () => import('./paginas/servicos/servicos.module').then( m => m.ServicosPageModule)
+    loadChildren: () => import('./paginas/servicos/servicos.module').then(m => m.ServicosPageModule)
   },
   {
     path: 'sponsorme',
-    loadChildren: () => import('./paginas/loja/sponsorme/sponsorme.module').then( m => m.SponsormePageModule)
+    loadChildren: () => import('./paginas/loja/sponsorme/sponsorme.module').then(m => m.SponsormePageModule)
   },
   {
     path: 'picos',
-    loadChildren: () => import('./paginas/picos/picos.module').then( m => m.PicosPageModule)
+    loadChildren: () => import('./paginas/picos/picos.module').then(m => m.PicosPageModule)
   },
   {
     path: 'loja/barcode',
-    loadChildren: () => import('./paginas/loja/barcode/barcode.module').then( m => m.BarcodePageModule)
+    loadChildren: () => import('./paginas/loja/barcode/barcode.module').then(m => m.BarcodePageModule)
+  },
+  {
+    path: 'nota-fiscal',
+    loadChildren: () => import('./paginas/carteira/nota-fiscal/nota-fiscal.module').then(m => m.NotaFiscalPageModule)
   }
 ];
 

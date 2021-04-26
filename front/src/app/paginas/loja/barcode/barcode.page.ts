@@ -144,6 +144,8 @@ export class BarcodePage implements OnInit {
 
     this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
 
+    this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
+
     this.navController.navigateForward('carteira/barcode');
   }
 

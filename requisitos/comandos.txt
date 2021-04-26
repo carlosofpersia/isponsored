@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.58.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.59.apk
 
 
 ---------------------------------------------
@@ -232,6 +232,10 @@ cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus -
 
 problem oauth android
 https://medium.com/@akashmahali/facebook-login-google-sign-in-not-working-on-android-app-in-production-5febd9537f92
+https://developers.facebook.com/apps/3244527088984286/rate-limit-details/app/
+
+Ionic 2 google signin Error 10 with firebase
+http://www.jomendez.com/2017/08/30/ionic-2-google-sign-in-error-10-with-firebase/
 
 ----------------------------------------------------------------------
 
@@ -649,3 +653,20 @@ servidores site https://dnschecker.org/#NS/luzicity.com.br
 Script '/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/CordovaLib/cordova.gradle' line: 112
 A problem occurred evaluating project ':app'.
 Unable to determine Android SDK directory.
+
+
+
+
+****************************************
+
+pagseguro
+
+https://sandbox.pagseguro.uol.com.br/primeiros-passos.html
+
+https://labs.bawi.io/checkout-transparente-com-pagseguro-7dfb0a164492
+https://dev.pagseguro.uol.com.br/reference/checkout-pagseguro#autenticacao
+
+
+
+capacitor
+https://capacitorjs.com/docs/cordova/migration-strategy

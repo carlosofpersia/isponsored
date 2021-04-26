@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 export class PagSeguroService {
 
   public pagSeguro: any = {
+    cdEmpresa: 0,
     servico: {
       isBarcode: false,
       isLoja: false,
