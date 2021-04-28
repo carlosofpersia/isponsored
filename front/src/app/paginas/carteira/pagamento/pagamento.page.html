@@ -33,7 +33,9 @@
           <ion-label position="fixed">
             * Add Valor:</ion-label>
           <ion-input required formControlName="pagSeguroVlTotal" placeholder="0,00"
-            (change)="onChangeValueAfter(pagSeguro.vlTotal)" [readonly]="!pagSeguro.servico.isCarteira"
+            (change)="onChangeValueAfter(pagSeguro.vlTotal)" 
+            (keypress)="onChangeKey($event)" 
+            [readonly]="!pagSeguro.servico.isCarteira"
             [brmasker]="{money:true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
         </ion-item>
 
@@ -62,6 +64,16 @@
             <ion-spinner name="dots" *ngIf="loadings.isBtnContinuar"></ion-spinner>
           </ion-button>
 
+        </ion-item>
+
+        <ion-item *ngIf="!pagSeguro.servico.isCarteira">
+          <ion-label position="stacked">CPF/CNPJ Nota Fiscal</ion-label>
+          <ion-input formControlName="nuCnpjCpfNotaFiscal" 
+          clearInput placeholder="99.999.999/9999-99" 
+          (keypress)="onChangeKey($event)" 
+          [(ngModel)]="pagSeguro.nuCnpjCpfNotaFiscal"
+          maxlength="18" [brmasker]="{person: true}">
+          </ion-input>
         </ion-item>
 
       </form>
@@ -125,7 +137,7 @@
                 <ion-item>
                   <ion-label position="floating">Telefone</ion-label>
                   <ion-input required clearInput placeholder="(99)99999-9999" formControlName="boletoTelefone"
-                    [(ngModel)]="pagSeguro.data.boleto.telefone" type="text" [brmasker]="{phone: true}"></ion-input>
+                    [(ngModel)]="pagSeguro.data.boleto.telefone" type="tel" [brmasker]="{phone: true}"></ion-input>
                 </ion-item>
 
                 <p>
@@ -233,11 +245,11 @@
 </ion-content>
 
 <ion-footer>
-  <ion-toolbar>
+  <ion-toolbar style="padding-bottom: 1em;">
     <p style="padding-left:1em;padding-right:1em;">
       <ion-button *ngIf="pagSeguro.isActive" (disabled)="loadings.disabledBtnCheckout" expand="block"
-        (click)="onDoCheckout()" class="ion-no-margin">
-        <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
+        (click)="onDoCheckout()" size="large" class="ion-no-margin" style="margin: 1em; border: 1px solid">
+        <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Finalizar pagamento&nbsp;
         <ion-spinner name="dots" *ngIf="loadings.isBtnPagar"></ion-spinner>
       </ion-button>
     </p>

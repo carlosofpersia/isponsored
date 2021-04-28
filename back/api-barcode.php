@@ -11,7 +11,8 @@ use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
 
 use \Essencials\Model\PagseguroOrder;
-use Essencials\Facade\ApiVitrine;
+use \Essencials\Facade\ApiVitrine;
+use \Essencials\Facade\ApiPedidos;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
@@ -82,8 +83,9 @@ $app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
         $pedido->vlTotalCompra = $objData->vlTotalProduto;
         $pedido->vlTotalFrete = 0;
         $pedido->cdEmpresa = $objData->cdEmpresa;
+        $pedido->nuCnpjCpfNotaFiscal = $objData->nuCnpjCpfNotaFiscal;
         $cdPedido = (int) $objPedido->savePedido($pedido);
-        $data['pedido'] = $cdPedido;   
+        $data['pedido'] = $cdPedido;
 
         foreach ( $objData->formComprar as $arrProduto ) {
             $produto = new stdClass();
@@ -97,13 +99,17 @@ $app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
             $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
             $data['pedidoProduto'][] = $cdPedidoProduto;
         }
-        
+
         $arrPedidoCarteiraFinanceira = new stdClass();
         $arrPedidoCarteiraFinanceira->vlSponsorMe = $objData->vlTotalProduto;
         $arrPedidoCarteiraFinanceira->cdUsuarioPatrocinador = $cdUsuario;
         $arrPedidoCarteiraFinanceira->cdPedido = $cdPedido;
         $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($arrPedidoCarteiraFinanceira);
         $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;        
+
+        $apiPedidos = new ApiPedidos();
+        $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUsuario, 'TIPO_PRODUTO_BARCODE_' . ApiVitrine::TIPO_PRODUTO_BARCODE, Pedidos::PEDIDO_FORMA_COMPRA_BARCODE);
+        $objPedido->updatePedidoRecebido($dataRecebido);
 
         $objPedido->getCommit();
 

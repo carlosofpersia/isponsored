@@ -95,14 +95,12 @@
 </ion-content>
 
 <ion-footer>
-
-  <ion-toolbar style="padding-left: 2em;padding-right: 2em;">
-    <ion-text>
-      QTDE. {{listProdutos.length}}
+  <ion-item style="border-top: 1px solid #0cd1e8 !important;">
+    <ion-text color="medium">
+      <sub><i>Valor da compra: R$ {{objPedidos.vlTotalBr}}</i></sub>
     </ion-text>
-    <ion-label>Total geral da compra</ion-label>
-    <ion-badge slot="end">R$ {{objPedidos.vlTotalBr}}</ion-badge>
-  </ion-toolbar>
+    <ion-badge color="secondary" slot="end">[{{listProdutos.length}}]</ion-badge>
+  </ion-item>
 
   <ion-toolbar style="padding-bottom: 1em;">
     <ion-button expand="block" (click)="onEfetuarPagamento(objPedidos.vlTotal)" color="primary" size="large" class="ion-no-margin" style="margin: 1em; border: 1px solid #0086d9;">

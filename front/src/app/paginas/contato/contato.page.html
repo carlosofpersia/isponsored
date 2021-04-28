@@ -9,11 +9,11 @@
 
 <ion-content>
 
-  <ion-toolbar color="danger">
+  <!-- ion-toolbar color="danger">
     <ion-title>Em Construção <ion-icon name="construct"></ion-icon>
     </ion-title>
   </ion-toolbar>
-  <ion-img src="/assets/icon/construcao.png"></ion-img>
+  <ion-img src="/assets/icon/construcao.png"></ion-img-->
   <!--ion-toolbar color="warning">
 <ion-title>Warning - </ion-title>
 </ion-toolbar-->
@@ -46,14 +46,33 @@
         <ion-card-title>
           Shape (Contato)
         </ion-card-title>
-        <ion-img src="/assets/templates/IMG_0504.jpg"></ion-img>
+        <ion-img src="/assets/templates/fotoContato.jpeg"></ion-img>
       </ion-card-header>
       <ion-card-content>
         <br />
-        NOME: Carlos Eduardo
+        <ion-text>
+          Carlos Eduardo
+        </ion-text>
         <br />
-        FUNCAO: CEO
+        <ion-text>
+          Constantemente se esforce para adquirir mais poder!
+        </ion-text>
         <br />
+        <ion-text>
+          CEO
+        </ion-text>
+
+        <br />
+        <ion-item>
+          <ion-button (click)="onOpenPage('https://www.linkedin.com/in/carlosofpersia/')">
+            <ion-icon name="logo-linkedin"></ion-icon>
+          </ion-button>
+          <ion-button (click)="onOpenPage('https://www.instagram.com/carlosofpersia/')">
+            <ion-icon name="logo-instagram"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+
       </ion-card-content>
     </ion-card>
 

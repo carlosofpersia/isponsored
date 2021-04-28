@@ -64,7 +64,7 @@ class Sql {
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
-
+    
     public function transactionBegin()
     {
         $this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);

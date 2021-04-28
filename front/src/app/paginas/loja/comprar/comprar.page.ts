@@ -319,12 +319,37 @@ export class ComprarPage implements OnInit {
     });
   }
 
-  async onClickSalvar() {
-    console.log('onClickSalvar');
+  async onEfetuarPagamento() {
+    console.log('onEfetuarPagamento');
     if (this.params.empresa.cdEmpresa == null) {
       return this.lojaService.urlService.presentAlert('Atenção!', 'Selecione uma empresa.');
     }
     this.onSave();
+
+
+/*
+    onEfetuarPagamento(vlTotal: number): void {
+
+      console.log(vlTotal);
+      console.log(this.pagSeguroService.vlSaldoLiquido);
+  
+      this.pagSeguroService.pagSeguro.servico.isBarcode = true;
+      this.pagSeguroService.pagSeguro.servico.isCarteira = false;
+  
+      this.pagSeguroService.pagSeguro.isActive = true;
+  
+      this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
+      this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+  
+      this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+  
+      this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
+  
+      this.navController.navigateForward('carteira/barcode');
+    }
+*/
+
+
   }
 
   public onSave() {
@@ -381,7 +406,7 @@ export class ComprarPage implements OnInit {
     return this.navController.navigateRoot('sponsorme');
   }
 
-  public onChangeComprar(ev: any, produto: any) {
+  public onChangeComprar(ev: any, produto: any, index: number) {
     const vlPromocional = produto.vlPromocional;
     const vlFrete = parseFloat(produto.vlFrete);
     let vlProd = produto.vlProduto;
@@ -393,22 +418,17 @@ export class ComprarPage implements OnInit {
       this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto - vlProd);
       this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete - vlFrete);
       produto.isChecked = false;
-
+      (this.params.pedido.formComprar).splice(index, 1);
     } else {
       this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto + vlProd);
       this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete + vlFrete);
       produto.isChecked = true;
+      if(this.params.pedido.formComprar[index] != undefined ) {
+        this.params.pedido.formComprar[index] = produto;
+      } else {
+        this.params.pedido.formComprar.push(produto);
+      }
     }
-
-    const index = (this.params.pedido.formComprar).findIndex((obj: any) => {
-      return obj.cdProduto === produto.cdProduto;
-    }, produto);
-    if (index > -1) {
-      this.params.pedido.formComprar[index] = produto;
-    } else {
-      this.params.pedido.formComprar.push(produto);
-    }
-
     // this.listProdutos[index].isChecked = produto.isChecked;
   }
 

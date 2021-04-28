@@ -20,10 +20,10 @@ export class AppComponent {
     {
       title: 'Carteira',
       url: '/carteira',
-      icon: 'wallet-outline'
+      icon: 'wallet'
     },
     {
-      title: 'Barcode',
+      title: 'FX - Conveniências',
       url: 'loja/barcode',
       icon: 'barcode-outline'
     },

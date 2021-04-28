@@ -18,6 +18,7 @@ use \Essencials\Model\Imagem;
 use \Essencials\Model\Picos;
 
 use Essencials\Facade\ApiVitrine;
+use Essencials\Facade\ApiPedidos;
 
 //vitrine/save-novo.php?cdUsuario=' + cdUsuario
 
@@ -251,11 +252,12 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
         $data = [];
         
         $pedido = new stdClass();
-        $pedido->cdPedidoFormaCompra = 1;
+        $pedido->cdPedidoFormaCompra = Pedidos::PEDIDO_FORMA_COMPRA_LOJA;
         $pedido->cdUsuarioSolicitante = $cdUser;
         $pedido->cdEmpresa = $objData->cdEmpresa;
         $pedido->vlTotalCompra = $objData->vlTotalProduto;
         $pedido->vlTotalFrete = $objData->vlTotalFrete;
+        $pedido->nuCnpjCpfNotaFiscal = $objData->nuCnpjCpfNotaFiscal;
         $cdPedido = (int) $objPedido->savePedido($pedido);
         $data['pedido'] = $cdPedido;
 
@@ -271,6 +273,7 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
             $cdPedidoProduto = $objPedido->savePedidoProdutos($produto);
             $data['pedidoProduto'][] = $cdPedidoProduto;
 
+            $apiPedidos = new ApiPedidos();
             if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_PICO) {
                 $objPico = new stdClass();
                 $objPico->noNome = '';
@@ -282,6 +285,10 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
                 $objPico->isAtivo = 0;
                 $pico = new Picos($objPedido->getSqlTransaction());
                 $cdPico = $pico->savePico($objPico);
+
+                $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_PICO_' . ApiVitrine::TIPO_PRODUTO_PICO, $pedido->cdPedidoFormaCompra);
+                $objPedido->updatePedidoRecebido($dataRecebido);
+                
             } else if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_EMPRESA) {
                 
                 $data = [];
@@ -296,11 +303,11 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
                 $cdEmpresa = $objEmpresa->saveEmpresa($data);
                 $objEmpresa->saveEmpresaTipoProduto($cdEmpresa, ApiCompanies::TIPO_PRODUTO_FISICO);
 
+                $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_EMPRESA_' . ApiVitrine::TIPO_PRODUTO_EMPRESA, $pedido->cdPedidoFormaCompra);
+                $objPedido->updatePedidoRecebido($dataRecebido);
             } else {
                 
-            }
-            
-            
+            }            
         }
 
         $arrPedidoCarteiraFinanceira = new stdClass();
@@ -357,6 +364,7 @@ $app->post('/vitrine/gerar-sponsor-me/user/{cdUser}', function($req, $res, $args
         $pedido->vlTotalCompra = $objData->vlTotalProduto;
         $pedido->vlTotalFrete = $objData->vlTotalFrete;
         $pedido->isTermoAceite = $objData->isTermoAceite;
+        $pedido->nuCnpjCpfNotaFiscal = $objData->nuCnpjCpfNotaFiscal;
         $cdPedido = (int) $objPedido->savePedido($pedido);
         $data['pedido'] = $cdPedido;
   

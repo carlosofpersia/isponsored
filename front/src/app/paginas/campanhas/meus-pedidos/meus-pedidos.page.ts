@@ -76,6 +76,7 @@ export class MeusPedidosPage implements OnInit {
           this.listPedidos = data.data;
           resolve(this.listPedidos);
         } else {
+          
           this.campanhasService.urlService.presentAlert('Atenção!', data.message);
           reject(data);
         }

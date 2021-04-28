@@ -38,7 +38,9 @@ class Pedidos extends Model {
         return $results;
     }
 
-    public function listByUsuario(int $cdUsuario, int $cdPedidoFormaCompra) {
+    public function listByUsuario(int $cdUsuario, array $arrPedidoFormaCompra) {
+        
+        $strPedidoFormaCompra = implode(",", array_map('intval', $arrPedidoFormaCompra));
     
         $query = " 
 
@@ -81,12 +83,12 @@ LIMIT 1) as tx_path_usuario
      LEFT OUTER JOIN usuario usuario_recebido ON usuario_recebido.id = pedidos.id_usuario_recebido
                WHERE 1 = 1 
                  AND pedidos.id_usuario_solicitante = :cdUsuario
-                 AND pedidos.id_pedido_forma_compra = :cdPedidoFormaCompra
-                 AND pedidos.is_ativo = true
+                 AND pedidos.id_pedido_forma_compra IN ({$strPedidoFormaCompra})
+                 AND pedidos.is_ativo = 1
             ORDER BY pedidos.id DESC; ";
 
-        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario
-                                       , ':cdPedidoFormaCompra' => $cdPedidoFormaCompra]);
+        $results = $this->_sql->select($query, [':cdUsuario' => $cdUsuario]);
+
         return $results;
     }
     
@@ -305,6 +307,7 @@ LIMIT 1) as tx_path_patrocinador
                                        , vl_total_frete
                                        , id_empresa
                                        , is_termo_aceite
+                                       , nu_cnpj_cpf_notafiscal
                                        , is_ativo
                                        , dt_datetime
                                     ) values (
@@ -314,6 +317,7 @@ LIMIT 1) as tx_path_patrocinador
                                        , :vlTotalFrete
                                        , :cdEmpresa
                                        , :isTermoAceite
+                                       , :nuCnpjCpfNotaFiscal
                                        , 1
                                        , CURRENT_TIMESTAMP()); ";
 
@@ -324,6 +328,8 @@ LIMIT 1) as tx_path_patrocinador
                     , ':vlTotalFrete' => $data->vlTotalFrete
                     , ':cdEmpresa' => $data->cdEmpresa
                     , ':isTermoAceite' => $data->isTermoAceite
+                    , ':nuCnpjCpfNotaFiscal' => $data->nuCnpjCpfNotaFiscal
+                
         ]);
         return $cdPedido;
     }

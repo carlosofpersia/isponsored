@@ -14,7 +14,7 @@
 
         <ion-item color="medium">
           <ion-icon name="cart" slot="start"></ion-icon>
-          <ion-label>Sponsorship: {{data.pedidos.cdPedido}} </ion-label>
+          <ion-label>{{data.pedidos.cdPedido}} </ion-label>
           <ion-button color="light" fill="outline" slot="end"
             (click)="onListProdutos(data.pedidos.cdPedido, data.produtos);">
             <ion-icon name="list-outline"></ion-icon>
@@ -26,7 +26,7 @@
 
         <ion-item>
           <ion-label>Total geral da compra</ion-label>
-          <ion-badge class="ion-text-end" color="success">R$ {{data.pedidos.vlTotalGeral}}</ion-badge>
+          <ion-badge class="ion-text-end" color="primary">R$ {{data.pedidos.vlTotalGeral}}</ion-badge>
         </ion-item>
 
         <ion-item>
@@ -67,11 +67,11 @@
         </ion-list>
 
         <ion-item>
-          <ion-label>Recebido</ion-label>
+          <ion-label>Recebido {{data.pedidos.dtRecebido}}</ion-label>
           <ion-toggle color="medium" [(ngModel)]="data.pedidos.isRecebido"
             disabled="{{!((data.pedidos.nuPercenteFrete) > 90)}}" (click)="onRecebido(i, data.pedidos.cdPedido)">
           </ion-toggle>
-          <ion-button expand="block" color="danger" slot="end" disabled="{{(data.pedidos.nuPercenteFrete * 100) > 10}}"
+          <ion-button expand="block" color="danger" slot="end" disabled="{{(data.pedidos.nuPercenteFrete * 100) > 10 || data.pedidos.isRecebido == true}}"
             (click)="onDelete(i, data.pedidos.cdPedido)">
             <ion-icon name="trash"></ion-icon>
           </ion-button>

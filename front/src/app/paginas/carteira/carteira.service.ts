@@ -36,6 +36,7 @@ export class CarteiraService {
 
   public validateValorForm: any = {
     pagSeguroVlTotal: [Validators.required],
+    nuCnpjCpfNotaFiscal: []
   }
 
   public validateBoletoForm: any = {

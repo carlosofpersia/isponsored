@@ -12,7 +12,7 @@ class ApiVitrine {
     const TIPO_PRODUTO_FISICO = 1;
     const TIPO_PRODUTO_PICO = 2;
     const TIPO_PRODUTO_EMPRESA = 3;
-
+    const TIPO_PRODUTO_BARCODE = 7;
 
     public static function arrProdutos($arr) {
         return [

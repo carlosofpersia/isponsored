@@ -11,9 +11,6 @@ use \Essencials\Model\Empresa;
 
 class ApiPedidos {
 
-    const PEDIDO_FORMA_COMPRA_MEUS_PEDIDOS = 1;
-    const PEDIDO_FORMA_COMPRA_ME_SALVA = 2;
-
     public static function objPedidos($rsPedido) {
         $pedido = new stdClass();
         $pedido->cdPedido = str_pad($rsPedido['id_pedido'], 6, 0, STR_PAD_LEFT) ;
@@ -33,7 +30,7 @@ class ApiPedidos {
         $pedido->isRecebido = ($rsPedido['id_usuario_recebido']) > 0 ? true: false;
         $pedido->idUsuarioRecebido = $rsPedido['id_usuario_recebido'];
         $pedido->noUsuarioRecebido = $rsPedido['no_usuario_recebido'];
-        $pedido->dtRecebido = $rsPedido['dt_recebido'];
+        $pedido->dtRecebido = $rsPedido['dt_recebido'] ? date_format(date_create($rsPedido["dt_recebido"]), 'd/m/Y H:i:s') : '';
         $pedido->txJustificativa = $rsPedido['tx_justificativa'];
         return $pedido;
     }
@@ -117,7 +114,7 @@ $app->get('/api-pedidos/me-salva/cd-usuario/{cdUsuario}', function($req, $res, $
         }
 
         $data = [];
-        $rsPedido = $objPedido->listByUsuario($cdUsuario, ApiPedidos::PEDIDO_FORMA_COMPRA_ME_SALVA);
+        $rsPedido = $objPedido->listByUsuario($cdUsuario, [Pedidos::PEDIDO_FORMA_COMPRA_SPONSORME]);
         foreach($rsPedido as $key => $arrPedido) {
 
             $pedido = ApiPedidos::objPedidos($arrPedido);
@@ -172,7 +169,8 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
         }
 
         $data = [];
-        $rsPedido = $objPedido->listByUsuario($cdUsuario, ApiPedidos::PEDIDO_FORMA_COMPRA_MEUS_PEDIDOS);
+        
+        $rsPedido = $objPedido->listByUsuario($cdUsuario, [Pedidos::PEDIDO_FORMA_COMPRA_LOJA, Pedidos::PEDIDO_FORMA_COMPRA_BARCODE]);
         foreach($rsPedido as $key => $arrPedido) {
 
             $pedido = ApiPedidos::objPedidos($arrPedido);
@@ -204,6 +202,7 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
         $objPedido->getCommit();
         echo json_encode([
             'success' => true,
+            'qtde' => count($data),
             'data' => $data,
             'environment' => Config::getEnvironment(),
             'message' => 'OK'
@@ -237,7 +236,7 @@ $app->post('/api-pedidos/salva-noix/cd-usuario/{cdUsuario}', function($req, $res
         $objData = (object) $allPostPutVars;
 
         $data = [];
-        $rsPedido = $objPedido->listByOthersUsuario($objData, ApiPedidos::PEDIDO_FORMA_COMPRA_ME_SALVA);
+        $rsPedido = $objPedido->listByOthersUsuario($objData, Pedidos::PEDIDO_FORMA_COMPRA_SPONSORME);
         foreach($rsPedido as $key => $arrPedido) {
 
             $pedido = ApiPedidos::objPedidos($arrPedido);

@@ -54,6 +54,7 @@ export class PagamentoPage implements AfterViewInit {
       isCarteira: true,
     },
     vlSaldoLiquidoBr: UtilsService.getEnToBr('' + this.pagSeguroService.vlSaldoLiquido),
+    nuCnpjCpfNotaFiscal: '',
     isActive: false,
     isBtnSaldo: false,
     vlTotal: 0,
@@ -74,6 +75,7 @@ export class PagamentoPage implements AfterViewInit {
   ) {
     console.log('construct');
     this.menuCtrl.enable(true);
+    this.loadings.isBtnPagar = true;
 
     this.registerForm = this.formBuilder.group(this.carteiraService.validateValorForm);
 
@@ -104,13 +106,14 @@ export class PagamentoPage implements AfterViewInit {
       this.registerBoletoForm = this.formBuilder.group(this.carteiraService.validateBoletoForm);
       this.pagSeguro.data.boleto.isActive = true;
 
-      this.loadings.isBtnPagar = false;
+      // this.loadings.isBtnPagar = false;
       this.loadings.isBtnContinuar = false;
       this.loadings.disabledBtnCheckout = false;
       this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
       this.loadings.paymentMethod = 0;
       this.pagSeguro.isBtnSaldo = false;
     }
+    this.pagSeguro.nuCnpjCpfNotaFiscal = '';
 
     const date: Date = new Date(Date.now());
     this.loadings.dateMin = (date.getFullYear() + '-' + ('00' + (date.getMonth() + 1)).slice(-2) + '-01');
@@ -159,6 +162,11 @@ export class PagamentoPage implements AfterViewInit {
     });
   }
 
+  async onChangeKey(event: any) {
+    let regexp = new RegExp('[0-9,./]');
+    if (!regexp.test(event.key)) {}
+  }
+
   onChangeValueAfter(vlTotal: any) {
     console.log('PagamentoPage.onChangeValueAfter: ' + this.pagSeguro.isActive + ' vlTotal:' + vlTotal);
 
@@ -200,6 +208,7 @@ export class PagamentoPage implements AfterViewInit {
     this.pagSeguro.isActive = false;
     this.loadings.isBtnContinuar = false;
     this.carteiraService.pagSeguroVlTotalAux = 0;
+    this.pagSeguro.nuCnpjCpfNotaFiscal = '';
     this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
   }
 
@@ -271,7 +280,7 @@ export class PagamentoPage implements AfterViewInit {
           return;
         }
 
-        this.loadings.isBtnPagar = true;
+        // this.loadings.isBtnPagar = true;
 
         let data: any = {};
         data.creditCard = (JSON.parse(JSON.stringify(pagSeguroAux.data.creditCard)));
@@ -291,7 +300,7 @@ export class PagamentoPage implements AfterViewInit {
             this.pagSeguro.vlSaldoLiquidoBr = UtilsService.getEnToBr(vlSaldoLiquido);
             this.pagSeguroService.pagSeguro = this.pagSeguro.data;
             this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
-            this.loadings.isBtnPagar = false;
+            // this.loadings.isBtnPagar = false;
 
             let dataPedido: any = {};
             dataPedido.cdUsuario = cdUsuario;
@@ -370,7 +379,7 @@ export class PagamentoPage implements AfterViewInit {
     }
 
     setTimeout(() => {
-      this.loadings.isBtnPagar = false;
+      // this.loadings.isBtnPagar = false;
     }, 10000);
   }
 
@@ -379,6 +388,12 @@ export class PagamentoPage implements AfterViewInit {
     console.log('PagamentoPage.gerarPedido');
 
     if (!this.pagSeguro.servico.isCarrinho) {
+
+      data.cdEmpresa = this.pagSeguroService.pagSeguro.cdEmpresa;
+      data.nuCnpjCpfNotaFiscal = this.pagSeguro.nuCnpjCpfNotaFiscal;
+      data.formComprar = this.pagSeguroService.pagSeguro.listProdutosBarcode;
+
+      console.log(data);
 
       if (this.pagSeguro.servico.isLoja) {
         console.log('isLoja');
@@ -389,16 +404,12 @@ export class PagamentoPage implements AfterViewInit {
       } else if (this.pagSeguro.servico.isBarcode) {
         console.log('isBarcode');
 
-        data.cdEmpresa = this.pagSeguroService.pagSeguro.cdEmpresa;
-        data.formComprar = this.pagSeguroService.pagSeguro.listProdutosBarcode;
-
-        console.log(data);
         const url: string = this.carteiraService.urlService.getUrl() + 'barcode/gerar-pedido/cd-usuario/' + data.cdUsuario;
         this.carteiraService.http.post(url, data).subscribe((objResult: any) => {
           console.log(objResult);
           if (objResult.success == true) {
             this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
-            this.navController.navigateRoot('nota-fiscal');
+            this.navController.navigateRoot('campanhas-tabs/meus-pedidos');
           } else {
             this.carteiraService.urlService.presentAlert('Atenção!', objResult.message);
           }
@@ -741,7 +752,6 @@ export class PagamentoPage implements AfterViewInit {
         this.pagSeguro.vlTotalSaldoFundos = this.pagSeguroService.vlSaldoLiquido;
         vlSaldo = this.pagSeguro.vlTotalAux - this.pagSeguroService.vlSaldoLiquido;
       } else {
-
         this.pagSeguro.vlTotalSaldoFundos = 0;
       }
       this.pagSeguro.vlTotal = UtilsService.getEnToBr('' + vlSaldo);
