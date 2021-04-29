@@ -4,17 +4,17 @@ https://ionicframework.com/blog/announcing-ionicons-5/
 
 Metar a partir 2021-03-15
 
-1. Google + Facebook Oauth2.
+1. Apos o usuario 
 
-2. Arrumar venda para vender somente se o usário tiver saldo e caso nao tenha enviar para area de cartao de credito.
+2. Google + Facebook Oauth2.
 
 3. em picos colocar lista de usuários mais próximo a vc
 
 4. Ajuste dos mapas manuais.
 
-5. Relatórios pagamentos das empresas, saque dinheiro.
+* 5. Relatórios pagamentos das empresas, saque dinheiro.
 
-6. Criar relatorio para cobrar mensalmente as empresas, a partir da data que ela foi cadastrada.
+* 6. Criar relatorio para cobrar mensalmente as empresas, a partir da data que ela foi cadastrada.
 
 
 
@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.59.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.64.apk
 
 
 ---------------------------------------------
@@ -477,6 +477,8 @@ SELECT *, SQRT(POW((69.1 * (locations.latitude - -16.2514778)) , 2 ) + POW((53 *
 
 -----------------------------------------
 
+* nao usar o barcode + qrcode juntos no ionic
+
 1. install barcode
 ionic cordova plugin add phonegap-plugin-barcodescanner
 npm install @ionic-native/barcode-scanner@latest
@@ -497,6 +499,9 @@ https://forum.ionicframework.com/t/barcodescanner-facebook4-plugins-not-compatib
 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/src/android/barcodescanner.gradle
 
 cordova platform remove android
+
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/src/android/barcodescanner.gradle
+
 configurations {
     compile.exclude group: 'com.google.zxing'
 }
@@ -529,7 +534,7 @@ uses-feature#android.hardware.camera
 -----------------------------------------
 
 ionic g page paginas/loja/barcode
-ionic g page paginas/loja/qrcode
+ionic g page paginas/carteira/nota-fiscal
 
 
 npm uninstall cordova cordova-browser cordova-android

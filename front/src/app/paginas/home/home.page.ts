@@ -101,10 +101,7 @@ export class HomePage implements OnInit {
   onBarcodeManual() {
 
     this.barcodeService.scanDataManual = this.scanDataManual;
-
-    this.navController.navigateRoot('loja/barcode', {
-      
-    });
+    this.navController.navigateRoot('loja/barcode', {});
   }
 
 }

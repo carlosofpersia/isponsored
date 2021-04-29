@@ -53,6 +53,13 @@ export class BarcodePage implements OnInit {
     if (this.passIdService.isLogin() === false) {
       this.navController.navigateRoot('login');
     } else {
+
+      if (this.pagSeguroService.pagSeguro != null
+        && this.pagSeguroService.pagSeguro.listProdutosBarcode != null) {
+        this.listProdutos = this.pagSeguroService.pagSeguro.listProdutosBarcode;
+        this.objPedidos.vlTotal = this.pagSeguroService.pagSeguro.vlTotal;
+      }
+
       if (this.barcodeService.scanDataManual != null) {
         this.onScanManual(this.barcodeService.scanDataManual);
       } else {
@@ -90,6 +97,12 @@ export class BarcodePage implements OnInit {
     }
   }
 
+  async onRepetePedido(index: number, produto: any) {
+    this.somarPedidoValorTotal(produto);
+    this.listProdutos.push(produto);
+    this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
+  }
+
   async onDelete(index: number, vlProduto: number) {
     const alertResult = await this.lojaService.urlService.presentAlertConfirm(
       'Deseja realmente excluir o produto do seu carrinho de compras?');
@@ -99,6 +112,7 @@ export class BarcodePage implements OnInit {
 
         this.subtrairPedidoValorTotal(vlProduto);
         this.listProdutos.splice(index, 1);
+        this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
         this.lojaService.urlService.presentAlert(
           'Atenção', 'Produto retirado da lista de compras');
       }
@@ -129,7 +143,12 @@ export class BarcodePage implements OnInit {
       };
   }
 
-  onEfetuarPagamento(vlTotal: number): void {
+  async onEfetuarPagamento(vlTotal: number) {
+
+    if( this.listProdutos == undefined || (this.listProdutos.length <= 0) ) {
+      this.lojaService.urlService.presentAlert('Atenção!', 'Informe pelo menos um produto.');
+      return;
+    }
 
     console.log(vlTotal);
     console.log(this.pagSeguroService.vlSaldoLiquido);
@@ -140,8 +159,6 @@ export class BarcodePage implements OnInit {
     this.pagSeguroService.pagSeguro.isActive = true;
 
     this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
-    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
-
     this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
 
     this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
@@ -157,11 +174,13 @@ export class BarcodePage implements OnInit {
       this.objPedidos.vlTotal = this.objPedidos.vlTotal + data.vlProduto;
     }
     this.objPedidos.vlTotalBr = UtilsService.getEnToBr(parseFloat(this.objPedidos.vlTotal));
+    this.pagSeguroService.pagSeguro.vlTotal = this.objPedidos.vlTotal;
   }
 
   private subtrairPedidoValorTotal(vlProduto: number): void {
     this.objPedidos.vlTotal = this.objPedidos.vlTotal - vlProduto;
     this.objPedidos.vlTotalBr = UtilsService.getEnToBr(parseFloat(this.objPedidos.vlTotal));
+    this.pagSeguroService.pagSeguro.vlTotal = this.objPedidos.vlTotal;
   }
 
   private servicoObterCodigoBarras(data: any): void {
@@ -178,7 +197,7 @@ export class BarcodePage implements OnInit {
 
         this.somarPedidoValorTotal(objResult.data);
         this.listProdutos.push(objResult.data);
-
+        this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
         // this.lojaService.urlService.presentAlert(objResult.data.status, objResult.message);
         // return this.navController.navigateRoot('carteira-saldo');
       } else {

@@ -1,19 +1,20 @@
 
-/*
+.welcome-card {
+    background-color: #071516;
+}
 
 ion-content {
-    --background: url('/assets/templates/material-graphite.jpg') center !important; 
+    /*--background: url('/assets/templates/material-graphite.jpg') center !important; */
     --ion-background-color: transparent !important;
     --ion-background-size: cover;  
 }
 
 
-ion-content, ion-header, ion-footer {
-    --ion-background-size: cover; 
-    --ion-background-color: #656565;
-}
 
 ion-input {
+
+    --ion-background-color: transparent !important;
+
     border-radius:7px;
     border:0px;
     background: rgba(255,255,255,.2);
@@ -23,7 +24,15 @@ ion-input {
     color:#eee;
     font-size:18px;
     height: 54px;
+    padding-left: 1em;
+    padding-right: 1em;
 }
+
+/*
+
+
+
+
 */
 
 .is-invalid {

@@ -56,7 +56,7 @@
 
     <ion-radio-group>
 
-      <ion-card *ngFor="let produto of listProdutos"
+      <ion-card *ngFor="let produto of listProdutos; let indexProduto = index;"
         style="border-bottom: 1px solid #c75117; border-right: 1px solid #c75117; margin-top: 1em;margin-bottom: 1em;">
         <ion-card-header
           style="width: 100%; padding-bottom: 0px;margin-bottom: 0px;padding-left: 0px;margin-left: 0px;padding-right: 0px;margin-right: 0px;padding-top: 0px;margin-top: 0px;">
@@ -113,7 +113,7 @@
                 <ion-slides [options]="slideOpts" (ionSlidesDidLoad)="slidesDidLoad(sliderImage)" #sliderImage
                   pager="true">
 
-                  <ion-slide *ngFor="let imagemProduto of produto.arrImagem; let i = index;">
+                  <ion-slide *ngFor="let imagemProduto of produto.arrImagem; let indexImg = index;">
 
                     <ion-grid>
                       <ion-row>
@@ -134,10 +134,18 @@
 
                 <ion-item *ngIf="produto.cdPedidoFormaCompra === 1 || produto.cdPedidoFormaCompra === 3">
                   <ion-label color="medium">Comprar </ion-label>
-                  <ion-checkbox [checked]="produto.isChecked" (ionChange)="onChangeComprar($event, produto, i)">
+                  <ion-checkbox [checked]="produto.isChecked"
+                    (ionChange)="onChangeComprar($event, produto, indexProduto)">
                   </ion-checkbox>
                 </ion-item>
 
+                <ion-item *ngIf="produto.cdPedidoFormaCompra === 4">
+                  <ion-label color="medium">FX Conveniência</ion-label>
+                  <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end"
+                    (click)="onCompraBarcode($event, produto, indexProduto)" fill="outline">
+                    <ion-icon name="barcode-outline"></ion-icon>
+                  </ion-button>
+                </ion-item>
 
                 <ion-item>
                   <ion-text color="medium" *ngIf="produto.txResumo">

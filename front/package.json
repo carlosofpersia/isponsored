@@ -1,6 +1,6 @@
 {
   "name": "io.ionic.sponsorme",
-  "version": "2.0.60",
+  "version": "2.0.64",
   "author": "Carlos Eduardo dos Santos",
   "homepage": "https://luzicity.com.br",
   "scripts": {
@@ -164,8 +164,8 @@
       "phonegap-plugin-barcodescanner": {}
     },
     "platforms": [
-      "android",
-      "browser"
+      "browser",
+      "android"
     ]
   }
 }

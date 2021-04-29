@@ -4,14 +4,15 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>Carrinho compras</ion-title>
-    <ion-badge color="tertiary" style="margin-right: 1em;" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquidoBr}}</ion-badge>
+    <ion-badge color="tertiary" style="margin-right: 1em;" slot="end">Saldo: R$ {{pagSeguro.vlSaldoLiquidoBr}}
+    </ion-badge>
   </ion-toolbar>
 
   <ion-item>
     <ion-label position="fixed">Digite Cod Barras:</ion-label>
     <ion-input id="scanDataManual" [(ngModel)]="scanDataManual" placeholder="||| ||| ||| ||"></ion-input>
-    <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" 
-    slot="end" (click)="onScanManual(scanDataManual)" fill="outline">
+    <ion-button style="margin: 0px;padding: 0px; cursor: pointer;" slot="end" (click)="onScanManual(scanDataManual)"
+      fill="outline">
       <ion-icon name="barcode"></ion-icon>
     </ion-button>
   </ion-item>
@@ -22,14 +23,16 @@
 <ion-content fullscreen>
   <ion-list style="margin-bottom: 5em;">
 
-    <ion-list-header color="medium">      
-        <ion-icon slot="start" color="light" name="barcode-outline"></ion-icon>
+    <ion-list-header color="medium">
+      <ion-icon slot="start" color="light" name="barcode-outline"></ion-icon>
     </ion-list-header>
 
-    <ion-card *ngFor="let data of listProdutos; let indexData = index;" 
-        style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
+    <ion-card *ngFor="let data of listProdutos; let indexData = index;"
+      style="margin-top:2em; border-bottom: 2px solid #989AA2;border-right: 1px solid #989AA2;">
       <ion-card-header style="padding-bottom:2px;padding-top:10px;" color="light">
-        <ion-label><ion-icon name="barcode-outline"></ion-icon> {{data.noProduto}}</ion-label>
+        <ion-label>
+          <ion-icon name="barcode-outline"></ion-icon> {{data.noProduto}}
+        </ion-label>
       </ion-card-header>
       <ion-card-content class="ion-no-margin ion-no-padding">
         <ion-item>
@@ -47,12 +50,20 @@
               <h4>Promoção!</h4>
               <h4><sub>R$ {{data.vlProdutoBr}}</sub></h4>
             </ion-text>
-            <ion-text><h1><i>R$ {{data.vlPromocionalBr}}</i></h1></ion-text>
+            <ion-text>
+              <h1><i>R$ {{data.vlPromocionalBr}}</i></h1>
+            </ion-text>
           </ion-badge>
 
         </ion-item>
         <ion-item>
-          <ion-button (click)="onDelete(indexData, (data.vlPromocional > 0 ? data.vlPromocional: data.vlProduto))" 
+
+          <ion-button style="margin: 0px;padding: 0px; cursor: pointer;margin-right: 1em;" slot="end"
+            (click)="onRepetePedido(indexData, data);" fill="outline">
+            <ion-icon name="add-circle-outline"></ion-icon>
+          </ion-button>
+
+          <ion-button (click)="onDelete(indexData, (data.vlPromocional > 0 ? data.vlPromocional: data.vlProduto))"
             expand="block" color="danger" slot="end">
             <ion-icon name="trash"></ion-icon>
           </ion-button>
@@ -103,7 +114,8 @@
   </ion-item>
 
   <ion-toolbar style="padding-bottom: 1em;">
-    <ion-button expand="block" (click)="onEfetuarPagamento(objPedidos.vlTotal)" color="primary" size="large" class="ion-no-margin" style="margin: 1em; border: 1px solid #0086d9;">
+    <ion-button expand="block" (click)="onEfetuarPagamento(objPedidos.vlTotal)" color="primary" size="large"
+      class="ion-no-margin" style="margin: 1em; border: 1px solid #0086d9;">
       <ion-icon slot="icon-only" name="cash"></ion-icon>&nbsp;Efetuar pagamento&nbsp;
       <ion-spinner name="dots"></ion-spinner>
     </ion-button>

@@ -19,6 +19,7 @@ import { Route } from '@angular/compiler/src/core';
 import { resolve } from 'path';
 import { rejects } from 'assert';
 import { promises } from 'dns';
+import { BarcodeService } from 'src/app/provider/barcode.service';
 
 @Component({
   selector: 'app-loja-comprar',
@@ -57,6 +58,7 @@ export class ComprarPage implements OnInit {
     private navController: NavController,
     private passIdService: PassIdService,
     private pagSeguroService: PagSeguroService,
+    private barcodeService: BarcodeService,
     private route: ActivatedRoute,
     public modalCtrl: ModalController) {
 
@@ -320,6 +322,16 @@ export class ComprarPage implements OnInit {
   }
 
   async onEfetuarPagamento() {
+
+    if (this.params == undefined
+      || this.params.pedido == undefined
+      || this.params.pedido.formComprar == undefined
+      || this.params.pedido.formComprar <= 0) {
+
+      this.lojaService.urlService.presentAlert('Atenção!', 'Informe pelo menos um produto.');
+      return;
+    }
+
     console.log('onEfetuarPagamento');
     if (this.params.empresa.cdEmpresa == null) {
       return this.lojaService.urlService.presentAlert('Atenção!', 'Selecione uma empresa.');
@@ -327,27 +339,32 @@ export class ComprarPage implements OnInit {
     this.onSave();
 
 
-/*
-    onEfetuarPagamento(vlTotal: number): void {
+    /*
+        
+  async onEfetuarPagamento(vlTotal: number) {
 
-      console.log(vlTotal);
-      console.log(this.pagSeguroService.vlSaldoLiquido);
-  
-      this.pagSeguroService.pagSeguro.servico.isBarcode = true;
-      this.pagSeguroService.pagSeguro.servico.isCarteira = false;
-  
-      this.pagSeguroService.pagSeguro.isActive = true;
-  
-      this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
-      this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
-  
-      this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
-  
-      this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
-  
-      this.navController.navigateForward('carteira/barcode');
+    if( this.listProdutos == undefined || (this.listProdutos.length <= 0) ) {
+      this.lojaService.urlService.presentAlert('Atenção!', 'Informe pelo menos um produto.');
+      return;
     }
-*/
+
+    console.log(vlTotal);
+    console.log(this.pagSeguroService.vlSaldoLiquido);
+
+    this.pagSeguroService.pagSeguro.servico.isBarcode = true;
+    this.pagSeguroService.pagSeguro.servico.isCarteira = false;
+
+    this.pagSeguroService.pagSeguro.isActive = true;
+
+    this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
+    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+
+    this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
+
+    this.navController.navigateForward('carteira/barcode');
+  }
+
+    */
 
 
   }
@@ -423,13 +440,38 @@ export class ComprarPage implements OnInit {
       this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto + vlProd);
       this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete + vlFrete);
       produto.isChecked = true;
-      if(this.params.pedido.formComprar[index] != undefined ) {
+      if (this.params.pedido.formComprar[index] != undefined) {
         this.params.pedido.formComprar[index] = produto;
       } else {
         this.params.pedido.formComprar.push(produto);
       }
     }
     // this.listProdutos[index].isChecked = produto.isChecked;
+  }
+
+  async onCompraBarcode(ev: any, produto: any, index: number) {
+
+    if (this.pagSeguroService.pagSeguro.cdEmpresa != undefined
+      && this.pagSeguroService.pagSeguro.cdEmpresa > 0
+      && produto.cdEmpresa != this.pagSeguroService.pagSeguro.cdEmpresa) {
+      this.lojaService.urlService.presentAlert('Atencao!', 'Nâo se pode comprar entre empresas diferentes.');
+      return;
+    }
+
+    const alertResult = await this.lojaService.urlService.presentAlertConfirm(
+      'Ao comprar este produto, o Sr(a) será redirecionado ao carrinho de compras.');
+    alertResult.present();
+    alertResult.onDidDismiss().then((data: any) => {
+      if (data.data === true) {
+
+        console.log(produto);
+        this.barcodeService.scanDataManual = produto.nuCodigoBarras;
+        this.navController.navigateRoot('loja/barcode', {});
+      }
+    });
+
+
+
   }
 
   private loadInit() {
