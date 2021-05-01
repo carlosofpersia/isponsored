@@ -9,6 +9,11 @@ use \Essencials\Model\Pedidos;
 use \Essencials\Model\Picos;
 use \Essencials\Model\Empresa;
 
+use \Essencials\Model\PagseguroOrderStatus;
+use \Essencials\Model\PagseguroOrder;
+
+
+
 class ApiPedidos {
 
     public static function objPedidos($rsPedido) {
@@ -199,11 +204,20 @@ $app->get('/api-pedidos/meus-pedidos/cd-usuario/{cdUsuario}', function($req, $re
             }
         }
 
+        $pagseguroOrderStatus = new PagseguroOrderStatus($objPedido->getSqlTransaction());
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
+        $dataSaldos = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido']
+        ];
+
         $objPedido->getCommit();
         echo json_encode([
             'success' => true,
             'qtde' => count($data),
             'data' => $data,
+            'saldos' => $dataSaldos,
             'environment' => Config::getEnvironment(),
             'message' => 'OK'
         ]);

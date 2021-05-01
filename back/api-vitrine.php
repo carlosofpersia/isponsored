@@ -16,6 +16,8 @@ use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
 use \Essencials\Model\Imagem;
 use \Essencials\Model\Picos;
+use \Essencials\Model\PagseguroOrderStatus;
+use \Essencials\Model\PagseguroOrder;
 
 use Essencials\Facade\ApiVitrine;
 use Essencials\Facade\ApiPedidos;
@@ -31,7 +33,7 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
         , function($req, $res, $args) use ($app) {
     $objProduto = new Produtos();
     try {
-
+        
         
         $cdUsuario = 0;
         if (isset($args['cdUsuario'])) {
@@ -54,9 +56,13 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
         } else {
             throw new Exception("Número página obrigatório!");
         }
-
+        
         //empresas
         $empresas = Empresa::comboAllGeoLocalizacao($txLatitude, $txLongitude);
+        if( count($empresas) === 0 ) {
+            throw new Exception("Nenhuma empresa encontrada.");
+        }
+
         $arrEmpresas = array_map(function($arr) {
             return [
                 'cdEmpresa' => (int) $arr["cd_empresa"],
@@ -90,15 +96,15 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
             $hasPedido['hasPedido'] = ($qtd > 0) ? true : false;
             $hasPedido['qtde'] = $qtd;
         }
-
-        $cdEmpresa = $arrEmpresas[0]['cdEmpresa'];
         
+        $cdEmpresa = $arrEmpresas[0]['cdEmpresa'];
+
         //produtos
         $produtos = Produtos::listByEmpresa($cdEmpresa, $cdUsuario);
         $arrProdutos = array_map(function($arr) use ($numPagina) {
             return ApiVitrine::arrProdutos($arr);
         }, $produtos);
-        
+
         foreach( $arrProdutos as $keyProduto=>$value ) {
             $cdProduto = $value['cdProduto'];
             $imagens = $objProduto->listByImagens($cdProduto);
@@ -107,7 +113,7 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
             }, $imagens);
             $arrProdutos[$keyProduto]['arrImagem'] = $arrImagens[$cdProduto];
         }
-
+        
         foreach( $arrProdutos as $key=>$value ) {
             $cdProduto = $value['cdProduto'];
             $categorias = Produtos::listByProdutoCategoria($cdProduto);
@@ -124,17 +130,35 @@ $app->get('/vitrine/combo-empresas/cd-usuario/{cdUsuario}/tx-latitude/{txLatitud
                 'noCategoria' => $arr["no_categoria"]
             ];
         }, $categorias);
+        
+        $pagseguroOrderStatus = new PagseguroOrderStatus();
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
+        $dataSaldos = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido']
+        ];
 
-        //out
         echo json_encode([
-              'empresaInicial' => $arrEmpresas[0]
-            , 'empresas' => $arrEmpresas
-            , 'imagensEmpresa' => $arrImagensEmpresa
-            , 'pedido' => $hasPedido
-            , 'produtos' => $arrProdutos
+            'success' => true,
+            'data' => [
+                'empresaInicial' => $arrEmpresas[0]
+              , 'empresas' => $arrEmpresas
+              , 'imagensEmpresa' => $arrImagensEmpresa
+              , 'pedido' => $hasPedido
+              , 'produtos' => $arrProdutos
+            ],
+            'saldos' => $dataSaldos,
+            'environment' => Config::getEnvironment(),
+            'message' => 'Pedido gerado e finalizado com sucesso.'
         ]);
-    } catch (Exception $ex) {
-        echo json_encode("Exception: " . $ex->getMessage());
+    } catch (\Exception $ex) {
+        echo json_encode([
+            'message' => $ex,
+            'success' => false,
+            'environment' => Config::getEnvironment(),
+            'message' => $ex->getMessage()
+        ]);
     }
 });
 
@@ -250,7 +274,7 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
         $allPostPutVars = $req->getParsedBody();
         $objData = (object) $allPostPutVars;
         $data = [];
-        
+
         $pedido = new stdClass();
         $pedido->cdPedidoFormaCompra = Pedidos::PEDIDO_FORMA_COMPRA_LOJA;
         $pedido->cdUsuarioSolicitante = $cdUser;
@@ -289,8 +313,14 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
                 $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_PICO_' . ApiVitrine::TIPO_PRODUTO_PICO, $pedido->cdPedidoFormaCompra);
                 $objPedido->updatePedidoRecebido($dataRecebido);
                 
+        /*
+         * @todo carloss, parei aqui!
+         * Adicionar andamento 100% do frete
+         * pedido_frete + andamento_frete.
+         */
+
             } else if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_EMPRESA) {
-                
+
                 $data = [];
                 $data['cdUsuario'] = $cdUser;
                 $data['cdPedido'] = $cdPedido;
@@ -305,9 +335,14 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
 
                 $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_EMPRESA_' . ApiVitrine::TIPO_PRODUTO_EMPRESA, $pedido->cdPedidoFormaCompra);
                 $objPedido->updatePedidoRecebido($dataRecebido);
-            } else {
                 
-            }            
+        /*
+         * @todo carloss, parei aqui!
+         * Adicionar andamento 100% do frete
+         * pedido_frete + andamento_frete.
+         */
+                
+            } else {}
         }
 
         $arrPedidoCarteiraFinanceira = new stdClass();
@@ -317,10 +352,19 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
         $cdPedidoCarteiraFinanceira = $objPedido->savePedidoCarteiraFinanceira($arrPedidoCarteiraFinanceira);
         $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;
 
+        $pagseguroOrderStatus = new PagseguroOrderStatus($objPedido->getSqlTransaction());
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUser);
+        $result = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido'],
+            'status' => PagseguroOrder::SUCCESS
+        ];
+
         $objPedido->getCommit();
         echo json_encode([
             'success' => true,
-            'data' => [$objData, $data],
+            'data' => $result,
             'environment' => Config::getEnvironment(),
             'message' => 'Pedido gerado com sucesso.'
         ]);

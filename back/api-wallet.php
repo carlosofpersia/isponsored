@@ -136,18 +136,23 @@ $app->post('/wallet/pag-seguro/checkout/credit-card',
         $payment->setCreditCard($creditCard);
         
         //Finaliza.
-        $result = Transporter::setTransactions($payment, $cdUsuario);
+        $idOrderStatus = Transporter::setTransactions($payment, $cdUsuario);
 
         $pagseguroOrderStatus = new PagseguroOrderStatus();
         $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
-        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
-        $result['vlSaldoLiquido'] = $vlSaldoLiquido;
-        
+        $result = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido'],
+            'status' => PagseguroOrder::SUCCESS,
+            'idOrderStatus' => $idOrderStatus
+        ];
+
         echo json_encode([
-            'success'=>true,
-            'data'=>$result,
+            'success' => true,
+            'data' => $result,
             'environment' => Config::getEnvironment(),
-            'message'=>'Carteira atualizada com sucesso!'
+            'message' => 'Carteira atualizada com sucesso!'
         ]);
 
     } catch (\Exception $ex) {
@@ -272,16 +277,21 @@ $app->post('/wallet/pag-seguro/checkout/boleto',
         $payment->setBoleto();
 
         //Finaliza.
-        $result = Transporter::setTransactions($payment, $cdUsuarioLogado, $vlTotal);
+        $idOrderStatus = Transporter::setTransactions($payment, $cdUsuarioLogado, $vlTotal);
 
         $pagseguroOrderStatus = new PagseguroOrderStatus();
         $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
-        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
-        $result['vlSaldoLiquido'] = $vlSaldoLiquido;
+        $result = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido'],
+            'status' => PagseguroOrder::SUCCESS,
+            'idOrderStatus' => $idOrderStatus
+        ];
         
         echo json_encode([
-            'success'=>true,
-            'data'=>$result,
+            'success' => true,
+            'data' => $result,
             'environment' => Config::getEnvironment(),
             'message'=>'Carteira atualizada com sucesso!'
         ]);
@@ -341,11 +351,6 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
         $cdUsuario = (int) $params['cdUsuario'];
         $pagseguroOrderStatus = new PagseguroOrderStatus();
         $listStatus = $pagseguroOrderStatus->getListStatusByUsuario($cdUsuario);
-        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
-        $vlCreditoPago = $valorTotalByUsuario['vl_credito_pago'];
-        $vlGastoCarteira = $valorTotalByUsuario['vl_gasto_carteira'];
-        $vlSaldoLiquido = $valorTotalByUsuario['vl_saldo_liquido'];
-
         $arrListStatus = array_map(function($arr) use ($cdUsuario) {
             return [
                 'idPagseguroOrder' => (int) $arr["id_pagseguro_order"],
@@ -362,16 +367,16 @@ $app->get('/wallet/pag-seguro/transaction/list/usuario/{cdUsuario}',
             return $arr;
         }, $listStatus);
 
-        $result = [
-            'vlCreditoPago'  => $vlCreditoPago,
-            'vlGastoCarteira'  => $vlGastoCarteira,
-            'vlSaldoLiquido'  => $vlSaldoLiquido,
-            'listStatus' =>$arrListStatus,
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
+        $dataSaldos = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido']
         ];
-
         echo json_encode([
             'success'=>true,
-            'data' => $result,
+            'data' => ['listStatus' => $arrListStatus],
+            'saldos' => $dataSaldos,
             'environment' => Config::getEnvironment(),
             'message'=>'Status da carteira atualizado com sucesso!'
         ]);

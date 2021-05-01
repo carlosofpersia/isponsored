@@ -105,8 +105,7 @@ class Transporter {
 
             $pagSeguroOrder->getCommit();
 
-            return ['status' => PagseguroOrder::SUCCESS
-                  , 'idOrderStatus' => $idOrderStatus];
+            return $idOrderStatus;
 
         } catch (\Exception $ex) {
             $pagSeguroOrder->getRollback();

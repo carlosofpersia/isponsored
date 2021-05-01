@@ -139,59 +139,68 @@ export class ComprarPage implements OnInit {
       this.lojaService.http.get(url, {})
         .subscribe(
           (listDados: any) => {
+            console.log(listDados);
+            if (listDados.success == true) {
 
-            this.listCategorias = [
-              {
-                cdCategoria: 0,
-                noCategoria: 'Nenhuma categoria'
-              }
-            ];
+              const vlSaldoLiquido: number = listDados.saldos.vlSaldoLiquido;
+              this.pagSeguroService.vlSaldoLiquido = vlSaldoLiquido;
+              this.params.carteira.vlSaldo = UtilsService.getEnToBr(vlSaldoLiquido);
 
-            (listDados.empresas).forEach((element: any) => {
-              let index = (listDados.imagensEmpresa[element.cdEmpresa]).findIndex((elementIndex: any) => {
-                return elementIndex.isMain === true;
+              this.listCategorias = [
+                {
+                  cdCategoria: 0,
+                  noCategoria: 'Nenhuma categoria'
+                }
+              ];
+
+              (listDados.data.empresas).forEach((element: any) => {
+                let index = (listDados.data.imagensEmpresa[element.cdEmpresa]).findIndex((elementIndex: any) => {
+                  return elementIndex.isMain === true;
+                });
+                element.imagem = listDados.data.imagensEmpresa[element.cdEmpresa][index];
               });
-              element.imagem = listDados.imagensEmpresa[element.cdEmpresa][index];
-            });
 
-            this.listEmpresas = listDados.empresas;
-            resolve(this.listEmpresas);
+              this.listEmpresas = listDados.data.empresas;
+              resolve(this.listEmpresas);
 
-            const listCategorias = {
-              cdCategoria: 0,
-              noCategoria: 'Todas!'
-            };
+              const listCategorias = {
+                cdCategoria: 0,
+                noCategoria: 'Todas!'
+              };
 
-            (listDados.empresaInicial.categorias).push(listCategorias);
-            this.listCategorias = listDados.empresaInicial.categorias;
-            console.log(listDados.empresaInicial);
-            this.params.empresa.cdEmpresa = listDados.empresaInicial.cdEmpresa;
-            this.params.empresa.noEmpresa = listDados.empresaInicial.noEmpresa;
+              (listDados.data.empresaInicial.categorias).push(listCategorias);
+              this.listCategorias = listDados.data.empresaInicial.categorias;
+              console.log(listDados.data.empresaInicial);
+              this.params.empresa.cdEmpresa = listDados.data.empresaInicial.cdEmpresa;
+              this.params.empresa.noEmpresa = listDados.data.empresaInicial.noEmpresa;
 
-            let objEmpresa: any = {};
-            objEmpresa.cdEmpresa = listDados.empresaInicial.cdEmpresa;
+              let objEmpresa: any = {};
+              objEmpresa.cdEmpresa = listDados.data.empresaInicial.cdEmpresa;
 
-            this.params.pedido.hasPedido = listDados.pedido.hasPedido;
-            this.params.pedido.qtde = listDados.pedido.qtde;
+              this.params.pedido.hasPedido = listDados.data.pedido.hasPedido;
+              this.params.pedido.qtde = listDados.data.pedido.qtde;
 
-            this.listProdutos = (listDados.produtos).map((obj: any) => {
+              this.listProdutos = (listDados.data.produtos).map((obj: any) => {
 
-              obj.vlProdutoBr = UtilsService.getEnToBr(parseFloat(obj.vlProduto));
-              obj.vlFreteBr = UtilsService.getEnToBr(parseFloat(obj.vlFrete));
-              obj.vlPromocionalBr = UtilsService.getEnToBr(parseFloat(obj.vlPromocional));
+                obj.vlProdutoBr = UtilsService.getEnToBr(parseFloat(obj.vlProduto));
+                obj.vlFreteBr = UtilsService.getEnToBr(parseFloat(obj.vlFrete));
+                obj.vlPromocionalBr = UtilsService.getEnToBr(parseFloat(obj.vlPromocional));
 
-              const index = this.params.pedido.formComprar.findIndex((ativo: any) => {
-                return ativo.cdProduto === obj.cdProduto;
-              }, obj);
-              if (index > -1) {
-                obj.isChecked = this.params.pedido.formComprar[index].isChecked;
-              } else {
-                obj.isChecked = false;
-              }
-              return obj;
-            }, this.params.pedido.formComprar);
-            this.produtosLength = (listDados.produtos).length;
+                const index = this.params.pedido.formComprar.findIndex((ativo: any) => {
+                  return ativo.cdProduto === obj.cdProduto;
+                }, obj);
+                if (index > -1) {
+                  obj.isChecked = this.params.pedido.formComprar[index].isChecked;
+                } else {
+                  obj.isChecked = false;
+                }
+                return obj;
+              }, this.params.pedido.formComprar);
+              this.produtosLength = (listDados.data.produtos).length;
+            } else {
 
+              urlService.presentAlert('Atenção!', listDados.message);
+            }
           }, (err: any) => {
             const success = err.json();
             urlService.fecharLoding();

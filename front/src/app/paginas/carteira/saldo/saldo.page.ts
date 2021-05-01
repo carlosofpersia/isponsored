@@ -31,22 +31,22 @@ export class SaldoPage implements OnInit {
   };
 
   private optionsPDF: InAppBrowserOptions = {
-    location : 'yes',//Or 'no' 
-    hidden : 'no', //Or  'yes'
-    clearcache : 'yes',
-    clearsessioncache : 'yes',
-    zoom : 'yes',//Android only ,shows browser zoom controls 
-    hardwareback : 'yes',
-    mediaPlaybackRequiresUserAction : 'no',
-    shouldPauseOnSuspend : 'no', //Android only 
-    closebuttoncaption : 'Close', //iOS only
-    disallowoverscroll : 'no', //iOS only 
-    toolbar : 'yes', //iOS only 
-    enableViewportScale : 'no', //iOS only 
-    allowInlineMediaPlayback : 'no',//iOS only 
-    presentationstyle : 'pagesheet',//iOS only 
-    fullscreen : 'yes',//Windows only    
-};
+    location: 'yes',//Or 'no' 
+    hidden: 'no', //Or  'yes'
+    clearcache: 'yes',
+    clearsessioncache: 'yes',
+    zoom: 'yes',//Android only ,shows browser zoom controls 
+    hardwareback: 'yes',
+    mediaPlaybackRequiresUserAction: 'no',
+    shouldPauseOnSuspend: 'no', //Android only 
+    closebuttoncaption: 'Close', //iOS only
+    disallowoverscroll: 'no', //iOS only 
+    toolbar: 'yes', //iOS only 
+    enableViewportScale: 'no', //iOS only 
+    allowInlineMediaPlayback: 'no',//iOS only 
+    presentationstyle: 'pagesheet',//iOS only 
+    fullscreen: 'yes',//Windows only    
+  };
 
   constructor(
     private http: HttpClient,
@@ -63,7 +63,7 @@ export class SaldoPage implements OnInit {
     private theInAppBrowser: InAppBrowser
   ) {
     this.pagSeguro = {
-      vlSaldoLiquido:  UtilsService.getEnToBr('' + this.pagSeguroService.vlSaldoLiquido)
+      vlSaldoLiquido: UtilsService.getEnToBr('' + this.pagSeguroService.vlSaldoLiquido)
     };
   }
 
@@ -86,45 +86,46 @@ export class SaldoPage implements OnInit {
     this.carteiraService.urlService.exibirLoading('Buscando Total do Saldo Liquido...');
 
     const cdUsuarioLogado: number = this.passIdService.getPassId().cdUsuario;
-    // https://luzicity.com.br/app-sponsored/wallet/pag-seguro/transaction/list/usuario/14
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro/transaction/list/usuario/' + cdUsuarioLogado;
 
     console.log(url);
 
     this.carteiraService.http.get(url).subscribe(
-        (listDados: any) => {
-          this.carteiraService.urlService.fecharLoding();
-          this.listVlTotalStatus = listDados.data.listStatus;
-          this.vlTotalStatusLength = listDados.data.listStatus.length;
+      (listDados: any) => {
+        console.log(listDados);
+        this.carteiraService.urlService.fecharLoding();
+        this.listVlTotalStatus = listDados.data.listStatus;
+        this.vlTotalStatusLength = listDados.data.listStatus.length;
 
-          this.pagSeguroService.vlSaldoLiquido = listDados.data.vlSaldoLiquido;
-          this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(this.pagSeguroService.vlSaldoLiquido);
+        const vlSaldoLiquido: number = listDados.saldos.vlSaldoLiquido;
+        this.pagSeguroService.vlSaldoLiquido = vlSaldoLiquido;
+        this.pagSeguro.vlSaldoLiquido = UtilsService.getEnToBr(vlSaldoLiquido);
 
-          if (this.listVlTotalStatus.length > 0) {
-            // return this.carteiraService.urlService.presentAlert('Sucesso!', 'Valor total liquido: ' + this.pagSeguro.vlSaldoLiquido);
-          } else {
-            return this.carteiraService.urlService.presentAlert('Atenção!', 'Não existem ordens de pagamentos.');
-          }
-        });
+        if (this.listVlTotalStatus.length > 0) {
+          // return this.carteiraService.urlService.presentAlert('Sucesso!', 'Valor total liquido: ' + this.pagSeguro.vlSaldoLiquido);
+        } else {
+          return this.carteiraService.urlService.presentAlert('Atenção!', 'Não existem ordens de pagamentos.');
+        }
+      });
   }
 
   onAddFundos() {
     this.navController.navigateRoot('carteira');
   }
 
-  public openWithInAppBrowser(idPagseguroValor: number, despaymentlink : string){
+  public openWithInAppBrowser(idPagseguroValor: number, despaymentlink: string) {
     let target = "_blank";
-    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
+    this.theInAppBrowser.create(despaymentlink, target, this.optionsPDF);
   }
 
-  public openWithSystemBrowser(idPagseguroValor: number, despaymentlink : string){
+  public openWithSystemBrowser(idPagseguroValor: number, despaymentlink: string) {
     let target = "_system";
-    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
+    this.theInAppBrowser.create(despaymentlink, target, this.optionsPDF);
   }
 
-  public openWithCordovaBrowser(idPagseguroValor: number, despaymentlink : string){
+  public openWithCordovaBrowser(idPagseguroValor: number, despaymentlink: string) {
     let target = "_self";
-    this.theInAppBrowser.create(despaymentlink,target,this.optionsPDF);
+    this.theInAppBrowser.create(despaymentlink, target, this.optionsPDF);
   }
 
   onIsButtonPdf(message: string): boolean {

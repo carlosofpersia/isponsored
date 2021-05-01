@@ -120,9 +120,9 @@ $app->post('/api-login/usuario/login', function(Request $request, Response $resp
             $pagSeguroOrderStatus = new PagseguroOrderStatus();
             $valorTotalByUsuario = $pagSeguroOrderStatus->getValorTotalByUsuario($cdUsuario);
             $result['vlSaldo'] = [
-                'vlCreditoPago' => $valorTotalByUsuario['vl_credito_pago'],
-                'vlGastoCarteira' => $valorTotalByUsuario['vl_gasto_carteira'],
-                'vlSaldoLiquido' => $valorTotalByUsuario['vl_saldo_liquido']
+                'vlCreditoPago' => (float) $valorTotalByUsuario['vl_credito_pago'],
+                'vlGastoCarteira' => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+                'vlSaldoLiquido' => (float) $valorTotalByUsuario['vl_saldo_liquido']
             ];
             $succes = true;
             $message = 'Usuario OK!';            

@@ -38,7 +38,7 @@ require_once 'config.php';
 
 
 if($conexao){
-    $Sql = " insert into produto (nome_prod, quatidade_prod, foto_prod, descricao_prod, valor_prod, status_prod, empresa_cdEmpresa, usuario_idusuario) values('".$nome."','".$qtd."','img_produtos/esgotado.jpg','".$descricao."','".$valor."', 'Ativo', '1', '".$idusuario."')";
+    $Sql = " insert into produto (nome_prod, quatidade_prod, foto_prod, descricao_prod, valor_prod, status_prod, empresa_cdEmpresa, usuario_idusuario) values('".$nome."','".$qtd."','templates/esgotado.jpg','".$descricao."','".$valor."', 'Ativo', '1', '".$idusuario."')";
 
    printf($Sql);
     $query = $conexao->prepare($Sql);

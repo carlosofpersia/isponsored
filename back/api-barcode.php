@@ -9,8 +9,9 @@ use \Slim\Http\Response as Response;
 
 use \Essencials\Model\Produtos;
 use \Essencials\Model\Pedidos;
-
+use \Essencials\Model\PagseguroOrderStatus;
 use \Essencials\Model\PagseguroOrder;
+
 use \Essencials\Facade\ApiVitrine;
 use \Essencials\Facade\ApiPedidos;
 
@@ -108,14 +109,33 @@ $app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
         $data['pedidoCarteiraFinanceira'] = $cdPedidoCarteiraFinanceira;        
 
         $apiPedidos = new ApiPedidos();
-        $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUsuario, 'TIPO_PRODUTO_BARCODE_' . ApiVitrine::TIPO_PRODUTO_BARCODE, Pedidos::PEDIDO_FORMA_COMPRA_BARCODE);
+        $dataRecebido = $apiPedidos->receberPedido(
+                $cdPedido
+                , $cdUsuario
+                , 'TIPO_PRODUTO_BARCODE_' . ApiVitrine::TIPO_PRODUTO_BARCODE
+                , Pedidos::PEDIDO_FORMA_COMPRA_BARCODE);
         $objPedido->updatePedidoRecebido($dataRecebido);
+
+        /*
+         * @todo carloss, parei aqui!
+         * Adicionar andamento 100% do frete
+         * pedido_frete + andamento_frete.
+         */
+        
+        $pagseguroOrderStatus = new PagseguroOrderStatus($objPedido->getSqlTransaction());
+        $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
+        $result = [
+            'vlCreditoPago'  => (float) $valorTotalByUsuario['vl_credito_pago'],
+            'vlGastoCarteira'  => (float) $valorTotalByUsuario['vl_gasto_carteira'],
+            'vlSaldoLiquido'  => (float) $valorTotalByUsuario['vl_saldo_liquido'],
+            'status' => PagseguroOrder::SUCCESS
+        ];
 
         $objPedido->getCommit();
 
         echo json_encode([
             'success' => true,
-            'data' => ['status' => PagseguroOrder::SUCCESS, $objData, $data, $pedido],
+            'data' => $result,
             'environment' => Config::getEnvironment(),
             'message' => 'Pedido gerado e finalizado com sucesso.'
         ]);

@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.64.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.65.apk
 
 
 ---------------------------------------------
@@ -500,8 +500,8 @@ https://forum.ionicframework.com/t/barcodescanner-facebook4-plugins-not-compatib
 
 cordova platform remove android
 
+6. caso duplique esses arquivos zxing colocar esse código no barcodescanner.gradle
 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/phonegap-plugin-barcodescanner/src/android/barcodescanner.gradle
-
 configurations {
     compile.exclude group: 'com.google.zxing'
 }

@@ -399,15 +399,17 @@ export class PagamentoPage implements AfterViewInit {
         const url: string = urlService.getUrl() + 'vitrine/gerar-pedido/user/' + data.cdUsuario;
         console.log(url);
 
-        this.carteiraService.http.post(url, data).subscribe((result: any) => {
-          console.log(result);
-          if (result.success) {
-            urlService.presentAlert('Success!', result.message);
+        this.carteiraService.http.post(url, data).subscribe((objResult: any) => {
+          console.log(objResult);
+          this.pagSeguroService.pagSeguro = {};
+          if (objResult.success) {
+            this.pagSeguroService.vlSaldoLiquido = objResult.data.vlSaldoLiquido;
+            this.pagSeguro.vlSaldoLiquidoBr = UtilsService.getEnToBr(objResult.data.vlSaldoLiquido);
+            urlService.presentAlert(objResult.data.status, objResult.message);
             navController.navigateRoot('/campanhas-tabs/meus-pedidos');
           } else {
-            urlService.presentAlert('Atention!', result.message);
+            urlService.presentAlert('Atention!', objResult.message);
           }
-          this.pagSeguroService.pagSeguro = {};
           urlService.fecharLoding();
         }, (objError: any) => {
           urlService.fecharLoding();
@@ -429,13 +431,15 @@ export class PagamentoPage implements AfterViewInit {
         const url: string = this.carteiraService.urlService.getUrl() + 'barcode/gerar-pedido/cd-usuario/' + data.cdUsuario;
         this.carteiraService.http.post(url, data).subscribe((objResult: any) => {
           console.log(objResult);
+          this.pagSeguroService.pagSeguro = {};
           if (objResult.success == true) {
+            this.pagSeguroService.vlSaldoLiquido = objResult.data.vlSaldoLiquido;
+            this.pagSeguro.vlSaldoLiquidoBr = UtilsService.getEnToBr(objResult.data.vlSaldoLiquido);
             this.carteiraService.urlService.presentAlert(objResult.data.status, objResult.message);
             this.navController.navigateRoot('campanhas-tabs/meus-pedidos');
           } else {
             this.carteiraService.urlService.presentAlert('Atenção!', objResult.message);
           }
-          this.pagSeguroService.pagSeguro = {};
           urlService.fecharLoding();
         }, (objError: any) => {
           urlService.fecharLoding();

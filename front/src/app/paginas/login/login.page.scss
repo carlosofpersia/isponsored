@@ -10,6 +10,12 @@ ion-content {
 }
 
 
+ion-label {
+    --ion-background-color: transparent !important;
+
+    padding: 1em;
+    color:#626b6b !important;
+}
 
 ion-input {
 

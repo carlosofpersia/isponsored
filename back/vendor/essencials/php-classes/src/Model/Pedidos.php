@@ -68,8 +68,8 @@ LIMIT 1) as tx_path_usuario
                    , pedidos.is_ativo
                    , pedidos.dt_datetime
                    , (SELECT CAST((nu_percente / 100) as DECIMAL(10,2)) 
-                        FROM u573575673_ispon.pedido_frete pedido 
-                  INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+                        FROM pedido_frete pedido 
+                  INNER JOIN andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
                        WHERE pedido.id_pedido = pedidos.id
                     ORDER BY pedido.dt_datetime DESC 
                        LIMIT 1) AS nu_percente_frete
@@ -120,8 +120,8 @@ LIMIT 1) as tx_path_usuario
                    , pedidos.is_ativo
                    , pedidos.dt_datetime
                    , (SELECT CAST((nu_percente / 100) as DECIMAL(10,2)) 
-                        FROM u573575673_ispon.pedido_frete pedido 
-                  INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+                        FROM pedido_frete pedido 
+                  INNER JOIN andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
                        WHERE pedido.id_pedido = pedidos.id
                     ORDER BY pedido.dt_datetime DESC 
                        LIMIT 1) AS nu_percente_frete
@@ -178,8 +178,8 @@ LIMIT 1) as tx_path_usuario
                    , pedidos.is_ativo
                    , pedidos.dt_datetime
                    , (SELECT CAST((nu_percente / 100) as DECIMAL(10,2)) 
-                        FROM u573575673_ispon.pedido_frete pedido 
-                  INNER JOIN u573575673_ispon.andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
+                        FROM pedido_frete pedido 
+                  INNER JOIN andamento_frete andamento ON andamento.id = pedido.id_andamento_frete
                        WHERE pedido.id_pedido = pedidos.id
                     ORDER BY pedido.dt_datetime DESC 
                        LIMIT 1) AS nu_percente_frete
@@ -425,6 +425,14 @@ LIMIT 1) as tx_path_patrocinador
         $this->_sql->query($query, [':cdPedido' => $cdPedido]);
     }
     
+    public function addPedidoFrete($data) {
+        //pedido_frete
+    }
+
+    public function updatePedidoFrete($data) {
+        //pedido_frete
+    }
+
     public function getBegin() {
         return $this->_sql->transactionBegin();
     }

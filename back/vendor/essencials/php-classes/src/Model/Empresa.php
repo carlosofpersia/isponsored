@@ -126,11 +126,11 @@ class Empresa extends Model {
 			       FROM empresa 
 	            LEFT OUTER JOIN empresa_endereco emp_end 
 				 ON emp_end.id_empresa = empresa.id
-		INNER JOIN endereco ON endereco.id = emp_end.id_endereco
-		              WHERE emp_end.is_main = true
-				AND nu_ordem < 100
+                    LEFT OUTER JOIN endereco 
+                                 ON (endereco.id = emp_end.id_endereco AND emp_end.is_main = true)
+		              WHERE empresa.nu_ordem < 100
 				AND empresa.is_ativo = true
-		              ORDER BY nu_ordem ASC) 
+		              ORDER BY empresa.nu_ordem ASC) 
                               UNION 
                             (SELECT empresa.id as cd_empresa
 				  , empresa.id_usuario
@@ -144,9 +144,9 @@ class Empresa extends Model {
 			       FROM empresa 
 	            LEFT OUTER JOIN empresa_endereco emp_end 
 				 ON emp_end.id_empresa = empresa.id
-                         INNER JOIN endereco ON endereco.id = emp_end.id_endereco
-			      WHERE emp_end.is_main = true
-				AND empresa.is_ativo = true
+                    LEFT OUTER JOIN endereco 
+                                 ON (endereco.id = emp_end.id_endereco AND emp_end.is_main = true)
+			      WHERE empresa.is_ativo = true
 		           ORDER BY distance ASC )) SELECT * FROM my_cte ";
 
         $results = $sql->select($query, [':txLatitude'=>$txLatitude, ':txLongitude'=>$txLongitude]);
