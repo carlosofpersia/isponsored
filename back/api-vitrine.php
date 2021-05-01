@@ -322,7 +322,7 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
             'success' => true,
             'data' => [$objData, $data],
             'environment' => Config::getEnvironment(),
-            'message' => 'Pedido gerado, finalize a compra em meus pedidos.'
+            'message' => 'Pedido gerado com sucesso.'
         ]);
     } catch (\Exception $ex) {
         $objPedido->getRollback();

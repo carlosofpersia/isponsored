@@ -336,78 +336,28 @@ export class ComprarPage implements OnInit {
     if (this.params.empresa.cdEmpresa == null) {
       return this.lojaService.urlService.presentAlert('Atenção!', 'Selecione uma empresa.');
     }
-    this.onSave();
 
+    this.pagSeguroService.cleanAndInit(false);
 
-    /*
-        
-  async onEfetuarPagamento(vlTotal: number) {
-
-    if( this.listProdutos == undefined || (this.listProdutos.length <= 0) ) {
-      this.lojaService.urlService.presentAlert('Atenção!', 'Informe pelo menos um produto.');
-      return;
-    }
-
-    console.log(vlTotal);
+    console.log(this.lojaService.params);
     console.log(this.pagSeguroService.vlSaldoLiquido);
 
-    this.pagSeguroService.pagSeguro.servico.isBarcode = true;
+    this.pagSeguroService.pagSeguro.servico.isBarcode = false;
+    this.pagSeguroService.pagSeguro.servico.isLoja = true;
     this.pagSeguroService.pagSeguro.servico.isCarteira = false;
 
     this.pagSeguroService.pagSeguro.isActive = true;
 
-    this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
-    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+    const vlTotalProduto = parseFloat((UtilsService.getBrToEn(this.lojaService.params.pedido.vlTotalProduto)).toString());
+    const vlTotalFrete = parseFloat((UtilsService.getBrToEn(this.lojaService.params.pedido.vlTotalFrete)).toString());
 
-    this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
+    this.pagSeguroService.pagSeguro.cdEmpresa = this.params.empresa.cdEmpresa;
+    this.pagSeguroService.pagSeguro.vlTotal = vlTotalProduto;
+    this.pagSeguroService.pagSeguro.vlTotalAux = vlTotalProduto;
+    this.pagSeguroService.pagSeguro.vlTotalFrete = vlTotalFrete;
+    this.pagSeguroService.pagSeguro.listProdutos = this.params.pedido.formComprar;
 
-    this.navController.navigateForward('carteira/barcode');
-  }
-
-    */
-
-
-  }
-
-  public onSave() {
-    console.log('onSave');
-
-    this.lojaService.params = this.params;
-
-    const urlService = this.lojaService.urlService;
-    const navController = this.navController;
-
-    let data: any = {};
-    data = this.lojaService.params.pedido;
-
-    data.vlTotalProduto = parseFloat((UtilsService.getBrToEn(data.vlTotalProduto)).toString());
-    data.vlTotalFrete = parseFloat((UtilsService.getBrToEn(data.vlTotalFrete)).toString());
-
-    data.cdEmpresa = this.params.empresa.cdEmpresa;
-    data.cdUsuario = this.passIdService.getPassId().cdUsuario;
-    console.log(data);
-
-    urlService.exibirLoading('Carregando...');
-
-    const url: string = urlService.getUrl() + 'vitrine/gerar-pedido/user/' + data.cdUsuario;
-    console.log(url);
-
-    this.lojaService.http.post(url, data).subscribe((result: any) => {
-      console.log(result);
-      if (result.success) {
-        urlService.presentAlert('Success!', result.message);
-        navController.navigateRoot('/campanhas-tabs/meus-pedidos');
-      } else {
-        urlService.presentAlert('Atention!', result.message);
-      }
-      urlService.fecharLoding();
-    }, (error: any) => {
-      urlService.fecharLoding();
-      urlService.presentAlert('Error!', error.message);
-      console.error(error);
-    }, () => {
-      console.error('fim!');
-    });
+    this.navController.navigateForward('carteira/compras');
   }
 
   private onCoordinatesCurrentPosition() {

@@ -82,24 +82,19 @@ export class PagamentoPage implements AfterViewInit {
     this.pagSeguro.data = this.pagSeguroService.pagSeguro;
     this.registerCreditCardForm = this.formBuilder.group(this.carteiraService.validateCreditCardForm);
 
+    this.pagSeguro.servico.isCarteira = this.pagSeguroService.pagSeguro.servico.isCarteira;
     console.log('this.router.url: ' + this.router.url);
-    console.log(this.router.url === '/carteira/barcode');
-    if (this.router.url === '/carteira/barcode') {
+    console.log(this.router.url === '/carteira/compras');
+    if (this.router.url === '/carteira/compras') {
       console.log('Veio do barcode!');
+      this.pagSeguro.servico.isCarteira = false;
       this.pagSeguro.isActive = true;
-      this.pagSeguro.servico.isBarcode = this.pagSeguroService.pagSeguro.servico.isBarcode;
-      this.pagSeguro.servico.isCarteira = !this.pagSeguro.servico.isBarcode;
-      this.pagSeguroService.pagSeguro.servico.isBarcode = false;
-      this.pagSeguroService.pagSeguro.servico.isCarteira = true;
       this.pagSeguro.vlTotal = UtilsService.getEnToBr(this.pagSeguroService.pagSeguro.vlTotal);
       this.pagSeguro.vlTotalAux = this.pagSeguroService.pagSeguro.vlTotal;
       this.pagSeguro.isBtnSaldo = true;
       this.pagSeguro.data.creditCard.isActive = true;
     } else {
-
-      this.pagSeguro.servico.isBarcode = false;
-      this.pagSeguro.servico.isCarteira = !this.pagSeguro.servico.isBarcode;
-
+      this.pagSeguro.servico.isCarteira = true;
       this.pagSeguro.isActive = false;
       this.cleanAndInit(false);
 
@@ -164,7 +159,7 @@ export class PagamentoPage implements AfterViewInit {
 
   async onChangeKey(event: any) {
     let regexp = new RegExp('[0-9,./]');
-    if (!regexp.test(event.key)) {}
+    if (!regexp.test(event.key)) { }
   }
 
   onChangeValueAfter(vlTotal: any) {
@@ -305,6 +300,7 @@ export class PagamentoPage implements AfterViewInit {
             let dataPedido: any = {};
             dataPedido.cdUsuario = cdUsuario;
             dataPedido.vlTotalProduto = pagSeguroAux.vlTotalAux;
+            dataPedido.vlTotalFrete = pagSeguroAux.vlTotalFrete;
             this.gerarPedido(dataPedido);
 
           } else {
@@ -317,14 +313,11 @@ export class PagamentoPage implements AfterViewInit {
       } else {
 
         let dataPedido: any = {};
-        dataPedido.vlTotalProduto = this.pagSeguro.vlTotalAux;
         dataPedido.cdUsuario = cdUsuario;
+        dataPedido.vlTotalProduto = this.pagSeguro.vlTotalAux;
+        dataPedido.vlTotalFrete = this.pagSeguro.vlTotalFrete;
         this.gerarPedido(dataPedido);
       }
-
-
-
-
 
     } else if (this.pagSeguro.data.boleto.isActive === true) {
       console.log('boleto.isActive');
@@ -387,23 +380,52 @@ export class PagamentoPage implements AfterViewInit {
   private gerarPedido(data: any): void {
     console.log('PagamentoPage.gerarPedido');
 
-    if (!this.pagSeguro.servico.isCarrinho) {
+    if (!this.pagSeguro.servico.isCarteira) {
 
       data.cdEmpresa = this.pagSeguroService.pagSeguro.cdEmpresa;
       data.nuCnpjCpfNotaFiscal = this.pagSeguro.nuCnpjCpfNotaFiscal;
-      data.formComprar = this.pagSeguroService.pagSeguro.listProdutosBarcode;
 
+      const urlService = this.carteiraService.urlService;
+      const navController = this.navController;
       console.log(data);
 
-      if (this.pagSeguro.servico.isLoja) {
+      urlService.exibirLoading('Carregando...');
+
+      if (this.pagSeguroService.pagSeguro.servico.isLoja) {
+
         console.log('isLoja');
-        // https://luzicity.com.br/app-sponsored/vitrine/gerar-pedido/user/14
 
-        this.carteiraService.urlService.presentAlert('Alerta!', 'Em construcao!');
+        data.formComprar = this.pagSeguroService.pagSeguro.listProdutos;
+        const url: string = urlService.getUrl() + 'vitrine/gerar-pedido/user/' + data.cdUsuario;
+        console.log(url);
 
-      } else if (this.pagSeguro.servico.isBarcode) {
+        this.carteiraService.http.post(url, data).subscribe((result: any) => {
+          console.log(result);
+          if (result.success) {
+            urlService.presentAlert('Success!', result.message);
+            navController.navigateRoot('/campanhas-tabs/meus-pedidos');
+          } else {
+            urlService.presentAlert('Atention!', result.message);
+          }
+          this.pagSeguroService.pagSeguro = {};
+          urlService.fecharLoding();
+        }, (objError: any) => {
+          urlService.fecharLoding();
+          urlService.presentAlert('Error!', objError.message);
+          this.navController.navigateBack('vitrine-loja/empresa/' + data.cdEmpresa);
+          console.error(objError);
+        }, () => {
+          console.log('final pagamento.gerarPedido');
+          this.pagSeguroService.pagSeguro.servico = {
+            isCarteira: true
+          }
+        });
+
+      } else if (this.pagSeguroService.pagSeguro.servico.isBarcode) {
+
         console.log('isBarcode');
 
+        data.formComprar = this.pagSeguroService.pagSeguro.listProdutosBarcode;
         const url: string = this.carteiraService.urlService.getUrl() + 'barcode/gerar-pedido/cd-usuario/' + data.cdUsuario;
         this.carteiraService.http.post(url, data).subscribe((objResult: any) => {
           console.log(objResult);
@@ -413,16 +435,23 @@ export class PagamentoPage implements AfterViewInit {
           } else {
             this.carteiraService.urlService.presentAlert('Atenção!', objResult.message);
           }
-        }, (objResult: any) => {
-          this.carteiraService.urlService.presentAlert('Error!', objResult.message);
+          this.pagSeguroService.pagSeguro = {};
+          urlService.fecharLoding();
+        }, (objError: any) => {
+          urlService.fecharLoding();
+          this.carteiraService.urlService.presentAlert('Error!', objError.message);
+          this.navController.navigateBack('loja/barcode');
+          console.error(objError);
         }, () => {
-
+          console.log('final pagamento.gerarPedido');
+          this.pagSeguroService.pagSeguro.servico = {
+            isCarteira: true
+          }
         });
-      } else {
+      } else { }
 
-      }
     } else {
-      this.navController.navigateRoot('vitrine-loja/empresa/all');
+      this.navController.navigateRoot('carteira-saldo');
     }
   }
 

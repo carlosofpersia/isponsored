@@ -16,6 +16,7 @@ export class PagSeguroService {
     isActive: false,
     vlTotal: 0,
     vlTotalAux: 0,
+    vlTotalFrete: 0,
     vlTotalSaldoFundos: 0,
     listProdutos: [],
     listProdutosBarcode: [],

@@ -150,20 +150,24 @@ export class BarcodePage implements OnInit {
       return;
     }
 
+    this.pagSeguroService.cleanAndInit(false);
+
     console.log(vlTotal);
     console.log(this.pagSeguroService.vlSaldoLiquido);
 
     this.pagSeguroService.pagSeguro.servico.isBarcode = true;
+    this.pagSeguroService.pagSeguro.servico.isLoja = false;
     this.pagSeguroService.pagSeguro.servico.isCarteira = false;
 
     this.pagSeguroService.pagSeguro.isActive = true;
 
     this.pagSeguroService.pagSeguro.vlTotal = vlTotal;
     this.pagSeguroService.pagSeguro.vlTotalAux = vlTotal;
+    this.pagSeguroService.pagSeguro.vlTotalFrete = 0;
 
     this.pagSeguroService.pagSeguro.listProdutosBarcode = this.listProdutos;
 
-    this.navController.navigateForward('carteira/barcode');
+    this.navController.navigateForward('carteira/compras');
   }
 
   private somarPedidoValorTotal(data: any): void {
