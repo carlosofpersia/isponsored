@@ -366,6 +366,9 @@ export class AlterarPage implements OnInit {
     console.log(objEmpresa);
     data.cdImagemPhotoCapa = objEmpresa.cdImagemPhotoCapa;
     data.imagens = objEmpresa.arrImagem;
+
+    console.log(data);
+
     const url: string = this.empresaService.urlService.getUrl() + 'companies/update/user/' + data.cdUsuario + '/company/' + data.empresa.cdEmpresa;
     console.log(url);
     this.empresaService.http.put(url, data).subscribe((result: any) => {

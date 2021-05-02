@@ -30,7 +30,7 @@
 
           <ion-item>
             <ion-label position="stacked">Telefone:</ion-label>
-            <ion-input formControlName="txTelefoneCompleto" placeholder="(99) 99999-9999"
+            <ion-input formControlName="txTelefoneCompleto" placeholder="(99)99999-9999"
               [(ngModel)]="objUsuario.txTelefoneCompleto" type="text" clearInput
               [ngClass]="{'is-invalid': submitted && usuarioForm.txTelefoneCompleto.errors}" [brmasker]="{phone: true}">
             </ion-input>
@@ -80,7 +80,7 @@
           <ion-item>
             <ion-label position="floating">E-mail:</ion-label>
             <ion-input formControlName="txEmail" [(ngModel)]="objUsuario.txEmail"
-              [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" disabled type="email" clearInput>
+              [ngClass]="{'is-invalid': submitted && usuarioForm.txEmail.errors}" [readonly]="txEmailReadonly" type="email" clearInput>
             </ion-input>
             <div *ngIf="submitted && usuarioForm.txEmail.errors" class="invalid-feedback">
               <div *ngIf="usuarioForm.txEmail.errors.required">Obrigatorio!</div>

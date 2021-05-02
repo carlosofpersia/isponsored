@@ -234,16 +234,16 @@ $app->post('/companies/new/user/{cdUser}'
         $txTelefoneCompleto = preg_replace("/[^0-9]/", '', $objData->telefones['txTelefoneFull']);
         $arrTelefone['txDdd'] = substr($txTelefoneCompleto, 0, 2);
         $arrTelefone['txTelefone'] = substr($txTelefoneCompleto, 2);
-        $arrTelefone['cdUsuario'] = $cdUser;
+        $arrTelefone['cdUsuario'] = null;
 
         $objTelefone = new Telefones($objEmpresa->getSqlTransaction());
         $cdTelefone = $objTelefone->saveTelefone($arrTelefone);
 
-        $objEmpresa->saveEmpresaTelefone($cdEmpresa, $cdTelefone);
+        $objEmpresa->saveEmpresaTelefone($cdEmpresa, $cdTelefone, $cdUser);
 
         $arrEndereco = [];
-        $arrEndereco['cdUsuario'] = $cdUser;
-        $arrEndereco['nuCep'] = $objData->enderecos['enderecoPostalCode'];
+        $arrEndereco['cdUsuario'] = null;
+        $arrEndereco['nuCep'] = preg_replace('/[^0-9]/', '', $objData->enderecos['enderecoPostalCode']);
         $arrEndereco['txEndereco'] = $objData->enderecos['enderecoStreet'];
         $arrEndereco['txEnderecoResumido'] = $objData->enderecos['enderecoSmallStreet'];
         $arrEndereco['isEnvioCorreios'] = $objData->enderecos['isEnvioCorreios'];
@@ -274,7 +274,7 @@ $app->post('/companies/new/user/{cdUser}'
 
         $objEnderecos = new Enderecos($objEmpresa->getSqlTransaction());
         $cdEndereco = $objEnderecos->saveEndereco($arrEndereco);
-        $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco);
+        $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco, $cdUser);
 
         $objEmpresa->getCommit();
 
@@ -335,10 +335,10 @@ $app->put('/companies/update/user/{cdUser}/company/{cdEmpresa}'
             $txTelefoneCompletoAux = preg_replace("/[^0-9]/", '', $telefone['txDdd'] . '' . $telefone['txTelefone']);
             $arrTelefone['txDdd'] = substr($txTelefoneCompleto, 0, 2);
             $arrTelefone['txTelefone'] = substr($txTelefoneCompleto, 2);
-            $arrTelefone['cdUsuario'] = $cdUser;
+            $arrTelefone['cdUsuario'] = null;
             if ($telefone['isNew'] == true) {
                 $cdTelefone = $objTelefone->saveTelefone($arrTelefone);
-                $objEmpresa->saveEmpresaTelefone($cdEmpresa, $cdTelefone);
+                $objEmpresa->saveEmpresaTelefone($cdEmpresa, $cdTelefone, $cdUser);
             } else {
                 $cdTelefone = $telefone['cdTelefone'];
                 if ($txTelefoneCompleto != $txTelefoneCompletoAux) {
@@ -351,8 +351,8 @@ $app->put('/companies/update/user/{cdUser}/company/{cdEmpresa}'
         $objEnderecos = new Enderecos($objEmpresa->getSqlTransaction());
         foreach ($objData->enderecos as $endereco) {
             $arrEndereco = [];
-            $arrEndereco['cdUsuario'] = $cdUser;
-            $arrEndereco['nuCep'] = $endereco['enderecoPostalCode'];
+            $arrEndereco['cdUsuario'] = null;
+            $arrEndereco['nuCep'] = preg_replace('/[^0-9]/', '', $endereco['enderecoPostalCode']);
             $arrEndereco['txEndereco'] = $endereco['enderecoStreet'];
             $arrEndereco['txEnderecoResumido'] = $endereco['enderecoSmallStreet'];
             $arrEndereco['isEnvioCorreios'] = $endereco['isEnvioCorreios'];
@@ -379,7 +379,7 @@ $app->put('/companies/update/user/{cdUser}/company/{cdEmpresa}'
             }
             if ($endereco['isNew'] == true) {
                 $cdEndereco = $objEnderecos->saveEndereco($arrEndereco);
-                $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco);
+                $objEmpresa->saveEmpresaEndereco($cdEmpresa, $cdEndereco, $cdUser);
             } else {
                 $cdEndereco = $endereco['cdEndereco'];
                 $objEnderecos->updateEndereco($cdEndereco, $arrEndereco);

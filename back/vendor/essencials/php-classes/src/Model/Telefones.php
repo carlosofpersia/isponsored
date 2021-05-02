@@ -72,7 +72,7 @@ class Telefones extends Model {
                         , usu.no_nome
                      FROM telefone 
                INNER JOIN empresa_telefone empTel ON telefone.id = empTel.id_telefone
-               INNER JOIN usuario usu ON usu.id = telefone.id_usuario
+               INNER JOIN usuario usu ON usu.id = empTel.id_usuario
                     WHERE empTel.id_empresa = :cdCompany
                  ORDER BY telefone.id ASC ";
 

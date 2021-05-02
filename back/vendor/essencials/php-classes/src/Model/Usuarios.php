@@ -67,7 +67,7 @@ class Usuarios extends Model
                                       log.is_main as is_login_main
                                  FROM acesso_emails log 
                            INNER JOIN usuario usu ON log.id_usuario = usu.id 
-                           INNER JOIN telefone tel ON usu.id = tel.id_usuario
+                      LEFT OUTER JOIN telefone tel ON usu.id = tel.id_usuario
                                 WHERE log.tx_login    = :email 
                                   AND log.tx_password = :password 
                                 LIMIT 1";
@@ -216,12 +216,14 @@ class Usuarios extends Model
                                                   , is_main = 1
                                                   , nu_ramal = null
                                                   , dt_datetime = CURRENT_TIMESTAMP()
-                                              WHERE id_usuario = :cdUsuario ";
+                                              WHERE id_usuario = :cdUsuario
+                                                AND id = :cdTelefone;";
 
             $this->_sql->query($queryUpdateTel, [
                 ':txDdd'      => $objTelefone->txDdd
               , ':txTelefone' => $objTelefone->txTelefone
               , ':cdUsuario'  => $objTelefone->cdUsuario
+              , ':cdTelefone' => $objTelefone->cdTelefone
             ]);
 
             $queryUpdateEndereco = " UPDATE endereco SET nu_cep = :nuCep

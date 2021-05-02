@@ -424,12 +424,21 @@ LIMIT 1) as tx_path_patrocinador
 
         $this->_sql->query($query, [':cdPedido' => $cdPedido]);
     }
-    
-    public function addPedidoFrete($data) {
-        //pedido_frete
+
+    public function addPedidoAndamentoFrete($data)
+    {
+        $query = "INSERT INTO pedido_frete (id_pedido
+                                          , id_andamento_frete
+                                          ) VALUES (
+                                          :cdPedido
+                                        , :cdAndamentoFrete);";
+
+        $id = $this->_sql->insert($query, [':cdPedido' => $data->cdPedido
+                                         , ':cdAndamentoFrete' => $data->cdAndamentoFrete]);
+        return $id;
     }
 
-    public function updatePedidoFrete($data) {
+    public function updatePedidoAndamentoFrete($data) {
         //pedido_frete
     }
 

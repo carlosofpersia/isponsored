@@ -241,23 +241,26 @@ class Empresa extends Model {
         }
     }
     
-    public function saveEmpresaTelefone($cdEmpresa, $cdTelefone) {
+    public function saveEmpresaTelefone($cdEmpresa, $cdTelefone, $cdUsuario) {
 
         try {
 
             $query = " INSERT INTO empresa_telefone (id_empresa
                                                    , id_telefone
+                                                   , id_usuario
                                                    , is_main
                                                    , dt_datetime
                                                 ) VALUES (
                                                      :cdEmpresa
                                                    , :cdTelefone
+                                                   , :cdUsuario
                                                    , 1
                                                    , CURRENT_TIMESTAMP());";
 
             $id = $this->_sql->insert($query, [
                 ':cdEmpresa' => (int) $cdEmpresa,
-                ':cdTelefone' => (int) $cdTelefone]);
+                ':cdTelefone' => (int) $cdTelefone,
+                ':cdUsuario' => (int) $cdUsuario]);
             return $id;
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());
@@ -280,23 +283,27 @@ class Empresa extends Model {
         }
     }
 
-    public function saveEmpresaEndereco($cdEmpresa, $cdEndereco) {
+    public function saveEmpresaEndereco($cdEmpresa, $cdEndereco, $cdUsuario) {
 
         try {
 
             $query = " INSERT INTO empresa_endereco (id_empresa
                                                    , id_endereco
+                                                   , id_usuario
                                                    , is_main
                                                    , dt_datetime
                                                 ) VALUES (
                                                      :cdEmpresa
                                                    , :cdEndereco
+                                                   , :cdUsuario
                                                    , 1
                                                    , CURRENT_TIMESTAMP());";
 
             $this->_sql->insert($query, [
                 ':cdEmpresa' => (int) $cdEmpresa,
-                ':cdEndereco' => (int) $cdEndereco]);
+                ':cdEndereco' => (int) $cdEndereco,
+                ':cdUsuario' => (int) $cdUsuario
+                    ]);
 
         } catch (\Exception $ex) {
             throw new \Exception($ex->getMessage());

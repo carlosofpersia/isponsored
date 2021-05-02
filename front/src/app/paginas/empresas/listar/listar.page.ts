@@ -45,8 +45,8 @@ export class ListarPage implements OnInit {
 
     this.empresasService.http.get(url).subscribe(
       (listDados: any) => {
-        console.log('cadu!');
         console.log('listDados!');
+        console.log(listDados);
 
         this.empresasService.urlService.fecharLoding();
         this.empresasList = listDados.data;

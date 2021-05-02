@@ -88,11 +88,11 @@ class Enderecos extends Model {
                         , endereco.is_main
                         , endereco.tx_latitude
                         , endereco.tx_longitude
-                        , endereco.id_usuario as cd_usuario
+                        , empEnd.id_usuario as cd_usuario
                         , usu.no_nome
                      FROM endereco
                INNER JOIN empresa_endereco empEnd ON endereco.id = empEnd.id_endereco
-               INNER JOIN usuario usu ON endereco.id_usuario = usu.id
+               INNER JOIN usuario usu ON empEnd.id_usuario = usu.id
                     WHERE empEnd.id_empresa = :cdCompany
                  ORDER BY endereco.id ASC";
 

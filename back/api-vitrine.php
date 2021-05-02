@@ -312,12 +312,11 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
 
                 $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_PICO_' . ApiVitrine::TIPO_PRODUTO_PICO, $pedido->cdPedidoFormaCompra);
                 $objPedido->updatePedidoRecebido($dataRecebido);
-                
-        /*
-         * @todo carloss, parei aqui!
-         * Adicionar andamento 100% do frete
-         * pedido_frete + andamento_frete.
-         */
+
+                $dataFrete = new stdClass();
+                $dataFrete->cdPedido = $cdPedido;
+                $dataFrete->cdAndamentoFrete = ApiPedidos::ANDAMENTO_FRETE_100_PERCENTE;
+                $objPedido->addPedidoAndamentoFrete($dataFrete);
 
             } else if( $arrProduto['cdTipoProduto'] == ApiVitrine::TIPO_PRODUTO_EMPRESA) {
 
@@ -335,12 +334,11 @@ $app->post('/vitrine/gerar-pedido/user/{cdUser}', function($req, $res, $args) us
 
                 $dataRecebido = $apiPedidos->receberPedido($cdPedido, $cdUser, 'TIPO_PRODUTO_EMPRESA_' . ApiVitrine::TIPO_PRODUTO_EMPRESA, $pedido->cdPedidoFormaCompra);
                 $objPedido->updatePedidoRecebido($dataRecebido);
-                
-        /*
-         * @todo carloss, parei aqui!
-         * Adicionar andamento 100% do frete
-         * pedido_frete + andamento_frete.
-         */
+
+                $dataFrete = new stdClass();
+                $dataFrete->cdPedido = $cdPedido;
+                $dataFrete->cdAndamentoFrete = ApiPedidos::ANDAMENTO_FRETE_100_PERCENTE;
+                $objPedido->addPedidoAndamentoFrete($dataFrete);
                 
             } else {}
         }

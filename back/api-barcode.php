@@ -116,12 +116,11 @@ $app->post('/barcode/gerar-pedido/cd-usuario/{cdUsuario}'
                 , Pedidos::PEDIDO_FORMA_COMPRA_BARCODE);
         $objPedido->updatePedidoRecebido($dataRecebido);
 
-        /*
-         * @todo carloss, parei aqui!
-         * Adicionar andamento 100% do frete
-         * pedido_frete + andamento_frete.
-         */
-        
+        $dataFrete = new stdClass();
+        $dataFrete->cdPedido = $cdPedido;
+        $dataFrete->cdAndamentoFrete = ApiPedidos::ANDAMENTO_FRETE_100_PERCENTE;
+        $objPedido->addPedidoAndamentoFrete($dataFrete);
+
         $pagseguroOrderStatus = new PagseguroOrderStatus($objPedido->getSqlTransaction());
         $valorTotalByUsuario = $pagseguroOrderStatus->getValorTotalByUsuario($cdUsuario);
         $result = [

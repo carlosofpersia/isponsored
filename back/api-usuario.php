@@ -456,6 +456,7 @@ $app->put('/auth/usuario/update/save', function(Request $request, Response $resp
         $txTelefoneCompleto = preg_replace('/[^0-9]/', '', $objData->txTelefoneCompleto);
         $objTelefone->txDdd = substr($txTelefoneCompleto, 0, 2);
         $objTelefone->txTelefone = substr($txTelefoneCompleto, 2);
+        $objTelefone->cdTelefone = $objData->txTelefone['cdTelefone'];
 
         $objEndereco = new stdClass();
         $objEndereco->cdUsuario = $objData->cdUsuario;

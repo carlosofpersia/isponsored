@@ -22,6 +22,8 @@ export class EditarPage implements OnInit {
   public submitted = false;
   public indexSignupSlider: any = null;
 
+  public txEmailReadonly: boolean = false;
+
   public slideOpts = {
     initialSlide: 1,
     speed: 400
@@ -58,6 +60,7 @@ export class EditarPage implements OnInit {
 
     this.objUsuario = this.usuarioService.params;
 
+    this.txEmailReadonly = true;
     console.log(this.objUsuario);
   }
 

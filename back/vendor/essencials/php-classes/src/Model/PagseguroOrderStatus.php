@@ -114,6 +114,7 @@ class PagseguroOrderStatus extends Model {
     
     public function getValorTotalByUsuario($cdUsuario)
     {
+
         $query = " SELECT CAST(sum(valor.vlgrossamount) as DECIMAL(10,2) ) as vl_credito_pago
             , (SELECT CAST(SUM(carteira.vl_sponsor_me) as DECIMAL(10,2) )
                              FROM pedido_carteira_financeira carteira
