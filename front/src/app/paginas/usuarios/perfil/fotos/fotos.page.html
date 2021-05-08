@@ -29,14 +29,35 @@
 
   </ion-card>
 
+  <ion-fab *ngIf="isUsuarioPerfil" vertical="bottom" horizontal="start" slot="fixed">
+    <ion-fab-button (click)="onTakePicture()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-fab *ngIf="isUsuarioPerfil" vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onGaleryPicture()">
+      <ion-icon name="images"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>
 
-<ion-footer *ngIf="isUsuarioPerfil">
+<!--ion-footer *ngIf="isUsuarioPerfil">
   <ion-toolbar>
 
-    <ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
+    <ion-buttons slot="end">
+      <ion-button color="medium" size="large" (click)="onTakePicture()">
+        <ion-icon name="camera"></ion-icon>
+      </ion-button>
+      <ion-button color="medium" size="large" (click)="onGaleryPicture()">
+        <ion-icon name="images"></ion-icon>
+      </ion-button>
+    </ion-buttons-->
+
+<!--ion-button expand="block" (click)="onSave($event)" class="ion-no-margin">
       <ion-icon slot="icon-only" name="save"></ion-icon>&nbsp;&nbsp;Salvar
     </ion-button>
 
   </ion-toolbar>
-</ion-footer>
+</ion-footer-->

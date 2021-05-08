@@ -20,9 +20,9 @@ export class FotosPage implements OnInit {
 
   public isUsuarioPerfil: boolean = false;
 
-  @ViewChild('sliderImage', { static: true }) sliderImage: any;
+  @ViewChild('sliderImage', { static: true }) sliderImage: IonSlides;
   public slideOpts = {
-    initialSlide: 1,
+    initialSlide: 0,
     speed: 400
   };
 
@@ -51,6 +51,8 @@ export class FotosPage implements OnInit {
     let cdUsuario: any = this.passIdService.getPassId().cdUsuario;
     if (this.usuariosService.params.cdUsuario === cdUsuario) {
       this.isUsuarioPerfil = true;
+    } else {
+      this.isUsuarioPerfil = false;
     }
 
     console.log(this.arrImagens);
@@ -61,19 +63,49 @@ export class FotosPage implements OnInit {
     slides.startAutoplay();
   }
 
-  onSave(event: Event) {
+  onTakePicture() {
+    console.log("FotosPage.onTakePicture");
+
+    let promise: any = this.photoService.onTakePicture();
+    promise.then((photo: any) => {
+
+      this.onSave();
+
+    }).catch((objError: any) => {
+      console.error(objError);
+    }).finally(() => {
+      console.log('finally');
+    });
+  }
+
+  onGaleryPicture() {
+    console.log("FotosPage.onGaleryPicture");
+
+    let promise: any = this.photoService.onGaleryPicture();
+    promise.then((photo: any) => {
+
+      this.onSave();
+
+    }).catch((objError: any) => {
+      console.error(objError);
+    }).finally(() => {
+      console.log('finally');
+    });
+  }
+
+  onSave() {
     console.log('onSave');
 
     console.log(this.photoService);
 
     if (this.photoService.arrPhoto.length === 0) {
-      return this.urlService.presentAlert('Atencao!', 'Adicione pelo menos uma imagem.');
+      return this.urlService.presentAlert('Atencao!', 'Adicione uma imagem.');
     }
 
-    this.onUploadPicture(event);
+    this.onUploadPicture();
   }
 
-  onUploadPicture(event: Event) {
+  onUploadPicture() {
     console.log('onUploadPicture');
 
     this.urlService.exibirLoading('Salvando imagem...');

@@ -4,20 +4,6 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>Perfil</ion-title>
-
-
-    <ion-buttons slot="end" *ngIf="isUsuarioLogin == true" >
-
-      <ion-button color="medium" size="large" (click)="photoService.onTakePicture()">
-        <ion-icon slot="start" name="camera"></ion-icon>
-      </ion-button>
-      <ion-button color="medium" size="large" (click)="photoService.onGaleryPicture()">
-        <ion-icon slot="start" name="images"></ion-icon>
-      </ion-button>
-
-    </ion-buttons>
-
-
   </ion-toolbar>
 </ion-header>
 <ion-content>

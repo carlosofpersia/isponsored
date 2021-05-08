@@ -18,7 +18,6 @@ export class TabsPage {
   public arrImagensLength: any = [];
 
   public selectedIndex: Number = 0;
-  public isUsuarioLogin: any = false;
 
   constructor(
     private usuariosService: UsuariosService,
@@ -55,18 +54,20 @@ export class TabsPage {
     console.log('TabsPage.ngOnDestroy');
     this.arrImagensLength = 0;
   }
-  
+
 
   public tabChange(ev: any) {
     console.log('TabsPage.tabChange');
     console.log(ev);
 
+    /*
     let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
     if( ev.tab == 'fotos' && cdUsuario ==  this.usuariosService.params.cdUsuario) {
-      this.isUsuarioLogin = true;
+      this.photoService.isUsuarioLogin = true;
     } else {
-      this.isUsuarioLogin = false;
+      this.photoService.isUsuarioLogin = false;
     }
+    */
 
     this.arrImagensLength = this.usuariosService.params.arrImagens != null ? this.usuariosService.params.arrImagens.length : 0;
   }

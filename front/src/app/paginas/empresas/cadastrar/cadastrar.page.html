@@ -18,9 +18,8 @@
 
     <ion-slides [options]="slideOpts" #signupSlider (ionDidChange)="onSlideChanged($event)">
 
-      <ion-slide>
-
-        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+      <ion-slide class="ion-no-margin ion-no-padding">
+        <ion-list lines="full" style="width: 100%;">
           <ion-list-header>
             <ion-label>
               Informacoes Basicas
@@ -52,7 +51,7 @@
             </ion-checkbox>
             <ion-label>Ativo?</ion-label>
           </ion-item>
-          
+
           <ion-item>
             <ion-label position="floating">Informacoes</ion-label>
             <ion-input required formControlName="txResumo" [(ngModel)]="objEmpresa.txResumo" type="text" clearInput>

@@ -10,7 +10,7 @@ import { rejects } from 'assert';
 export class PhotoService {
 
   public indexPhotoCapa: any = 0;
-  public arrPhoto: any[] = []
+  public arrPhoto: any[] = [];
 
   public photo: any = {
     photo: '',
@@ -59,7 +59,7 @@ export class PhotoService {
 
     let promise = new Promise((resolve: any, reject: any) => {
       this.camera.getPicture(options).then((imageData) => {
-        this.urlService.exibirLoading(msgLoading);
+        // this.urlService.exibirLoading(msgLoading);
         let fileEncode = 'data:image/jpeg;base64,' + imageData;
         let cdPhoto = this.arrPhoto.length + 1;
         let cdPhotoCapa = 0;
@@ -76,11 +76,11 @@ export class PhotoService {
           cdImagem: '',
           cdProduto: ''
         }
-        this.urlService.fecharLoding();
+        // this.urlService.fecharLoding();
         resolve(this.photo);
         this.arrPhoto.push(this.photo);
       }), (error: any) => {
-        this.urlService.fecharLoding();
+        // this.urlService.fecharLoding();
         reject(error);
       }
     });

@@ -33,16 +33,16 @@
           <ion-label position="fixed">
             * Add Valor:</ion-label>
           <ion-input required formControlName="pagSeguroVlTotal" placeholder="0,00"
-            (change)="onChangeValueAfter(pagSeguro.vlTotal)" 
-            (keypress)="onChangeKey($event)" 
-            [readonly]="!pagSeguro.servico.isCarteira"
-            [brmasker]="{money:true}" [(ngModel)]="pagSeguro.vlTotal"></ion-input>
+            (change)="onChangeValueAfter(pagSeguro.vlTotal)" (keypress)="onChangeKey($event)"
+            [readonly]="!pagSeguro.servico.isCarteira" [brmasker]="{money:true}" [(ngModel)]="pagSeguro.vlTotal">
+          </ion-input>
         </ion-item>
 
         <ion-item *ngIf="!pagSeguro.isActive" style="margin : 1em;padding: 1em;">
           <ion-button expand="block" fill="solid" style="height: auto;margin: 0 auto;"
             (click)="onAddRemoverFundos(true)" color="secondary">
             <ion-img src="../../assets/templates/madison.jpg" style="padding: 1em;"></ion-img>
+            <!--ion-icon name="add-circle-outline"></ion-icon-->
           </ion-button>
         </ion-item>
 
@@ -50,6 +50,7 @@
           <ion-button expand="block" fill="solid" style="height: auto;width: 75%;margin: 0 auto;"
             (click)="onAddRemoverFundos(false)" color="danger">
             <ion-img src="../../assets/templates/madison.jpg" style="padding: 1em;"></ion-img>
+            <!--ion-icon name="remove-circle-outline"></ion-icon-->
           </ion-button>
         </ion-item>
 
@@ -68,11 +69,9 @@
 
         <ion-item *ngIf="!pagSeguro.servico.isCarteira">
           <ion-label position="stacked">CPF/CNPJ Nota Fiscal</ion-label>
-          <ion-input formControlName="nuCnpjCpfNotaFiscal" 
-          clearInput placeholder="99.999.999/9999-99" 
-          (keypress)="onChangeKey($event)" 
-          [(ngModel)]="pagSeguro.nuCnpjCpfNotaFiscal"
-          maxlength="18" [brmasker]="{person: true}">
+          <ion-input formControlName="nuCnpjCpfNotaFiscal" clearInput placeholder="99.999.999/9999-99"
+            (keypress)="onChangeKey($event)" [(ngModel)]="pagSeguro.nuCnpjCpfNotaFiscal" maxlength="18"
+            [brmasker]="{person: true}">
           </ion-input>
         </ion-item>
 

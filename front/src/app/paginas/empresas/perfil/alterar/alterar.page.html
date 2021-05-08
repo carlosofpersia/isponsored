@@ -10,14 +10,14 @@
       <ion-icon name="create"></ion-icon>Empresa
     </ion-title>
 
-    <ion-buttons *ngIf="indexSignupSlider == 0" slot="secondary">
+    <!--ion-buttons *ngIf="indexSignupSlider == 0" slot="secondary">
       <ion-button color="medium" size="large" (click)="onTakePicture()">
         <ion-icon slot="start" name="camera"></ion-icon>
       </ion-button>
       <ion-button color="medium" size="large" (click)="onGaleryPicture()">
         <ion-icon slot="start" name="images"></ion-icon>
       </ion-button>
-    </ion-buttons>
+    </ion-buttons-->
 
     <ion-buttons *ngIf="indexSignupSlider == 2" slot="secondary">
       <ion-button (click)="addFormTelefones(null)">
@@ -43,7 +43,7 @@
 
       <ion-slide class="ion-no-margin ion-no-padding">
 
-        <ion-list lines="full" class="ion-no-margin ion-no-padding">
+        <ion-list lines="full" style="width: 100%;">
 
           <ion-list-header>
             <ion-label>
@@ -87,7 +87,7 @@
 
 
       <ion-slide class="ion-no-margin ion-no-padding">
-        <ion-list lines="full">
+        <ion-list lines="full" style="width: 100%; float: left;">
           <ion-list-header>
             <ion-label>
               Informacoes Basicas
@@ -198,9 +198,9 @@
                 <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps">
 
                 </ion-input>
-                <ion-button (click)="onModalGoogleMaps(i)" slot="end" style="margin: 0 auto;">
+                <!--ion-button (click)="onModalGoogleMaps(i)" slot="end" style="margin: 0 auto;">
                   <ion-icon name="pin"></ion-icon>
-                </ion-button>
+                </ion-button-->
               </ion-item>
 
               <ion-item>
@@ -258,6 +258,20 @@
     </ion-slides>
 
   </form>
+
+
+
+  <ion-fab *ngIf="indexSignupSlider == 0" slot="secondary" vertical="bottom" horizontal="start" slot="fixed">
+    <ion-fab-button (click)="onTakePicture()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-fab *ngIf="indexSignupSlider == 0" slot="secondary" vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="onGaleryPicture()">
+      <ion-icon name="images"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 
 </ion-content>
 

@@ -27,8 +27,8 @@ export class LoginPage implements OnInit {
     txEmail: string,
     txSenha: string
   } = {
-      txEmail: 'c26377573866200400986@sandbox.pagseguro.com.br',
-      txSenha: 'skater'
+      txEmail: '',
+      txSenha: ''
     };
 
   public submitted = false;

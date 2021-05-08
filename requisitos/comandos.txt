@@ -69,7 +69,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.65.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.67.apk
 
 
 ---------------------------------------------
@@ -84,10 +84,10 @@ $ ionic doctor check
     $ export ANDROID_SDK_ROOT=/usr/lib/android-sdk in your ~/.bashrc or /etc/profile
     $ npm uninstall -g cordova
     $ npm install -g cordova@latest
-    $ ionic cordova platform rm android
-    $ ionic cordova platform rm browser
-    $ ionic cordova platform add android
-    $ ionic cordova platform add browser
+    $ cordova platform rm android
+    $ cordova platform rm browser
+    $ cordova platform add android
+    $ cordova platform add browser
 
     //package.json
     "cordova-plugin-image-picker": "1.1.3",
@@ -675,3 +675,21 @@ https://dev.pagseguro.uol.com.br/reference/checkout-pagseguro#autenticacao
 
 capacitor
 https://capacitorjs.com/docs/cordova/migration-strategy
+
+
+
+firebase
+https://www.youtube.com/watch?v=17S9cKSnfwM
+https://devdactic.com/host-ionic-website-firebase/
+npm install -g firebase-tools
+firebase login
+firebase init
+❯◯ Hosting: Configure and deploy Firebase Hosting sites
+firebase deploy
+
+
+
+login: 
+c26377573866200400986@sandbox.pagseguro.com.br
+senha:
+skater
