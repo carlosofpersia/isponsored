@@ -366,7 +366,7 @@ $app->post('/auth/usuario/{cdUsuario}/upload/save', function(Request $request, R
 
         echo json_encode([
             'success' => true,
-            'data' => Imagem::$ARR_FULL_PATH,
+            'data' => ['cdImagem'=>$cdImagem, 'txPath'=>$pathFull],
             'environment' => Config::getEnvironment(),
             'message' => 'Salvo com sucesso.'
         ]);

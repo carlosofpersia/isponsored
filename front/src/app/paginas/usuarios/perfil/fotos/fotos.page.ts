@@ -69,7 +69,7 @@ export class FotosPage implements OnInit {
     let promise: any = this.photoService.onTakePicture();
     promise.then((photo: any) => {
 
-      this.onSave();
+      this.onSave(photo);
 
     }).catch((objError: any) => {
       console.error(objError);
@@ -84,7 +84,7 @@ export class FotosPage implements OnInit {
     let promise: any = this.photoService.onGaleryPicture();
     promise.then((photo: any) => {
 
-      this.onSave();
+      this.onSave(photo);
 
     }).catch((objError: any) => {
       console.error(objError);
@@ -93,7 +93,7 @@ export class FotosPage implements OnInit {
     });
   }
 
-  onSave() {
+  onSave(photo: any) {
     console.log('onSave');
 
     console.log(this.photoService);
@@ -102,10 +102,10 @@ export class FotosPage implements OnInit {
       return this.urlService.presentAlert('Atencao!', 'Adicione uma imagem.');
     }
 
-    this.onUploadPicture();
+    this.onUploadPicture(photo);
   }
 
-  onUploadPicture() {
+  onUploadPicture(photo: any) {
     console.log('onUploadPicture');
 
     this.urlService.exibirLoading('Salvando imagem...');
@@ -120,9 +120,7 @@ export class FotosPage implements OnInit {
       if (result.success === true) {
         this.photoService.arrPhoto = [];
         let fullPath = result.data;
-        for (let i in fullPath) {
-          this.arrImagens.push({ txPath: fullPath[i] });
-        }
+        this.arrImagens.push(fullPath);
         this.urlService.presentAlert('Sucesso!', result.message);
       } else {
         this.urlService.presentAlert('Atencao!', result.message);
