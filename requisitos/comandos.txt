@@ -234,6 +234,13 @@ ionic cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-google
 
 cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2 --variable WEB_APPLICATION_CLIENT_ID=893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com
 
+
+
+cordova plugin add cordova-plugin-googleplus@8.2.1 --save --variable REVERSED_CLIENT_ID=com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2 --variable WEB_APPLICATION_CLIENT_ID=893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com
+
+
+
+
   cordova prepare
 
   npm install --save @ionic-native/google-plus@beta
@@ -727,6 +734,8 @@ oaut2 google + firebase
 -> linha 365 add:
     implementation platform('com.google.firebase:firebase-bom:28.0.0')
     implementation 'com.google.firebase:firebase-analytics'
+
+<variable name="API_KEY_FOR_ANDROID" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
 
 --------------------------------------
 

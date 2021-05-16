@@ -27,6 +27,7 @@
     <preference name="AndroidPersistentFileLocation" value="Internal" />
     <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
     <preference name="GOOGLE_MAPS_IOS_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
+    <preference name="GOOGLE_ANDROID_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />
     <preference name="YouTubeDataApiKey" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
