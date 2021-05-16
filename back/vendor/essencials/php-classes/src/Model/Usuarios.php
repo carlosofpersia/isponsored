@@ -78,6 +78,38 @@ class Usuarios extends Model
         return $results;
     }
 
+    public static function getLoginGoogle($email, $txUserGoogle)
+    {
+        $query = " SELECT log.id as id_login, 
+                                      log.tx_email, 
+                                      usu.id as id_usuario, 
+                                      usu.no_nome, 
+                                      usu.nu_cpf, 
+                                      usu.tx_sobremim,
+                                      usu.tx_descricao,
+                                      usu.dt_nascimento,
+                                      usu.is_ativo, 
+                                      usu.is_newsletter, 
+                                      log.is_main as is_login_main
+                                 FROM acesso_emails log 
+                           INNER JOIN usuario usu ON log.id_usuario = usu.id 
+                      LEFT OUTER JOIN telefone tel ON usu.id = tel.id_usuario 
+                                WHERE log.tx_login = :email 
+                                  AND log.tx_user_google = :txUserGoogle 
+                                LIMIT 1";
+
+        $sql = new Sql();
+        $results = $sql->select($query, [':email' => $email
+                , ':txUserGoogle' => $txUserGoogle]);
+
+        return $results;
+    }
+    
+    public static function getLoginFacebook($email, $txUserFacebook)
+    {
+        
+    }
+
     public static function getMail($email)
     {
         $query = " SELECT email.id as id_acesso_email
@@ -86,12 +118,14 @@ class Usuarios extends Model
                         , email.tx_login
                         , email.tx_password
                         , email.is_main
+                        , email.tx_user_google
+                        , email.tx_user_facebook
                         , usuario.no_nome
                         , usuario.is_ativo as is_usuario_ativo
                         , email.tx_token_timestamp
                         , email.dt_datetime
-                     FROM usuario 
-	       INNER JOIN acesso_emails as email ON email.id_usuario = usuario.id
+                     FROM acesso_emails as email 
+	       INNER JOIN usuario ON email.id_usuario = usuario.id
                     WHERE email.tx_email = :txEmail
                     LIMIT 1 ";
 
@@ -147,22 +181,29 @@ class Usuarios extends Model
                                                             , tx_login
                                                             , tx_password
                                                             , tx_token_timestamp
+                                                            , tx_user_google
+                                                            , tx_user_facebook
                                                             , is_main
                                                             , dt_datetime
-                                                        ) VALUES ( 1
+                                                        ) VALUES ( :idAuthStrategyTipo
                                                             , :idUsuario
                                                             , :txEmail
                                                             , :txLogin
                                                             , :txPassword
                                                             , :txTokenTimestamp
+                                                            , :txUserGoogle
+                                                            , :txUserFacebook
                                                             , 1
                                                             , CURRENT_TIMESTAMP() )";
 
             $idEmail = $this->_sql->insert($queryInsertEmail, [
-                      ':txEmail' => $objEmail->txEmail
+                      ':idAuthStrategyTipo' => $objEmail->idAuthStrategyTipo
+                    , ':txEmail' => $objEmail->txEmail
                     , ':txLogin' => $objEmail->txEmail
                     , ':txPassword' => md5($objEmail->txSenha)
                     , ':idUsuario' => $idUsuario
+                    , ':txUserGoogle' => $objEmail->txUserGoogle
+                    , ':txUserFacebook' => $objEmail->txUserFacebook
                     , ':txTokenTimestamp' => $objEmail->txTokenTimestamp
             ]);
 
@@ -333,6 +374,36 @@ class Usuarios extends Model
             throw new \Exception($ex->getMessage());
         }
     }
+
+    public function ativarUsuarioGoogle($objEmail) {
+        try {
+
+            $query = " UPDATE acesso_emails SET 
+                                    tx_user_google = :txUserGoogle 
+                                  , id_auth_strategy_tipo = :idAuthStrategyTipo 
+                                  , is_main = 1 
+                                  , dt_datetime = CURRENT_TIMESTAMP() 
+                              WHERE tx_email = :txEmail
+                                AND id_auth_strategy_tipo <> :idAuthStrategyTipo ";
+
+            $this->_sql->query($query, [
+                          ':txEmail' => $objEmail->txEmail
+                        , ':txUserGoogle' => $objEmail->txUserGoogle
+                        , ':idAuthStrategyTipo' => $objEmail->idAuthStrategyTipo
+            ]);
+        } catch (\Exception $ex) {
+            throw new \Exception($ex->getMessage());
+        }
+    }
+
+    public function ativarUsuarioFacebook($objEmail) {
+        try {
+            
+        } catch (Exception $ex) {
+
+        }
+    }
+        
 
     public function saveImagemUsuario ($cdUsuario, $extensao, $pathFull) {
         try {

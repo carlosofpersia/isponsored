@@ -15,15 +15,13 @@ import { Storage, IonicStorageModule } from '@ionic/storage';
 
 import { Base64 } from '@ionic-native/base64/ngx';
 import { ImagePicker } from '@ionic-native/image-picker/ngx';
-import { File } from '@ionic-native/file/ngx';
-import { FileOpener } from '@ionic-native/file-opener/ngx';
-import { FileTransfer } from '@ionic-native/file-transfer/ngx';
 import { DocumentViewer } from '@ionic-native/document-viewer/ngx';
 import { Camera } from '@ionic-native/camera/ngx';
 
 import { GoogleMaps } from '@ionic-native/google-maps/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { Crop } from '@ionic-native/crop/ngx';
+import { GooglePlus } from '@ionic-native/google-plus/ngx';
 
 @NgModule({
   declarations: [AppComponent],
@@ -44,11 +42,9 @@ import { Crop } from '@ionic-native/crop/ngx';
     Camera,
     Crop,
     ImagePicker,
-    File,
-    FileOpener,
-    FileTransfer,
     DocumentViewer,
     GoogleMaps,
+    GooglePlus,
     Geolocation
   ],
   bootstrap: [AppComponent]

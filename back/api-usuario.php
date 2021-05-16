@@ -10,6 +10,8 @@ use \Essencials\Model\Usuarios;
 use \Essencials\Model\Imagem;
 use \Essencials\Utils;
 
+use Essencials\Facade\ApiLogin;
+
 define('SECONDS_PER_DAY', 86400);
 
 /**
@@ -308,6 +310,12 @@ $app->post('/auth/usuario/novo', function(Request $request, Response $response, 
             $objEmail->txTelefoneCompleto = $objData->txTelefoneCompleto;
             $objEmail->dtNascimento = $dataEn;
             $objEmail->txSenha = $objData->txSenha;
+            $objEmail->tx = $objData->userId;
+            $objEmail->idAuthStrategyTipo = ApiLogin::AUTH_STRATEGY_TIPO_LOGIN;
+
+            $objEmail->txUserGoogle = '';
+            $objEmail->txUserFacebook = '';
+
             $usuario = new Usuarios();
             $usuario->salvarUsuario($objEmail);
             $result = sendVerificationEmail($objEmail->noNome, $objEmail->txEmail, './template-frontend/template-email-active.html', 'E-mail de ativacao APP Sponsor-ME Sports - COD: ', $timestampUnique);

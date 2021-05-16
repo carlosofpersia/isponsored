@@ -44,7 +44,8 @@ Gerar Build Google Development
 -- esse só faz uma vez para gerar a chave. e ela está em: /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
 
-1.1. Google Oauth2
+
+1.1. Google Oauth2 - "keytool -keystore path-to-debug-or-production-keystore -list -v"
 keytool -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore -list -v
 
 
@@ -69,7 +70,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.67.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.73.apk
 
 
 ---------------------------------------------
@@ -202,7 +203,13 @@ https://maps.google.com/maps/api/js?key=AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4
 // https://www.javascripttuts.com/implementing-native-google-maps-in-an-ionic-application/
 
 https://codeburst.io/native-google-maps-and-geolocation-ionic-fe635a00249d
-ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps#multiple_maps --variable API_KEY_FOR_ANDROID="AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4"
+
+ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps#multiple_maps --variable API_KEY_FOR_ANDROID="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM"
+
+
+
+cordova plugin add cordova-plugin-googlemaps#multiple_maps --variable API_KEY_FOR_ANDROID="AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4"
+
 
 // https://stackoverflow.com/questions/43893599/move-camera-to-current-position-in-ionic-maps
 // https://www.techiediaries.com/ionic-geolocation-google-maps-places-api/
@@ -221,9 +228,11 @@ Login Google
 
   // $ ionic cordova plugin remove cordova-plugin-googleplus
 
-  ionic cordova plugin add cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
+ionic cordova plugin add cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
 
-cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com --variable WEB_APPLICATION_CLIENT_ID=893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com
+ionic cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus.git --save --variable REVERSED_CLIENT_ID=com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2 --variable WEB_APPLICATION_CLIENT_ID=893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com
+
+cordova plugin add https://github.com/EddyVerbruggen/cordova-plugin-googleplus --save --variable REVERSED_CLIENT_ID=com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2 --variable WEB_APPLICATION_CLIENT_ID=893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com
 
   cordova prepare
 
@@ -274,7 +283,7 @@ apt-get install npm
 npm install node -g
 
 -- zerar tudo
-$ rm -rf node_modules/ package-lock.json platforms/
+$ rm -rf node_modules/ package-lock.json platforms/ plugins/
 
 $ ionic repair
 
@@ -677,6 +686,8 @@ capacitor
 https://capacitorjs.com/docs/cordova/migration-strategy
 
 
+ionic cordova plugin add cordova-plugin-firebase-lib@3.3.0
+ionic cordova plugin add cordova-plugin-androidx
 
 firebase
 https://www.youtube.com/watch?v=17S9cKSnfwM
@@ -685,6 +696,8 @@ npm install -g firebase-tools
 firebase login
 firebase init
 ❯◯ Hosting: Configure and deploy Firebase Hosting sites
+
+ionic build --cordova --prod --platform browser
 firebase deploy
 
 
@@ -693,3 +706,50 @@ login:
 c26377573866200400986@sandbox.pagseguro.com.br
 senha:
 skater
+
+
+
+
+
+
+
+--------------------------------------
+
+oaut2 google + firebase
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/build.gradle
+-> em dependecies linha 29:
+  classpath 'com.google.gms:google-services:4.3.6'
+
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/platforms/android/app/build.gradle
+-> linha 21 add:
+  apply plugin: 'com.google.gms.google-services'
+
+-> linha 365 add:
+    implementation platform('com.google.firebase:firebase-bom:28.0.0')
+    implementation 'com.google.firebase:firebase-analytics'
+
+--------------------------------------
+
+
+/home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/front/plugins/cordova-plugin-googleplus
+  -> remover linha 67: 
+    <preference name="REVERSED_CLIENT_ID" />
+  -> remover linha 128:
+    <preference name="WEB_APPLICATION_CLIENT_ID" />
+
+
+--------------------------------------
+
+
+
+accessToken: ""
+displayName: "Carlos Eduardo Santos"
+email: "carloseduardophp@gmail.com"
+expires: 1620541801592
+expires_in: 3599
+familyName: "Santos"
+givenName: "Carlos Eduardo"
+idToken: ""
+imageUrl: "https://lh3.googleusercontent.com/a-/AOh14Ghg0kpRjcnGVRE2pe0lRMQMfUaHsT2aLs6N8Ot8I2c=s96-c"
+serverAuthCode: undefined
+userId: "109287622506345207949"

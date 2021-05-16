@@ -4,16 +4,6 @@ import { PassIdService } from '../../../provider/pass-id.service';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { UtilsService } from '../../../provider/utils.service';
 import { CarteiraService } from '../carteira.service';
-import { map } from 'rxjs/operators';
-import { File } from '@ionic-native/file/ngx';
-import { FileOpener } from '@ionic-native/file-opener/ngx';
-
-import { FileTransfer, FileUploadOptions, FileTransferObject } from '@ionic-native/file-transfer/ngx';
-
-import { DocumentViewer, DocumentViewerOptions } from '@ionic-native/document-viewer/ngx';
-
-import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
-
 import { InAppBrowser, InAppBrowserOptions } from '@ionic-native/in-app-browser/ngx';
 
 @Component({
@@ -49,17 +39,11 @@ export class SaldoPage implements OnInit {
   };
 
   constructor(
-    private http: HttpClient,
     private navController: NavController,
-    private modalController: ModalController,
     private passIdService: PassIdService,
     private pagSeguroService: PagSeguroService,
     private carteiraService: CarteiraService,
     private platform: Platform,
-    private file: File,
-    private fileOpener: FileOpener,
-    public fileTransfer: FileTransfer,
-    private documentViewer: DocumentViewer,
     private theInAppBrowser: InAppBrowser
   ) {
     this.pagSeguro = {

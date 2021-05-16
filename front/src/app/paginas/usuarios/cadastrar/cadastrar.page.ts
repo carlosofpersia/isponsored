@@ -24,14 +24,18 @@ export class CadastrarPage implements OnInit {
     txTelefoneCompleto: string,
     dtNascimento: string,
     txSenha: string,
-    txResenha: string
+    txResenha: string,
+    txUserGoogle: string,
+    txUserFacebook: string
   } = {
     noNome: '',
     txEmail: '',
     txTelefoneCompleto: '',
     dtNascimento: '',
     txSenha: '',
-    txResenha: ''
+    txResenha: '',
+    txUserGoogle: '',
+    txUserFacebook: ''
   };
 
   constructor(

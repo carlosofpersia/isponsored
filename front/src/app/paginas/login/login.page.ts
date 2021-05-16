@@ -147,55 +147,68 @@ this.usuario.txSenha = 'skater';
 
   async doGoogleLogin() {
 
-    this.urlService.exibirLoading('Login...');
+    this.urlService.exibirLoading('Verificando Login...');
 
     this.googlePlus.login({
 
       'scopes': '', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
-      'webClientId': 'AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
+      'webClientId': '893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
       'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
 
-    }).then((user: any) => {
+    }).then((params: any) => {
 
-      this.urlService.fecharLoding();
-
-      console.log(user);
-
+      console.log(params);
       const url: string = this.urlService.getUrl() + 'api-login/usuario/google';
-      this.http.post(url, user).subscribe(
-        (response: any) => {
+      this.http.post(url, params).subscribe(
+        (data: any) => {
+          if (data.success === true) {
+            this.submitted = false;
+            if (data.data.isAtivo) {
+              console.log(data);
 
-          console.log(response);
-          this.urlService.presentAlert('Atenção.Then', 'Bora porra - google!');
+              /*
+               * User localStorage
+               * Implementar depois. e colocar a questao no
+               * AppComponents app.componentes para ele resolver no inicio, como se fosse um bootstrap.
+               * Fazendo a sessao o usuario nao precisa ficar autenticando todo tempo.
+               *
+               * if( localStorage.getItem('deslogado') === 'sim' ) {
+               * localStorage.setItem('deslogado', 'nao');
+               * location.reload();
+               * }
+               * if( localStorage.getItem('user_logado') != null) {
+               * console.log('autenticacao');
+               // this.autenticar();
+               * this.navController.navigateForward('home');
+               * }
+               *
+               *
+               localStorage.setItem('userData', data.data);
+               this.hasSessaoAtiva();
+               */
+
+              this.passIdService.setPassId(data.data);
+              this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
+              this.navController.navigateBack('home');
+            } else {
+              this.initDefault();
+              this.urlService.presentAlert('Atenção!', 'Usuário Bloqueado. Resete a senha para voltar em \"Esqueci senha\"!');
+            }
+          } else {
+            this.initDefault();
+            this.urlService.presentAlert('Atenção!', data.message + '.');
+          }
+        }, (error: any) => {
+          this.initDefault();
+          this.urlService.presentAlert('Erro FATAL!', error.message);
+          this.urlService.fecharLoding();
+        }, () => {
+          this.urlService.fecharLoding();
         });
 
-      /*
-            this.nativeStorage.setItem('google_user', {
-              name: user.displayName,
-              email: user.email,
-              picture: user.imageUrl
-            })
-            .then(() =>{
-              this.router.navigate(["/user"]);
-            }, error =>{
-              console.log(error);
-            })
-            this.urlService.fecharLoding();
-          }, err =>{
-            console.log(err)
-            this.urlService.fecharLoding();
-          });
-      */
-    }, (err: any) => {
-      console.log('err');
-      console.log(err);
-      this.urlService.presentAlert('Error!', 'Fudeu - google!');
-      this.urlService.presentAlert('Error!', err);
-      this.urlService.fecharLoding();;
     }).catch((error: any) => {
       console.log('catch');
-      this.urlService.presentAlert('Catch!', 'Fudeu - google!');
-      this.urlService.presentAlert('Catch!', error);
+      this.urlService.presentAlert('Catch!', error.message);
       this.urlService.fecharLoding();;
     }).finally(() => {
       console.log('finally');
@@ -251,7 +264,7 @@ this.usuario.txSenha = 'skater';
       }, (error: any) => {
         this.urlService.presentAlert('Error!', 'Fudeu - facebook!');
         this.urlService.presentAlert('Error!', error);
-        this.urlService.fecharLoding();;
+        this.urlService.fecharLoding();
       }).catch((error: any) => {
         console.log('catch');
         this.urlService.presentAlert('Catch!', 'Fudeu - facebook!');
@@ -284,7 +297,7 @@ this.usuario.txSenha = 'skater';
       // this.nativeStorage.remove('google_user');
       // this.router.navigate(["/login"]);
 
-      this.navController.navigateRoot('login');
+
     }, (err: any) => {
       console.log(err);
     });
@@ -299,6 +312,7 @@ this.usuario.txSenha = 'skater';
       });
 
 
+    this.navController.navigateRoot('login');
     // location.reload();
   }
 
