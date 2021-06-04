@@ -1,6 +1,6 @@
 {
   "name": "io.ionic.sponsorme",
-  "version": "2.0.75",
+  "version": "2.0.76",
   "author": "Carlos Eduardo dos Santos",
   "homepage": "https://luzicity.com.br",
   "scripts": {
@@ -20,6 +20,8 @@
     "@angular/platform-browser": "^9.1.2",
     "@angular/platform-browser-dynamic": "^9.1.2",
     "@angular/router": "^9.1.2",
+    "@ionic-native/app-center-crashes": "^5.33.0",
+    "@ionic-native/barcode-scanner": "^5.33.1",
     "@ionic-native/base64": "^5.8.0",
     "@ionic-native/camera": "^5.26.0",
     "@ionic-native/core": "^5.32.1",
@@ -71,7 +73,7 @@
   },
   "devDependencies": {
     "@angular-devkit/architect": "^0.901.8",
-    "@angular-devkit/build-angular": "^0.1102.13",
+    "@angular-devkit/build-angular": "^0.901.15",
     "@angular-devkit/core": "^9.1.8",
     "@angular-devkit/schematics": "^9.1.8",
     "@angular/cli": "^9.1.8",
@@ -140,7 +142,7 @@
         "UPDATE_API": "https://api.ionicjs.com"
       },
       "cordova-plugin-googlemaps": {
-        "API_KEY_FOR_ANDROID": "AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM"
+        "API_KEY_FOR_ANDROID": "AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4"
       },
       "cordova-plugin-inappbrowser": {},
       "cordova-plugin-appcenter-crashes": {},

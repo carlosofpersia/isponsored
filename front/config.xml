@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="io.ionic.sponsorme" version="2.0.75" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="io.ionic.sponsorme" version="2.0.76" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Sponsor-ME</name>
     <description>Sponsor-ME for FUN Sk8board!.</description>
     <author email="carloseduardophp@gmail.com" href="https://luzicity.com.br/">Carlos Eduardo dos Santos</author>
@@ -25,12 +25,12 @@
     <preference name="SplashScreen" value="screen" />
     <preference name="SplashScreenDelay" value="3000" />
     <preference name="AndroidPersistentFileLocation" value="Internal" />
-    <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
-    <preference name="GOOGLE_MAPS_IOS_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
-    <preference name="GOOGLE_ANDROID_API_KEY" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
+    <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4" />
+    <preference name="GOOGLE_MAPS_IOS_API_KEY" value="AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4" />
+    <preference name="GOOGLE_ANDROID_API_KEY" value="AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />
-    <preference name="YouTubeDataApiKey" value="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM" />
+    <preference name="YouTubeDataApiKey" value="AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4" />
     <platform name="android">
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application" xmlns:android="http://schemas.android.com/apk/res/android">
             <application android:networkSecurityConfig="@xml/network_security_config" />

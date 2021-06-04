@@ -45,8 +45,26 @@ Gerar Build Google Development
 $ keytool -genkey -v -keystore luzicity.keystore -alias luzicity -keyalg RSA -keysize 2048 -validity 10000
 
 
-1.1. Google Oauth2 - "keytool -keystore path-to-debug-or-production-keystore -list -v"
-keytool -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore -list -v
+1.1. Gerar SHA1 - Google Oauth2 - "keytool -keystore path-to-debug-or-production-keystore -list -v"
+keytool -list -v -keystore /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/luzicity.keystore  -alias androidluzicitykey -storepass android -keypass android
+
+Sha1 - nao lembro de onde saiu - "52:c1:4e:7a:5c:69:3c:36:87:dc:f6:3e:83:76:f7:3e:60:92:b9:ad"
+
+
+1.2 Gerar SHA1 - Google Oauth2 pelo udemy. - login social.
+keytool -list -v -keystore /home/carloss/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+
+colocar esse sha1 no firebase: "73:5F:42:B7:4A:D9:C9:A5:6C:CC:85:9C:FA:2E:CD:6A:A9:1E:13:7A"
+
+1.3 Baixar o arquivo coloca-lo o google-services.json nesse caminho. 
+Colocar o arquivo: front/platforms/android/app/google-services.json
+
+1.4 Configurar o arquivo build.gradle desse caminho: front/platforms/android/build.gradle
+
+1.5 Configurar outro arquivo build.gradle: front/platforms/android/app/build.gradle
+
+
+-----------------------------------------------------
 
 
 2. build prod - apontar as variaveis de ambiente
@@ -70,7 +88,7 @@ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore /home/carloss/D
 
 4. alinha para producao
 cd /home/carloss/Android/Sdk/build-tools/30.0.0-rc4
-zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.73.apk
+zipalign -v 4 /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/app-release-unsigned.apk /home/carloss/Documents/Desenvolvimento/sponsorme/isponsored/requisitos/compilacao-front/sponsormeV2.0.76.apk
 
 
 ---------------------------------------------
@@ -206,6 +224,11 @@ https://codeburst.io/native-google-maps-and-geolocation-ionic-fe635a00249d
 
 ionic cordova plugin add https://github.com/mapsplugin/cordova-plugin-googlemaps#multiple_maps --variable API_KEY_FOR_ANDROID="AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM"
 
+
+site para levar mapa para browser
+https://mapsplugin.github.io/ionic-googlemaps-quickdemo-v4/home
+https://github.com/mapsplugin/ionic-googlemaps-quickdemo-v4/blob/master/src/app/app.component.ts
+https://github.com/mapsplugin/ionic-googlemaps-quickdemo-v4/blob/master/package.json
 
 
 cordova plugin add cordova-plugin-googlemaps#multiple_maps --variable API_KEY_FOR_ANDROID="AIzaSyAp2C7NhbVnzUs8VdB2ZP31gdaIQrHGal4"
@@ -630,13 +653,9 @@ add no config.xml
 <preference name="android-targetSdkVersion" value="29" />
 <preference name="android-ndkVersion" value="22.0.7026061" />
 
+---- /home/carloss/Android/Sdk/sources/android-30
 
 
-
-
-<preference name="AndroidXEnabled" value="true" />
-<preference name="android-targetSdkVersion" value="29" />
-<preference name="android-ndkVersion" value="22.0.7026061" />
 
 
 configurations {
@@ -762,3 +781,17 @@ idToken: ""
 imageUrl: "https://lh3.googleusercontent.com/a-/AOh14Ghg0kpRjcnGVRE2pe0lRMQMfUaHsT2aLs6N8Ot8I2c=s96-c"
 serverAuthCode: undefined
 userId: "109287622506345207949"
+
+
+
+
+
+
+
+
+
+****************************************************
+
+/Documents/android-studio/bin/studio.sh
+/home/carloss/Android/Sdk/sources/android-30
+/home/carloss/Documents/android-studio/jre

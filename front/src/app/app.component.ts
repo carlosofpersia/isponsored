@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Platform, NavController } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { Environment } from '@ionic-native/google-maps/ngx';
 
 @Component({
   selector: 'app-root',
@@ -92,6 +93,19 @@ export class AppComponent {
 
   initializeApp() {
     this.platform.ready().then(() => {
+
+      Environment.setEnv({
+
+        "API_KEY_FOR_ANDROID": "AIzaSyCNagjEcJmmHrbOw2c2A9POW6PK7ssC7zM",
+
+        // Api key for your server
+        // (Make sure the api key should have Website restrictions for your website domain only)
+        'API_KEY_FOR_BROWSER_RELEASE': 'AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4',
+
+        // Api key for local development
+        // (Make sure the api key should have Website restrictions for 'http://localhost' only)
+        'API_KEY_FOR_BROWSER_DEBUG': 'AIzaSyBV4FTdZCAUe9Q6qwZNidn_Z4hWEbO0uF4'
+      });
       this.statusBar.styleDefault();
       this.splashScreen.hide();
     });
