@@ -150,8 +150,8 @@
       "cordova-plugin-inappbrowser": {},
       "cordova-plugin-appcenter-crashes": {},
       "cordova-plugin-googleplus": {
-        "REVERSED_CLIENT_ID": "893382642963-3tu3j4hs4vr7ojgmj36pdgt0aa2soddj.apps.googleusercontent.com",
-        "WEB_APPLICATION_CLIENT_ID": "893382642963-pun7uk9c17glgi3hqnba22oqr916tadm.apps.googleusercontent.com"
+        "REVERSED_CLIENT_ID": "com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2",
+        "WEB_APPLICATION_CLIENT_ID": "893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com"
       },
       "cordova-plugin-facebook4": {
         "APP_ID": "3244527088984286",
