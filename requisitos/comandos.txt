@@ -263,8 +263,7 @@ cordova plugin add cordova-plugin-googleplus@8.2.1 --save --variable REVERSED_CL
 
 
 
-
-  cordova prepare
+cordova prepare
 
   npm install --save @ionic-native/google-plus@beta
 
@@ -329,6 +328,8 @@ $ ionic integrations enable cordova --add
 				<author email="carloseduardophp@gmail.com" href="http://luzicity.com.br/">Sk8 board na veia dos irmaos</author>
 
 			 <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+
+ionic cordova resources android --force       
 $ cordova prepare --no-build
 
 ----------------------------------------------------------------------
@@ -609,8 +610,8 @@ npm uninstall -g ionic
 
 npm i -g @ionic/cli
 
-
- ionic cordova prepare --no-build
+ionic cordova resources android --force
+ionic cordova prepare --no-build
 
  cordova platform add android
  cordova platform add browser
@@ -795,3 +796,21 @@ userId: "109287622506345207949"
 /Documents/android-studio/bin/studio.sh
 /home/carloss/Android/Sdk/sources/android-30
 /home/carloss/Documents/android-studio/jre
+
+
+
+
+
+
+
+
+
+****************************************************
+
+
+nvm ls - lista todas as versões instaladas em sua máquina.
+nvm ls-remote - lista todas as versões disponíveis para download do Node.js.
+nvm install vX.X.X - baixa e instala uma versão do Node.js. Obs.: troque "vX.X.X" por "v0.10.22".
+nvm uninstall vX.X.X - desinstala uma versão Node.js de sua máquina.
+nvm use vX.X.X - define uma versão Node para uso.
+nvm alias default vX.X.X - define uma versão default pra ser carregada primeiro.
