@@ -82,7 +82,7 @@ export class EditarPage implements OnInit {
   public onSave(ev: any) {
     console.log('onSave');
 
-    this.urlService.exibirLoading("Buscando Endereço...");
+    // this.urlService.exibirLoading("Buscando Endereço...");
 
     this.submitted = true;
     this.usuarioForm = this.registerForm.controls;
@@ -137,7 +137,7 @@ export class EditarPage implements OnInit {
       console.log('error!');
       this.urlService.presentAlert('Error!', error.message);
     }, () => {
-      this.urlService.fecharLoding();
+      // this.urlService.fecharLoding();
     });
   }
 

@@ -103,7 +103,7 @@ export class UsuariosService {
       , Validators.maxLength(80)
       , Validators.pattern('.+')])],
     txEmail: ['', Validators.compose([Validators.required, Validators.email])],
-    nuCpf: ['', Validators.compose([Validators.required,])],
+    nuCpf: ['', Validators.compose([])],
     txTelefoneCompleto: ['', Validators.compose([Validators.required])],
     dtNascimento: ['', Validators.compose([Validators.required])],
     txSenha: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(12)])],
@@ -130,14 +130,15 @@ export class UsuariosService {
     return formBuilder.group(this.validateUsuarioCadastroForm,
       {
         validator: ValidacoesFormService.validCpf
+        , nuCpf: ['', Validators.compose([Validators.required])],
       });
   };
-
 
   public getFormBuildNew(formBuilder: FormBuilder): any {
     return formBuilder.group(this.validateUsuarioForm,
       {
         validator: ValidacoesFormService.senhasCombinam
+        , nuCpf: ['', Validators.compose([])],
       });
   };
 
