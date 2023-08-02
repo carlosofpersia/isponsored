@@ -24,10 +24,10 @@
     <preference name="SplashScreen" value="screen" />
     <preference name="SplashScreenDelay" value="3000" />
     <preference name="AndroidPersistentFileLocation" value="Internal" />
-    <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI" />
+    <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCU2_X3pRqV8maGaOE5JaFQDGRT4o33jwo" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />
-    <preference name="YouTubeDataApiKey" value="AIzaSyCDZGkL0nDLOtGZ-NTF-qsgqYBNPoESRgI" />
+    <preference name="YouTubeDataApiKey" value="AIzaSyCU2_X3pRqV8maGaOE5JaFQDGRT4o33jwo" />
     <platform name="android">
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application" xmlns:android="http://schemas.android.com/apk/res/android">
             <application android:networkSecurityConfig="@xml/network_security_config" />
@@ -123,8 +123,8 @@
     <plugin name="cordova-plugin-ionic-webview" spec="^4.0.0" />
     <plugin name="cordova-plugin-ionic-keyboard" spec="^2.0.5" />
     <plugin name="cordova-plugin-googleplus" source="npm">
-        <variable name="REVERSED_CLIENT_ID" value="com.googleusercontent.apps.893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2" />
-        <variable name="WEB_APPLICATION_CLIENT_ID" value="893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com" />
+        <variable name="REVERSED_CLIENT_ID" value="com.googleusercontent.apps.893382642963-jlbile2lv6lv58ir3ffombjl6p07p7a5" />
+        <variable name="WEB_APPLICATION_CLIENT_ID" value="893382642963-jlbile2lv6lv58ir3ffombjl6p07p7a5.apps.googleusercontent.com" />
     </plugin>
     <plugin name="cordova-plugin-facebook4">
         <variable name="APP_ID" value="3244527088984286" />
