@@ -1,0 +1,17 @@
+version: '3.8'
+
+networks:
+  sponsor-network:
+    name: sponsor-network
+
+services:
+  app:
+    container_name: sponsorme-frontend
+    build:
+      dockerfile: .
+    volumes:
+      - .:/usr/src/app
+    ports:
+      - 4200:4200
+    networks:
+      - sponsor-network

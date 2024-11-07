@@ -17,8 +17,16 @@ Metar a partir 2021-03-15
 * 6. Criar relatorio para cobrar mensalmente as empresas, a partir da data que ela foi cadastrada.
 
 
-
 https://app.diagrams.net/
+
+
+-----------------------------------------------------
+
+Usar esse passo a passo para usar Capacitor and Ionic
+
+	https://devdactic.com/capacitor-google-maps-ionic
+	
+	https://ionicframework.com/docs/angular/your-first-app
 
 -----------------------------------------------------
 
@@ -62,6 +70,7 @@ Colocar o arquivo: front/platforms/android/app/google-services.json
 1.4 Configurar o arquivo build.gradle desse caminho: front/platforms/android/build.gradle
 
 1.5 Configurar outro arquivo build.gradle: front/platforms/android/app/build.gradle
+
 
 
 -----------------------------------------------------
