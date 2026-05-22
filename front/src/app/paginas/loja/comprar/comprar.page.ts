@@ -15,10 +15,6 @@ import { LojaService } from '../loja.service';
 import { GoogleMapsService } from 'src/app/provider/google.maps.service';
 import { LatLng } from '@ionic-native/google-maps/ngx';
 import { ActivatedRoute } from '@angular/router';
-import { Route } from '@angular/compiler/src/core';
-import { resolve } from 'path';
-import { rejects } from 'assert';
-import { promises } from 'dns';
 import { BarcodeService } from 'src/app/provider/barcode.service';
 
 @Component({

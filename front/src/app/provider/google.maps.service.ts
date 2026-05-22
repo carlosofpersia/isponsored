@@ -13,7 +13,6 @@ export class GoogleMapsService {
   public map: GoogleMap;
 
   constructor(
-    private googleMaps: GoogleMaps,
     private geoLoc: Geolocation) {
     this.initMap();
   }

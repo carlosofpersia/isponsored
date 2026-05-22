@@ -6,7 +6,6 @@ import { map } from 'rxjs/operators';
 
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { UtilsService } from '../../../provider/utils.service';
-import { createInjectionToken } from '@angular/compiler/src/core';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
 import { FormGroup, FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -176,7 +175,7 @@ export class PagamentoPage implements AfterViewInit {
       vlTotal = UtilsService.getBrToEn(vlTotal);
       console.log('After: ');
       console.log(vlTotal);
-      if (vlTotal === NaN || vlTotal <= 10) {
+      if (Number.isNaN(vlTotal) || vlTotal <= 10) {
         let vlTotalAux = this.pagSeguro.vlTotalAux;
         this.pagSeguro.vlTotal = vlTotalAux > 10 ? UtilsService.getEnToBr(vlTotalAux) : '0,00';
         console.log(this.pagSeguro.vlTotal);
@@ -533,7 +532,7 @@ export class PagamentoPage implements AfterViewInit {
       }
 
       vlTotal = UtilsService.getBrToEn((vlTotal));
-      if (vlTotal === NaN || vlTotal < 10) {
+      if (Number.isNaN(vlTotal) || vlTotal < 10) {
         this.pagSeguro.vlTotal = UtilsService.getEnToBr(0);
         this.loadings.isBtnContinuar = false;
         this.carteiraService.urlService.presentAlert('Atenção', 'Valor mínimo: R$ 10,00');

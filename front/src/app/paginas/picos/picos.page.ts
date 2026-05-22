@@ -38,7 +38,6 @@ export class PicosPage implements OnInit {
   };
 
   constructor(private geoLoc: Geolocation,
-    private googleMapsService: GoogleMapsService,
     private picosService: PicosService) {
 
   }
