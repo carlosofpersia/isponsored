@@ -9,7 +9,6 @@ import { ModalEnderecosPage } from '../modal-enderecos/modal-enderecos.page';
 
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { TabsPage as TabMenuEmpresas } from '../tabs/tabs.page';
-import { GoogleMap, GoogleMaps, LatLng, MarkerOptions, Marker, GoogleMapsEvent, CameraPosition } from '@ionic-native/google-maps/ngx';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Component({

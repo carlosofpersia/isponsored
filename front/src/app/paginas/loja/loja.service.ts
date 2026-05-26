@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { UrlService } from 'src/app/provider/url.service';
 import { HttpClient } from '@angular/common/http';
-import { LatLng } from '@ionic-native/google-maps/ngx';
+import { MapCoordinate, mapCoordinate } from 'src/app/provider/map.types';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +11,7 @@ export class LojaService {
 
 
   public params: {
-    txCurrentPosition: LatLng,
+    txCurrentPosition: MapCoordinate,
     empresa: {
       cdEmpresa: number,
       noEmpresa: string,
@@ -50,7 +50,7 @@ export class LojaService {
   public paramsLojaInit() {
 
     return this.params = {
-      txCurrentPosition: new LatLng(0, 0),
+      txCurrentPosition: mapCoordinate(0, 0),
       empresa: {
         cdEmpresa: 0,
         noEmpresa: '',

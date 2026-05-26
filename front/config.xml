@@ -24,7 +24,6 @@
     <preference name="SplashScreen" value="screen" />
     <preference name="SplashScreenDelay" value="3000" />
     <preference name="AndroidPersistentFileLocation" value="Internal" />
-    <preference name="GOOGLE_MAPS_ANDROID_API_KEY" value="AIzaSyCU2_X3pRqV8maGaOE5JaFQDGRT4o33jwo" />
     <preference name="loadUrlTimeoutValue" value="70000" />
     <preference name="AutoHideSplashScreen" value="false" />
     <preference name="YouTubeDataApiKey" value="AIzaSyCU2_X3pRqV8maGaOE5JaFQDGRT4o33jwo" />

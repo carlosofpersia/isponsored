@@ -1,7 +1,7 @@
 {
   "name": "SponsorMe",
   "integrations": {
-    "cordova": {}
+    "capacitor": {}
   },
   "type": "angular",
   "id": "sponsored",

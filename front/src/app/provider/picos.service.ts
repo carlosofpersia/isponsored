@@ -5,7 +5,7 @@ import {Validators} from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { PassIdService } from './pass-id.service';
 import { UrlService } from './url.service';
-import { LatLng } from '@ionic-native/google-maps/ngx';
+import { MapCoordinate } from './map.types';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +23,7 @@ export class PicosService {
     txDescricao: '',
     txLatitude: 0,
     txLongitude: 0,
-    coordinate: LatLng,
+    coordinate: null as MapCoordinate | null,
     isVisibilidade: false
   };
 

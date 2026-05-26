@@ -1,0 +1,42 @@
+{
+	"appId": "io.ionic.sponsorme",
+	"appName": "SponsorMe",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"cordova": {
+		"preferences": {
+			"ScrollEnabled": "false",
+			"android-minSdkVersion": "22",
+			"android-targetSdkVersion": "29",
+			"AndroidXEnabled": "true",
+			"BackupWebStorage": "none",
+			"SplashMaintainAspectRatio": "true",
+			"FadeSplashScreenDuration": "300",
+			"SplashShowOnlyFirstTime": "false",
+			"SplashScreen": "screen",
+			"SplashScreenDelay": "3000",
+			"AutoHideSplashScreen": "false",
+			"AndroidPersistentFileLocation": "Internal",
+			"YouTubeDataApiKey": "AIzaSyCU2_X3pRqV8maGaOE5JaFQDGRT4o33jwo",
+			"loadUrlTimeoutValue": "70000"
+		}
+	},
+	"android": {
+		"allowMixedContent": true,
+		"useLegacyBridge": false
+	},
+	"server": {
+		"allowNavigation": [
+			"*.luzicity.com.br",
+			"*.pagseguro.uol.com.br"
+		]
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 3000,
+			"launchAutoHide": false,
+			"splashFullScreen": true,
+			"splashImmersive": false
+		}
+	}
+}

@@ -13,7 +13,6 @@ import { OverlayEventDetail } from '@ionic/core';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { LojaService } from '../loja.service';
 import { GoogleMapsService } from 'src/app/provider/google.maps.service';
-import { LatLng } from '@ionic-native/google-maps/ngx';
 import { ActivatedRoute } from '@angular/router';
 import { BarcodeService } from 'src/app/provider/barcode.service';
 

@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -15,6 +15,7 @@ import { PicosPage } from './picos.page';
     IonicModule,
     PicosPageRoutingModule
   ],
-  declarations: [PicosPage]
+  declarations: [PicosPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class PicosPageModule {}

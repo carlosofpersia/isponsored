@@ -1,0 +1,1 @@
+{"ast":null,"code":"export function mapCoordinate(lat, lng) {\n  return {\n    lat: lat,\n    lng: lng\n  };\n}","map":null,"metadata":{},"sourceType":"module"}
