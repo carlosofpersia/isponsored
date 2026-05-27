@@ -1,10 +1,9 @@
 import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
 import { NavParams, ModalController } from '@ionic/angular';
-import { GoogleMap } from '@capacitor/google-maps';
-import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { Geolocation } from '@capacitor/geolocation';
 import { EmpresasService } from '../../empresas.service';
 import { CapacitorMapService } from 'src/app/provider/capacitor-map.service';
-import { mapCoordinate, MapCoordinate } from 'src/app/provider/map.types';
+import { mapCoordinate } from 'src/app/provider/map.types';
 
 @Component({
   selector: 'app-modal-googlemaps',
@@ -16,12 +15,10 @@ export class ModalGoogleMapsPage implements OnInit {
   @Input() listEnderecos: string;
   @ViewChild('map') mapElement: ElementRef<HTMLElement>;
 
-  public map: GoogleMap;
   public objEmpresa: any;
 
   constructor(
     private navParams: NavParams,
-    private geoLoc: Geolocation,
     private modalCtrl: ModalController,
     private empresasService: EmpresasService,
     private mapService: CapacitorMapService
@@ -36,23 +33,23 @@ export class ModalGoogleMapsPage implements OnInit {
   }
 
   async ionViewDidEnter() {
-    const element = this.mapElement.nativeElement;
     const fallback = mapCoordinate(-23.5505, -46.6333);
-
-    this.map = await this.mapService.createMap(element, 'empresas-google-map', fallback);
+    await this.mapService.createFromElement(this.mapElement, fallback, 12);
+    await this.mapService.onMapReady();
+    await this.mapService.setMapType('normal');
 
     try {
-      const res: any = await this.geoLoc.getCurrentPosition();
+      const res = await this.getLocation();
       const coordinates = mapCoordinate(res.coords.latitude, res.coords.longitude);
 
       this.empresasService.params.pinManual = coordinates;
-      await this.mapService.setCamera(this.map, coordinates);
-      await this.mapService.addMarker(this.map, coordinates);
+      await this.mapService.setCamera(coordinates, 15);
+      await this.mapService.addMarker(coordinates, { title: 'PIN' });
 
-      await this.mapService.setupMapClickPin(this.map, async (pin: MapCoordinate) => {
-        await this.mapService.clearMarkers(this.map);
-        this.empresasService.params.pinManual = pin;
-        await this.mapService.addMarker(this.map, pin);
+      await this.mapService.enableMapClick(async (event) => {
+        await this.mapService.clear();
+        this.empresasService.params.pinManual = event.coordinate;
+        await this.mapService.addMarker(event.coordinate, { title: 'PIN' });
       });
     } catch (err) {
       console.log(err);
@@ -60,22 +57,28 @@ export class ModalGoogleMapsPage implements OnInit {
   }
 
   async ionViewWillLeave() {
-    if (this.map) {
-      await this.mapService.destroyMap(this.map);
-      this.map = null;
-    }
+    await this.mapService.close();
   }
 
   public async onPinCurrentPosition() {
     try {
-      const res: any = await this.geoLoc.getCurrentPosition();
+      const res = await this.getLocation();
       const coordinates = mapCoordinate(res.coords.latitude, res.coords.longitude);
       this.empresasService.params.pinManual = coordinates;
-      await this.mapService.clearMarkers(this.map);
-      await this.mapService.setCamera(this.map, coordinates);
-      await this.mapService.addMarker(this.map, coordinates);
+      await this.mapService.clear();
+      await this.mapService.setCamera(coordinates, 15);
+      await this.mapService.addMarker(coordinates, { title: 'PIN' });
     } catch (err) {
       console.log(err);
     }
+  }
+
+  private async getLocation() {
+    try {
+      await Geolocation.requestPermissions();
+    } catch (err) {
+      console.warn('Geolocation.requestPermissions:', err);
+    }
+    return Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
   }
 }

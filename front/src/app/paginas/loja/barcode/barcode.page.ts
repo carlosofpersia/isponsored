@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 
-import { BarcodeScanner, BarcodeScannerOptions } from '@ionic-native/barcode-scanner/ngx';
 import { NavController } from '@ionic/angular';
 import { UrlService } from 'src/app/provider/url.service';
 import { LojaService } from '../loja.service';
 import { PassIdService } from 'src/app/provider/pass-id.service';
 import { UtilsService } from 'src/app/provider/utils.service';
 import { PagSeguroService } from 'src/app/provider/pag-seguro.service';
-import { BarcodeService } from 'src/app/provider/barcode.service';
+import { BarcodeService, BarcodeScannerOptions } from 'src/app/provider/barcode.service';
 
 @Component({
   selector: 'app-barcode',
@@ -31,8 +30,7 @@ export class BarcodePage implements OnInit {
 
   public urlFull: any = this.lojaService.urlService.getUrl();
 
-  constructor(public barcodeScanner: BarcodeScanner
-    , public lojaService: LojaService
+  constructor(public lojaService: LojaService
     , public barcodeService: BarcodeService
     , private pagSeguroService: PagSeguroService
     , private passIdService: PassIdService
@@ -60,9 +58,11 @@ export class BarcodePage implements OnInit {
         this.objPedidos.vlTotal = this.pagSeguroService.pagSeguro.vlTotal;
       }
 
-      if (this.barcodeService.scanDataManual != null) {
-        this.onScanManual(this.barcodeService.scanDataManual);
+      const manual = this.barcodeService.scanDataManual;
+      if (manual != null && String(manual).trim().length > 0) {
+        this.onScanManual(manual);
       } else {
+        this.barcodeService.scanDataManual = null;
         this.onScan();
       }
     }
@@ -72,10 +72,14 @@ export class BarcodePage implements OnInit {
     this.options = {
       prompt: "Escaneie o produto."
     }
-    this.barcodeScanner.scan(this.options).then((barcodeData: any) => {
+    this.barcodeService.scan(this.options).then((barcodeData: any) => {
 
       console.log(barcodeData);
       this.scanData = barcodeData;
+
+      if (barcodeData?.cancelled || !barcodeData?.text) {
+        return;
+      }
 
       let data: any = {};
       data.nuCodigoBarras = barcodeData.text;
@@ -86,15 +90,14 @@ export class BarcodePage implements OnInit {
   }
 
   async onScanManual(nuCodigoBarras: any) {
-    console.log('onScanManual: ' + nuCodigoBarras);
-    if (nuCodigoBarras != undefined || nuCodigoBarras != null) {
-
-      let data: any = {};
-      data.nuCodigoBarras = nuCodigoBarras;
-      this.servicoObterCodigoBarras(data);
-    } else {
-      this.onScan();
+    const code = nuCodigoBarras != null ? String(nuCodigoBarras).trim() : '';
+    if (!code) {
+      return;
     }
+
+    console.log('onScanManual: ' + code);
+    const data: any = { nuCodigoBarras: code };
+    this.servicoObterCodigoBarras(data);
   }
 
   async onRepetePedido(index: number, produto: any) {
@@ -131,16 +134,15 @@ export class BarcodePage implements OnInit {
   onEncodeText() {
 
     console.log('onEncodeText');
-    this.barcodeScanner.encode(this.barcodeScanner.Encode.TEXT_TYPE, this.encodeData)
+    this.barcodeService.encode(this.barcodeService.Encode.TEXT_TYPE, this.encodeData)
       .then((encodedData: any) => {
         console.log(encodedData);
         this.encodedData = encodedData;
         this.lojaService.urlService.presentAlert('Dados:', encodedData.file);
-      }, (err: any) => {
+      })
+      .catch((err: any) => {
         console.log("Error occured: " + err);
-      }), () => {
-        console.log("VOOU: ");
-      };
+      });
   }
 
   async onEfetuarPagamento(vlTotal: number) {

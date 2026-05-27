@@ -16,7 +16,6 @@ import { ImagePicker } from '@ionic-native/image-picker/ngx';
 import { DocumentViewer } from '@ionic-native/document-viewer/ngx';
 import { Camera } from '@ionic-native/camera/ngx';
 
-import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { Crop } from '@ionic-native/crop/ngx';
 import { GooglePlus } from '@ionic-native/google-plus/ngx';
 
@@ -38,8 +37,7 @@ import { GooglePlus } from '@ionic-native/google-plus/ngx';
     Crop,
     ImagePicker,
     DocumentViewer,
-    GooglePlus,
-    Geolocation
+    GooglePlus
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

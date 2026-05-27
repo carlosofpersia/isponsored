@@ -6,7 +6,6 @@ import { PhotoService } from '../../../../../../provider/photo.service';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { UtilsService } from 'src/app/provider/utils.service';
 import { BarcodeService } from 'src/app/provider/barcode.service';
-import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 @Component({
   selector: 'app-cadastrar',
@@ -39,7 +38,6 @@ export class CadastrarPage implements OnInit {
   };
 
   constructor( public barcodeService: BarcodeService,
-              public barcodeScanner: BarcodeScanner,
               private empresasService: EmpresasService,
               private navController: NavController,
               public photoService: PhotoService,
@@ -170,8 +168,11 @@ export class CadastrarPage implements OnInit {
 
   onScan() {
 
-    this.barcodeScanner.scan(this.barcodeService.options).then((barcodeData: any) => {
+    this.barcodeService.scan(this.barcodeService.options).then((barcodeData: any) => {
         console.log(barcodeData);
+        if (barcodeData?.cancelled || !barcodeData?.text) {
+          return;
+        }
         this.produto.nuCodigoBarras = barcodeData.text;
     }, (err: any) => {
         console.log("Error occured : " + err);

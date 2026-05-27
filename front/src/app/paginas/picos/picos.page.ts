@@ -1,6 +1,5 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { GoogleMap } from '@capacitor/google-maps';
-import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { Geolocation } from '@capacitor/geolocation';
 import { PicosService } from 'src/app/provider/picos.service';
 import { CapacitorMapService } from 'src/app/provider/capacitor-map.service';
 import { mapCoordinate, MapCoordinate, MapMarkerMeta } from 'src/app/provider/map.types';
@@ -13,10 +12,8 @@ import { mapCoordinate, MapCoordinate, MapMarkerMeta } from 'src/app/provider/ma
 export class PicosPage implements OnInit {
 
   @ViewChild('map') mapElement: ElementRef<HTMLElement>;
-  public map: GoogleMap;
 
   private myMarkerId: string | null = null;
-
   public cdUsuario: number;
 
   public objPico = {
@@ -30,7 +27,6 @@ export class PicosPage implements OnInit {
   };
 
   constructor(
-    private geoLoc: Geolocation,
     private picosService: PicosService,
     private mapService: CapacitorMapService
   ) {}
@@ -43,39 +39,41 @@ export class PicosPage implements OnInit {
     }
   }
 
-  async getLocation() {
-    return this.geoLoc.getCurrentPosition();
+  private async getLocation() {
+    try {
+      await Geolocation.requestPermissions();
+    } catch (err) {
+      console.warn('Geolocation.requestPermissions:', err);
+    }
+    return Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 });
   }
 
   async ionViewDidEnter() {
-    const element = this.mapElement.nativeElement;
-    const fallback = mapCoordinate(-23.5505, -46.6333);
+    try {
+      const fallback = mapCoordinate(-23.5505, -46.6333);
+      await this.mapService.createFromElement(this.mapElement, fallback, 12);
+      await this.mapService.onMapReady();
+      await this.mapService.setMapType('normal');
+    } catch (err) {
+      console.error('[PicosPage] erro ao criar mapa:', err);
+      this.picosService.urlService.presentAlert('Erro no mapa', (err as any)?.message || String(err));
+      return;
+    }
 
-    this.map = await this.mapService.createMap(element, 'picos-map', fallback);
-
-    await this.mapService.setupInfoWindowClick(this.map, (markerId, meta) => {
-      if (!meta?.cdPicoTipo) {
-        return;
-      }
+    await this.mapService.enableMarkerClick((event) => {
+      const meta = event.meta;
+      if (!meta?.cdPicoTipo) return;
       const navCtlr = this.picosService.navController;
       switch (meta.cdPicoTipo) {
-        case 1:
-          navCtlr.navigateForward('vitrine-loja/empresa/' + meta.cdPico);
-          break;
-        case 2:
-          this.picosService.urlService.presentAlert(meta.title || '', meta.snippet || '');
-          break;
-        case 3:
-          navCtlr.navigateForward('usuario-tabs/detalhes/usuario/' + meta.cdPico);
-          break;
-        case 4:
-          this.picosService.urlService.presentAlert('Opa!', 'Sou eu !');
-          break;
+        case 1: navCtlr.navigateForward('vitrine-loja/empresa/' + meta.cdPico); break;
+        case 2: this.picosService.urlService.presentAlert(meta.title || '', meta.snippet || ''); break;
+        case 3: navCtlr.navigateForward('usuario-tabs/detalhes/usuario/' + meta.cdPico); break;
+        case 4: this.picosService.urlService.presentAlert('Opa!', 'Sou eu !'); break;
       }
     });
 
     try {
-      const res: any = await this.getLocation();
+      const res = await this.getLocation();
       const url: string = this.picosService.urlService.getUrl()
         + 'picos/cd-usuario/' + this.cdUsuario
         + '/tx-latitude/' + res.coords.latitude
@@ -87,9 +85,7 @@ export class PicosPage implements OnInit {
         this.picosService.http.get(url).subscribe((listDados: any) => {
           this.picosService.urlService.fecharLoding();
           resolve(listDados);
-        }, (error: any) => {
-          reject(error);
-        });
+        }, (error: any) => reject(error));
       });
 
       let isUsuarioLocal = true;
@@ -101,15 +97,19 @@ export class PicosPage implements OnInit {
           isUsuarioLocal = false;
           isVisibilidadeLocal = element.isVisibilidade;
         }
-        arrCoordinates.push({
-          cdPico: element.cdPico,
-          cdPicoTipo: element.cdPicoTipo,
-          coordinate: mapCoordinate(element.txLatitude, element.txLongitude),
-          noNome: element.noPico,
-          txDescricao: element.txDescricao,
-          isVisibilidade: element.isVisibilidade,
-          noUsuario: element.noUsuario
-        });
+        try {
+          arrCoordinates.push({
+            cdPico: element.cdPico,
+            cdPicoTipo: element.cdPicoTipo,
+            coordinate: mapCoordinate(element.txLatitude, element.txLongitude),
+            noNome: element.noPico,
+            txDescricao: element.txDescricao,
+            isVisibilidade: element.isVisibilidade,
+            noUsuario: element.noUsuario
+          });
+        } catch (err) {
+          console.warn('[PicosPage] pico ignorado por coordenada invalida', element, err);
+        }
       });
 
       if (isUsuarioLocal === true) {
@@ -131,15 +131,13 @@ export class PicosPage implements OnInit {
         await this.onPinMultiplePicos(arrCoordinates[i], i === arrCoordinates.length - 1);
       }
     } catch (objError: any) {
-      this.picosService.urlService.presentAlert('Atencao!', objError);
+      this.picosService.urlService.presentAlert('Atencao!', objError?.message || objError);
     }
   }
 
   async ionViewWillLeave() {
-    if (this.map) {
-      await this.mapService.destroyMap(this.map);
-      this.map = null;
-    }
+    await this.mapService.close();
+    this.myMarkerId = null;
   }
 
   private async onPinMultiplePicos(coordinates: any, isUltimo: boolean): Promise<void> {
@@ -162,7 +160,7 @@ export class PicosPage implements OnInit {
       snippet: picoDescricao
     };
 
-    const markerId = await this.mapService.addMarker(this.map, coordinates.coordinate, {
+    const markerId = await this.mapService.addMarker(coordinates.coordinate, {
       iconUrl: urlImagem || undefined,
       title: coordinates.noNome,
       snippet: picoDescricao,
@@ -174,18 +172,18 @@ export class PicosPage implements OnInit {
     }
 
     if (isUltimo === true) {
-      await this.mapService.setCamera(this.map, coordinates.coordinate);
+      await this.mapService.setCamera(coordinates.coordinate, 15);
     }
   }
 
   public async onPinCurrentPosition() {
     if (this.myMarkerId) {
-      await this.map.removeMarker(this.myMarkerId);
+      await this.mapService.removeMarker(this.myMarkerId);
       this.myMarkerId = null;
     }
 
     try {
-      const res: any = await this.getLocation();
+      const res = await this.getLocation();
       const params: any = {
         isVisibilidade: this.objPico.isVisibilidade,
         cdUsuario: this.cdUsuario,
@@ -195,17 +193,13 @@ export class PicosPage implements OnInit {
 
       const url: string = this.picosService.urlService.getUrl() + 'picos/salvar/cd-usuario/' + this.cdUsuario;
       await new Promise((resolve, reject) => {
-        this.picosService.http.post(url, params).subscribe((listDados: any) => {
-          resolve(listDados);
-        }, (error: any) => {
-          reject(error);
-        });
+        this.picosService.http.post(url, params).subscribe((listDados: any) => resolve(listDados), (error: any) => reject(error));
       });
 
       const coordinates = mapCoordinate(res.coords.latitude, res.coords.longitude);
-      await this.mapService.setCamera(this.map, coordinates, 20);
+      await this.mapService.setCamera(coordinates, 18);
 
-      this.myMarkerId = await this.mapService.addMarker(this.map, coordinates, {
+      this.myMarkerId = await this.mapService.addMarker(coordinates, {
         title: this.picosService.passIdService.getPassId().noNome,
         snippet: 'PIN: ' + res.coords.latitude + ', ' + res.coords.longitude,
         meta: {
@@ -216,13 +210,13 @@ export class PicosPage implements OnInit {
         }
       });
     } catch (error: any) {
-      this.picosService.urlService.presentAlert('Problema!', error.message || error);
+      this.picosService.urlService.presentAlert('Problema!', error?.message || error);
     }
   }
 
   public onCoordinatesCurrentPosition(): Promise<MapCoordinate> {
     return new Promise((resolve, reject) => {
-      this.getLocation().then((res: any) => {
+      this.getLocation().then((res) => {
         resolve(mapCoordinate(res.coords.latitude, res.coords.longitude));
       }).catch(reject);
     });

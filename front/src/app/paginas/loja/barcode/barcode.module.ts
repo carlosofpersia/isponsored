@@ -7,7 +7,6 @@ import { IonicModule } from '@ionic/angular';
 import { BarcodePageRoutingModule } from './barcode-routing.module';
 
 import { BarcodePage } from './barcode.page';
-import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 @NgModule({
   imports: [
@@ -16,9 +15,6 @@ import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
     IonicModule,
     BarcodePageRoutingModule
   ],
-  declarations: [BarcodePage],
-  providers: [
-    BarcodeScanner
-  ]
+  declarations: [BarcodePage]
 })
 export class BarcodePageModule {}

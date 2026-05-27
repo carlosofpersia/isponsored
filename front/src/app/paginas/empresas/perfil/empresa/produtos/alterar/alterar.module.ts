@@ -8,7 +8,6 @@ import { IonicModule } from '@ionic/angular';
 import { AlterarPage } from './alterar.page';
 import { IonicStorageModule } from '@ionic/storage';
 import { BrMaskerModule } from 'br-mask';
-import { BarcodeScanner } from '@ionic-native/barcode-scanner/ngx';
 
 const routes: Routes = [
   {
@@ -31,9 +30,6 @@ imports: [
   exports: [
     FormsModule,
     ReactiveFormsModule
-  ],
-  providers: [
-    BarcodeScanner
   ]
 })
 export class AlterarPageModule {}

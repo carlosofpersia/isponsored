@@ -9,7 +9,6 @@ import { ModalEnderecosPage } from '../modal-enderecos/modal-enderecos.page';
 
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { TabsPage as TabMenuEmpresas } from '../tabs/tabs.page';
-import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 @Component({
   selector: 'app-detalhes',
