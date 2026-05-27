@@ -278,24 +278,24 @@ export class AlterarPage implements OnInit {
   }
 
 
-  public onCoordinatesCurrentPosition(id: any) {
+  public async onCoordinatesCurrentPosition(id: any) {
     console.info('onCoordinatesCurrentPosition');
-    this.empresaService.urlService.exibirLoading("Buscando Posicao...");
-    let promise = this.googleMapsService.onCoordinatesCurrentPosition();
-    promise.then((coordinates: any) => {
-      if (id != undefined || id != null) {
-        this.arrEnderecos.controls[id].patchValue({
-          txCurrentPosition: coordinates
-        });
+    this.empresaService.urlService.exibirLoading('Buscando Posicao...');
+    try {
+      const coordinates = await this.googleMapsService.onCoordinatesCurrentPosition();
+      const pin = `${coordinates.lat}, ${coordinates.lng}`;
+      if (id != null && id !== undefined) {
+        this.arrEnderecos.controls[id].patchValue({ txCurrentPosition: pin });
       } else {
-        this.objEmpresa.txCurrentPosition = coordinates;
+        this.objEmpresa.txCurrentPosition = pin;
       }
-    }).catch((objError: any) => {
+    } catch (objError: any) {
       console.error(objError);
-    }).finally(() => {
-      console.log('finally');
+      const message = typeof objError === 'string' ? objError : (objError?.message || 'Erro ao obter localizacao');
+      this.empresaService.urlService.presentAlert('Atencao!', message);
+    } finally {
       this.empresaService.urlService.fecharLoding();
-    });
+    }
   }
 
   public onModalGoogleMaps(id: number) {

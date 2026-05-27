@@ -189,23 +189,19 @@
             </ion-card-header>
             <ion-card-content [formGroup]="arrEnderecos.controls[i]">
 
-              <ion-item>
-                <ion-label position="fixed">
-                  <ion-button expand="block" slot="start" (click)="onCoordinatesCurrentPosition(i)">
-                    <ion-icon name="navigate-outline"></ion-icon>
-                  </ion-button>
-                </ion-label>
-                <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps">
-
+              <ion-item lines="full">
+                <ion-button slot="start" fill="solid" size="small" type="button"
+                  (click)="$event.stopPropagation(); onCoordinatesCurrentPosition(i)">
+                  <ion-icon slot="icon-only" name="navigate-outline"></ion-icon>
+                </ion-button>
+                <ion-input formControlName="txCurrentPosition" clearInput placeholder="PIN Google Maps (lat, lng)">
                 </ion-input>
-                <!--ion-button (click)="onModalGoogleMaps(i)" slot="end" style="margin: 0 auto;">
-                  <ion-icon name="pin"></ion-icon>
-                </ion-button-->
               </ion-item>
 
               <ion-item>
                 <ion-label position="fixed">CEP:</ion-label>
-                <ion-input formControlName="enderecoPostalCode" maxlength="10" (change)="onChangePostalCode($event, i)"
+                <ion-input formControlName="enderecoPostalCode" maxlength="10"
+                  (ionBlur)="onChangePostalCode($event, i)"
                   [brmasker]="{mask: '99.999-999'}" placeholder="99.999-999">
                 </ion-input>
               </ion-item>

@@ -64,10 +64,12 @@ export class PicosPage implements OnInit {
       const meta = event.meta;
       if (!meta?.cdPicoTipo) return;
       const navCtlr = this.picosService.navController;
-      switch (meta.cdPicoTipo) {
-        case 1: navCtlr.navigateForward('vitrine-loja/empresa/' + meta.cdPico); break;
+      const tipo = Number(meta.cdPicoTipo);
+      const id = meta.cdPico;
+      switch (tipo) {
+        case 1: navCtlr.navigateForward('vitrine-loja/empresa/' + id); break;
         case 2: this.picosService.urlService.presentAlert(meta.title || '', meta.snippet || ''); break;
-        case 3: navCtlr.navigateForward('usuario-tabs/detalhes/usuario/' + meta.cdPico); break;
+        case 3: navCtlr.navigateForward('usuario-tabs/detalhes/usuario/' + id); break;
         case 4: this.picosService.urlService.presentAlert('Opa!', 'Sou eu !'); break;
       }
     });

@@ -155,6 +155,7 @@ export class CapacitorMapService {
 // ------------------------------------------------------------------
 class NativeMapAdapter implements MapAdapter {
   private readonly markerMeta = new Map<string, MapMarkerMeta>();
+  private readonly markerCoords = new Map<string, MapCoordinate>();
   private listenerHandles: PluginListenerHandle[] = [];
   private readyResolver?: () => void;
   private readyPromise: Promise<void>;
@@ -220,17 +221,22 @@ class NativeMapAdapter implements MapAdapter {
     if (markerId && options.meta) {
       this.markerMeta.set(markerId, options.meta);
     }
+    if (markerId && isValidCoordinate(coordinate)) {
+      this.markerCoords.set(markerId, coordinate);
+    }
     return markerId;
   }
 
   async removeMarker(markerId: string): Promise<void> {
     await CapacitorGoogleMaps.removeMarker({ id: markerId as any });
     this.markerMeta.delete(markerId);
+    this.markerCoords.delete(markerId);
   }
 
   async clear(): Promise<void> {
     await CapacitorGoogleMaps.clear();
     this.markerMeta.clear();
+    this.markerCoords.clear();
   }
 
   async close(): Promise<void> {
@@ -240,6 +246,7 @@ class NativeMapAdapter implements MapAdapter {
     this.listenerHandles = [];
     await CapacitorGoogleMaps.close();
     this.markerMeta.clear();
+    this.markerCoords.clear();
   }
 
   async enableMapClick(onTap: (event: MapTapEvent) => void | Promise<void>): Promise<void> {
@@ -254,18 +261,47 @@ class NativeMapAdapter implements MapAdapter {
 
   async enableMarkerClick(onTap: (event: MapMarkerTapEvent) => void | Promise<void>): Promise<void> {
     await CapacitorGoogleMaps.setOnMarkerClickListener();
-    const handle = CapacitorGoogleMaps.addListener('didTap', async (data: any) => {
-      const id = String(data?.id ?? '');
+
+    const navigateFromMarkerData = async (data: any) => {
+      const id = String(data?.id ?? this.findMarkerIdByCoords(data?.result?.coordinates) ?? '');
       const coords = data?.result?.coordinates;
       await onTap({
         id,
         title: data?.title,
         snippet: data?.snippet,
-        coordinate: coords ? { lat: coords.latitude, lng: coords.longitude } : { lat: 0, lng: 0 },
+        coordinate: coords
+          ? { lat: coords.latitude, lng: coords.longitude }
+          : this.markerCoords.get(id) ?? { lat: 0, lng: 0 },
         meta: this.markerMeta.get(id)
       });
-    });
-    this.listenerHandles.push(handle);
+    };
+
+    // iOS: clique no pin abre popup; clique no popup dispara navegação
+    const infoHandle = (CapacitorGoogleMaps as any).addListener(
+      'didTapInfoWindowOf',
+      navigateFromMarkerData
+    );
+    if (infoHandle) {
+      this.listenerHandles.push(infoHandle);
+    }
+
+    // Android: plugin não expõe clique no popup — navega no clique do pin
+    if (Capacitor.getPlatform() === 'android') {
+      const androidHandle = CapacitorGoogleMaps.addListener('didTap', navigateFromMarkerData);
+      this.listenerHandles.push(androidHandle);
+    }
+  }
+
+  private findMarkerIdByCoords(coords: any): string | undefined {
+    if (!coords) return undefined;
+    const lat = Number(coords.latitude);
+    const lng = Number(coords.longitude);
+    for (const [id, coordinate] of this.markerCoords.entries()) {
+      if (Math.abs(coordinate.lat - lat) < 0.00001 && Math.abs(coordinate.lng - lng) < 0.00001) {
+        return id;
+      }
+    }
+    return undefined;
   }
 }
 
@@ -421,23 +457,38 @@ class WebMapAdapter implements MapAdapter {
   ): void {
     if ((marker as any)._clickWired) return;
     (marker as any)._clickWired = true;
-    marker.addListener('click', async () => {
+    marker.addListener('click', () => {
       const id: string = (marker as any)._markerId;
       const pos = marker.getPosition();
       const title = marker.getTitle();
       const snippet = (marker as any)._snippet;
-      if (this.infoWindow && (title || snippet)) {
-        this.infoWindow.setContent(
-          `<div style="min-width:120px"><strong>${escapeHtml(title || '')}</strong>${snippet ? '<br>' + escapeHtml(snippet) : ''}</div>`
-        );
-        this.infoWindow.open(this.map, marker);
+
+      if (!this.infoWindow || (!title && !snippet)) {
+        return;
       }
-      await onTap({
-        id,
-        title,
-        snippet,
-        coordinate: { lat: pos.lat(), lng: pos.lng() },
-        meta: this.markerMeta.get(id)
+
+      const contentId = `bcs-iw-${id}-${Date.now()}`;
+      this.infoWindow.setContent(
+        `<div id="${contentId}" class="bcs-iw-content" style="min-width:140px;cursor:pointer;padding:2px 0">
+          <strong>${escapeHtml(title || '')}</strong>
+          ${snippet ? '<br>' + escapeHtml(snippet) : ''}
+          <br><small style="color:#3880ff">Toque para abrir</small>
+        </div>`
+      );
+      this.infoWindow.open(this.map, marker);
+
+      google.maps.event.addListenerOnce(this.infoWindow, 'domready', () => {
+        const el = document.getElementById(contentId);
+        if (!el) return;
+        el.addEventListener('click', () => {
+          void onTap({
+            id,
+            title,
+            snippet,
+            coordinate: { lat: pos.lat(), lng: pos.lng() },
+            meta: this.markerMeta.get(id)
+          });
+        });
       });
     });
   }
