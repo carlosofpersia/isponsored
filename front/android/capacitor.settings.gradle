@@ -8,6 +8,9 @@ project(':capacitor-community-barcode-scanner').projectDir = new File('../node_m
 include ':capacitor-community-capacitor-googlemaps-native'
 project(':capacitor-community-capacitor-googlemaps-native').projectDir = new File('../node_modules/@capacitor-community/capacitor-googlemaps-native/android')
 
+include ':capacitor-camera'
+project(':capacitor-camera').projectDir = new File('../node_modules/@capacitor/camera/android')
+
 include ':capacitor-geolocation'
 project(':capacitor-geolocation').projectDir = new File('../node_modules/@capacitor/geolocation/android')
 

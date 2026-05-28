@@ -14,7 +14,6 @@ import { IonicStorageModule } from '@ionic/storage';
 import { Base64 } from '@ionic-native/base64/ngx';
 import { ImagePicker } from '@ionic-native/image-picker/ngx';
 import { DocumentViewer } from '@ionic-native/document-viewer/ngx';
-import { Camera } from '@ionic-native/camera/ngx';
 
 import { Crop } from '@ionic-native/crop/ngx';
 
@@ -32,7 +31,6 @@ import { Crop } from '@ionic-native/crop/ngx';
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     Base64,
-    Camera,
     Crop,
     ImagePicker,
     DocumentViewer
