@@ -4,4 +4,5 @@
     <string name="title_activity_main">SponsorMe</string>
     <string name="package_name">io.ionic.sponsorme</string>
     <string name="custom_url_scheme">io.ionic.sponsorme</string>
+    <string name="server_client_id">893382642963-8v39odcg01nm0lg0f7b2duvdnns152i0.apps.googleusercontent.com</string>
 </resources>

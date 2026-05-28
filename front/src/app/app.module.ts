@@ -17,7 +17,6 @@ import { DocumentViewer } from '@ionic-native/document-viewer/ngx';
 import { Camera } from '@ionic-native/camera/ngx';
 
 import { Crop } from '@ionic-native/crop/ngx';
-import { GooglePlus } from '@ionic-native/google-plus/ngx';
 
 @NgModule({
   declarations: [AppComponent],
@@ -36,8 +35,7 @@ import { GooglePlus } from '@ionic-native/google-plus/ngx';
     Camera,
     Crop,
     ImagePicker,
-    DocumentViewer,
-    GooglePlus
+    DocumentViewer
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

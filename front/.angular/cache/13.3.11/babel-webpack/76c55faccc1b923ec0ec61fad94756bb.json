@@ -1,1 +1,0 @@
-{"ast":null,"code":"export * from './app.module';\nexport * from './directives';\n\n//# sourceMappingURL=index.js.map","map":null,"metadata":{},"sourceType":"module"}

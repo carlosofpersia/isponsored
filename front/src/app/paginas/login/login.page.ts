@@ -9,7 +9,7 @@ import { FormGroup, FormBuilder } from '@angular/forms';
 import { UsuariosService } from 'src/app/provider/usuarios.service';
 import { DataService } from 'src/app/provider/data.service';
 
-import { GooglePlus } from '@ionic-native/google-plus/ngx';
+import { GoogleAuthService } from '../../provider/google-auth.service';
 import { Facebook, FacebookLoginResponse } from '@ionic-native/facebook/ngx';
 
 
@@ -36,7 +36,7 @@ export class LoginPage implements OnInit {
   public registerForm: FormGroup;
 
   constructor(public http: HttpClient,
-    private googlePlus: GooglePlus,
+    private googleAuthService: GoogleAuthService,
     private fb: Facebook,
     private urlService: UrlService,
     private navController: NavController,
@@ -149,15 +149,10 @@ this.usuario.txSenha = 'skater';
 
     this.urlService.exibirLoading('Verificando Login...');
 
-    this.googlePlus.login({
-
-      'scopes': '', // optional, space-separated list of scopes, If not included or empty, defaults to `profile` and `email`.
-      'webClientId': '893382642963-muc5ntam3qiihoncqvmq7clg7k0hubs2.apps.googleusercontent.com', // optional clientId of your Web application from Credentials settings of your project - On Android, this MUST be included to get an idToken. On iOS, it is not required.
-      'offline': true // Optional, but requires the webClientId - if set to true the plugin will also return a serverAuthCode, which can be used to grant offline access to a non-Google server
-
-    }).then((params: any) => {
-
+    try {
+      const params = await this.googleAuthService.login();
       console.log(params);
+
       const url: string = this.urlService.getUrl() + 'api-login/usuario/google';
       this.http.post(url, params).subscribe(
         (data: any) => {
@@ -165,27 +160,6 @@ this.usuario.txSenha = 'skater';
             this.submitted = false;
             if (data.data.isAtivo) {
               console.log(data);
-
-              /*
-               * User localStorage
-               * Implementar depois. e colocar a questao no
-               * AppComponents app.componentes para ele resolver no inicio, como se fosse um bootstrap.
-               * Fazendo a sessao o usuario nao precisa ficar autenticando todo tempo.
-               *
-               * if( localStorage.getItem('deslogado') === 'sim' ) {
-               * localStorage.setItem('deslogado', 'nao');
-               * location.reload();
-               * }
-               * if( localStorage.getItem('user_logado') != null) {
-               * console.log('autenticacao');
-               // this.autenticar();
-               * this.navController.navigateForward('home');
-               * }
-               *
-               *
-               localStorage.setItem('userData', data.data);
-               this.hasSessaoAtiva();
-               */
 
               this.passIdService.setPassId(data.data);
               this.pagSeguroService.vlSaldoLiquido = data.data.vlSaldo.vlSaldoLiquido;
@@ -205,15 +179,11 @@ this.usuario.txSenha = 'skater';
         }, () => {
           this.urlService.fecharLoding();
         });
-
-    }).catch((error: any) => {
-      console.log('catch');
-      this.urlService.presentAlert('Catch!', error.message);
-      this.urlService.fecharLoding();;
-    }).finally(() => {
-      console.log('finally');
-      this.urlService.fecharLoding();;
-    });
+    } catch (error: any) {
+      console.log('catch', error);
+      this.urlService.presentAlert('Catch!', error?.message || 'Falha ao autenticar com Google.');
+      this.urlService.fecharLoding();
+    }
   }
 
   doFacebookLogin() {
@@ -291,14 +261,7 @@ this.usuario.txSenha = 'skater';
 
     this.initDefault();
 
-    this.googlePlus.logout().then((res: any) => {
-      //user logged out so we will remove him from the NativeStorage
-
-      // this.nativeStorage.remove('google_user');
-      // this.router.navigate(["/login"]);
-
-
-    }, (err: any) => {
+    this.googleAuthService.logout().catch((err: any) => {
       console.log(err);
     });
 

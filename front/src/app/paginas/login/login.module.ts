@@ -9,7 +9,6 @@ import { LoginPage } from './login.page';
 import { HttpClientModule } from '@angular/common/http';
 import { IonicStorageModule } from '@ionic/storage';
 
-import { GooglePlus } from '@ionic-native/google-plus/ngx';
 import { Facebook } from '@ionic-native/facebook/ngx';
 import { SharedModule } from 'src/app/shared/shared.module';
 
@@ -28,7 +27,6 @@ const routes: Routes = [
     IonicStorageModule.forRoot()
   ],
   providers: [
-    GooglePlus,
     Facebook
   ],
   declarations: [LoginPage],
