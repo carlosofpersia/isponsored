@@ -40,8 +40,12 @@ export { IonicStorageModule, StorageConfigToken };
 
 const dtsExport = `
 import { ModuleWithProviders } from '@angular/core';
+import * as ɵngcc0 from '@angular/core';
 export declare class IonicStorageModule {
   static forRoot(storageConfig?: any): ModuleWithProviders<IonicStorageModule>;
+  static ɵfac: ɵngcc0.ɵɵFactoryDeclaration<IonicStorageModule, never>;
+  static ɵmod: ɵngcc0.ɵɵNgModuleDeclaration<IonicStorageModule, never, never, never>;
+  static ɵinj: ɵngcc0.ɵɵInjectorDeclaration<IonicStorageModule>;
 }
 export declare const StorageConfigToken: import('@angular/core').InjectionToken<any>;
 `;
@@ -51,8 +55,17 @@ function patchFile(filePath, content) {
     console.warn('patch-ionic-storage: file not found:', filePath);
     return;
   }
-  const current = fs.readFileSync(filePath, 'utf8');
-  if (current.includes('IonicStorageModule')) {
+  let current = fs.readFileSync(filePath, 'utf8');
+  if (filePath.endsWith('.d.ts')) {
+    if (current.includes('static ɵmod:')) {
+      console.log('patch-ionic-storage: already patched', filePath);
+      return;
+    }
+    const previous = current.indexOf("\nimport { ModuleWithProviders } from '@angular/core';");
+    if (previous !== -1) {
+      current = current.slice(0, previous);
+    }
+  } else if (current.includes('IonicStorageModule')) {
     console.log('patch-ionic-storage: already patched', filePath);
     return;
   }

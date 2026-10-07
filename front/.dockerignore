@@ -1,0 +1,9 @@
+node_modules
+www
+.git
+.cursor
+android
+platforms
+plugins
+coverage
+*.log

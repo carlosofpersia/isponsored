@@ -1,0 +1,294 @@
+---
+description: Implementar fotos em Angular — exibir, galeria/pasta e câmera web (padrão testado no Sponsor-ME)
+globs: "**/*photo*.{ts,html,scss},**/*foto*.{ts,html,scss},**/photo.service.ts,**/styles.scss,**/global.scss"
+alwaysApply: false
+---
+
+# UPLOAD_FOTOS — Fotos em Angular (web + referência Capacitor)
+
+Guia para implementar **exibir fotos**, **buscar da pasta/galeria** e **tirar foto pela câmera** em projetos **Angular puro** (browser). Baseado na implementação validada neste repositório (`PhotoService` + overlay web).
+
+## Stack recomendada (browser)
+
+| Funcionalidade | API |
+|----------------|-----|
+| Exibir | `<img [src]="previewUrl">` — URL do servidor ou `data:image/...;base64,...` |
+| Galeria / pasta | `input type="file" accept="image/*"` via JavaScript |
+| Câmera | `navigator.mediaDevices.getUserMedia()` + `<canvas>` |
+
+**Não usar** `@ionic-native/camera`, Cordova ou `pwa-camera-modal` no Angular web puro — causam erro "Cordova is not available" e fundo verde.
+
+**HTTPS:** câmera exige `https://` ou `http://localhost`.
+
+## Arquitetura
+
+```
+PhotoService (providedIn: 'root')
+  takeFromCamera()   → overlay preto + getUserMedia + canvas
+  pickFromGallery()  → input file + FileReader
+  fileToDataUrl()    → utilitário
+
+Componente (ex: PhotoGalleryComponent)
+  loadPhotos()       → GET lista do backend
+  onCamera()         → photoService.takeFromCamera() → POST upload
+  onGallery()        → photoService.pickFromGallery() → POST upload
+  template           → grid de <img> + 2 botões
+```
+
+## Modelo
+
+```typescript
+export interface PhotoItem {
+  id?: number | string;
+  previewUrl: string;   // URL pública ou data URL
+  base64?: string;      // sem prefixo data: (para POST)
+  mimeType?: string;
+  isNew?: boolean;
+}
+
+export interface CapturedPhoto {
+  previewUrl: string;
+  base64: string;
+  mimeType: string;
+}
+```
+
+## PhotoService — Angular puro (copiar/adaptar)
+
+Criar `src/app/core/services/photo.service.ts`:
+
+```typescript
+import { Injectable } from '@angular/core';
+
+export interface CapturedPhoto {
+  previewUrl: string;
+  base64: string;
+  mimeType: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class PhotoService {
+
+  takeFromCamera(): Promise<CapturedPhoto> {
+    return new Promise((resolve, reject) => {
+      let stopped = false;
+      let stream: MediaStream | null = null;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'photo-camera-overlay';
+      overlay.innerHTML = `
+        <video class="photo-camera-video" autoplay muted playsinline></video>
+        <div class="photo-camera-controls">
+          <button type="button" class="photo-camera-cancel">Cancelar</button>
+          <button type="button" class="photo-camera-capture" aria-label="Capturar"></button>
+        </div>
+      `;
+
+      const video = overlay.querySelector('.photo-camera-video') as HTMLVideoElement;
+
+      const stop = () => {
+        if (stopped) return;
+        stopped = true;
+        stream?.getTracks().forEach(t => t.stop());
+        overlay.remove();
+        document.body.classList.remove('photo-camera-active');
+        document.body.style.overflow = '';
+      };
+
+      overlay.querySelector('.photo-camera-cancel')
+        ?.addEventListener('click', () => { stop(); reject(new Error('Cancelado')); });
+
+      overlay.querySelector('.photo-camera-capture')
+        ?.addEventListener('click', () => {
+          if (!video.videoWidth) return;
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          canvas.getContext('2d')!.drawImage(video, 0, 0);
+          const previewUrl = canvas.toDataURL('image/jpeg', 0.75);
+          stop();
+          resolve({ previewUrl, base64: previewUrl.split(',')[1], mimeType: 'image/jpeg' });
+        });
+
+      document.body.classList.add('photo-camera-active');
+      document.body.style.overflow = 'hidden';
+      document.body.appendChild(overlay);
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        stop();
+        reject(new Error('Câmera indisponível neste navegador.'));
+        return;
+      }
+
+      navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      }).then(mediaStream => {
+        if (stopped) { mediaStream.getTracks().forEach(t => t.stop()); return; }
+        stream = mediaStream;
+        video.srcObject = mediaStream;
+        video.playsInline = true;
+        return video.play().catch(() => undefined);
+      }).catch(() => {
+        stop();
+        reject(new Error('Permissão de câmera negada.'));
+      });
+    });
+  }
+
+  pickFromGallery(): Promise<CapturedPhoto> {
+    return new Promise((resolve, reject) => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.multiple = false;
+      input.onchange = async () => {
+        const file = input.files?.[0];
+        input.remove();
+        if (!file) { reject(new Error('Nenhuma imagem selecionada.')); return; }
+        try {
+          const previewUrl = await this.fileToDataUrl(file);
+          resolve({ previewUrl, base64: previewUrl.split(',')[1], mimeType: file.type || 'image/jpeg' });
+        } catch (e) { reject(e); }
+      };
+      document.body.appendChild(input);
+      input.click();
+    });
+  }
+
+  private fileToDataUrl(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('Falha ao ler arquivo.'));
+      reader.readAsDataURL(file);
+    });
+  }
+}
+```
+
+## CSS global (`src/styles.scss` ou `global.scss`)
+
+```scss
+body.photo-camera-active { overflow: hidden; }
+
+.photo-camera-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000; display: flex; flex-direction: column;
+}
+.photo-camera-overlay .photo-camera-video {
+  flex: 1; width: 100%; object-fit: cover; background: #000;
+}
+.photo-camera-overlay .photo-camera-controls {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px; background: linear-gradient(transparent, rgba(0,0,0,.6));
+}
+.photo-camera-overlay .photo-camera-cancel {
+  border: 0; background: transparent; color: #fff; cursor: pointer;
+}
+.photo-camera-overlay .photo-camera-capture {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 4px solid #fff; background: rgba(255,255,255,.25); cursor: pointer;
+}
+```
+
+Fundo **preto** evita o "fundo verde" (vídeo transparente / pwa-camera-modal).
+
+## Componente — padrão de uso
+
+```typescript
+async onCamera(): Promise<void> {
+  try {
+    const captured = await this.photoService.takeFromCamera();
+    await this.savePhoto(captured);
+  } catch (e: any) {
+    if (e.message !== 'Cancelado') this.error = e.message;
+  }
+}
+
+async onGallery(): Promise<void> {
+  try {
+    const captured = await this.photoService.pickFromGallery();
+    await this.savePhoto(captured);
+  } catch (e: any) {
+    this.error = e.message;
+  }
+}
+```
+
+Template mínimo:
+
+```html
+<img *ngFor="let photo of photos" [src]="photo.previewUrl" alt="Foto" />
+<button type="button" (click)="onCamera()">Câmera</button>
+<button type="button" (click)="onGallery()">Galeria / Pasta</button>
+```
+
+## Backend (Sponsor-ME / padrão similar)
+
+```http
+POST /auth/usuario/{id}/upload/save
+Content-Type: application/json
+
+{
+  "cdUsuario": 123,
+  "arrPhotos": [{ "photo": "data:image/jpeg;base64,..." }]
+}
+```
+
+Resposta: `{ "success": true, "data": "/caminho/foto.jpg" }` — prefixar com `environment.apiUrl` para exibir.
+
+Perfil usuário neste projeto: `fotos.page.ts` → `PhotoService` → `auth/usuario/{id}/upload/save`.
+
+## Erros comuns
+
+| Sintoma | Causa | Fix |
+|---------|-------|-----|
+| Cordova is not available | `@ionic-native/camera` no browser | Usar PhotoService web acima |
+| Fundo verde | pwa-camera-modal / área transparente | Overlay preto + getUserMedia |
+| Câmera e galeria iguais | Mesmo source ou fallback errado | Câmera=getUserMedia; Galeria=input file |
+| getUserMedia negado | Sem HTTPS | localhost ou HTTPS |
+| CSP bloqueia API | connect-src sem domínio da API | Incluir `https://seu-dominio.com` (wildcard `*.dominio` NÃO cobre apex) |
+
+## Ionic + Capacitor (este projeto)
+
+Referência implementada em:
+- `src/app/provider/photo.service.ts` — web: overlay; native: `@capacitor/camera`
+- `src/global.scss` — estilos `.photo-camera-overlay`
+- `src/app/paginas/usuarios/perfil/fotos/fotos.page.ts` — UI perfil
+
+Native (Android/iOS):
+
+```typescript
+import { Capacitor } from '@capacitor/core';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+
+if (Capacitor.getPlatform() === 'web') {
+  return this.takeFromCamera(); // ou pickFromGallery()
+}
+return Camera.getPhoto({
+  quality: 75,
+  resultType: CameraResultType.Base64,
+  source: CameraSource.Camera // ou Photos para galeria
+});
+```
+
+Pacotes: `@capacitor/camera@1.3.x` (Cap 3). **Não** usar `@ionic/pwa-elements` no web deste projeto — substituído pelo overlay customizado.
+
+## Checklist implementação (novo projeto Angular)
+
+1. Criar `PhotoService` com `takeFromCamera()` e `pickFromGallery()`
+2. CSS do overlay em `styles.scss`
+3. Componente: grid `<img>` + botão câmera + botão galeria
+4. `ngOnInit`: GET fotos existentes
+5. Após captura: POST upload e push na lista
+6. Cancelamento da câmera: não exibir erro ao usuário
+7. Testar em `http://localhost:4200`
+
+## Ao implementar em outro projeto
+
+- Preferir **Angular puro** + APIs web nativas
+- Separar **sempre** os dois fluxos (câmera ≠ galeria)
+- Reutilizar este service; adaptar apenas URLs do `HttpClient` e nomes de campos do backend
+- Não commitar `.angular/cache/` — adicionar `.angular/` ao `.gitignore`
