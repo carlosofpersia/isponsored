@@ -1,15 +1,165 @@
-
-
-.divList > ul {
-    list-style-type: none;
-    border-bottom: 1px solid #7E57FE;
+.produtos-page {
+  --background: #f4f5f8;
 }
 
+.produtos-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+}
 
-.firstLi {
-    float:left;
-    padding: 0px;
-    margin: 0px;
-    padding-right: 1em;
+.lista-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 
+.lista-topo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lista-topo p {
+  margin: 4px 0 0;
+  color: var(--ion-color-medium-shade, #666);
+}
+
+.lista-topo ion-button {
+  margin: 0;
+  min-height: 48px;
+  width: 100%;
+}
+
+.vazio {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  color: #444;
+  line-height: 1.4;
+}
+
+.produto-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.produto-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.produto-foto {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.produto-corpo {
+  padding: 12px 14px 14px;
+}
+
+.produto-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.produto-topo h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.status {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #e5f8ec;
+  color: #0b7a32;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status.oculto {
+  background: #f3f3f3;
+  color: #666;
+}
+
+.preco {
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.promo {
+  margin: 2px 0 0;
+  color: #0b7a32;
+}
+
+.detalhes {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.detalhes li + li {
+  margin-top: 2px;
+}
+
+.resumo {
+  margin: 8px 0 0;
+  color: #444;
+  line-height: 1.35;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.acoes ion-button {
+  flex: 1 1 140px;
+  margin: 0;
+  min-height: 44px;
+}
+
+.dica {
+  margin: 8px 0 0;
+  color: var(--ion-color-medium-shade, #666);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 720px) {
+  .produto-card {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .produto-foto {
+    height: 100%;
+    min-height: 180px;
+  }
+
+  .lista-topo {
+    flex-wrap: nowrap;
+  }
+
+  .lista-topo ion-button {
+    width: auto;
+  }
 }

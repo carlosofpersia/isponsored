@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild, ElementRef, Output, Injectable } from '@angular/core';
+import { Component, Input, OnInit, ElementRef, Output, Injectable } from '@angular/core';
 import { NavController, LoadingController, AlertController, ModalController } from '@ionic/angular';
 import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { EmpresasService } from '../../empresas.service';
@@ -33,14 +33,6 @@ export class AlterarPage implements OnInit {
   public arrImagem: any[] = [];
   private cdImagemPhotoCapaAux: number = 0;
 
-  @ViewChild('signupSlider') signupSlider: any;
-  public indexSignupSlider: any = null;
-
-  public slideOpts = {
-    initialSlide: 1,
-    speed: 400
-  };
-
   get arrTelefones(): FormArray {
     return this.registerForm.get("arrTelefones") as FormArray;
   }
@@ -59,13 +51,11 @@ export class AlterarPage implements OnInit {
     private readonly formBuilder: FormBuilder) {
 
 
-    console.error(this.empresaService.params);
-
-    this.objEmpresa = this.empresaService.params.detail;
-    this.arrImagem = [];
-    this.arrImagem = this.empresaService.params.imagens;
+    const params = this.empresaService.params || {};
+    this.objEmpresa = params.detail || {};
+    this.arrImagem = params.imagens || [];
     this.arrImagem.forEach((element: any) => {
-      if ((element.txPath).indexOf(this.urlImage) === -1) {
+      if (element.txPath && (element.txPath).indexOf(this.urlImage) === -1) {
         return element.txPath = this.urlImage + element.txPath;
       }
     });
@@ -87,7 +77,7 @@ export class AlterarPage implements OnInit {
 
       console.log(this.empresaService.params);
 
-      let telefones = this.empresaService.params.telefones;
+      let telefones = this.empresaService.params?.telefones || [];
       if (telefones.length > 0) {
         (telefones).forEach((data: any, index: number) => {
           this.addFormTelefones(data);
@@ -96,7 +86,7 @@ export class AlterarPage implements OnInit {
         this.addFormTelefones(null);
       }
 
-      let enderecos = this.empresaService.params.enderecos;
+      let enderecos = this.empresaService.params?.enderecos || [];
       if (enderecos.length > 0) {
         (enderecos).forEach((data: any, index: number) => {
           this.addFormEnderecos(data);
@@ -331,28 +321,6 @@ export class AlterarPage implements OnInit {
     return await modal.present();
   }
 
-
-  onSignupSliderNext() {
-    this.signupSlider.slideNext();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  onSignupSliderPrev() {
-    this.signupSlider.slidePrev();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  public onSlideChanged($event: any) {
-    console.log("onSlideChanged - slide CHANGED", this.signupSlider.getActiveIndex());
-    console.log($event.target.value);
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
 
   onUploadPicture(data: any) {
     console.log('onUploadPicture');

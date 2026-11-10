@@ -1,11 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { EmpresasService } from '../../../../empresas.service';
 
-import { map } from 'rxjs/operators';
 import { PassIdService } from '../../../../../../provider/pass-id.service';
-import { NavController, IonSlides } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 
-import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { UtilsService } from 'src/app/provider/utils.service';
 
 @Component({
@@ -15,17 +14,12 @@ import { UtilsService } from 'src/app/provider/utils.service';
 })
 export class ListarPage implements OnInit {
 
-  listProdutos: any;
-  listProdutosLength: number;
-
-  @ViewChild('sliderImage', { static: true }) sliderImage: any;
+  listProdutos: any[] = [];
+  listProdutosLength = 0;
+  carregado = false;
+  semEmpresa = false;
 
   public urlImagemProduto = this.empresasService.urlService.getUrl();
-
-  public slideOpts = {
-    initialSlide: 1,
-    speed: 400
-  };
 
   constructor(
     private http: HttpClient,
@@ -50,14 +44,30 @@ export class ListarPage implements OnInit {
     }
   }
 
-  slidesDidLoad(slides: IonSlides) {
-    slides.startAutoplay();
+  capaSrc(produto: any): string {
+    const fotos = produto?.arrImagem || [];
+    const capa = fotos.find((foto: any) => foto.isCapa === true || foto.isCapa === 1) || fotos[0];
+    if (!capa?.txPath) {
+      return 'assets/icon/favicon.png';
+    }
+    const path = String(capa.txPath);
+    if (path.indexOf('http') === 0) {
+      return path;
+    }
+    return this.urlImagemProduto + path;
   }
 
   public onListProdutos() {
     console.log('produtos.onListProdutos')
+    const cdEmpresa = this.empresasService.params?.detail?.cdEmpresa;
+    if (!cdEmpresa) {
+      this.semEmpresa = true;
+      this.carregado = true;
+      this.listProdutos = [];
+      this.listProdutosLength = 0;
+      return;
+    }
     this.empresasService.urlService.exibirLoading('Buscando produtos...');
-    const cdEmpresa = this.empresasService.params.detail.cdEmpresa;
     const url: string = this.empresasService.urlService.getUrl() + 'vitrine/list-produtos/cd-empresa/' + cdEmpresa;
     console.log(url);
     this.empresasService.http.get(url).subscribe(
@@ -80,6 +90,7 @@ export class ListarPage implements OnInit {
         this.listProdutos = listDados;
         this.empresasService.listProdutos = this.listProdutos;
         this.listProdutosLength = this.listProdutos.length;
+        this.carregado = true;
       });
   }
 

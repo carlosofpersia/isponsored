@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { EmpresasService } from '../empresas.service';
 import { EnderecoService } from 'src/app/provider/endereco.service';
 import { GoogleMapsService } from 'src/app/provider/google.maps.service';
@@ -20,15 +20,6 @@ export class CadastrarPage {
   public empresaForm: any;
   public registerForm: FormGroup;
   public submitted = false;
-
-  @ViewChild('signupSlider') signupSlider: any;
-  public indexSignupSlider: any = null;
-
-  public slideOpts = {
-    initialSlide: 0,
-    speed: 400
-  };
-
 
   get arrTelefones(): FormArray {
     return this.registerForm.get("arrTelefones") as FormArray;
@@ -183,30 +174,6 @@ export class CadastrarPage {
     }).finally(() => {
       console.log('finally');
       this.empresaService.urlService.fecharLoding();
-    });
-  }
-
-  onSignupSliderNext() {
-    this.signupSlider.slideNext();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  onSignupSliderPrev() {
-    this.signupSlider.slidePrev();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  public onSlideChanged($event: any) {
-
-    console.log("slide CHANGED", this.signupSlider.getActiveIndex());
-
-    console.log($event.target.value);
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
     });
   }
 

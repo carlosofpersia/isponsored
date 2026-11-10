@@ -1,140 +1,67 @@
-<ion-header>
-</ion-header>
-<ion-content fullscreen scroll-y="true" scroll-x="false">
-  <ion-list>
-    <ion-card *ngFor="let produto of listProdutos; let indexP = index" style="border-bottom: 1px solid #7E57FE; border-right: 1px solid #7E57FE;">
-      <ion-card-header>
-        <ion-card-subtitle>
-          {{produto.cdProduto}} {{produto.isAtivo === true ? ' - Ativo' : ' - Inativo'}}
-        </ion-card-subtitle>
-        <ion-card-title>
-          {{produto.noProduto}}
-        </ion-card-title>
-      </ion-card-header>
+<ion-content class="produtos-page">
+  <div class="produtos-wrap">
+    <div class="lista-topo">
+      <div>
+        <h1>Produtos da loja</h1>
+        <p *ngIf="carregado && !semEmpresa">{{ listProdutosLength }} {{ listProdutosLength === 1 ? 'produto' : 'produtos' }}</p>
+      </div>
+      <ion-button expand="block" (click)="onCadastrar()" [disabled]="semEmpresa">
+        <ion-icon slot="start" name="add-circle"></ion-icon>
+        Adicionar produto
+      </ion-button>
+    </div>
 
-    <ion-card-content style="width: 100%;">
+    <div class="vazio" *ngIf="semEmpresa">
+      <p>Abra uma empresa para ver e cadastrar os produtos dela.</p>
+    </div>
 
-    <ion-slides [options]="slideOpts" (ionSlidesDidLoad)="slidesDidLoad(sliderImage)" #sliderImage pager="true">
-      <ion-slide *ngFor="let photo of produto.arrImagem; let i = index;">
-        <ion-grid>
-          <ion-row>
-            <ion-col>
-                <ion-icon *ngIf="photo.isCapa == true" name="radio-button-on-outline"></ion-icon>
-                <ion-icon *ngIf="photo.isCapa == false" name="radio-button-off-outline"></ion-icon>
-                &nbsp;Capa
-            </ion-col>
-          </ion-row>
-          <ion-row>
-            <ion-col>
-              <img [src]="urlImagemProduto + photo.txPath" class="img" style="border-bottom: 1px solid #7E57FE;">
-            </ion-col>
-          </ion-row>
-        </ion-grid>
+    <div class="vazio" *ngIf="carregado && !semEmpresa && listProdutosLength === 0">
+      <p>Nenhum produto ainda. Toque em <strong>Adicionar produto</strong> para incluir o primeiro item da loja.</p>
+    </div>
 
-      </ion-slide>
-    </ion-slides>
-    
-        <div class="divList">
-          <ul>
-            <li class="firstLi">Qtde Imagens:</li>
-            <li>
-              <ion-text color="primary">
-                {{produto.arrImagem.length}}
-              </ion-text>
+    <div class="produto-lista" *ngIf="!semEmpresa">
+      <article class="produto-card" *ngFor="let produto of listProdutos; let indexP = index">
+        <img class="produto-foto" [src]="capaSrc(produto)" [alt]="produto.noProduto || 'Produto'">
+        <div class="produto-corpo">
+          <div class="produto-topo">
+            <h2>{{ produto.noProduto }}</h2>
+            <span class="status" [class.oculto]="produto.isAtivo !== true">
+              {{ produto.isAtivo === true ? 'Na vitrine' : 'Oculto' }}
+            </span>
+          </div>
+
+          <p class="preco">R$ {{ produto.vlProduto?.value }}</p>
+          <p class="promo" *ngIf="produto.vlPromocional?.key > 0">Promoção: R$ {{ produto.vlPromocional.value }}</p>
+
+          <ul class="detalhes">
+            <li *ngIf="produto.vlFrete?.key > 0">Frete: R$ {{ produto.vlFrete.value }}</li>
+            <li *ngIf="produto.vlEntradaMinima > 0">Entrada do patrocínio: {{ produto.vlEntradaMinima }}%</li>
+            <li *ngIf="produto.noPedidoFormaCompra">Venda: {{ produto.noPedidoFormaCompra }}</li>
+            <li *ngIf="produto.arrCategorias?.length">
+              Categoria:
+              <span *ngFor="let categoria of produto.arrCategorias; let i = index">
+                {{ categoria.noCategoria }}{{ i < produto.arrCategorias.length - 1 ? ', ' : '' }}
+              </span>
             </li>
+            <li *ngIf="produto.arrImagem?.length">{{ produto.arrImagem.length }} {{ produto.arrImagem.length === 1 ? 'foto' : 'fotos' }}</li>
           </ul>
 
-          <ul>
-            <li class="firstLi">Preço:</li>
-            <li>
-              <ion-text color="primary">
-                R$ {{produto.vlProduto.value}}
-              </ion-text>
-            </li>
-          </ul>
-          <ul *ngIf="produto.vlPromocional.key > 0">
-            <li class="firstLi">Promo:</li>
-            <li>
-              <ion-text color="primary">
-                R$ {{produto.vlPromocional.value}}
-              </ion-text>
-            </li>
-          </ul>
-          <ul *ngIf="produto.vlFrete.key > 0">
-            <li class="firstLi">Frete:</li>
-            <li>
-              <ion-text color="primary">
-                R$ {{produto.vlFrete.value}}
-              </ion-text>
-            </li>
-          </ul>
-          <ul *ngIf="produto.vlEntradaMinima > 0">
-            <li class="firstLi">Entrada Sponsor-ME:</li>
-            <li>
-              <ion-text color="primary">
-                {{produto.vlEntradaMinima}}%
-              </ion-text>
-            </li>
-          </ul>
-          <ul>
-            <li class="firstLi" title="Pedido Forma Compra - Tipo de Venda - Campanha, Venda direta">Forma:</li>
-            <li>
-              <ion-text color="primary">
-                {{produto.noPedidoFormaCompra}}
-              </ion-text>
-            </li>
-          </ul>
-          <ul *ngIf="produto.arrCategorias != undefined">
-            <li class="firstLi">Categoria:</li>
-            <li>
-              <ion-text color="primary" *ngFor="let categoria of produto.arrCategorias; let i = index">
-                {{categoria.noCategoria}}{{i < (produto.arrCategorias.length - 1) ? ',' : ''}}
-              </ion-text>
-            </li>
-          </ul>
+          <p class="resumo" *ngIf="produto.txResumo">{{ produto.txResumo }}</p>
+
+          <div class="acoes">
+            <ion-button expand="block" (click)="onAlterar(produto)">
+              <ion-icon slot="start" name="create"></ion-icon>
+              Editar
+            </ion-button>
+            <ion-button expand="block" color="danger" fill="outline" *ngIf="produto.isAtivo === false"
+              (click)="onExcluir(indexP, produto.cdEmpresa, produto.cdProduto)">
+              <ion-icon slot="start" name="trash"></ion-icon>
+              Excluir
+            </ion-button>
+          </div>
+          <p class="dica" *ngIf="produto.isAtivo === true">Para excluir, edite o produto e deixe ele oculto.</p>
         </div>
-        <ion-item *ngIf="produto.txResumo">
-          <p>
-            <ion-text color="tertiary">
-              <sub>{{produto.txResumo}}</sub>
-            </ion-text>
-          </p>
-        </ion-item>
-        <ion-toolbar>
-          <ion-grid>
-            <ion-row style="text-align: center;">
-              <ion-col>
-                <ion-button color="danger" *ngIf="produto.isAtivo == false" (click)="onExcluir(indexP, produto.cdEmpresa, produto.cdProduto)" fill="outline">
-                  <ion-icon name="trash"></ion-icon>
-                </ion-button>
-              </ion-col>
-              <ion-col>
-                <ion-button (click)="onAlterar(produto)" fill="outline">
-                  <ion-icon name="create"></ion-icon>
-                </ion-button>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-      </ion-toolbar>
-
-      </ion-card-content>
-    </ion-card>
-  </ion-list>
-  <br/>
-  <br/>
-  <br/>
-  <br/>
-  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button (click)="onCadastrar()">
-      <ion-icon name="add-circle"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
+      </article>
+    </div>
+  </div>
 </ion-content>
-<ion-footer>
-  <ion-toolbar>
-    <ion-item>
-      <ion-label>Total de produtos</ion-label>
-      <ion-badge slot="end" color="secondary"> {{listProdutosLength}}</ion-badge>
-    </ion-item>
-  </ion-toolbar>
-</ion-footer>

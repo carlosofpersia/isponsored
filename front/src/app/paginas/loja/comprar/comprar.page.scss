@@ -1,24 +1,243 @@
-
-
-ion-input {
-    input {
-      text-align: right;
-      /* IF YOU ALSO WANT TO PUSH PLACHEHOLDER TO THE RIGHT USE THE FOLLOWING, IF NOT JUST DELETE THE ::-webkit-input-placeholder*/
-      ::-webkit-input-placeholder {
-        text-align: right;
-      }
-    }
-  }
-
-
-.titleCenter {
-
-    text-align:center;
+.saldo {
+  margin-right: 12px;
 }
 
-.item-avatar  {
+.lojas-bar,
+.filtro-bar {
+  --min-height: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --background: #f4f5f8;
+}
 
-  height : 100% !important;  
-  max-width: 40px !important;  //any size
-  max-height: 40px !important; //any size 
+.lojas {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 12px 12px;
+}
+
+.loja-chip {
+  flex: 0 0 96px;
+  width: 96px;
+  margin: 0;
+  padding: 8px 6px;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  background: #fff;
+  color: #222;
+  text-align: center;
+}
+
+.loja-chip img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.loja-chip span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.loja-chip.ativa {
+  border-color: var(--ion-color-primary, #3880ff);
+  box-shadow: 0 0 0 2px rgba(56, 128, 255, 0.25);
+}
+
+.filtro-item {
+  --background: transparent;
+  width: 100%;
+}
+
+.vitrine-page {
+  --background: #f4f5f8;
+}
+
+.vitrine-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+.loja-atual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.loja-atual img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.loja-atual p,
+.loja-atual h1 {
+  margin: 0;
+}
+
+.loja-atual p {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.loja-atual h1 {
+  font-size: 1.15rem;
+}
+
+.vazio {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  color: #555;
+}
+
+.oferta {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #fff;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.foto-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+.foto-btn img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.foto-btn span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.miniaturas {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 12px 0;
+}
+
+.miniaturas button {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.miniaturas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oferta-corpo {
+  padding: 14px 14px 16px;
+}
+
+.oferta-corpo h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.preco {
+  margin: 0;
+  color: var(--ion-color-success-shade, #1a7f37);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.preco-antigo {
+  margin: 0;
+  color: #c0392b;
+  text-decoration: line-through;
+  font-size: 0.9rem;
+}
+
+.frete,
+.resumo,
+.aviso,
+.selo {
+  margin: 6px 0 0;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.frete.gratis {
+  color: var(--ion-color-success-shade, #1a7f37);
+}
+
+.incluir {
+  --background: transparent;
+  --padding-start: 0;
+  margin-top: 8px;
+}
+
+.acoes {
+  --background: transparent;
+  align-items: center;
+}
+
+.acoes ion-button {
+  margin: 4px 0;
+  min-height: 44px;
+}
+
+.resumo-compra {
+  --background: #fff;
+}
+
+.pagar {
+  margin: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  min-height: 48px;
+}
+
+@media (min-width: 720px) {
+  .oferta {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .foto-btn img {
+    height: 100%;
+    min-height: 220px;
+    max-height: 320px;
+  }
 }

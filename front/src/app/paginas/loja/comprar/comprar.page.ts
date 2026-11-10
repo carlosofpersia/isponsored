@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 import { map } from 'rxjs/operators';
 import { UrlService } from '../../../provider/url.service';
-import { NavController, ModalController, IonSlides } from '@ionic/angular';
+import { NavController, ModalController } from '@ionic/angular';
 import { CampanhasService } from '../../campanhas/campanhas.service';
 import { PassIdService } from '../../../provider/pass-id.service';
 import { PagSeguroService } from '../../../provider/pag-seguro.service';
@@ -38,14 +38,8 @@ export class ComprarPage implements OnInit {
 
   public params: any = {};
 
-  public imgSemFoto: string = '../../assets/icon/ionic.png';
+  public imgSemFoto: string = 'assets/icon/favicon.png';
   public urlImagemEmpresa = this.lojaService.urlService.getUrl();
-
-  @ViewChild('sliderImage', { static: true }) sliderImage: any;
-  public slideOpts = {
-    initialSlide: 1,
-    speed: 400
-  };
 
   constructor(private http: HttpClient,
     public lojaService: LojaService,
@@ -90,8 +84,20 @@ export class ComprarPage implements OnInit {
     }
   }
 
-  slidesDidLoad(slides: IonSlides) {
-    slides.startAutoplay();
+  public fotoProduto(produto: any): any {
+    const fotos = produto && produto.arrImagem ? produto.arrImagem : [];
+    return fotos.find((img: any) => img && (img.isCapa === true || img.isCapa === 1 || img.isMain === true)) || fotos[0];
+  }
+
+  public fotoSrc(produto: any): string {
+    const foto = this.fotoProduto(produto);
+    return foto && foto.txPath ? this.urlImagemEmpresa + foto.txPath : this.imgSemFoto;
+  }
+
+  public lojaSrc(empresa: any): string {
+    return empresa && empresa.imagem && empresa.imagem.txPath
+      ? this.urlImagemEmpresa + empresa.imagem.txPath
+      : this.imgSemFoto;
   }
 
   async onProdutoDetalhes(produto: any, img: any) {
@@ -378,6 +384,13 @@ export class ComprarPage implements OnInit {
   }
 
   public onChangeComprar(ev: any, produto: any, index: number) {
+    const marcado = ev && ev.detail && typeof ev.detail.checked === 'boolean'
+      ? ev.detail.checked
+      : ev && ev.target ? ev.target.checked : undefined;
+    if (typeof marcado !== 'boolean' || marcado === produto.isChecked) {
+      return;
+    }
+
     const vlPromocional = produto.vlPromocional;
     const vlFrete = parseFloat(produto.vlFrete);
     let vlProd = produto.vlProduto;
@@ -385,7 +398,7 @@ export class ComprarPage implements OnInit {
 
     const vlTotalProduto = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalProduto)).toString());
     const vlTotalFrete = parseFloat((UtilsService.getBrToEn(this.params.pedido.vlTotalFrete)).toString());
-    if (!ev.target.checked) {
+    if (!marcado) {
       this.params.pedido.vlTotalProduto = UtilsService.getEnToBr(vlTotalProduto - vlProd);
       this.params.pedido.vlTotalFrete = UtilsService.getEnToBr(vlTotalFrete - vlFrete);
       produto.isChecked = false;

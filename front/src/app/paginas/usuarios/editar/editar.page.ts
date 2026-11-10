@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgForm, FormBuilder, FormGroup } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { UrlService } from '../../../provider/url.service';
@@ -17,22 +17,14 @@ import { GoogleMapsService } from 'src/app/provider/google.maps.service';
 })
 export class EditarPage implements OnInit {
 
-  @ViewChild('signupSlider') signupSlider: any;
-
   public submitted = false;
-  public indexSignupSlider: any = null;
 
   public txEmailReadonly: boolean = false;
-
-  public slideOpts = {
-    initialSlide: 1,
-    speed: 400
-  };
 
   public usuarioForm: any;
   public registerForm: FormGroup;
 
-  public objUsuario: any = {};
+  public objUsuario: any = { txEndereco: {} };
 
   constructor(
     public navController: NavController,
@@ -56,9 +48,11 @@ export class EditarPage implements OnInit {
 
   public onUsuario() {
     console.log('onUsuario');
-    // let cdUsuario: number = this.passIdService.getPassId().cdUsuario;
 
-    this.objUsuario = this.usuarioService.params;
+    this.objUsuario = this.usuarioService.params || { txEndereco: {} };
+    if (!this.objUsuario.txEndereco) {
+      this.objUsuario.txEndereco = {};
+    }
 
     this.txEmailReadonly = true;
     console.log(this.objUsuario);
@@ -88,7 +82,7 @@ export class EditarPage implements OnInit {
     this.usuarioForm = this.registerForm.controls;
 
     if (!this.registerForm.valid) {
-      return this.urlService.presentAlert('Atencao!', 'Revise os campos preenchidos. Navegue pelas abas abaixo.');
+      return this.urlService.presentAlert('Atencao!', 'Revise os campos marcados nesta tela.');
     }
 
     let data = this.objUsuario;
@@ -140,21 +134,6 @@ export class EditarPage implements OnInit {
       // this.urlService.fecharLoding();
     });
   }
-
-  onSignupSliderNext() {
-    this.signupSlider.slideNext();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
-  onSignupSliderPrev() {
-    this.signupSlider.slidePrev();
-    this.signupSlider.getActiveIndex().then((value: any) => {
-      this.indexSignupSlider = value;
-    });
-  }
-
 
   onVoltar() {
     console.log('onVoltar');
