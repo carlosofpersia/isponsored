@@ -466,16 +466,29 @@ export class PagamentoPage implements AfterViewInit {
     console.log('PagamentoPage.initPagSeguro');
 
     this.carteiraService.urlService.exibirLoading('Aguarde...');
-    const cdUsuario = this.passIdService.getPassId().cdUsuario;
     const url: string = this.carteiraService.urlService.getUrl() + 'wallet/pag-seguro';
     return await new Promise((resolve, reject) => {
       this.carteiraService.http.get(url, {}).subscribe(
         (res: any) => {
-          resolve(res);
+          const payload = res && res.data && res.data.urlJs ? res.data : res;
+          if (!payload || typeof payload !== 'object' || !payload.urlJs) {
+            reject(new Error(this.pagSeguroSessionMessage(res)));
+            return;
+          }
+          resolve(payload);
         }, (err) => {
           reject(err);
         });
     });
+  }
+
+  private pagSeguroSessionMessage(res: any): string {
+    const raw = typeof res === 'string' ? res : (res && res.message) || '';
+    if (/401|Unauthorized|não autorizado|nao autorizado/i.test(raw)) {
+      return 'PagSeguro recusou a sessão (não autorizado). Atualize o token sandbox no servidor.';
+    }
+    const clean = String(raw).replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+    return clean || 'PagSeguro não devolveu a URL do checkout.';
   }
 
   /*
